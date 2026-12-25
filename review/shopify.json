@@ -1,0 +1,142 @@
+{
+  "provenance": "Synthetic fixture",
+  "request": {
+    "objective": "landscape",
+    "max_depth": "tavily",
+    "emerging_market": false,
+    "complex_pricing": false,
+    "multiple_markets": false,
+    "detailed_recommendations": false,
+    "company": "Shopify",
+    "industry": "ecommerce platforms",
+    "audience": "small merchants",
+    "region": "Canada",
+    "seats": 0,
+    "capability": "inventory tracking",
+    "follow_up": false,
+    "news_days": 30
+  },
+  "as_of": "2026-10-15",
+  "sources": [
+    {
+      "id": "E01",
+      "title": "BigCommerce · Plan tariffs",
+      "url": "https://bigcommerce.com/plans",
+      "excerpt": "Pro costs CAD 59 per store per month billed monthly.",
+      "kind": "pricing",
+      "published": null
+    },
+    {
+      "id": "E02",
+      "title": "BigCommerce · Offers",
+      "url": "https://bigcommerce.com/pricing",
+      "excerpt": "Pro CAD 39 per store per month billed monthly.",
+      "kind": "pricing",
+      "published": null
+    },
+    {
+      "id": "E03",
+      "title": "BigCommerce · Product",
+      "url": "https://bigcommerce.com/product",
+      "excerpt": "BigCommerce supports online checkout with local payments.\nBigCommerce is designed for growing businesses.\nBigCommerce does not support inventory tracking.",
+      "kind": "features",
+      "published": null
+    },
+    {
+      "id": "E04",
+      "title": "BigCommerce · Release notes",
+      "url": "https://bigcommerce.com/updates/dashboards",
+      "excerpt": "BigCommerce introduces tax reports at checkout.",
+      "kind": "news",
+      "published": "2026-09-15"
+    },
+    {
+      "id": "E05",
+      "title": "Alternatives to Shopify",
+      "url": "https://guide.test/options",
+      "excerpt": "Squarespace builds online stores for large agencies. WooCommerce offers online stores in Canada. BigCommerce supports storefronts for small merchants in Canada. Stripe handles checkout payments. Wix offers inventory tracking for small merchants running online stores in Canada. Ecwid supports online shops for small merchants but is unavailable in Canada.",
+      "kind": "discovery",
+      "published": null
+    },
+    {
+      "id": "E06",
+      "title": "Shopify vs competitors",
+      "url": "https://review.test/comparison",
+      "excerpt": "For Canadian checkouts, consider WooCommerce. Stripe handles payments for online shops. Small merchants use Wix for inventory tracking in Canada. Ecwid runs storefronts only available in Italy. Squarespace supports online sales. Small merchants in Canada use BigCommerce for checkout.",
+      "kind": "discovery",
+      "published": null
+    },
+    {
+      "id": "E07",
+      "title": "Shopify · Offers",
+      "url": "https://shopify.com/pricing",
+      "excerpt": "Core CAD 49 per store per month billed monthly.",
+      "kind": "pricing",
+      "published": null
+    },
+    {
+      "id": "E08",
+      "title": "Shopify · Product",
+      "url": "https://shopify.com/product",
+      "excerpt": "Shopify supports inventory tracking across sales channels.\nShopify is designed for small merchants.",
+      "kind": "features",
+      "published": null
+    },
+    {
+      "id": "E09",
+      "title": "Shopify · Release notes",
+      "url": "https://shopify.com/updates/dashboards",
+      "excerpt": "Shopify introduces stock alerts across warehouses.",
+      "kind": "news",
+      "published": "2026-10-15"
+    },
+    {
+      "id": "E10",
+      "title": "Wix · Offers",
+      "url": "https://wix.com/pricing",
+      "excerpt": "Pro USD 40 per store per month billed monthly.",
+      "kind": "pricing",
+      "published": null
+    },
+    {
+      "id": "E11",
+      "title": "Wix · Product",
+      "url": "https://wix.com/product",
+      "excerpt": "Wix offers inventory tracking with stock alerts.\nWix is built for independent retailers.",
+      "kind": "features",
+      "published": null
+    },
+    {
+      "id": "E12",
+      "title": "Wix · Release notes",
+      "url": "https://wix.com/updates/dashboards",
+      "excerpt": "Wix introduces inventory alerts for low stock.",
+      "kind": "news",
+      "published": "2026-09-16"
+    },
+    {
+      "id": "E13",
+      "title": "WooCommerce · Offers",
+      "url": "https://woocommerce.com/blog/deals",
+      "excerpt": "Sale CAD 1 per store per month billed monthly.",
+      "kind": "pricing",
+      "published": null
+    },
+    {
+      "id": "E14",
+      "title": "WooCommerce · Product",
+      "url": "https://woocommerce.com/product",
+      "excerpt": "WooCommerce connects shipping and checkout tools.",
+      "kind": "features",
+      "published": null
+    },
+    {
+      "id": "E15",
+      "title": "WooCommerce · Release notes",
+      "url": "https://woocommerce.com/updates/dashboards",
+      "excerpt": "WooCommerce introduces shipping cost estimates.",
+      "kind": "news",
+      "published": "2026-10-16"
+    }
+  ]
+}

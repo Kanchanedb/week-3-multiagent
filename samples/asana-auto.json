@@ -1,0 +1,467 @@
+{
+  "questions": [
+    "Who are we really competing against?",
+    "Why would customers choose them over us?",
+    "What is changing, and what should we do about it?"
+  ],
+  "request": {
+    "objective": "landscape",
+    "max_depth": "openai",
+    "emerging_market": false,
+    "complex_pricing": false,
+    "multiple_markets": false,
+    "detailed_recommendations": false,
+    "company": "Asana",
+    "industry": "project management software",
+    "audience": "small project teams",
+    "region": "United States",
+    "seats": 10,
+    "capability": "Gantt charts",
+    "follow_up": false,
+    "news_days": 30
+  },
+  "as_of": "2026-12-24",
+  "mode": "tavily",
+  "usage": {
+    "simulated": true,
+    "partial": false,
+    "model_calls": 0,
+    "model_limit": 0,
+    "searches": 14,
+    "search_limit": 14,
+    "tool_calls": 0,
+    "tool_limit": 0,
+    "delegations": {},
+    "notes": 0
+  },
+  "routing": {
+    "requested": "auto",
+    "ceiling": "openai",
+    "suggested": "tavily",
+    "executed": "tavily",
+    "score": 3,
+    "signals": [
+      "Conflicting or insufficient evidence (+3)"
+    ],
+    "reasons": [
+      "A model cannot supply missing source evidence. Preserve the verified findings and gaps.",
+      "Additional searches were disabled. Unverified facts remain gaps."
+    ],
+    "gaps": [
+      "Asana — buyer positioning unverified.",
+      "ClickUp — buyer positioning unverified.",
+      "monday.com — Gantt charts unverified.",
+      "monday.com — buyer positioning unverified.",
+      "Wrike — Gantt charts unverified.",
+      "Wrike — buyer positioning unverified."
+    ],
+    "conflict_ids": {}
+  },
+  "headline": "Which alternatives to Asana matter most to small project teams?",
+  "summary": "Start with ClickUp as a challenger to Asana for small project teams. Confirm Gantt charts on the proposed plan. Compare the effort involved in turning a conversation into assigned work before deciding whether to switch.",
+  "counterpoint": "Keeping Asana preserves the current process for rescheduling dependent work. If ClickUp cannot preserve that workflow, the disruption could outweigh the benefit.",
+  "action": "Confirm Gantt charts on the proposed plan. Confirm whether the cited update applies to the buyer’s plan. Have the same buyer try turning a conversation into assigned work in Asana and ClickUp. Record completion time, errors and any extra charges under equivalent terms.",
+  "baseline": {
+    "candidate": {
+      "name": "Asana",
+      "domain": "asana.com",
+      "reason": "Unranked target specified in the research request.",
+      "confidence": "unrated",
+      "source_ids": []
+    },
+    "pricing": {
+      "text": "Starter costs $10.99 per user per month with annual billing",
+      "source_ids": [
+        "c0_0_asana-price"
+      ]
+    },
+    "terms": {
+      "plan": "Starter",
+      "unit": "per seat",
+      "currency": "",
+      "region": "",
+      "cadence": "annual",
+      "quantity": "",
+      "promotion": "",
+      "capability": ""
+    },
+    "comparability": "Reference offer. Verify eligibility and renewal terms.",
+    "advantage": null,
+    "limitation": null,
+    "requirement": {
+      "status": "supported",
+      "evidence": [
+        {
+          "text": "It lists Gantt charts, forms and unlimited automations without a seat cap",
+          "source_ids": [
+            "c0_0_asana-price"
+          ]
+        }
+      ]
+    },
+    "features": [
+      {
+        "text": "Teams can link tasks in the Gantt view and use a baseline to compare actual progress with the original schedule",
+        "source_ids": [
+          "c0_1_asana-gantt"
+        ]
+      }
+    ],
+    "positioning": null,
+    "news": [
+      {
+        "text": "Asana announced early access to a feature that syncs comments on an Asana task with replies in a Slack thread in both directions",
+        "source_ids": [
+          "c0_2_asana-release"
+        ]
+      }
+    ]
+  },
+  "summary_ids": [
+    "alternatives",
+    "c1_1_clickup-chat",
+    "c0_1_asana-gantt",
+    "c1_0_clickup-price"
+  ],
+  "counterpoint_ids": [
+    "c1_1_clickup-chat",
+    "c0_1_asana-gantt",
+    "c1_0_clickup-price"
+  ],
+  "action_ids": [
+    "c1_1_clickup-chat",
+    "c0_1_asana-gantt",
+    "c1_0_clickup-price",
+    "c1_2_clickup-release"
+  ],
+  "change_trigger": "Prioritize a response to ClickUp only if buyers finish faster without additional errors and can still handle rescheduling dependent work at an acceptable total cost.",
+  "change_ids": [
+    "c1_1_clickup-chat",
+    "c0_1_asana-gantt",
+    "c1_0_clickup-price"
+  ],
+  "methodology": "Auto replay using the curated Asana sources. Search activity is simulated. No model was called. Ranked by direct use-case evidence, requested capabilities, buyer and market fit, then corroboration and head-to-head comparisons. Related hosts and identical excerpts count once. Known vendors and copies of their claims provide no independent corroboration. Confidence describes evidence coverage. A recommended replacement must have verified support for the required capability. Prices require an official pricing or fee page for the product. Disputed rates are withheld. News dates are publication metadata. The target is unranked. The conclusion uses rules applied to verified evidence.",
+  "assumptions": [
+    "The requested buyer and market define the scope. A search match does not prove local availability.",
+    "Switching arguments are hypotheses to test. A missing mention does not prove a feature is absent.",
+    "No live totals or savings are inferred from partial plan terms."
+  ],
+  "profiles": [
+    {
+      "candidate": {
+        "name": "ClickUp",
+        "domain": "clickup.com",
+        "reason": "2 comparison sites link ClickUp to the same use case as Asana. Evidence covers “project tracking”. Unconfirmed in these comparisons — small project teams, United States, Gantt charts.",
+        "confidence": "moderate",
+        "source_ids": [
+          "alternatives",
+          "gantt"
+        ]
+      },
+      "pricing": {
+        "text": "Core shows $9 per user per month on annual billing and lists a regular price of $12",
+        "source_ids": [
+          "c1_0_clickup-price"
+        ]
+      },
+      "terms": {
+        "plan": "Core",
+        "unit": "per seat",
+        "currency": "",
+        "region": "",
+        "cadence": "annual",
+        "quantity": "",
+        "promotion": "Offer mentioned. Check renewal.",
+        "capability": ""
+      },
+      "comparability": "Unconfirmed currency, region, quantity, promotion, capability. Validate eligibility for 10 seats. Recheck offers at renewal. Confirm plan parity before comparing costs.",
+      "advantage": {
+        "text": "For small project teams who prioritize turning a conversation into assigned work, trial ClickUp alongside Asana. Check whether it saves a step.",
+        "source_ids": [
+          "c1_1_clickup-chat",
+          "c0_1_asana-gantt"
+        ]
+      },
+      "limitation": {
+        "text": "The benefit of turning a conversation into assigned work may not cover the cost of switching. Check whether ClickUp can match Asana on rescheduling dependent work.",
+        "source_ids": [
+          "c1_1_clickup-chat",
+          "c0_1_asana-gantt"
+        ]
+      },
+      "requirement": {
+        "status": "supported",
+        "evidence": [
+          {
+            "text": "It bundles chat, forms, Gantt charts and 1,000 monthly automations",
+            "source_ids": [
+              "c1_0_clickup-price"
+            ]
+          }
+        ]
+      },
+      "features": [
+        {
+          "text": "Messages can become tasks, with threads linked to the corresponding work",
+          "source_ids": [
+            "c1_1_clickup-chat"
+          ]
+        }
+      ],
+      "positioning": null,
+      "news": [
+        {
+          "text": "The release describes building Artifacts from live work data, adding them to projects and publishing them for others to see",
+          "source_ids": [
+            "c1_2_clickup-release"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "name": "monday.com",
+        "domain": "monday.com",
+        "reason": "2 comparison sites link monday.com to the same use case as Asana. Evidence covers “project tracking”. Unconfirmed in these comparisons — small project teams, United States, Gantt charts.",
+        "confidence": "moderate",
+        "source_ids": [
+          "alternatives",
+          "gantt"
+        ]
+      },
+      "pricing": {
+        "text": "Standard lists $12 per seat each month with annual billing",
+        "source_ids": [
+          "c2_0_monday-price"
+        ]
+      },
+      "terms": {
+        "plan": "Standard",
+        "unit": "per seat",
+        "currency": "",
+        "region": "",
+        "cadence": "annual",
+        "quantity": "",
+        "promotion": "",
+        "capability": ""
+      },
+      "comparability": "Unconfirmed currency, region, quantity, promotion, capability. Validate eligibility for 10 seats. Confirm plan parity before comparing costs.",
+      "advantage": {
+        "text": "Support for Gantt charts is unverified for monday.com. Consider monday.com only if the vendor confirms it on the intended plan.",
+        "source_ids": [
+          "c2_1_monday-work"
+        ]
+      },
+      "limitation": {
+        "text": "Require direct confirmation of Gantt charts on the intended plan before comparing workflows with Asana.",
+        "source_ids": [
+          "c2_1_monday-work"
+        ]
+      },
+      "requirement": {
+        "status": "unverified",
+        "evidence": []
+      },
+      "features": [
+        {
+          "text": "Teams can build workflows that create tasks, update statuses and notify the next person when work changes hands",
+          "source_ids": [
+            "c2_1_monday-work"
+          ]
+        }
+      ],
+      "positioning": null,
+      "news": [
+        {
+          "text": "The announcement introduces beta sign-in through Claude and describes turning follow-up tasks into boards through the plugin",
+          "source_ids": [
+            "c2_2_monday-release"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "name": "Wrike",
+        "domain": "wrike.com",
+        "reason": "2 comparison sites link Wrike to the same use case as Asana. Evidence covers “project tracking”. Unconfirmed in these comparisons — small project teams, United States, Gantt charts.",
+        "confidence": "moderate",
+        "source_ids": [
+          "alternatives",
+          "gantt"
+        ]
+      },
+      "pricing": {
+        "text": "For new purchases, Team serves 2 to 15 people at $10 each per month on annual billing",
+        "source_ids": [
+          "c3_0_wrike-price"
+        ]
+      },
+      "terms": {
+        "plan": "",
+        "unit": "",
+        "currency": "",
+        "region": "",
+        "cadence": "annual",
+        "quantity": "",
+        "promotion": "Offer mentioned. Check renewal.",
+        "capability": ""
+      },
+      "comparability": "Unconfirmed plan, currency, unit, region, quantity, promotion, capability. Validate eligibility for 10 seats. Recheck offers at renewal. Confirm plan parity before comparing costs.",
+      "advantage": {
+        "text": "Support for Gantt charts is unverified for Wrike. Consider Wrike only if the vendor confirms it on the intended plan.",
+        "source_ids": [
+          "c3_1_wrike-gantt"
+        ]
+      },
+      "limitation": {
+        "text": "Require direct confirmation of Gantt charts on the intended plan before comparing workflows with Asana.",
+        "source_ids": [
+          "c3_1_wrike-gantt"
+        ]
+      },
+      "requirement": {
+        "status": "unverified",
+        "evidence": []
+      },
+      "features": [
+        {
+          "text": "A timeline can link tasks and milestones",
+          "source_ids": [
+            "c3_1_wrike-gantt"
+          ]
+        }
+      ],
+      "positioning": null,
+      "news": [
+        {
+          "text": "Wrike made threaded replies generally available across plans, with support for iOS and Android",
+          "source_ids": [
+            "c3_2_wrike-release"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "alternatives",
+      "title": "Zapier · Alternatives to Asana",
+      "url": "https://zapier.com/blog/asana-alternatives/",
+      "excerpt": "Zapier compares ClickUp’s customization, Wrike’s structured project tracking and monday.com’s visual work management with Asana.",
+      "kind": "discovery",
+      "published": null
+    },
+    {
+      "id": "gantt",
+      "title": "Capterra · Project management tools with Gantt charts",
+      "url": "https://www.capterra.com/resources/project-management-software-with-gantt-chart/",
+      "excerpt": "Capterra reviews native Gantt scheduling for Asana, ClickUp, Wrike and monday.com. Its comparison covers task dependencies, project views and how teams coordinate deadlines.",
+      "kind": "discovery",
+      "published": null
+    },
+    {
+      "id": "c0_0_asana-price",
+      "title": "Asana · Starter pricing",
+      "url": "https://asana.com/pricing",
+      "excerpt": "Starter costs $10.99 per user per month with annual billing. It lists Gantt charts, forms and unlimited automations without a seat cap.",
+      "kind": "pricing",
+      "published": null
+    },
+    {
+      "id": "c0_1_asana-gantt",
+      "title": "Asana · Gantt scheduling and baselines",
+      "url": "https://help.asana.com/s/article/gantt-view",
+      "excerpt": "Teams can link tasks in the Gantt view and use a baseline to compare actual progress with the original schedule.",
+      "kind": "features",
+      "published": null
+    },
+    {
+      "id": "c0_2_asana-release",
+      "title": "Asana · November release notes, published December 4",
+      "url": "https://forum.asana.com/t/asana-release-notes-november-2026/1163301",
+      "excerpt": "Asana announced early access to a feature that syncs comments on an Asana task with replies in a Slack thread in both directions.",
+      "kind": "news",
+      "published": "2026-12-04"
+    },
+    {
+      "id": "c1_0_clickup-price",
+      "title": "ClickUp · Core pricing",
+      "url": "https://clickup.com/pricing",
+      "excerpt": "Core shows $9 per user per month on annual billing and lists a regular price of $12. It bundles chat, forms, Gantt charts and 1,000 monthly automations.",
+      "kind": "pricing",
+      "published": null
+    },
+    {
+      "id": "c1_1_clickup-chat",
+      "title": "ClickUp · Chat and task management",
+      "url": "https://clickup.com/features/chat",
+      "excerpt": "Messages can become tasks, with threads linked to the corresponding work.",
+      "kind": "features",
+      "published": null
+    },
+    {
+      "id": "c1_2_clickup-release",
+      "title": "ClickUp · Release notes 4.11",
+      "url": "https://feedback.clickup.com/announcements/release-notes-411",
+      "excerpt": "The release describes building Artifacts from live work data, adding them to projects and publishing them for others to see.",
+      "kind": "news",
+      "published": "2026-12-04"
+    },
+    {
+      "id": "c2_0_monday-price",
+      "title": "monday.com · Standard pricing for 10 seats",
+      "url": "https://monday.com/pricing",
+      "excerpt": "Standard lists $12 per seat each month with annual billing. For ten seats, a $20 monthly discount offsets $20 of AI credits. The plan includes Gantt, guests, three workflows and 250 monthly actions each for automations and integrations.",
+      "kind": "pricing",
+      "published": null
+    },
+    {
+      "id": "c2_1_monday-work",
+      "title": "monday.com · Project management workflows",
+      "url": "https://monday.com/w/use-cases/ai-project-management-software",
+      "excerpt": "Teams can build workflows that create tasks, update statuses and notify the next person when work changes hands.",
+      "kind": "features",
+      "published": null
+    },
+    {
+      "id": "c2_2_monday-release",
+      "title": "monday.com · Claude sign-in and board access",
+      "url": "https://monday.com/blog/updates/monday-claude-integration/",
+      "excerpt": "The announcement introduces beta sign-in through Claude and describes turning follow-up tasks into boards through the plugin.",
+      "kind": "news",
+      "published": "2026-12-17"
+    },
+    {
+      "id": "c3_0_wrike-price",
+      "title": "Wrike · Team pricing",
+      "url": "https://www.wrike.com/price/",
+      "excerpt": "For new purchases, Team serves 2 to 15 people at $10 each per month on annual billing. It includes a dashboard and Gantt planning.",
+      "kind": "pricing",
+      "published": null
+    },
+    {
+      "id": "c3_1_wrike-gantt",
+      "title": "Wrike · Gantt scheduling",
+      "url": "https://www.wrike.com/features/gantt-chart/",
+      "excerpt": "A timeline can link tasks and milestones. Moving a predecessor shifts active dependent tasks automatically.",
+      "kind": "features",
+      "published": null
+    },
+    {
+      "id": "c3_2_wrike-release",
+      "title": "Wrike · Weekly release notes for December 21",
+      "url": "https://community.wrike.com/discussion/3522/%EF%B8%8F-releases-build-workmates-in-wrike-comment-threads-general-release-request-forms-improvements-and-more-12-21-2026",
+      "excerpt": "Wrike made threaded replies generally available across plans, with support for iOS and Android.",
+      "kind": "news",
+      "published": "2026-12-21"
+    }
+  ],
+  "warnings": [
+    "Asana — unverified: positioning.",
+    "ClickUp — unverified: positioning.",
+    "monday.com — unverified: positioning.",
+    "Wrike — unverified: positioning."
+  ],
+  "annual_costs": []
+}

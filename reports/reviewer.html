@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>MarketLens · Blind review</title>
+<style>
+*{box-sizing:border-box}body{color:#183e36;background:#f3f6f3;font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif;margin:0}
+main{max-width:1080px;margin:auto;padding:24px 32px 72px}header,nav,.actions{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid #cad7d0;padding-bottom:20px}strong{font-size:23px;letter-spacing:-1px}
+small,.tag{font-size:12px;letter-spacing:1.3px;font-weight:700;text-transform:uppercase}
+.tag{background:#d9f3e6;padding:6px 10px;border-radius:6px}h1{font:normal clamp(36px,5vw,52px)/1.12 Georgia;margin:27px 0 10px;letter-spacing:-1.6px}
+h2{font:normal 30px/1.1 Georgia;margin:10px 0}p{margin:9px 0 18px;max-width:850px;color:#496459}
+button,.file{padding:10px 16px;border:1px solid #99b9ab;background:white;color:#123e33;cursor:pointer;border-radius:8px;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+button.active,.primary{background:#0d5c49;color:white;border-color:#0d5c49}nav{justify-content:start;margin:21px 0}
+section,fieldset{background:white;border:1px solid #d4e2db;border-radius:14px;min-width:0;padding:20px 24px;margin:16px 0}
+section.banner{background:#143f35;color:#fff}section.banner p{color:#d6eee6;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 20px;min-width:0}
+label{font-size:14px;font-weight:600}legend{padding:2px 10px;font-weight:650;background:#ddf1e7;border-radius:6px}
+input,textarea,select{width:100%;display:block;margin-top:6px;padding:9px;background:#fcfdfb;color:#183e36;border:1px solid #aabdb5;border-radius:6px;font-weight:400;line-height:1.4;min-height:40px;font-family:inherit;font-size:16px}
+textarea{resize:vertical;min-height:72px}.span{grid-column:1/-1}.quiet{font-size:14px;margin:0 0 10px}
+.actions{justify-content:flex-start}.ok{color:#0b644d;font-weight:bold}button:focus-visible,.file:focus-within,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #ce8b34;outline-offset:3px}
+@media(max-width:690px){main{padding:16px}.grid{grid-template-columns:1fr}fieldset,section{padding:15px}.span{grid-column:auto}}
+@media print{.actions,nav,button,.file{display:none}section,fieldset{break-inside:avoid}}
+</style></head>
+<body><main><header><strong>MarketLens</strong><span class="tag">Independent review · No model answers</span></header>
+<h1>Which products would you shortlist?</h1>
+<p>Research both cases before looking at MarketLens output. Work from public pages, record the date and keep full links. Use your own words. The form runs locally. It sends nothing and saves only when you download a file.</p>
+<form id="review" autocomplete="off">
+<div class="grid"><label>Reviewer initials or alias<input name="reviewer" required maxlength="70"></label>
+<label>Evidence checked on<input type="date" name="asOf" required></label></div>
+<nav id="tabs" aria-label="Review cases"></nav><div id="cases"></div>
+<label class="quiet" style="display:flex;align-items:center;gap:10px"><input type="checkbox" required name="blind" style="width:20px">I evaluated both cases independently before looking at the product’s recommendations.</label>
+<div class="actions"><button class="primary" type="submit">Download completed review</button>
+<button type="button" id="draft">Save draft</button><input type="file" accept=".json,application/json" id="restore" hidden><button type="button" id="load">Open draft</button></div>
+<p id="notice" role="status" class="ok"></p></form>
+<script>
+'use strict';
+const briefs=[
+ ['Calendly','Five-person recruiting team in the US','Round-robin assignment','Compare appointment scheduling tools for a rotating interviewer pool. Use five seats and annual billing.'],
+ ['Typeform','Small UK customer research team','Conditional branching','Compare survey tools for 500 responses per month. Check response limits, currency and billing frequency.']
+];
+const form=document.querySelector('#review'),tabs=document.querySelector('#tabs'),cases=document.querySelector('#cases'),notice=document.querySelector('#notice');
+function field(label,key,type='text',required=true,span=false){
+ const name='name="'+key+'" '+(required?'required':'');
+ const input=type==='area'?'<textarea '+name+' maxlength="2500"></textarea>':type==='status'?'<select '+name+'><option value="">Choose a status</option><option>Supported</option><option>Unsupported</option><option>Unverified</option><option>Conflicting</option></select>':'<input type="'+type+'" '+name+' maxlength="1200">';
+ return '<label class="'+(span?'span':'')+'">'+label+input+'</label>';
+}
+function panel(i){
+ [...cases.children].forEach((el,j)=>{el.hidden=i!==j;tabs.children[j].classList.toggle('active',i===j);tabs.children[j].setAttribute('aria-pressed',String(i===j));});
+}
+briefs.forEach(([company,buyer,requirement,scope],i)=>{
+ const tab=document.createElement('button');tab.type='button';tab.textContent=(i+1)+' · '+company;tab.onclick=()=>panel(i);tabs.append(tab);
+ const el=document.createElement('div');let x='<section class="banner"><small>Case 0'+(i+1)+' · '+company+'</small><h2>'+buyer+'</h2><p>'+scope+' Required capability — '+requirement+'.</p></section><p class="quiet">Enter the baseline and up to three substitutes in ranked order. Leave unsupported slots blank and explain why. Include plan, market, unit, renewal, and separate feature and price citations. Add both links for conflicting evidence.</p>';
+ for(let j=0;j<4;j++){
+  const key=i+'_'+j+'_',req=!j;
+  x+='<fieldset><legend>'+(j?'Alternative '+j:company+' · Baseline')+'</legend><div class="grid">'+(j?field('Company',key+'company','text',false):'')+field(requirement,key+'status','status',req)+field('Plan and price, or what is missing',key+'terms','area',req)+field('Capability proof and buyer fit',key+'proof','area',req)+field('Capability or product source',key+'source','url',req)+field('Pricing source if available',key+'pricing','url',false)+field('News in the last 30 days, date and URL, counterevidence or gaps',key+'context','area',req,true)+'</div></fieldset>';
+ }
+ el.innerHTML=x+'<section class="grid">'+field('Why these alternatives? Include comparison links and reasons for any empty slots.',i+'_ranking','area',true,true)+field('Decision and buyer test',i+'_decision','area')+field('Strongest objection and what could change your mind',i+'_objection','area')+'</section>';
+ cases.append(el);
+});
+panel(0);
+const fields=[...form.elements].filter(e=>e.name);
+function validate(){
+ for(const el of fields){
+  el.setCustomValidity('');
+  const m=el.name.match(/^(\d)_([1-3])_(\w+)$/);
+  if(m){const p=m[1]+'_'+m[2]+'_';const present=fields.some(f=>f.name.startsWith(p)&&f.value.trim());el.required=present&&m[3]!=='pricing';}
+  if(el.required&&el.type!=='checkbox'&&!el.value.trim())el.setCustomValidity('Complete this field or explain the missing evidence.');
+  if(el.value&&el.type==='url'){try{const u=new URL(el.value);if(!['http:','https:'].includes(u.protocol)||u.username||u.password)throw 0;}catch{el.setCustomValidity('Use a public HTTP or HTTPS link.');}}
+ }
+ const invalid=fields.find(e=>!e.validity.valid);
+ if(invalid){if(/^\d_/.test(invalid.name))panel(Number(invalid.name[0]));invalid.reportValidity();return false;}return true;
+}
+form.noValidate=true;
+form.elements.asOf.max=new Date().toISOString().slice(0,10);
+function download(done){
+ const answers=Object.fromEntries(fields.map(e=>[e.name,e.type==='checkbox'?e.checked:e.value.trim()]));
+ const data={version:1,caseNames:briefs.map(b=>b[0]),state:done?'reviewed':'draft',answers};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='marketlens-'+data.state+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ notice.textContent=done?'Review exported. Keep this original file before comparing answers.':'Draft exported. Use Open draft to resume.';
+}
+form.onsubmit=e=>{e.preventDefault();if(validate())download(true);};
+document.querySelector('#draft').onclick=()=>download(false);
+const restore=document.querySelector('#restore');document.querySelector('#load').onclick=()=>restore.click();
+restore.onchange=async()=>{try{
+ const file=restore.files[0];if(!file||file.size>250000)throw 0;
+ const d=JSON.parse(await file.text());
+ if(d.version!==1||JSON.stringify(d.caseNames)!==JSON.stringify(briefs.map(b=>b[0]))||!fields.every(e=>typeof d.answers[e.name]===(e.type==='checkbox'?'boolean':'string')))throw 0;
+ for(const e of fields){if(e.type==='checkbox')e.checked=d.answers[e.name];else e.value=d.answers[e.name];}
+ notice.textContent='Saved answers loaded. Review both cases before exporting.';
+}catch{notice.textContent='This file is not a compatible MarketLens review.';}finally{restore.value='';}};
+</script></main></body></html>

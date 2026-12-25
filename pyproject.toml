@@ -1,0 +1,44 @@
+[project]
+name = "marketlens"
+version = "1.4.1"
+description = "Multi-agent competitor research and sourced market briefings"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+    "deepagents==0.7.56",
+    "httpx>=0.28,<1",
+    "langchain>=1,<2",
+    "langchain-openai>=1,<2",
+    "langgraph>=1,<2",
+    "langsmith>=0.4,<1",
+    "openai>=2,<3",
+    "pydantic>=2,<3",
+    "python-dotenv>=1,<2",
+    "streamlit>=1.69,<2",
+    "tavily-python>=0.8.5,<1",
+]
+
+[dependency-groups]
+quality = [
+    "mypy>=1.16,<2",
+    "ruff>=0.11,<1",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP", "SIM", "C4", "RUF100"]
+
+[tool.mypy]
+python_version = "3.13"
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+files = ["marketlens", "app.py", "check_connections.py", "benchmarks"]
+
+# The pinned Tavily SDK does not publish a py.typed marker.
+[[tool.mypy.overrides]]
+module = "tavily.*"
+ignore_missing_imports = true

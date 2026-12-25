@@ -1,0 +1,134 @@
+{
+  "provenance": "Curated archive",
+  "request": {
+    "objective": "landscape",
+    "max_depth": "tavily",
+    "emerging_market": false,
+    "complex_pricing": false,
+    "multiple_markets": false,
+    "detailed_recommendations": false,
+    "company": "Asana",
+    "industry": "project management software",
+    "audience": "small project teams",
+    "region": "United States",
+    "seats": 10,
+    "capability": "Gantt charts",
+    "follow_up": false,
+    "news_days": 30
+  },
+  "as_of": "2026-12-24",
+  "sources": [
+    {
+      "id": "E01",
+      "title": "Asana · Starter pricing",
+      "url": "https://asana.com/pricing",
+      "excerpt": "Starter costs $10.99 per user per month with annual billing. It lists Gantt charts, forms and unlimited automations without a seat cap.",
+      "kind": "pricing",
+      "published": null
+    },
+    {
+      "id": "E02",
+      "title": "ClickUp · Chat and task management",
+      "url": "https://clickup.com/features/chat",
+      "excerpt": "Messages can become tasks, with threads linked to the corresponding work.",
+      "kind": "features",
+      "published": null
+    },
+    {
+      "id": "E03",
+      "title": "ClickUp · Core pricing",
+      "url": "https://clickup.com/pricing",
+      "excerpt": "Core shows $9 per user per month on annual billing and lists a regular price of $12. It bundles chat, forms, Gantt charts and 1,000 monthly automations.",
+      "kind": "pricing",
+      "published": null
+    },
+    {
+      "id": "E04",
+      "title": "Wrike · Weekly release notes for December 21",
+      "url": "https://community.wrike.com/discussion/3522/%EF%B8%8F-releases-build-workmates-in-wrike-comment-threads-general-release-request-forms-improvements-and-more-12-21-2026",
+      "excerpt": "Wrike made threaded replies generally available across plans, with support for iOS and Android.",
+      "kind": "news",
+      "published": "2026-12-21"
+    },
+    {
+      "id": "E05",
+      "title": "ClickUp · Release notes 4.11",
+      "url": "https://feedback.clickup.com/announcements/release-notes-411",
+      "excerpt": "The release describes building Artifacts from live work data, adding them to projects and publishing them for others to see.",
+      "kind": "news",
+      "published": "2026-12-04"
+    },
+    {
+      "id": "E06",
+      "title": "Asana · November release notes, published December 4",
+      "url": "https://forum.asana.com/t/asana-release-notes-november-2026/1163301",
+      "excerpt": "Asana announced early access to a feature that syncs comments on an Asana task with replies in a Slack thread in both directions.",
+      "kind": "news",
+      "published": "2026-12-04"
+    },
+    {
+      "id": "E07",
+      "title": "Asana · Gantt scheduling and baselines",
+      "url": "https://help.asana.com/s/article/gantt-view",
+      "excerpt": "Teams can link tasks in the Gantt view and use a baseline to compare actual progress with the original schedule.",
+      "kind": "features",
+      "published": null
+    },
+    {
+      "id": "E08",
+      "title": "monday.com · Claude sign-in and board access",
+      "url": "https://monday.com/blog/updates/monday-claude-integration/",
+      "excerpt": "The announcement introduces beta sign-in through Claude and describes turning follow-up tasks into boards through the plugin.",
+      "kind": "news",
+      "published": "2026-12-17"
+    },
+    {
+      "id": "E09",
+      "title": "monday.com · Standard pricing for 10 seats",
+      "url": "https://monday.com/pricing",
+      "excerpt": "Standard lists $12 per seat each month with annual billing. For ten seats, a $20 monthly discount offsets $20 of AI credits. The plan includes Gantt, guests, three workflows and 250 monthly actions each for automations and integrations.",
+      "kind": "pricing",
+      "published": null
+    },
+    {
+      "id": "E10",
+      "title": "monday.com · Project management workflows",
+      "url": "https://monday.com/w/use-cases/ai-project-management-software",
+      "excerpt": "Teams can build workflows that create tasks, update statuses and notify the next person when work changes hands.",
+      "kind": "features",
+      "published": null
+    },
+    {
+      "id": "E11",
+      "title": "Capterra · Project management tools with Gantt charts",
+      "url": "https://www.capterra.com/resources/project-management-software-with-gantt-chart/",
+      "excerpt": "Capterra reviews native Gantt scheduling for Asana, ClickUp, Wrike and monday.com. Its comparison covers task dependencies, project views and how teams coordinate deadlines.",
+      "kind": "discovery",
+      "published": null
+    },
+    {
+      "id": "E12",
+      "title": "Wrike · Gantt scheduling",
+      "url": "https://www.wrike.com/features/gantt-chart/",
+      "excerpt": "A timeline can link tasks and milestones. Moving a predecessor shifts active dependent tasks automatically.",
+      "kind": "features",
+      "published": null
+    },
+    {
+      "id": "E13",
+      "title": "Wrike · Team pricing",
+      "url": "https://www.wrike.com/price/",
+      "excerpt": "For new purchases, Team serves 2 to 15 people at $10 each per month on annual billing. It includes a dashboard and Gantt planning.",
+      "kind": "pricing",
+      "published": null
+    },
+    {
+      "id": "E14",
+      "title": "Zapier · Alternatives to Asana",
+      "url": "https://zapier.com/blog/asana-alternatives/",
+      "excerpt": "Zapier compares ClickUp’s customization, Wrike’s structured project tracking and monday.com’s visual work management with Asana.",
+      "kind": "discovery",
+      "published": null
+    }
+  ]
+}

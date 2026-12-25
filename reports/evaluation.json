@@ -1,0 +1,2036 @@
+{
+  "inputs": {
+    "Airbnb": {
+      "alternatives": {
+        "excerpt": "Expedia supports vacation rentals for business travelers. Agoda lists vacation homes in the UK. Booking.com lists holiday homes for families in the UK. Google Flights compares flights to vacation homes. Vrbo supports cancellation filters for families booking vacation rentals in the UK. Plum Guide offers vacation homes but is unavailable in the UK.",
+        "kind": "discovery",
+        "published": null,
+        "review_id": "E10",
+        "title": "Alternatives to Airbnb"
+      },
+      "comparison": {
+        "excerpt": "Families in the United Kingdom use Vrbo for vacation rentals. Expedia lists short-term homes. Google Flights compares fares. Agoda offers private stays. Plum Guide offers lodging only available in Italy. Booking.com supports home rentals for families in the United Kingdom.",
+        "kind": "discovery",
+        "published": null,
+        "review_id": "E11",
+        "title": "Airbnb vs competitors"
+      },
+      "f0": {
+        "excerpt": "Airbnb supports cancellation filters for reservations.\nAirbnb is built for families.",
+        "kind": "features",
+        "published": null,
+        "review_id": "E05",
+        "title": "Airbnb · Product"
+      },
+      "f1": {
+        "excerpt": "Vrbo supports cancellation filters on listings.\nVrbo is designed for families.",
+        "kind": "features",
+        "published": null,
+        "review_id": "E13",
+        "title": "Vrbo · Product"
+      },
+      "f2": {
+        "excerpt": "Booking.com offers messaging after reservations.\nBooking.com is designed for travelers.\nBooking.com supports cancellation filters.\nBooking.com does not support cancellation filters.",
+        "kind": "features",
+        "published": null,
+        "review_id": "E08",
+        "title": "Booking.com · Product"
+      },
+      "f3": {
+        "excerpt": "Agoda provides search by property type.\nAgoda is designed for travelers.",
+        "kind": "features",
+        "published": null,
+        "review_id": "E02",
+        "title": "Agoda · Product"
+      },
+      "n0": {
+        "excerpt": "Airbnb introduces booking fee breakdowns for guests.",
+        "kind": "news",
+        "published": "2026-10-14",
+        "review_id": "E06",
+        "title": "Airbnb · Release notes"
+      },
+      "n1": {
+        "excerpt": "Vrbo introduces refund timelines on listings.",
+        "kind": "news",
+        "published": "2026-10-06",
+        "review_id": "E14",
+        "title": "Vrbo · Release notes"
+      },
+      "n2": {
+        "excerpt": "Booking.com introduces messages after booking.",
+        "kind": "news",
+        "published": "2026-10-09",
+        "review_id": "E09",
+        "title": "Booking.com · Release notes"
+      },
+      "n3": {
+        "excerpt": "Agoda introduces neighborhood maps for stays.",
+        "kind": "news",
+        "published": null,
+        "review_id": "E03",
+        "title": "Agoda · Release notes"
+      },
+      "p0": {
+        "excerpt": "Guest service fee 12% of the booking subtotal.",
+        "kind": "pricing",
+        "published": null,
+        "review_id": "E04",
+        "title": "Airbnb · Offers"
+      },
+      "p1": {
+        "excerpt": "Family offer GBP 125 per night.",
+        "kind": "pricing",
+        "published": null,
+        "review_id": "E12",
+        "title": "Vrbo · Offers"
+      },
+      "p2": {
+        "excerpt": "Flexible GBP 95 per night.",
+        "kind": "pricing",
+        "published": null,
+        "review_id": "E07",
+        "title": "Booking.com · Offers"
+      },
+      "p3": {
+        "excerpt": "Saver GBP 80 per night.",
+        "kind": "pricing",
+        "published": null,
+        "review_id": "E01",
+        "title": "Agoda · Offers"
+      }
+    },
+    "Asana": {
+      "alternatives": {
+        "excerpt": "Zapier compares ClickUp’s customization, Wrike’s structured project tracking and monday.com’s visual work management with Asana.",
+        "kind": "discovery",
+        "published": null,
+        "review_id": "E14",
+        "title": "Zapier · Alternatives to Asana"
+      },
+      "asana-gantt": {
+        "excerpt": "Teams can link tasks in the Gantt view and use a baseline to compare actual progress with the original schedule.",
+        "kind": "features",
+        "published": null,
+        "review_id": "E07",
+        "title": "Asana · Gantt scheduling and baselines"
+      },
+      "asana-price": {
+        "excerpt": "Starter costs $10.99 per user per month with annual billing. It lists Gantt charts, forms and unlimited automations without a seat cap.",
+        "kind": "pricing",
+        "published": null,
+        "review_id": "E01",
+        "title": "Asana · Starter pricing"
+      },
+      "asana-release": {
+        "excerpt": "Asana announced early access to a feature that syncs comments on an Asana task with replies in a Slack thread in both directions.",
+        "kind": "news",
+        "published": "2026-12-04",
+        "review_id": "E06",
+        "title": "Asana · November release notes, published December 4"
+      },
+      "clickup-chat": {
+        "excerpt": "Messages can become tasks, with threads linked to the corresponding work.",
+        "kind": "features",
+        "published": null,
+        "review_id": "E02",
+        "title": "ClickUp · Chat and task management"
+      },
+      "clickup-price": {
+        "excerpt": "Core shows $9 per user per month on annual billing and lists a regular price of $12. It bundles chat, forms, Gantt charts and 1,000 monthly automations.",
+        "kind": "pricing",
+        "published": null,
+        "review_id": "E03",
+        "title": "ClickUp · Core pricing"
+      },
+      "clickup-release": {
+        "excerpt": "The release describes building Artifacts from live work data, adding them to projects and publishing them for others to see.",
+        "kind": "news",
+        "published": "2026-12-04",
+        "review_id": "E05",
+        "title": "ClickUp · Release notes 4.11"
+      },
+      "gantt": {
+        "excerpt": "Capterra reviews native Gantt scheduling for Asana, ClickUp, Wrike and monday.com. Its comparison covers task dependencies, project views and how teams coordinate deadlines.",
+        "kind": "discovery",
+        "published": null,
+        "review_id": "E11",
+        "title": "Capterra · Project management tools with Gantt charts"
+      },
+      "monday-price": {
+        "excerpt": "Standard lists $12 per seat each month with annual billing. For ten seats, a $20 monthly discount offsets $20 of AI credits. The plan includes Gantt, guests, three workflows and 250 monthly actions each for automations and integrations.",
+        "kind": "pricing",
+        "published": null,
+        "review_id": "E09",
+        "title": "monday.com · Standard pricing for 10 seats"
+      },
+      "monday-release": {
+        "excerpt": "The announcement introduces beta sign-in through Claude and describes turning follow-up tasks into boards through the plugin.",
+        "kind": "news",
+        "published": "2026-12-17",
+        "review_id": "E08",
+        "title": "monday.com · Claude sign-in and board access"
+      },
+      "monday-work": {
+        "excerpt": "Teams can build workflows that create tasks, update statuses and notify the next person when work changes hands.",
+        "kind": "features",
+        "published": null,
+        "review_id": "E10",
+        "title": "monday.com · Project management workflows"
+      },
+      "wrike-gantt": {
+        "excerpt": "A timeline can link tasks and milestones. Moving a predecessor shifts active dependent tasks automatically.",
+        "kind": "features",
+        "published": null,
+        "review_id": "E12",
+        "title": "Wrike · Gantt scheduling"
+      },
+      "wrike-price": {
+        "excerpt": "For new purchases, Team serves 2 to 15 people at $10 each per month on annual billing. It includes a dashboard and Gantt planning.",
+        "kind": "pricing",
+        "published": null,
+        "review_id": "E13",
+        "title": "Wrike · Team pricing"
+      },
+      "wrike-release": {
+        "excerpt": "Wrike made threaded replies generally available across plans, with support for iOS and Android.",
+        "kind": "news",
+        "published": "2026-12-21",
+        "review_id": "E04",
+        "title": "Wrike · Weekly release notes for December 21"
+      }
+    },
+    "Shopify": {
+      "alternatives": {
+        "excerpt": "Squarespace builds online stores for large agencies. WooCommerce offers online stores in Canada. BigCommerce supports storefronts for small merchants in Canada. Stripe handles checkout payments. Wix offers inventory tracking for small merchants running online stores in Canada. Ecwid supports online shops for small merchants but is unavailable in Canada.",
+        "kind": "discovery",
+        "published": null,
+        "review_id": "E05",
+        "title": "Alternatives to Shopify"
+      },
+      "comparison": {
+        "excerpt": "For Canadian checkouts, consider WooCommerce. Stripe handles payments for online shops. Small merchants use Wix for inventory tracking in Canada. Ecwid runs storefronts only available in Italy. Squarespace supports online sales. Small merchants in Canada use BigCommerce for checkout.",
+        "kind": "discovery",
+        "published": null,
+        "review_id": "E06",
+        "title": "Shopify vs competitors"
+      },
+      "conflict": {
+        "excerpt": "Pro costs CAD 59 per store per month billed monthly.",
+        "kind": "pricing",
+        "published": null,
+        "review_id": "E01",
+        "title": "BigCommerce · Plan tariffs"
+      },
+      "f0": {
+        "excerpt": "Shopify supports inventory tracking across sales channels.\nShopify is designed for small merchants.",
+        "kind": "features",
+        "published": null,
+        "review_id": "E08",
+        "title": "Shopify · Product"
+      },
+      "f1": {
+        "excerpt": "Wix offers inventory tracking with stock alerts.\nWix is built for independent retailers.",
+        "kind": "features",
+        "published": null,
+        "review_id": "E11",
+        "title": "Wix · Product"
+      },
+      "f2": {
+        "excerpt": "BigCommerce supports online checkout with local payments.\nBigCommerce is designed for growing businesses.\nBigCommerce does not support inventory tracking.",
+        "kind": "features",
+        "published": null,
+        "review_id": "E03",
+        "title": "BigCommerce · Product"
+      },
+      "f3": {
+        "excerpt": "WooCommerce connects shipping and checkout tools.",
+        "kind": "features",
+        "published": null,
+        "review_id": "E14",
+        "title": "WooCommerce · Product"
+      },
+      "n0": {
+        "excerpt": "Shopify introduces stock alerts across warehouses.",
+        "kind": "news",
+        "published": "2026-10-15",
+        "review_id": "E09",
+        "title": "Shopify · Release notes"
+      },
+      "n1": {
+        "excerpt": "Wix introduces inventory alerts for low stock.",
+        "kind": "news",
+        "published": "2026-09-16",
+        "review_id": "E12",
+        "title": "Wix · Release notes"
+      },
+      "n2": {
+        "excerpt": "BigCommerce introduces tax reports at checkout.",
+        "kind": "news",
+        "published": "2026-09-15",
+        "review_id": "E04",
+        "title": "BigCommerce · Release notes"
+      },
+      "n3": {
+        "excerpt": "WooCommerce introduces shipping cost estimates.",
+        "kind": "news",
+        "published": "2026-10-16",
+        "review_id": "E15",
+        "title": "WooCommerce · Release notes"
+      },
+      "p0": {
+        "excerpt": "Core CAD 49 per store per month billed monthly.",
+        "kind": "pricing",
+        "published": null,
+        "review_id": "E07",
+        "title": "Shopify · Offers"
+      },
+      "p1": {
+        "excerpt": "Pro USD 40 per store per month billed monthly.",
+        "kind": "pricing",
+        "published": null,
+        "review_id": "E10",
+        "title": "Wix · Offers"
+      },
+      "p2": {
+        "excerpt": "Pro CAD 39 per store per month billed monthly.",
+        "kind": "pricing",
+        "published": null,
+        "review_id": "E02",
+        "title": "BigCommerce · Offers"
+      },
+      "p3": {
+        "excerpt": "Sale CAD 1 per store per month billed monthly.",
+        "kind": "pricing",
+        "published": null,
+        "review_id": "E13",
+        "title": "WooCommerce · Offers"
+      }
+    }
+  },
+  "runs": [
+    {
+      "as_of": "2026-12-24",
+      "capability": "Gantt charts",
+      "company": "Asana",
+      "counts": {
+        "absent": 4,
+        "available": 12,
+        "capability": 4,
+        "correct": 12,
+        "events_expected": 4,
+        "events_found": 4,
+        "products": 4,
+        "ranks_correct": 0,
+        "ranks_scored": 0,
+        "recovered": 12,
+        "returned": 12,
+        "rivals_expected": 3,
+        "rivals_found": 3,
+        "withheld": 4
+      },
+      "decision": {
+        "action": {
+          "sources": [
+            "clickup-chat",
+            "asana-gantt",
+            "clickup-price",
+            "clickup-release"
+          ],
+          "text": "Confirm Gantt charts on the proposed plan. Confirm whether the cited update applies to the buyer’s plan. Have the same buyer try turning a conversation into assigned work in Asana and ClickUp. Record completion time, errors and any extra charges under equivalent terms."
+        },
+        "change_trigger": {
+          "sources": [
+            "clickup-chat",
+            "asana-gantt",
+            "clickup-price"
+          ],
+          "text": "Prioritize a response to ClickUp only if buyers finish faster without additional errors and can still handle rescheduling dependent work at an acceptable total cost."
+        },
+        "counterpoint": {
+          "sources": [
+            "clickup-chat",
+            "asana-gantt",
+            "clickup-price"
+          ],
+          "text": "Keeping Asana preserves the current process for rescheduling dependent work. If ClickUp cannot preserve that workflow, the disruption could outweigh the benefit."
+        },
+        "summary": {
+          "sources": [
+            "alternatives",
+            "clickup-chat",
+            "asana-gantt",
+            "clickup-price"
+          ],
+          "text": "Start with ClickUp as a challenger to Asana for small project teams. Confirm Gantt charts on the proposed plan. Compare the effort involved in turning a conversation into assigned work before deciding whether to switch."
+        }
+      },
+      "executed": "tavily",
+      "issues": [],
+      "model_calls": 0,
+      "ordered_rivals": null,
+      "products": [
+        {
+          "company": "Asana",
+          "comparison": "Reference offer. Verify eligibility and renewal terms.",
+          "evidence": [
+            {
+              "sources": [
+                "asana-price"
+              ],
+              "text": "It lists Gantt charts, forms and unlimited automations without a seat cap"
+            }
+          ],
+          "expected_status": "supported",
+          "fields": {
+            "features": {
+              "expected_source": "asana-gantt",
+              "returned": [
+                {
+                  "sources": [
+                    "asana-gantt"
+                  ],
+                  "text": "Teams can link tasks in the Gantt view and use a baseline to compare actual progress with the original schedule"
+                }
+              ]
+            },
+            "news": {
+              "expected_source": "asana-release",
+              "returned": [
+                {
+                  "sources": [
+                    "asana-release"
+                  ],
+                  "text": "Asana announced early access to a feature that syncs comments on an Asana task with replies in a Slack thread in both directions"
+                }
+              ]
+            },
+            "positioning": {
+              "expected_source": null,
+              "returned": []
+            },
+            "pricing": {
+              "expected_source": "asana-price",
+              "returned": [
+                {
+                  "sources": [
+                    "asana-price"
+                  ],
+                  "text": "Starter costs $10.99 per user per month with annual billing"
+                }
+              ]
+            }
+          },
+          "status": "supported"
+        },
+        {
+          "company": "ClickUp",
+          "comparison": "Unconfirmed currency, region, quantity, promotion, capability. Validate eligibility for 10 seats. Recheck offers at renewal. Confirm plan parity before comparing costs.",
+          "evidence": [
+            {
+              "sources": [
+                "clickup-price"
+              ],
+              "text": "It bundles chat, forms, Gantt charts and 1,000 monthly automations"
+            }
+          ],
+          "expected_status": "supported",
+          "fields": {
+            "features": {
+              "expected_source": "clickup-chat",
+              "returned": [
+                {
+                  "sources": [
+                    "clickup-chat"
+                  ],
+                  "text": "Messages can become tasks, with threads linked to the corresponding work"
+                }
+              ]
+            },
+            "news": {
+              "expected_source": "clickup-release",
+              "returned": [
+                {
+                  "sources": [
+                    "clickup-release"
+                  ],
+                  "text": "The release describes building Artifacts from live work data, adding them to projects and publishing them for others to see"
+                }
+              ]
+            },
+            "positioning": {
+              "expected_source": null,
+              "returned": []
+            },
+            "pricing": {
+              "expected_source": "clickup-price",
+              "returned": [
+                {
+                  "sources": [
+                    "clickup-price"
+                  ],
+                  "text": "Core shows $9 per user per month on annual billing and lists a regular price of $12"
+                }
+              ]
+            }
+          },
+          "status": "supported"
+        },
+        {
+          "company": "Wrike",
+          "comparison": "Unconfirmed plan, currency, unit, region, quantity, promotion, capability. Validate eligibility for 10 seats. Recheck offers at renewal. Confirm plan parity before comparing costs.",
+          "evidence": [],
+          "expected_status": "unverified",
+          "fields": {
+            "features": {
+              "expected_source": "wrike-gantt",
+              "returned": [
+                {
+                  "sources": [
+                    "wrike-gantt"
+                  ],
+                  "text": "A timeline can link tasks and milestones"
+                }
+              ]
+            },
+            "news": {
+              "expected_source": "wrike-release",
+              "returned": [
+                {
+                  "sources": [
+                    "wrike-release"
+                  ],
+                  "text": "Wrike made threaded replies generally available across plans, with support for iOS and Android"
+                }
+              ]
+            },
+            "positioning": {
+              "expected_source": null,
+              "returned": []
+            },
+            "pricing": {
+              "expected_source": "wrike-price",
+              "returned": [
+                {
+                  "sources": [
+                    "wrike-price"
+                  ],
+                  "text": "For new purchases, Team serves 2 to 15 people at $10 each per month on annual billing"
+                }
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        {
+          "company": "monday.com",
+          "comparison": "Unconfirmed currency, region, quantity, promotion, capability. Validate eligibility for 10 seats. Confirm plan parity before comparing costs.",
+          "evidence": [],
+          "expected_status": "unverified",
+          "fields": {
+            "features": {
+              "expected_source": "monday-work",
+              "returned": [
+                {
+                  "sources": [
+                    "monday-work"
+                  ],
+                  "text": "Teams can build workflows that create tasks, update statuses and notify the next person when work changes hands"
+                }
+              ]
+            },
+            "news": {
+              "expected_source": "monday-release",
+              "returned": [
+                {
+                  "sources": [
+                    "monday-release"
+                  ],
+                  "text": "The announcement introduces beta sign-in through Claude and describes turning follow-up tasks into boards through the plugin"
+                }
+              ]
+            },
+            "positioning": {
+              "expected_source": null,
+              "returned": []
+            },
+            "pricing": {
+              "expected_source": "monday-price",
+              "returned": [
+                {
+                  "sources": [
+                    "monday-price"
+                  ],
+                  "text": "Standard lists $12 per seat each month with annual billing"
+                }
+              ]
+            }
+          },
+          "status": "unverified"
+        }
+      ],
+      "provenance": "Curated archive",
+      "requested": "auto",
+      "rivals": [
+        "ClickUp",
+        "monday.com",
+        "Wrike"
+      ],
+      "searches": 14
+    },
+    {
+      "as_of": "2026-10-15",
+      "capability": "inventory tracking",
+      "company": "Shopify",
+      "counts": {
+        "absent": 5,
+        "available": 11,
+        "capability": 4,
+        "correct": 11,
+        "events_expected": 2,
+        "events_found": 2,
+        "products": 4,
+        "ranks_correct": 3,
+        "ranks_scored": 3,
+        "recovered": 11,
+        "returned": 11,
+        "rivals_expected": 3,
+        "rivals_found": 3,
+        "withheld": 5
+      },
+      "decision": {
+        "action": {
+          "sources": [
+            "f1",
+            "f0",
+            "n1"
+          ],
+          "text": "Confirm inventory tracking on the proposed plan. Confirm whether the cited update applies to the buyer’s plan. Have the same buyer try keeping stock accurate across channels in Shopify and Wix. Record completion time, errors and any extra charges under equivalent terms."
+        },
+        "change_trigger": {
+          "sources": [
+            "f1",
+            "f0"
+          ],
+          "text": "Prioritize a response to Wix only if buyers finish faster without additional errors and can still handle keeping stock accurate across channels at an acceptable total cost."
+        },
+        "counterpoint": {
+          "sources": [
+            "f1",
+            "f0"
+          ],
+          "text": "Keeping Shopify preserves the current process for keeping stock accurate across channels. If Wix cannot preserve that workflow, the disruption could outweigh the benefit."
+        },
+        "summary": {
+          "sources": [
+            "alternatives",
+            "f1",
+            "f0"
+          ],
+          "text": "Start with Wix as a challenger to Shopify for small merchants. Confirm inventory tracking on the proposed plan. Compare the effort involved in keeping stock accurate across channels before deciding whether to switch."
+        }
+      },
+      "executed": "tavily",
+      "issues": [],
+      "model_calls": 0,
+      "ordered_rivals": [
+        "Wix",
+        "BigCommerce",
+        "WooCommerce"
+      ],
+      "products": [
+        {
+          "company": "Shopify",
+          "comparison": "Reference offer. Verify eligibility and renewal terms.",
+          "evidence": [
+            {
+              "sources": [
+                "f0"
+              ],
+              "text": "Shopify supports inventory tracking across sales channels"
+            }
+          ],
+          "expected_status": "supported",
+          "fields": {
+            "features": {
+              "expected_source": "f0",
+              "returned": [
+                {
+                  "sources": [
+                    "f0"
+                  ],
+                  "text": "Shopify supports inventory tracking across sales channels"
+                }
+              ]
+            },
+            "news": {
+              "expected_source": "n0",
+              "returned": [
+                {
+                  "sources": [
+                    "n0"
+                  ],
+                  "text": "Shopify introduces stock alerts across warehouses"
+                }
+              ]
+            },
+            "positioning": {
+              "expected_source": "f0",
+              "returned": [
+                {
+                  "sources": [
+                    "f0"
+                  ],
+                  "text": "Shopify is designed for small merchants"
+                }
+              ]
+            },
+            "pricing": {
+              "expected_source": "p0",
+              "returned": [
+                {
+                  "sources": [
+                    "p0"
+                  ],
+                  "text": "Core CAD 49 per store per month billed monthly"
+                }
+              ]
+            }
+          },
+          "status": "supported"
+        },
+        {
+          "company": "Wix",
+          "comparison": "Different currency. Unconfirmed region, quantity, promotion, capability. Confirm plan parity before comparing costs.",
+          "evidence": [
+            {
+              "sources": [
+                "f1"
+              ],
+              "text": "Wix offers inventory tracking with stock alerts"
+            }
+          ],
+          "expected_status": "supported",
+          "fields": {
+            "features": {
+              "expected_source": "f1",
+              "returned": [
+                {
+                  "sources": [
+                    "f1"
+                  ],
+                  "text": "Wix offers inventory tracking with stock alerts"
+                }
+              ]
+            },
+            "news": {
+              "expected_source": "n1",
+              "returned": [
+                {
+                  "sources": [
+                    "n1"
+                  ],
+                  "text": "Wix introduces inventory alerts for low stock"
+                }
+              ]
+            },
+            "positioning": {
+              "expected_source": "f1",
+              "returned": [
+                {
+                  "sources": [
+                    "f1"
+                  ],
+                  "text": "Wix is built for independent retailers"
+                }
+              ]
+            },
+            "pricing": {
+              "expected_source": "p1",
+              "returned": [
+                {
+                  "sources": [
+                    "p1"
+                  ],
+                  "text": "Pro USD 40 per store per month billed monthly"
+                }
+              ]
+            }
+          },
+          "status": "supported"
+        },
+        {
+          "company": "BigCommerce",
+          "comparison": "Unverified price on one or both sides. No cost comparison.",
+          "evidence": [
+            {
+              "sources": [
+                "f2"
+              ],
+              "text": "BigCommerce does not support inventory tracking"
+            }
+          ],
+          "expected_status": "unsupported",
+          "fields": {
+            "features": {
+              "expected_source": "f2",
+              "returned": [
+                {
+                  "sources": [
+                    "f2"
+                  ],
+                  "text": "BigCommerce supports online checkout with local payments"
+                }
+              ]
+            },
+            "news": {
+              "expected_source": null,
+              "returned": []
+            },
+            "positioning": {
+              "expected_source": "f2",
+              "returned": [
+                {
+                  "sources": [
+                    "f2"
+                  ],
+                  "text": "BigCommerce is designed for growing businesses"
+                }
+              ]
+            },
+            "pricing": {
+              "expected_source": null,
+              "returned": []
+            }
+          },
+          "status": "unsupported"
+        },
+        {
+          "company": "WooCommerce",
+          "comparison": "Unverified price on one or both sides. No cost comparison.",
+          "evidence": [],
+          "expected_status": "unverified",
+          "fields": {
+            "features": {
+              "expected_source": "f3",
+              "returned": [
+                {
+                  "sources": [
+                    "f3"
+                  ],
+                  "text": "WooCommerce connects shipping and checkout tools"
+                }
+              ]
+            },
+            "news": {
+              "expected_source": null,
+              "returned": []
+            },
+            "positioning": {
+              "expected_source": null,
+              "returned": []
+            },
+            "pricing": {
+              "expected_source": null,
+              "returned": []
+            }
+          },
+          "status": "unverified"
+        }
+      ],
+      "provenance": "Synthetic fixture",
+      "requested": "auto",
+      "rivals": [
+        "Wix",
+        "BigCommerce",
+        "WooCommerce"
+      ],
+      "searches": 14
+    },
+    {
+      "as_of": "2026-10-15",
+      "capability": "cancellation filters",
+      "company": "Airbnb",
+      "counts": {
+        "absent": 1,
+        "available": 15,
+        "capability": 4,
+        "correct": 15,
+        "events_expected": 3,
+        "events_found": 3,
+        "products": 4,
+        "ranks_correct": 3,
+        "ranks_scored": 3,
+        "recovered": 15,
+        "returned": 15,
+        "rivals_expected": 3,
+        "rivals_found": 3,
+        "withheld": 1
+      },
+      "decision": {
+        "action": {
+          "sources": [
+            "f1",
+            "f0",
+            "n1"
+          ],
+          "text": "Confirm cancellation filters on the proposed plan. Confirm whether the cited update applies to the buyer’s plan. Have the same buyer try finding a suitable stay in Airbnb and Vrbo. Record completion time, errors and any extra charges under equivalent terms."
+        },
+        "change_trigger": {
+          "sources": [
+            "f1",
+            "f0"
+          ],
+          "text": "Prioritize a response to Vrbo only if buyers finish faster without additional errors and can still handle changing a reservation at an acceptable total cost."
+        },
+        "counterpoint": {
+          "sources": [
+            "f1",
+            "f0"
+          ],
+          "text": "Keeping Airbnb preserves the current process for changing a reservation. If Vrbo cannot preserve that workflow, the disruption could outweigh the benefit."
+        },
+        "summary": {
+          "sources": [
+            "alternatives",
+            "f1",
+            "f0"
+          ],
+          "text": "Start with Vrbo as a challenger to Airbnb for families. Confirm cancellation filters on the proposed plan. Compare the effort involved in finding a suitable stay before deciding whether to switch."
+        }
+      },
+      "executed": "tavily",
+      "issues": [],
+      "model_calls": 0,
+      "ordered_rivals": [
+        "Vrbo",
+        "Booking.com",
+        "Agoda"
+      ],
+      "products": [
+        {
+          "company": "Airbnb",
+          "comparison": "Reference offer. Verify eligibility and renewal terms.",
+          "evidence": [
+            {
+              "sources": [
+                "f0"
+              ],
+              "text": "Airbnb supports cancellation filters for reservations"
+            }
+          ],
+          "expected_status": "supported",
+          "fields": {
+            "features": {
+              "expected_source": "f0",
+              "returned": [
+                {
+                  "sources": [
+                    "f0"
+                  ],
+                  "text": "Airbnb supports cancellation filters for reservations"
+                }
+              ]
+            },
+            "news": {
+              "expected_source": "n0",
+              "returned": [
+                {
+                  "sources": [
+                    "n0"
+                  ],
+                  "text": "Airbnb introduces booking fee breakdowns for guests"
+                }
+              ]
+            },
+            "positioning": {
+              "expected_source": "f0",
+              "returned": [
+                {
+                  "sources": [
+                    "f0"
+                  ],
+                  "text": "Airbnb is built for families"
+                }
+              ]
+            },
+            "pricing": {
+              "expected_source": "p0",
+              "returned": [
+                {
+                  "sources": [
+                    "p0"
+                  ],
+                  "text": "Guest service fee 12% of the booking subtotal"
+                }
+              ]
+            }
+          },
+          "status": "supported"
+        },
+        {
+          "company": "Vrbo",
+          "comparison": "Not comparable without the same stay, fee payer, booking terms, taxes and dates.",
+          "evidence": [
+            {
+              "sources": [
+                "f1"
+              ],
+              "text": "Vrbo supports cancellation filters on listings"
+            }
+          ],
+          "expected_status": "supported",
+          "fields": {
+            "features": {
+              "expected_source": "f1",
+              "returned": [
+                {
+                  "sources": [
+                    "f1"
+                  ],
+                  "text": "Vrbo supports cancellation filters on listings"
+                }
+              ]
+            },
+            "news": {
+              "expected_source": "n1",
+              "returned": [
+                {
+                  "sources": [
+                    "n1"
+                  ],
+                  "text": "Vrbo introduces refund timelines on listings"
+                }
+              ]
+            },
+            "positioning": {
+              "expected_source": "f1",
+              "returned": [
+                {
+                  "sources": [
+                    "f1"
+                  ],
+                  "text": "Vrbo is designed for families"
+                }
+              ]
+            },
+            "pricing": {
+              "expected_source": "p1",
+              "returned": [
+                {
+                  "sources": [
+                    "p1"
+                  ],
+                  "text": "Family offer GBP 125 per night"
+                }
+              ]
+            }
+          },
+          "status": "supported"
+        },
+        {
+          "company": "Booking.com",
+          "comparison": "Not comparable without the same stay, fee payer, booking terms, taxes and dates.",
+          "evidence": [
+            {
+              "sources": [
+                "f2"
+              ],
+              "text": "Booking.com supports cancellation filters"
+            },
+            {
+              "sources": [
+                "f2"
+              ],
+              "text": "Booking.com does not support cancellation filters"
+            }
+          ],
+          "expected_status": "conflicting",
+          "fields": {
+            "features": {
+              "expected_source": "f2",
+              "returned": [
+                {
+                  "sources": [
+                    "f2"
+                  ],
+                  "text": "Booking.com offers messaging after reservations"
+                }
+              ]
+            },
+            "news": {
+              "expected_source": "n2",
+              "returned": [
+                {
+                  "sources": [
+                    "n2"
+                  ],
+                  "text": "Booking.com introduces messages after booking"
+                }
+              ]
+            },
+            "positioning": {
+              "expected_source": "f2",
+              "returned": [
+                {
+                  "sources": [
+                    "f2"
+                  ],
+                  "text": "Booking.com is designed for travelers"
+                }
+              ]
+            },
+            "pricing": {
+              "expected_source": "p2",
+              "returned": [
+                {
+                  "sources": [
+                    "p2"
+                  ],
+                  "text": "Flexible GBP 95 per night"
+                }
+              ]
+            }
+          },
+          "status": "conflicting"
+        },
+        {
+          "company": "Agoda",
+          "comparison": "Not comparable without the same stay, fee payer, booking terms, taxes and dates.",
+          "evidence": [],
+          "expected_status": "unverified",
+          "fields": {
+            "features": {
+              "expected_source": "f3",
+              "returned": [
+                {
+                  "sources": [
+                    "f3"
+                  ],
+                  "text": "Agoda provides search by property type"
+                }
+              ]
+            },
+            "news": {
+              "expected_source": null,
+              "returned": []
+            },
+            "positioning": {
+              "expected_source": "f3",
+              "returned": [
+                {
+                  "sources": [
+                    "f3"
+                  ],
+                  "text": "Agoda is designed for travelers"
+                }
+              ]
+            },
+            "pricing": {
+              "expected_source": "p3",
+              "returned": [
+                {
+                  "sources": [
+                    "p3"
+                  ],
+                  "text": "Saver GBP 80 per night"
+                }
+              ]
+            }
+          },
+          "status": "unverified"
+        }
+      ],
+      "provenance": "Synthetic fixture",
+      "requested": "auto",
+      "rivals": [
+        "Vrbo",
+        "Booking.com",
+        "Agoda"
+      ],
+      "searches": 14
+    },
+    {
+      "as_of": "2026-12-24",
+      "capability": "Gantt charts",
+      "company": "Asana",
+      "counts": {
+        "absent": 4,
+        "available": 12,
+        "capability": 4,
+        "correct": 12,
+        "events_expected": 4,
+        "events_found": 4,
+        "products": 4,
+        "ranks_correct": 0,
+        "ranks_scored": 0,
+        "recovered": 12,
+        "returned": 12,
+        "rivals_expected": 3,
+        "rivals_found": 3,
+        "withheld": 4
+      },
+      "decision": {
+        "action": {
+          "sources": [
+            "clickup-chat",
+            "asana-gantt",
+            "clickup-price",
+            "clickup-release"
+          ],
+          "text": "Confirm Gantt charts on the proposed plan. Confirm whether the cited update applies to the buyer’s plan. Have the same buyer try turning a conversation into assigned work in Asana and ClickUp. Record completion time, errors and any extra charges under equivalent terms."
+        },
+        "change_trigger": {
+          "sources": [
+            "clickup-chat",
+            "asana-gantt",
+            "clickup-price"
+          ],
+          "text": "Prioritize a response to ClickUp only if buyers finish faster without additional errors and can still handle rescheduling dependent work at an acceptable total cost."
+        },
+        "counterpoint": {
+          "sources": [
+            "clickup-chat",
+            "asana-gantt",
+            "clickup-price"
+          ],
+          "text": "Keeping Asana preserves the current process for rescheduling dependent work. If ClickUp cannot preserve that workflow, the disruption could outweigh the benefit."
+        },
+        "summary": {
+          "sources": [
+            "alternatives",
+            "clickup-chat",
+            "asana-gantt",
+            "clickup-price"
+          ],
+          "text": "Start with ClickUp as a challenger to Asana for small project teams. Confirm Gantt charts on the proposed plan. Compare the effort involved in turning a conversation into assigned work before deciding whether to switch."
+        }
+      },
+      "executed": "deepagents",
+      "issues": [],
+      "model_calls": 17,
+      "ordered_rivals": null,
+      "products": [
+        {
+          "company": "Asana",
+          "comparison": "Reference offer. Verify eligibility and renewal terms.",
+          "evidence": [
+            {
+              "sources": [
+                "asana-price"
+              ],
+              "text": "It lists Gantt charts, forms and unlimited automations without a seat cap"
+            }
+          ],
+          "expected_status": "supported",
+          "fields": {
+            "features": {
+              "expected_source": "asana-gantt",
+              "returned": [
+                {
+                  "sources": [
+                    "asana-gantt"
+                  ],
+                  "text": "Teams can link tasks in the Gantt view and use a baseline to compare actual progress with the original schedule"
+                }
+              ]
+            },
+            "news": {
+              "expected_source": "asana-release",
+              "returned": [
+                {
+                  "sources": [
+                    "asana-release"
+                  ],
+                  "text": "Asana announced early access to a feature that syncs comments on an Asana task with replies in a Slack thread in both directions"
+                }
+              ]
+            },
+            "positioning": {
+              "expected_source": null,
+              "returned": []
+            },
+            "pricing": {
+              "expected_source": "asana-price",
+              "returned": [
+                {
+                  "sources": [
+                    "asana-price"
+                  ],
+                  "text": "Starter costs $10.99 per user per month with annual billing"
+                }
+              ]
+            }
+          },
+          "status": "supported"
+        },
+        {
+          "company": "ClickUp",
+          "comparison": "Unconfirmed currency, region, quantity, promotion, capability. Validate eligibility for 10 seats. Recheck offers at renewal. Confirm plan parity before comparing costs.",
+          "evidence": [
+            {
+              "sources": [
+                "clickup-price"
+              ],
+              "text": "It bundles chat, forms, Gantt charts and 1,000 monthly automations"
+            }
+          ],
+          "expected_status": "supported",
+          "fields": {
+            "features": {
+              "expected_source": "clickup-chat",
+              "returned": [
+                {
+                  "sources": [
+                    "clickup-chat"
+                  ],
+                  "text": "Messages can become tasks, with threads linked to the corresponding work"
+                }
+              ]
+            },
+            "news": {
+              "expected_source": "clickup-release",
+              "returned": [
+                {
+                  "sources": [
+                    "clickup-release"
+                  ],
+                  "text": "The release describes building Artifacts from live work data, adding them to projects and publishing them for others to see"
+                }
+              ]
+            },
+            "positioning": {
+              "expected_source": null,
+              "returned": []
+            },
+            "pricing": {
+              "expected_source": "clickup-price",
+              "returned": [
+                {
+                  "sources": [
+                    "clickup-price"
+                  ],
+                  "text": "Core shows $9 per user per month on annual billing and lists a regular price of $12"
+                }
+              ]
+            }
+          },
+          "status": "supported"
+        },
+        {
+          "company": "Wrike",
+          "comparison": "Unconfirmed plan, currency, unit, region, quantity, promotion, capability. Validate eligibility for 10 seats. Recheck offers at renewal. Confirm plan parity before comparing costs.",
+          "evidence": [],
+          "expected_status": "unverified",
+          "fields": {
+            "features": {
+              "expected_source": "wrike-gantt",
+              "returned": [
+                {
+                  "sources": [
+                    "wrike-gantt"
+                  ],
+                  "text": "A timeline can link tasks and milestones"
+                }
+              ]
+            },
+            "news": {
+              "expected_source": "wrike-release",
+              "returned": [
+                {
+                  "sources": [
+                    "wrike-release"
+                  ],
+                  "text": "Wrike made threaded replies generally available across plans, with support for iOS and Android"
+                }
+              ]
+            },
+            "positioning": {
+              "expected_source": null,
+              "returned": []
+            },
+            "pricing": {
+              "expected_source": "wrike-price",
+              "returned": [
+                {
+                  "sources": [
+                    "wrike-price"
+                  ],
+                  "text": "For new purchases, Team serves 2 to 15 people at $10 each per month on annual billing"
+                }
+              ]
+            }
+          },
+          "status": "unverified"
+        },
+        {
+          "company": "monday.com",
+          "comparison": "Unconfirmed currency, region, quantity, promotion, capability. Validate eligibility for 10 seats. Confirm plan parity before comparing costs.",
+          "evidence": [],
+          "expected_status": "unverified",
+          "fields": {
+            "features": {
+              "expected_source": "monday-work",
+              "returned": [
+                {
+                  "sources": [
+                    "monday-work"
+                  ],
+                  "text": "Teams can build workflows that create tasks, update statuses and notify the next person when work changes hands"
+                }
+              ]
+            },
+            "news": {
+              "expected_source": "monday-release",
+              "returned": [
+                {
+                  "sources": [
+                    "monday-release"
+                  ],
+                  "text": "The announcement introduces beta sign-in through Claude and describes turning follow-up tasks into boards through the plugin"
+                }
+              ]
+            },
+            "positioning": {
+              "expected_source": null,
+              "returned": []
+            },
+            "pricing": {
+              "expected_source": "monday-price",
+              "returned": [
+                {
+                  "sources": [
+                    "monday-price"
+                  ],
+                  "text": "Standard lists $12 per seat each month with annual billing"
+                }
+              ]
+            }
+          },
+          "status": "unverified"
+        }
+      ],
+      "provenance": "Curated archive",
+      "requested": "deepagents",
+      "rivals": [
+        "ClickUp",
+        "monday.com",
+        "Wrike"
+      ],
+      "searches": 14
+    },
+    {
+      "as_of": "2026-10-15",
+      "capability": "inventory tracking",
+      "company": "Shopify",
+      "counts": {
+        "absent": 5,
+        "available": 11,
+        "capability": 4,
+        "correct": 11,
+        "events_expected": 2,
+        "events_found": 2,
+        "products": 4,
+        "ranks_correct": 3,
+        "ranks_scored": 3,
+        "recovered": 11,
+        "returned": 11,
+        "rivals_expected": 3,
+        "rivals_found": 3,
+        "withheld": 5
+      },
+      "decision": {
+        "action": {
+          "sources": [
+            "f1",
+            "f0",
+            "n1"
+          ],
+          "text": "Confirm inventory tracking on the proposed plan. Confirm whether the cited update applies to the buyer’s plan. Have the same buyer try keeping stock accurate across channels in Shopify and Wix. Record completion time, errors and any extra charges under equivalent terms."
+        },
+        "change_trigger": {
+          "sources": [
+            "f1",
+            "f0"
+          ],
+          "text": "Prioritize a response to Wix only if buyers finish faster without additional errors and can still handle keeping stock accurate across channels at an acceptable total cost."
+        },
+        "counterpoint": {
+          "sources": [
+            "f1",
+            "f0"
+          ],
+          "text": "Keeping Shopify preserves the current process for keeping stock accurate across channels. If Wix cannot preserve that workflow, the disruption could outweigh the benefit."
+        },
+        "summary": {
+          "sources": [
+            "alternatives",
+            "f1",
+            "f0"
+          ],
+          "text": "Start with Wix as a challenger to Shopify for small merchants. Confirm inventory tracking on the proposed plan. Compare the effort involved in keeping stock accurate across channels before deciding whether to switch."
+        }
+      },
+      "executed": "deepagents",
+      "issues": [],
+      "model_calls": 17,
+      "ordered_rivals": [
+        "Wix",
+        "BigCommerce",
+        "WooCommerce"
+      ],
+      "products": [
+        {
+          "company": "Shopify",
+          "comparison": "Reference offer. Verify eligibility and renewal terms.",
+          "evidence": [
+            {
+              "sources": [
+                "f0"
+              ],
+              "text": "Shopify supports inventory tracking across sales channels"
+            }
+          ],
+          "expected_status": "supported",
+          "fields": {
+            "features": {
+              "expected_source": "f0",
+              "returned": [
+                {
+                  "sources": [
+                    "f0"
+                  ],
+                  "text": "Shopify supports inventory tracking across sales channels"
+                }
+              ]
+            },
+            "news": {
+              "expected_source": "n0",
+              "returned": [
+                {
+                  "sources": [
+                    "n0"
+                  ],
+                  "text": "Shopify introduces stock alerts across warehouses"
+                }
+              ]
+            },
+            "positioning": {
+              "expected_source": "f0",
+              "returned": [
+                {
+                  "sources": [
+                    "f0"
+                  ],
+                  "text": "Shopify is designed for small merchants"
+                }
+              ]
+            },
+            "pricing": {
+              "expected_source": "p0",
+              "returned": [
+                {
+                  "sources": [
+                    "p0"
+                  ],
+                  "text": "Core CAD 49 per store per month billed monthly"
+                }
+              ]
+            }
+          },
+          "status": "supported"
+        },
+        {
+          "company": "Wix",
+          "comparison": "Different currency. Unconfirmed region, quantity, promotion, capability. Confirm plan parity before comparing costs.",
+          "evidence": [
+            {
+              "sources": [
+                "f1"
+              ],
+              "text": "Wix offers inventory tracking with stock alerts"
+            }
+          ],
+          "expected_status": "supported",
+          "fields": {
+            "features": {
+              "expected_source": "f1",
+              "returned": [
+                {
+                  "sources": [
+                    "f1"
+                  ],
+                  "text": "Wix offers inventory tracking with stock alerts"
+                }
+              ]
+            },
+            "news": {
+              "expected_source": "n1",
+              "returned": [
+                {
+                  "sources": [
+                    "n1"
+                  ],
+                  "text": "Wix introduces inventory alerts for low stock"
+                }
+              ]
+            },
+            "positioning": {
+              "expected_source": "f1",
+              "returned": [
+                {
+                  "sources": [
+                    "f1"
+                  ],
+                  "text": "Wix is built for independent retailers"
+                }
+              ]
+            },
+            "pricing": {
+              "expected_source": "p1",
+              "returned": [
+                {
+                  "sources": [
+                    "p1"
+                  ],
+                  "text": "Pro USD 40 per store per month billed monthly"
+                }
+              ]
+            }
+          },
+          "status": "supported"
+        },
+        {
+          "company": "BigCommerce",
+          "comparison": "Unverified price on one or both sides. No cost comparison.",
+          "evidence": [
+            {
+              "sources": [
+                "f2"
+              ],
+              "text": "BigCommerce does not support inventory tracking"
+            }
+          ],
+          "expected_status": "unsupported",
+          "fields": {
+            "features": {
+              "expected_source": "f2",
+              "returned": [
+                {
+                  "sources": [
+                    "f2"
+                  ],
+                  "text": "BigCommerce supports online checkout with local payments"
+                }
+              ]
+            },
+            "news": {
+              "expected_source": null,
+              "returned": []
+            },
+            "positioning": {
+              "expected_source": "f2",
+              "returned": [
+                {
+                  "sources": [
+                    "f2"
+                  ],
+                  "text": "BigCommerce is designed for growing businesses"
+                }
+              ]
+            },
+            "pricing": {
+              "expected_source": null,
+              "returned": []
+            }
+          },
+          "status": "unsupported"
+        },
+        {
+          "company": "WooCommerce",
+          "comparison": "Unverified price on one or both sides. No cost comparison.",
+          "evidence": [],
+          "expected_status": "unverified",
+          "fields": {
+            "features": {
+              "expected_source": "f3",
+              "returned": [
+                {
+                  "sources": [
+                    "f3"
+                  ],
+                  "text": "WooCommerce connects shipping and checkout tools"
+                }
+              ]
+            },
+            "news": {
+              "expected_source": null,
+              "returned": []
+            },
+            "positioning": {
+              "expected_source": null,
+              "returned": []
+            },
+            "pricing": {
+              "expected_source": null,
+              "returned": []
+            }
+          },
+          "status": "unverified"
+        }
+      ],
+      "provenance": "Synthetic fixture",
+      "requested": "deepagents",
+      "rivals": [
+        "Wix",
+        "BigCommerce",
+        "WooCommerce"
+      ],
+      "searches": 14
+    },
+    {
+      "as_of": "2026-10-15",
+      "capability": "cancellation filters",
+      "company": "Airbnb",
+      "counts": {
+        "absent": 1,
+        "available": 15,
+        "capability": 4,
+        "correct": 15,
+        "events_expected": 3,
+        "events_found": 3,
+        "products": 4,
+        "ranks_correct": 3,
+        "ranks_scored": 3,
+        "recovered": 15,
+        "returned": 15,
+        "rivals_expected": 3,
+        "rivals_found": 3,
+        "withheld": 1
+      },
+      "decision": {
+        "action": {
+          "sources": [
+            "f1",
+            "f0",
+            "n1"
+          ],
+          "text": "Confirm cancellation filters on the proposed plan. Confirm whether the cited update applies to the buyer’s plan. Have the same buyer try finding a suitable stay in Airbnb and Vrbo. Record completion time, errors and any extra charges under equivalent terms."
+        },
+        "change_trigger": {
+          "sources": [
+            "f1",
+            "f0"
+          ],
+          "text": "Prioritize a response to Vrbo only if buyers finish faster without additional errors and can still handle changing a reservation at an acceptable total cost."
+        },
+        "counterpoint": {
+          "sources": [
+            "f1",
+            "f0"
+          ],
+          "text": "Keeping Airbnb preserves the current process for changing a reservation. If Vrbo cannot preserve that workflow, the disruption could outweigh the benefit."
+        },
+        "summary": {
+          "sources": [
+            "alternatives",
+            "f1",
+            "f0"
+          ],
+          "text": "Start with Vrbo as a challenger to Airbnb for families. Confirm cancellation filters on the proposed plan. Compare the effort involved in finding a suitable stay before deciding whether to switch."
+        }
+      },
+      "executed": "deepagents",
+      "issues": [],
+      "model_calls": 17,
+      "ordered_rivals": [
+        "Vrbo",
+        "Booking.com",
+        "Agoda"
+      ],
+      "products": [
+        {
+          "company": "Airbnb",
+          "comparison": "Reference offer. Verify eligibility and renewal terms.",
+          "evidence": [
+            {
+              "sources": [
+                "f0"
+              ],
+              "text": "Airbnb supports cancellation filters for reservations"
+            }
+          ],
+          "expected_status": "supported",
+          "fields": {
+            "features": {
+              "expected_source": "f0",
+              "returned": [
+                {
+                  "sources": [
+                    "f0"
+                  ],
+                  "text": "Airbnb supports cancellation filters for reservations"
+                }
+              ]
+            },
+            "news": {
+              "expected_source": "n0",
+              "returned": [
+                {
+                  "sources": [
+                    "n0"
+                  ],
+                  "text": "Airbnb introduces booking fee breakdowns for guests"
+                }
+              ]
+            },
+            "positioning": {
+              "expected_source": "f0",
+              "returned": [
+                {
+                  "sources": [
+                    "f0"
+                  ],
+                  "text": "Airbnb is built for families"
+                }
+              ]
+            },
+            "pricing": {
+              "expected_source": "p0",
+              "returned": [
+                {
+                  "sources": [
+                    "p0"
+                  ],
+                  "text": "Guest service fee 12% of the booking subtotal"
+                }
+              ]
+            }
+          },
+          "status": "supported"
+        },
+        {
+          "company": "Vrbo",
+          "comparison": "Not comparable without the same stay, fee payer, booking terms, taxes and dates.",
+          "evidence": [
+            {
+              "sources": [
+                "f1"
+              ],
+              "text": "Vrbo supports cancellation filters on listings"
+            }
+          ],
+          "expected_status": "supported",
+          "fields": {
+            "features": {
+              "expected_source": "f1",
+              "returned": [
+                {
+                  "sources": [
+                    "f1"
+                  ],
+                  "text": "Vrbo supports cancellation filters on listings"
+                }
+              ]
+            },
+            "news": {
+              "expected_source": "n1",
+              "returned": [
+                {
+                  "sources": [
+                    "n1"
+                  ],
+                  "text": "Vrbo introduces refund timelines on listings"
+                }
+              ]
+            },
+            "positioning": {
+              "expected_source": "f1",
+              "returned": [
+                {
+                  "sources": [
+                    "f1"
+                  ],
+                  "text": "Vrbo is designed for families"
+                }
+              ]
+            },
+            "pricing": {
+              "expected_source": "p1",
+              "returned": [
+                {
+                  "sources": [
+                    "p1"
+                  ],
+                  "text": "Family offer GBP 125 per night"
+                }
+              ]
+            }
+          },
+          "status": "supported"
+        },
+        {
+          "company": "Booking.com",
+          "comparison": "Not comparable without the same stay, fee payer, booking terms, taxes and dates.",
+          "evidence": [
+            {
+              "sources": [
+                "f2"
+              ],
+              "text": "Booking.com supports cancellation filters"
+            },
+            {
+              "sources": [
+                "f2"
+              ],
+              "text": "Booking.com does not support cancellation filters"
+            }
+          ],
+          "expected_status": "conflicting",
+          "fields": {
+            "features": {
+              "expected_source": "f2",
+              "returned": [
+                {
+                  "sources": [
+                    "f2"
+                  ],
+                  "text": "Booking.com offers messaging after reservations"
+                }
+              ]
+            },
+            "news": {
+              "expected_source": "n2",
+              "returned": [
+                {
+                  "sources": [
+                    "n2"
+                  ],
+                  "text": "Booking.com introduces messages after booking"
+                }
+              ]
+            },
+            "positioning": {
+              "expected_source": "f2",
+              "returned": [
+                {
+                  "sources": [
+                    "f2"
+                  ],
+                  "text": "Booking.com is designed for travelers"
+                }
+              ]
+            },
+            "pricing": {
+              "expected_source": "p2",
+              "returned": [
+                {
+                  "sources": [
+                    "p2"
+                  ],
+                  "text": "Flexible GBP 95 per night"
+                }
+              ]
+            }
+          },
+          "status": "conflicting"
+        },
+        {
+          "company": "Agoda",
+          "comparison": "Not comparable without the same stay, fee payer, booking terms, taxes and dates.",
+          "evidence": [],
+          "expected_status": "unverified",
+          "fields": {
+            "features": {
+              "expected_source": "f3",
+              "returned": [
+                {
+                  "sources": [
+                    "f3"
+                  ],
+                  "text": "Agoda provides search by property type"
+                }
+              ]
+            },
+            "news": {
+              "expected_source": null,
+              "returned": []
+            },
+            "positioning": {
+              "expected_source": "f3",
+              "returned": [
+                {
+                  "sources": [
+                    "f3"
+                  ],
+                  "text": "Agoda is designed for travelers"
+                }
+              ]
+            },
+            "pricing": {
+              "expected_source": "p3",
+              "returned": [
+                {
+                  "sources": [
+                    "p3"
+                  ],
+                  "text": "Saver GBP 80 per night"
+                }
+              ]
+            }
+          },
+          "status": "unverified"
+        }
+      ],
+      "provenance": "Synthetic fixture",
+      "requested": "deepagents",
+      "rivals": [
+        "Vrbo",
+        "Booking.com",
+        "Agoda"
+      ],
+      "searches": 14
+    }
+  ],
+  "scope": "Offline regression only. All activity simulated. No live accuracy or spending measured.",
+  "totals": {
+    "auto": {
+      "absent": 10,
+      "available": 38,
+      "capability": 12,
+      "correct": 38,
+      "errors": 0,
+      "events_expected": 9,
+      "events_found": 9,
+      "model_calls": 0,
+      "products": 12,
+      "ranks_correct": 6,
+      "ranks_scored": 6,
+      "recovered": 38,
+      "returned": 38,
+      "rivals_expected": 9,
+      "rivals_found": 9,
+      "searches": 42,
+      "withheld": 10
+    },
+    "deepagents": {
+      "absent": 10,
+      "available": 38,
+      "capability": 12,
+      "correct": 38,
+      "errors": 0,
+      "events_expected": 9,
+      "events_found": 9,
+      "model_calls": 51,
+      "products": 12,
+      "ranks_correct": 6,
+      "ranks_scored": 6,
+      "recovered": 38,
+      "returned": 38,
+      "rivals_expected": 9,
+      "rivals_found": 9,
+      "searches": 42,
+      "withheld": 10
+    }
+  }
+}

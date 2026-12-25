@@ -1,0 +1,97 @@
+"""Offline checks. No API keys or network requests required."""
+
+import io
+import unittest
+from contextlib import redirect_stdout
+from types import SimpleNamespace
+from unittest.mock import patch
+
+import check_connections as checks
+
+
+class ConnectionTests(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(patch.dict("os.environ", {}, clear=True))
+        self.config = {"OPENAI_API_KEY": "fake-one", "TAVILY_API_KEY": "fake-two"}
+        self.enterContext(patch.object(checks, "dotenv_values", return_value=self.config))
+        self.openai = self.enterContext(patch.object(checks.openai, "OpenAI"))
+        self.tavily = self.enterContext(patch.object(checks, "TavilyClient"))
+        self.generate = self.openai.return_value.__enter__.return_value.responses.create
+        self.generate.return_value = SimpleNamespace(status="completed", output_text="OK")
+        self.search = self.tavily.return_value.__enter__.return_value.search
+        self.search.return_value = {"results": [{"url": "https://example.org/compare", "content": "Excerpt"}]}
+
+    def run_check(self, *args):
+        with redirect_stdout(io.StringIO()) as captured:
+            code = checks.main(list(args))
+        return code, captured.getvalue()
+
+    def test_both_valid(self):
+        code, output = self.run_check()
+        self.assertEqual(code, 0)
+        self.assertEqual(output.count("[PASS]"), 2)
+        self.assertIn("example.org", output)
+        self.assertFalse(self.generate.call_args.kwargs["store"])
+        self.tavily.assert_called_once_with(api_key="fake-two")
+
+    def test_missing_keys_skip_both_clients(self):
+        self.config.clear()
+        code, output = self.run_check()
+        self.assertEqual(code, 1)
+        self.assertEqual(output.count("[MISSING]"), 2)
+        self.openai.assert_not_called()
+        self.tavily.assert_not_called()
+
+    def test_failure_is_private_and_does_not_block_other_service(self):
+        self.generate.side_effect = RuntimeError("Rejected secret fake-one")
+        code, output = self.run_check()
+        self.assertEqual(code, 1)
+        self.assertIn("[FAIL] OpenAI", output)
+        self.assertIn("[PASS] Tavily", output)
+        self.assertNotIn("fake-one", output)
+
+    def test_incomplete_response_fails(self):
+        self.generate.return_value.status = "incomplete"
+        self.assertEqual(self.run_check("openai")[0], 1)
+        self.tavily.assert_not_called()
+
+    def test_model_lookup_skips_generation(self):
+        retrieve = self.openai.return_value.__enter__.return_value.models.retrieve
+        retrieve.return_value.id = checks.DEFAULT_MODEL
+        code, output = self.run_check("openai-auth")
+        self.assertEqual(code, 0)
+        self.assertIn("Authenticated model lookup", output)
+        self.generate.assert_not_called()
+        self.tavily.assert_not_called()
+
+    def test_quota_error_is_distinct_from_rate_limit(self):
+        from unittest.mock import Mock
+
+        for code in ("insufficient_quota", "rate_limit_exceeded", "project_spend_limit_exceeded"):
+            error = checks.openai.RateLimitError(
+                "private response",
+                response=Mock(status_code=429),
+                body={"code": code, "type": "insufficient_quota"},
+            )
+            self.assertIn(code, checks.explain_error(error))
+            self.assertNotIn("private response", checks.explain_error(error))
+
+    def test_search_needs_evidence(self):
+        self.search.return_value = {"results": [{"url": "https://example.org/"}]}
+        self.assertEqual(self.run_check("tavily")[0], 1)
+        self.openai.assert_not_called()
+
+    def test_keyless_search_does_not_use_saved_key(self):
+        code, output = self.run_check("tavily-keyless")
+        self.assertEqual(code, 0)
+        self.tavily.assert_called_once_with(api_key="")
+        self.assertIn("(keyless)", output)
+        self.openai.assert_not_called()
+
+    def test_invalid_key_does_not_fall_back_to_public_search(self):
+        self.search.side_effect = checks.errors.InvalidAPIKeyError("fake-two")
+        code, output = self.run_check("tavily")
+        self.assertEqual(code, 1)
+        self.assertIn("Key rejected", output)
+        self.assertNotIn("fake-two", output)
+        self.search.assert_called_once()

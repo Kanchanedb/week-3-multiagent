@@ -1,0 +1,33 @@
+{
+  "checked": "2026-12-25",
+  "sources": [
+    {
+      "id": "buyer1",
+      "kind": "pricing",
+      "url": "https://asana.com/pricing",
+      "title": "Asana · Starter pricing",
+      "excerpt": "Starter\nFor small teams and professionals that need to track their projects progress and hit deadlines.\n$10.99"
+    },
+    {
+      "id": "buyer2",
+      "kind": "features",
+      "url": "https://clickup.com/faqs",
+      "title": "ClickUp · Frequently asked questions",
+      "excerpt": "Small teams use it as a lightweight task manager; enterprises use it as a full operating system for work."
+    },
+    {
+      "id": "buyer3",
+      "kind": "features",
+      "url": "https://monday.com/w/use-cases/ai-project-management-software",
+      "title": "monday.com · Work management",
+      "excerpt": "Built for teams and agents working together"
+    },
+    {
+      "id": "buyer4",
+      "kind": "features",
+      "url": "https://help.wrike.com/hc/en-us/articles/9957874703767-Team",
+      "title": "Wrike · Team plan",
+      "excerpt": "The Wrike Team plan is a perfect solution for smaller teams."
+    }
+  ]
+}

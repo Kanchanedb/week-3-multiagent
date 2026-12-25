@@ -1,0 +1,555 @@
+{
+  "questions": [
+    "Who are we really competing against?",
+    "Why would customers choose them over us?",
+    "What is changing, and what should we do about it?"
+  ],
+  "request": {
+    "company": "Asana",
+    "industry": "project management software",
+    "audience": "small teams",
+    "region": "United States",
+    "seats": 0,
+    "capability": "",
+    "follow_up": false,
+    "news_days": 30
+  },
+  "as_of": "2026-12-24",
+  "mode": "tavily",
+  "headline": "Which alternatives to Asana matter most to small teams?",
+  "summary": "Start with ClickUp as a challenger to Asana for small teams. Compare the effort involved in spotting delays in a shared report before deciding whether to switch.",
+  "counterpoint": "Keeping Asana preserves the current process for routing requests to the right person. If ClickUp cannot preserve that workflow, the disruption could outweigh the benefit.",
+  "action": "Confirm whether the cited update applies to the buyer’s plan. Have the same buyer try spotting delays in a shared report in Asana and ClickUp. Record completion time, errors and any extra charges under equivalent terms.",
+  "baseline": {
+    "candidate": {
+      "name": "Asana",
+      "domain": "asana.com",
+      "reason": "Unranked target specified in the research request.",
+      "confidence": "unrated",
+      "source_ids": []
+    },
+    "pricing": {
+      "text": "Starter For small teams and professionals that need to track their projects progress and hit deadlines. $10.99 Per user, per month billed annually",
+      "source_ids": [
+        "c0_0_p4e07a2d08d7a5b"
+      ]
+    },
+    "terms": {
+      "plan": "Starter",
+      "unit": "per seat",
+      "currency": "",
+      "region": "",
+      "cadence": "annual",
+      "quantity": "",
+      "promotion": "",
+      "capability": ""
+    },
+    "comparability": "Reference offer. Verify eligibility and renewal terms.",
+    "advantage": null,
+    "limitation": null,
+    "features": [
+      {
+        "text": "Create workflows in a no-code builder that assign new requests to the right people and automatically send work to stakeholders",
+        "source_ids": [
+          "c0_5_f7b2756fdb6ec68"
+        ]
+      },
+      {
+        "text": "Request a task review with a simple automation",
+        "source_ids": [
+          "c0_8_f56deab0dfaf328"
+        ]
+      }
+    ],
+    "positioning": {
+      "text": "And with Asana AI automating routine tasks and processes, your teams have more time to focus on the work that matters most",
+      "source_ids": [
+        "c0_5_f7b2756fdb6ec68"
+      ]
+    },
+    "news": [
+      {
+        "text": "5 Asana Updates From 2026 That Actually Moved the Needle",
+        "source_ids": [
+          "c0_10_n8a0d39182a194e"
+        ]
+      },
+      {
+        "text": "Asana Release Notes November 2026 - Release Notes - Asana Community",
+        "source_ids": [
+          "c0_12_n1fbaf7edf4d864"
+        ]
+      }
+    ]
+  },
+  "summary_ids": [
+    "d91202e58dd9b56",
+    "c1_5_f6659669cd86949",
+    "c0_5_f7b2756fdb6ec68"
+  ],
+  "counterpoint_ids": [
+    "c1_5_f6659669cd86949",
+    "c0_5_f7b2756fdb6ec68"
+  ],
+  "action_ids": [
+    "c1_5_f6659669cd86949",
+    "c0_5_f7b2756fdb6ec68",
+    "c1_7_nf36b5301f1a9c4"
+  ],
+  "change_trigger": "Prioritize a response to ClickUp only if buyers finish faster without additional errors and can still handle routing requests to the right person at an acceptable total cost.",
+  "change_ids": [
+    "c1_5_f6659669cd86949",
+    "c0_5_f7b2756fdb6ec68"
+  ],
+  "methodology": "Ranked by direct use-case evidence, requested capabilities, buyer and market fit, then corroboration and head-to-head comparisons. Confidence describes evidence coverage, not market share. Price excerpts require an official pricing or fee page. News dates are publication metadata. The target is unranked. The conclusion uses rules applied to verified evidence. This saved result replays 14 live Tavily responses captured on the research date. No OpenAI calls were used.",
+  "assumptions": [
+    "The requested buyer and market define the scope. A search match does not prove local availability.",
+    "Switching arguments are hypotheses to test. A missing mention does not prove a feature is absent.",
+    "No live totals or savings are inferred from partial plan terms."
+  ],
+  "profiles": [
+    {
+      "candidate": {
+        "name": "ClickUp",
+        "domain": "clickup.com",
+        "reason": "5 comparison sites link ClickUp to the same use case as Asana. One compares them head to head. Evidence covers “project management”, small teams. Unconfirmed in these comparisons — United States.",
+        "confidence": "moderate",
+        "source_ids": [
+          "d91202e58dd9b56",
+          "d0ab79a7b6a68f1",
+          "dbb8995f6161778",
+          "daa87668da2e70a",
+          "d57d45c812db435"
+        ]
+      },
+      "pricing": null,
+      "terms": {
+        "plan": "",
+        "unit": "",
+        "currency": "",
+        "region": "",
+        "cadence": "",
+        "quantity": "",
+        "promotion": "",
+        "capability": ""
+      },
+      "comparability": "Unverified price on one or both sides. No cost comparison.",
+      "advantage": {
+        "text": "For small teams who prioritize spotting delays in a shared report, trial ClickUp alongside Asana. Check whether it saves a step.",
+        "source_ids": [
+          "c1_5_f6659669cd86949",
+          "c0_5_f7b2756fdb6ec68"
+        ]
+      },
+      "limitation": {
+        "text": "A dashboard can reveal a delay without fixing its cause. Check whether ClickUp can match Asana on routing requests to the right person.",
+        "source_ids": [
+          "c1_5_f6659669cd86949",
+          "c0_5_f7b2756fdb6ec68"
+        ]
+      },
+      "features": [
+        {
+          "text": "Get a bird’s-eye view: Build ClickUp Dashboards to track workload, task progress, and time logs in one place",
+          "source_ids": [
+            "c1_5_f6659669cd86949"
+          ]
+        },
+        {
+          "text": "Ask questions, generate updates, and create subtasks without leaving your workflow",
+          "source_ids": [
+            "c1_6_f7b366479fd6fb8"
+          ]
+        }
+      ],
+      "positioning": {
+        "text": "ClickUp gives you the full project management toolkit—powered by AI and built for small teams",
+        "source_ids": [
+          "c1_5_f6659669cd86949"
+        ]
+      },
+      "news": [
+        {
+          "text": "5 ClickUp Updates From 2026 That Actually Moved the Needle",
+          "source_ids": [
+            "c1_7_nf36b5301f1a9c4"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "name": "monday.com",
+        "domain": "monday.com",
+        "reason": "5 comparison sites link monday.com to the same use case as Asana. One compares them head to head. Evidence covers “workflows”, small teams. Unconfirmed in these comparisons — United States.",
+        "confidence": "moderate",
+        "source_ids": [
+          "d0ab79a7b6a68f1",
+          "dbb8995f6161778",
+          "d4b5ec5b0d09826",
+          "daa87668da2e70a",
+          "dfd9d289f4db02d"
+        ]
+      },
+      "pricing": {
+        "text": "Basic $ 9 seat / month Total$90/ month Billed annually",
+        "source_ids": [
+          "c2_0_pfe3eb2f3cb6d7d"
+        ]
+      },
+      "terms": {
+        "plan": "Basic",
+        "unit": "per seat",
+        "currency": "",
+        "region": "",
+        "cadence": "annual",
+        "quantity": "",
+        "promotion": "",
+        "capability": ""
+      },
+      "comparability": "Unconfirmed currency, region, quantity, promotion, capability. Confirm plan parity before comparing costs.",
+      "advantage": {
+        "text": "For small teams who prioritize rescheduling dependent work, trial monday.com alongside Asana. Check whether it saves a step.",
+        "source_ids": [
+          "c2_6_f31823982864b46",
+          "c0_5_f7b2756fdb6ec68"
+        ]
+      },
+      "limitation": {
+        "text": "Rebuilding dependencies can take time when plans change. Check whether monday.com can match Asana on routing requests to the right person.",
+        "source_ids": [
+          "c2_6_f31823982864b46",
+          "c0_5_f7b2756fdb6ec68"
+        ]
+      },
+      "features": [
+        {
+          "text": "Visual workflow management: Choose from Kanban boards, Gantt charts, timeline views, and 15+ other visualization options to match your team’s preferred working style",
+          "source_ids": [
+            "c2_6_f31823982864b46"
+          ]
+        },
+        {
+          "text": "Visual project boards and flexible views: monitor work through Kanban, Gantt chart, Timeline, Calendar, and Workload views",
+          "source_ids": [
+            "c2_8_fa536bc97d1bce3"
+          ]
+        }
+      ],
+      "positioning": {
+        "text": "Leverage AI to automate routine planning work: monday.com’s AI blocks categorize incoming requests, predict workloads, and generate sub-items automatically, freeing teams for strategic work",
+        "source_ids": [
+          "c2_5_f0d47ee6c0f4e99"
+        ]
+      },
+      "news": [
+        {
+          "text": "monday.com AI Workspace Updates from Elevate’26: Features, Governance and What’s Next - DragonSoft Hong Kong",
+          "source_ids": [
+            "c2_12_ne892880f8b04e4"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "name": "Trello",
+        "domain": "trello.com",
+        "reason": "7 comparison sites link Trello to the same use case as Asana. Evidence covers “kanban”, small teams. Unconfirmed in these comparisons — United States.",
+        "confidence": "moderate",
+        "source_ids": [
+          "d0ab79a7b6a68f1",
+          "d13ee927c42c78a",
+          "d57d45c812db435",
+          "d647fe92ef2f545",
+          "dc0d691ef9f7fe1",
+          "d1c4d7f2986a8f1",
+          "d80a21109b5bdde"
+        ]
+      },
+      "pricing": {
+        "text": "Standard $5USD Per user/month if billed annually ($6 billed monthly)",
+        "source_ids": [
+          "c3_1_p16f1a6c07f02ba"
+        ]
+      },
+      "terms": {
+        "plan": "Standard",
+        "unit": "per seat",
+        "currency": "USD",
+        "region": "",
+        "cadence": "annual",
+        "quantity": "",
+        "promotion": "",
+        "capability": ""
+      },
+      "comparability": "Unconfirmed currency, region, quantity, promotion, capability. Confirm plan parity before comparing costs.",
+      "advantage": {
+        "text": "For small teams who prioritize automating repetitive steps, trial Trello alongside Asana. Check whether it saves a step.",
+        "source_ids": [
+          "c3_6_f0d0fb10e31c5bf",
+          "c0_5_f7b2756fdb6ec68"
+        ]
+      },
+      "limitation": {
+        "text": "Maintaining rules could offset the time saved on routine tasks. Check whether Trello can match Asana on routing requests to the right person.",
+        "source_ids": [
+          "c3_6_f0d0fb10e31c5bf",
+          "c0_5_f7b2756fdb6ec68"
+        ]
+      },
+      "features": [
+        {
+          "text": "Automation Automate tasks and workflows with Butler automation",
+          "source_ids": [
+            "c3_6_f0d0fb10e31c5bf"
+          ]
+        },
+        {
+          "text": "Product management Use Trello’s management boards and roadmap features to simplify complex projects and processes",
+          "source_ids": [
+            "c3_4_f687917ec14811a"
+          ]
+        }
+      ],
+      "positioning": {
+        "text": "Startups From hitting revenue goals to managing workflows, small businesses thrive with Trello",
+        "source_ids": [
+          "c3_4_f687917ec14811a"
+        ]
+      },
+      "news": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "d13ee927c42c78a",
+      "title": "8 Best Asana Alternatives in 2026 | Huzzler",
+      "url": "https://huzzler.so/alternatives/asana",
+      "excerpt": "",
+      "kind": "discovery",
+      "published": null
+    },
+    {
+      "id": "daa87668da2e70a",
+      "title": "Best Project Management Tools: Asana Alternatives 2026",
+      "url": "https://www.sowork.com/blog/best-project-management-tools-remote-teams",
+      "excerpt": "",
+      "kind": "discovery",
+      "published": null
+    },
+    {
+      "id": "d0ab79a7b6a68f1",
+      "title": "Best Asana Alternatives for Small Businesses (2026)",
+      "url": "https://noderidge.com/best-asana-alternatives",
+      "excerpt": "",
+      "kind": "discovery",
+      "published": null
+    },
+    {
+      "id": "dbb8995f6161778",
+      "title": "What are some good alternatives to Asana or Trello for project management in a small team (less than ten people)?",
+      "url": "https://www.quora.com/What-are-some-good-alternatives-to-Asana-or-Trello-for-project-management-in-a-small-team-less-than-ten-people",
+      "excerpt": "",
+      "kind": "discovery",
+      "published": null
+    },
+    {
+      "id": "d57d45c812db435",
+      "title": "Best Asana alternatives in 2026: 15 tools reviewed",
+      "url": "https://www.upsys-consulting.com/en/blog/asana-alternatives-project-management",
+      "excerpt": "",
+      "kind": "discovery",
+      "published": null
+    },
+    {
+      "id": "d647fe92ef2f545",
+      "title": "10 Best Asana Alternatives for Management Teams (2026)",
+      "url": "https://karyakeeper.com?p=29581",
+      "excerpt": "",
+      "kind": "discovery",
+      "published": null
+    },
+    {
+      "id": "dc0d691ef9f7fe1",
+      "title": "Team Project Management Software: 6 Affordable Alternatives to Asana",
+      "url": "https://ones.com/blog/team-project-management-software-6-affordable-alternatives-to-asana",
+      "excerpt": "",
+      "kind": "discovery",
+      "published": null
+    },
+    {
+      "id": "d91202e58dd9b56",
+      "title": "ClickUp vs. Asana | Project Management Software Comparison",
+      "url": "https://www.gqueues.com/other-comparisons/clickup-vs-asana",
+      "excerpt": "",
+      "kind": "discovery",
+      "published": null
+    },
+    {
+      "id": "d1c4d7f2986a8f1",
+      "title": "Asana Desktop App Alternative for Windows in December 2026",
+      "url": "https://desktop.getmailbird.com/asana",
+      "excerpt": "",
+      "kind": "discovery",
+      "published": null
+    },
+    {
+      "id": "d4b5ec5b0d09826",
+      "title": "Asana vs Monday Comparison 2026: Which Project Management Tool is Better?",
+      "url": "https://www.ravetree.com/blog/asana-vs-monday-strengths-and-weaknesses",
+      "excerpt": "",
+      "kind": "discovery",
+      "published": null
+    },
+    {
+      "id": "dfd9d289f4db02d",
+      "title": "Asana vs Figma: Project Management Meets Design Collaboration - Software Compare Data",
+      "url": "https://softwarecomparedata.com/asana-vs-figma",
+      "excerpt": "",
+      "kind": "discovery",
+      "published": null
+    },
+    {
+      "id": "d80a21109b5bdde",
+      "title": "Asana vs Competitors: 9 Alternatives Compared (2026)",
+      "url": "https://www.taskrhino.ca/project-management-software/asana-alternatives",
+      "excerpt": "",
+      "kind": "discovery",
+      "published": null
+    },
+    {
+      "id": "c0_0_p4e07a2d08d7a5b",
+      "title": "Asana Pricing | Personal, Starter, Advanced, & Enterprise plans • Asana",
+      "url": "https://asana.com/en/pricing",
+      "excerpt": "",
+      "kind": "pricing",
+      "published": null
+    },
+    {
+      "id": "c0_5_f7b2756fdb6ec68",
+      "title": "Asana for Small Businesses Features & Overview",
+      "url": "https://asana.com/small-business.md",
+      "excerpt": "",
+      "kind": "features",
+      "published": null
+    },
+    {
+      "id": "c0_8_f56deab0dfaf328",
+      "title": "Asana Starter features: what's included | Help Center",
+      "url": "https://help.asana.com/s/article/learn-about-asana-starter-features",
+      "excerpt": "",
+      "kind": "features",
+      "published": null
+    },
+    {
+      "id": "c0_10_n8a0d39182a194e",
+      "title": "5 Asana Updates From 2026 That Actually Moved the Needle",
+      "url": "https://elegancegroup.io/blog/5-asana-updates-from-2026-that-actually-moved-the-needle",
+      "excerpt": "",
+      "kind": "news",
+      "published": "2026-12-18"
+    },
+    {
+      "id": "c0_12_n1fbaf7edf4d864",
+      "title": "Asana Release Notes November 2026 - Release Notes - Asana Community",
+      "url": "https://forum.asana.com/t/asana-release-notes-november-2026/1163301",
+      "excerpt": "",
+      "kind": "news",
+      "published": "2026-12-04"
+    },
+    {
+      "id": "c1_5_f6659669cd86949",
+      "title": "15+ Best Small Business Apps to Simplify Your Work",
+      "url": "https://clickup.com/blog/best-apps-for-small-business",
+      "excerpt": "",
+      "kind": "features",
+      "published": null
+    },
+    {
+      "id": "c1_6_f7b366479fd6fb8",
+      "title": "Managing Tasks with ClickUp™",
+      "url": "https://clickup.com/features/tasks?gad=1",
+      "excerpt": "",
+      "kind": "features",
+      "published": null
+    },
+    {
+      "id": "c1_7_nf36b5301f1a9c4",
+      "title": "5 ClickUp Updates From 2026 That Actually Moved the Needle",
+      "url": "https://elegancegroup.io/blog/5-clickup-updates-from-2026-that-actually-moved-the-needle",
+      "excerpt": "",
+      "kind": "news",
+      "published": "2026-12-18"
+    },
+    {
+      "id": "c2_0_pfe3eb2f3cb6d7d",
+      "title": "monday.com pricing and plans",
+      "url": "https://monday.com/pricing",
+      "excerpt": "",
+      "kind": "pricing",
+      "published": null
+    },
+    {
+      "id": "c2_5_f0d47ee6c0f4e99",
+      "title": "Task Planner for Work and Teams | Organize and Track Tasks",
+      "url": "https://monday.com/blog/project-management/task-planner",
+      "excerpt": "",
+      "kind": "features",
+      "published": null
+    },
+    {
+      "id": "c2_6_f31823982864b46",
+      "title": "14 best small business management software in 2025",
+      "url": "https://monday.com/blog/project-management/small-business-management-software",
+      "excerpt": "",
+      "kind": "features",
+      "published": null
+    },
+    {
+      "id": "c2_8_fa536bc97d1bce3",
+      "title": "Best Project Management Software For Small Business In 2027",
+      "url": "https://monday.com/blog/project-management/project-management-software-for-small-business",
+      "excerpt": "",
+      "kind": "features",
+      "published": null
+    },
+    {
+      "id": "c2_12_ne892880f8b04e4",
+      "title": "monday.com AI Workspace Updates from Elevate’26: Features, Governance and What’s Next - DragonSoft Hong Kong",
+      "url": "https://hkdsdtech.com/resources/monday-elevate-26-ai-workspace-people-agents_en",
+      "excerpt": "",
+      "kind": "news",
+      "published": "2026-12-02"
+    },
+    {
+      "id": "c3_1_p16f1a6c07f02ba",
+      "title": "Which Trello Plan Is Best for You? Our Pricing Guide Can Help",
+      "url": "https://trello.com/en/pricing?m=1",
+      "excerpt": "",
+      "kind": "pricing",
+      "published": null
+    },
+    {
+      "id": "c3_4_f687917ec14811a",
+      "title": "https://trello.com/?country=us",
+      "url": "https://trello.com?country=us",
+      "excerpt": "",
+      "kind": "features",
+      "published": null
+    },
+    {
+      "id": "c3_6_f0d0fb10e31c5bf",
+      "title": "https://trello.com/#skip-target",
+      "url": "https://trello.com",
+      "excerpt": "",
+      "kind": "features",
+      "published": null
+    }
+  ],
+  "warnings": [
+    "ClickUp — unverified: canonical price or fee terms.",
+    "Trello — unverified: dated news in the last 30 days."
+  ],
+  "annual_costs": []
+}

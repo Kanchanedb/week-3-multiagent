@@ -1,0 +1,1168 @@
+{
+  "as_of": "2026-12-25",
+  "method": "Two Quick Scan passes per company. Public web search via temporary Codex connector. Wall clock includes search and local graph. No account adapters. Search results may change. Rechecks are local only.",
+  "blocked": {
+    "provider": "Tavily public keyless",
+    "subject": "Asana",
+    "search_attempts": 2,
+    "elapsed_seconds_rounded": 0.1,
+    "reason": "Rate or quota limit",
+    "credit_usage": null
+  },
+  "marketlens_accounts": {
+    "tavily_calls": 0,
+    "openai_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "usd_charged": 0,
+    "excludes": "Assistant session and web tool usage are outside MarketLens account accounting."
+  },
+  "runs": [
+    {
+      "pass_number": 1,
+      "scope": {
+        "objective": "strategy",
+        "max_depth": "tavily",
+        "emerging_market": false,
+        "complex_pricing": false,
+        "multiple_markets": false,
+        "detailed_recommendations": true,
+        "company": "Asana",
+        "industry": "project management software",
+        "audience": "small project teams",
+        "region": "United States",
+        "seats": 10,
+        "capability": "Gantt charts",
+        "follow_up": false,
+        "news_days": 30
+      },
+      "elapsed_ms": 7058,
+      "public_queries": 12,
+      "measurements": [
+        {
+          "query": "\"Asana\" vs competitors project management software comparison Gantt charts",
+          "kind": "discovery",
+          "limit": 10,
+          "options": {},
+          "number": 1,
+          "ms": 1332,
+          "results": 10
+        },
+        {
+          "query": "best alternatives to Asana project management software for small project teams in United States",
+          "kind": "discovery",
+          "limit": 10,
+          "options": {},
+          "number": 2,
+          "ms": 1284,
+          "results": 10
+        },
+        {
+          "query": "\"Asana\" asana.com/pricing official pricing plans per user billed annually United States",
+          "kind": "pricing",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "asana.com"
+            ],
+            "max_age_hours": 24
+          },
+          "number": 3,
+          "ms": 2412,
+          "results": 5
+        },
+        {
+          "query": "\"Microsoft Project\"  official pricing plans per user billed annually United States",
+          "kind": "pricing",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "microsoft.com"
+            ],
+            "max_age_hours": 24
+          },
+          "number": 4,
+          "ms": 1087,
+          "results": 5
+        },
+        {
+          "query": "\"Asana\" project management launch product updates announcement",
+          "kind": "news",
+          "limit": 5,
+          "options": {
+            "start_date": "2026-11-26",
+            "filter_by_published_date": true,
+            "include_published_date": true,
+            "topic": "news"
+          },
+          "number": 5,
+          "ms": 1334,
+          "results": 5
+        },
+        {
+          "query": "\"Asana\" Gantt charts tasks workflows product features use cases for small project teams United States",
+          "kind": "features",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "asana.com"
+            ]
+          },
+          "number": 6,
+          "ms": 1248,
+          "results": 5
+        },
+        {
+          "query": "\"Microsoft Project\" Gantt charts tasks workflows product features use cases for small project teams United States",
+          "kind": "features",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "microsoft.com"
+            ]
+          },
+          "number": 7,
+          "ms": 2505,
+          "results": 5
+        },
+        {
+          "query": "\"Microsoft Project\" project management launch product updates announcement",
+          "kind": "news",
+          "limit": 5,
+          "options": {
+            "start_date": "2026-11-26",
+            "filter_by_published_date": true,
+            "include_published_date": true,
+            "topic": "news"
+          },
+          "number": 8,
+          "ms": 2403,
+          "results": 5
+        },
+        {
+          "query": "\"GanttPRO\" Gantt charts tasks workflows product features use cases for small project teams United States",
+          "kind": "features",
+          "limit": 5,
+          "options": {},
+          "number": 9,
+          "ms": 2544,
+          "results": 5
+        },
+        {
+          "query": "\"GanttPRO\" project management launch product updates announcement",
+          "kind": "news",
+          "limit": 5,
+          "options": {
+            "start_date": "2026-11-26",
+            "filter_by_published_date": true,
+            "include_published_date": true,
+            "topic": "news"
+          },
+          "number": 10,
+          "ms": 1181,
+          "results": 5
+        },
+        {
+          "query": "\"GanttProject\" Gantt charts tasks workflows product features use cases for small project teams United States",
+          "kind": "features",
+          "limit": 5,
+          "options": {},
+          "number": 11,
+          "ms": 1450,
+          "results": 5
+        },
+        {
+          "query": "\"GanttProject\" project management launch product updates announcement",
+          "kind": "news",
+          "limit": 5,
+          "options": {
+            "start_date": "2026-11-26",
+            "filter_by_published_date": true,
+            "include_published_date": true,
+            "topic": "news"
+          },
+          "number": 12,
+          "ms": 2073,
+          "results": 5
+        }
+      ],
+      "unreviewed": {
+        "ranked": [
+          "GanttPRO",
+          "GanttProject",
+          "Microsoft Project"
+        ],
+        "coverage": {
+          "pricing": 1,
+          "features": 4,
+          "positioning": 2,
+          "news": 0
+        },
+        "requirements": {
+          "Asana": "unverified",
+          "GanttPRO": "unverified",
+          "GanttProject": "unverified",
+          "Microsoft Project": "unverified"
+        }
+      }
+    },
+    {
+      "pass_number": 1,
+      "scope": {
+        "objective": "comparison",
+        "max_depth": "tavily",
+        "emerging_market": false,
+        "complex_pricing": false,
+        "multiple_markets": false,
+        "detailed_recommendations": false,
+        "company": "Shopify",
+        "industry": "ecommerce platforms",
+        "audience": "small merchants",
+        "region": "Canada",
+        "seats": 0,
+        "capability": "inventory tracking",
+        "follow_up": false,
+        "news_days": 30
+      },
+      "elapsed_ms": 4584,
+      "public_queries": 8,
+      "measurements": [
+        {
+          "query": "best alternatives to Shopify ecommerce platforms for small merchants in Canada",
+          "kind": "discovery",
+          "limit": 10,
+          "options": {},
+          "number": 1,
+          "ms": 1521,
+          "results": 10
+        },
+        {
+          "query": "\"Shopify\" vs competitors ecommerce platforms comparison inventory tracking",
+          "kind": "discovery",
+          "limit": 10,
+          "options": {},
+          "number": 2,
+          "ms": 1238,
+          "results": 10
+        },
+        {
+          "query": "\"Shopify\" ecommerce checkout payments launch product updates announcement",
+          "kind": "news",
+          "limit": 5,
+          "options": {
+            "start_date": "2026-11-26",
+            "filter_by_published_date": true,
+            "include_published_date": true,
+            "topic": "news"
+          },
+          "number": 3,
+          "ms": 1388,
+          "results": 5
+        },
+        {
+          "query": "\"Shopify\" inventory tracking storefront checkout payments product features use cases for small merchants Canada",
+          "kind": "features",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "shopify.com"
+            ]
+          },
+          "number": 4,
+          "ms": 1613,
+          "results": 5
+        },
+        {
+          "query": "\"Shopify\" shopify.com/pricing official pricing plans per store transaction fees billed annually Canada",
+          "kind": "pricing",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "shopify.com"
+            ],
+            "max_age_hours": 24
+          },
+          "number": 5,
+          "ms": 1201,
+          "results": 5
+        },
+        {
+          "query": "\"Wix\"  official pricing plans per store transaction fees billed annually Canada",
+          "kind": "pricing",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "wix.com"
+            ],
+            "max_age_hours": 24
+          },
+          "number": 6,
+          "ms": 1401,
+          "results": 5
+        },
+        {
+          "query": "\"Wix\" inventory tracking storefront checkout payments product features use cases for small merchants Canada",
+          "kind": "features",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "wix.com"
+            ]
+          },
+          "number": 7,
+          "ms": 1654,
+          "results": 5
+        },
+        {
+          "query": "\"Wix\" ecommerce checkout payments launch product updates announcement",
+          "kind": "news",
+          "limit": 5,
+          "options": {
+            "start_date": "2026-11-26",
+            "filter_by_published_date": true,
+            "include_published_date": true,
+            "topic": "news"
+          },
+          "number": 8,
+          "ms": 1630,
+          "results": 5
+        }
+      ],
+      "unreviewed": {
+        "ranked": [
+          "Wix"
+        ],
+        "coverage": {
+          "pricing": 1,
+          "features": 2,
+          "positioning": 1,
+          "news": 0
+        },
+        "requirements": {
+          "Shopify": "supported",
+          "Wix": "unverified"
+        }
+      }
+    },
+    {
+      "pass_number": 1,
+      "scope": {
+        "objective": "comparison",
+        "max_depth": "tavily",
+        "emerging_market": false,
+        "complex_pricing": false,
+        "multiple_markets": false,
+        "detailed_recommendations": false,
+        "company": "Airbnb",
+        "industry": "vacation rental marketplace",
+        "audience": "families",
+        "region": "United Kingdom",
+        "seats": 0,
+        "capability": "cancellation filters",
+        "follow_up": false,
+        "news_days": 30
+      },
+      "elapsed_ms": 6125,
+      "public_queries": 11,
+      "measurements": [
+        {
+          "query": "best alternatives to Airbnb vacation rental marketplace for families in United Kingdom",
+          "kind": "discovery",
+          "limit": 10,
+          "options": {},
+          "number": 1,
+          "ms": 1816,
+          "results": 10
+        },
+        {
+          "query": "\"Airbnb\" vs competitors vacation rental marketplace comparison cancellation filters",
+          "kind": "discovery",
+          "limit": 10,
+          "options": {},
+          "number": 2,
+          "ms": 1406,
+          "results": 10
+        },
+        {
+          "query": "\"Airbnb\" vacation rentals booking fees launch product updates announcement",
+          "kind": "news",
+          "limit": 5,
+          "options": {
+            "start_date": "2026-11-26",
+            "filter_by_published_date": true,
+            "include_published_date": true,
+            "topic": "news"
+          },
+          "number": 3,
+          "ms": 1271,
+          "results": 5
+        },
+        {
+          "query": "\"Airbnb\" airbnb.com/help/article/1857 official guest service fee percentage per booking United Kingdom",
+          "kind": "pricing",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "airbnb.com"
+            ],
+            "max_age_hours": 24
+          },
+          "number": 4,
+          "ms": 1202,
+          "results": 5
+        },
+        {
+          "query": "\"Airbnb\" cancellation filters vacation rental booking protection product features use cases for families United Kingdom",
+          "kind": "features",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "airbnb.com"
+            ]
+          },
+          "number": 5,
+          "ms": 1241,
+          "results": 5
+        },
+        {
+          "query": "\"Vrbo\"  official guest service fee percentage per booking United Kingdom",
+          "kind": "pricing",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "vrbo.com"
+            ],
+            "max_age_hours": 24
+          },
+          "number": 6,
+          "ms": 1463,
+          "results": 5
+        },
+        {
+          "query": "\"Vrbo\" cancellation filters vacation rental booking protection product features use cases for families United Kingdom",
+          "kind": "features",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "vrbo.com"
+            ]
+          },
+          "number": 7,
+          "ms": 1504,
+          "results": 5
+        },
+        {
+          "query": "\"Vrbo\" vacation rentals booking fees launch product updates announcement",
+          "kind": "news",
+          "limit": 5,
+          "options": {
+            "start_date": "2026-11-26",
+            "filter_by_published_date": true,
+            "include_published_date": true,
+            "topic": "news"
+          },
+          "number": 8,
+          "ms": 1379,
+          "results": 5
+        },
+        {
+          "query": "\"Booking.com\"  official guest service fee percentage per booking United Kingdom",
+          "kind": "pricing",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "booking.com"
+            ],
+            "max_age_hours": 24
+          },
+          "number": 9,
+          "ms": 1349,
+          "results": 5
+        },
+        {
+          "query": "\"Booking.com\" cancellation filters vacation rental booking protection product features use cases for families United Kingdom",
+          "kind": "features",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "booking.com"
+            ]
+          },
+          "number": 10,
+          "ms": 1269,
+          "results": 5
+        },
+        {
+          "query": "\"Booking.com\" vacation rentals booking fees launch product updates announcement",
+          "kind": "news",
+          "limit": 5,
+          "options": {
+            "start_date": "2026-11-26",
+            "filter_by_published_date": true,
+            "include_published_date": true,
+            "topic": "news"
+          },
+          "number": 11,
+          "ms": 1643,
+          "results": 5
+        }
+      ],
+      "unreviewed": {
+        "ranked": [
+          "Vrbo",
+          "Booking.com"
+        ],
+        "coverage": {
+          "pricing": 1,
+          "features": 3,
+          "positioning": 2,
+          "news": 0
+        },
+        "requirements": {
+          "Airbnb": "unverified",
+          "Vrbo": "unverified",
+          "Booking.com": "unverified"
+        }
+      }
+    },
+    {
+      "pass_number": 2,
+      "scope": {
+        "objective": "strategy",
+        "max_depth": "tavily",
+        "emerging_market": false,
+        "complex_pricing": false,
+        "multiple_markets": false,
+        "detailed_recommendations": true,
+        "company": "Asana",
+        "industry": "project management software",
+        "audience": "small project teams",
+        "region": "United States",
+        "seats": 10,
+        "capability": "Gantt charts",
+        "follow_up": false,
+        "news_days": 30
+      },
+      "elapsed_ms": 9290,
+      "public_queries": 14,
+      "measurements": [
+        {
+          "query": "best alternatives to Asana project management software for small project teams in United States",
+          "kind": "discovery",
+          "limit": 10,
+          "options": {},
+          "number": 1,
+          "ms": 1292,
+          "results": 10
+        },
+        {
+          "query": "\"Asana\" vs competitors project management software comparison Gantt charts United States",
+          "kind": "discovery",
+          "limit": 10,
+          "options": {},
+          "number": 2,
+          "ms": 1306,
+          "results": 10
+        },
+        {
+          "query": "\"Asana\" Gantt charts tasks workflows product features built for small project teams United States",
+          "kind": "features",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "asana.com"
+            ]
+          },
+          "number": 3,
+          "ms": 2045,
+          "results": 5
+        },
+        {
+          "query": "\"Jira\"  official pricing plans per user billed annually United States",
+          "kind": "pricing",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "atlassian.com"
+            ],
+            "max_age_hours": 24
+          },
+          "number": 4,
+          "ms": 1271,
+          "results": 5
+        },
+        {
+          "query": "\"Asana\" asana.com/pricing official pricing plans per user billed annually United States",
+          "kind": "pricing",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "asana.com"
+            ],
+            "max_age_hours": 24
+          },
+          "number": 5,
+          "ms": 1176,
+          "results": 5
+        },
+        {
+          "query": "\"Asana\" project management launch product updates announcement",
+          "kind": "news",
+          "limit": 5,
+          "options": {
+            "start_date": "2026-11-26",
+            "filter_by_published_date": true,
+            "include_published_date": true,
+            "topic": "news"
+          },
+          "number": 6,
+          "ms": 1156,
+          "results": 5
+        },
+        {
+          "query": "\"Jira\" Gantt charts tasks workflows product features built for small project teams United States",
+          "kind": "features",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "atlassian.com"
+            ]
+          },
+          "number": 7,
+          "ms": 2447,
+          "results": 5
+        },
+        {
+          "query": "\"Jira\" project management launch product updates announcement",
+          "kind": "news",
+          "limit": 5,
+          "options": {
+            "start_date": "2026-11-26",
+            "filter_by_published_date": true,
+            "include_published_date": true,
+            "topic": "news"
+          },
+          "number": 8,
+          "ms": 2140,
+          "results": 5
+        },
+        {
+          "query": "\"Trello\" trello.com/en/pricing official pricing plans per user billed annually United States",
+          "kind": "pricing",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "trello.com"
+            ],
+            "max_age_hours": 24
+          },
+          "number": 9,
+          "ms": 2036,
+          "results": 5
+        },
+        {
+          "query": "\"Trello\" Gantt charts tasks workflows product features built for small project teams United States",
+          "kind": "features",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "trello.com"
+            ]
+          },
+          "number": 10,
+          "ms": 1263,
+          "results": 5
+        },
+        {
+          "query": "\"Trello\" project management launch product updates announcement",
+          "kind": "news",
+          "limit": 5,
+          "options": {
+            "start_date": "2026-11-26",
+            "filter_by_published_date": true,
+            "include_published_date": true,
+            "topic": "news"
+          },
+          "number": 11,
+          "ms": 4219,
+          "results": 5
+        },
+        {
+          "query": "\"Notion\"  official pricing plans per user billed annually United States",
+          "kind": "pricing",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "notion.com"
+            ],
+            "max_age_hours": 24
+          },
+          "number": 12,
+          "ms": 4529,
+          "results": 5
+        },
+        {
+          "query": "\"Notion\" Gantt charts tasks workflows product features built for small project teams United States",
+          "kind": "features",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "notion.com"
+            ]
+          },
+          "number": 13,
+          "ms": 1431,
+          "results": 5
+        },
+        {
+          "query": "\"Notion\" project management launch product updates announcement",
+          "kind": "news",
+          "limit": 5,
+          "options": {
+            "start_date": "2026-11-26",
+            "filter_by_published_date": true,
+            "include_published_date": true,
+            "topic": "news"
+          },
+          "number": 14,
+          "ms": 1205,
+          "results": 5
+        }
+      ],
+      "unreviewed": {
+        "ranked": [
+          "Trello",
+          "Jira",
+          "Notion"
+        ],
+        "coverage": {
+          "pricing": 4,
+          "features": 4,
+          "positioning": 4,
+          "news": 1
+        },
+        "requirements": {
+          "Asana": "supported",
+          "Trello": "unverified",
+          "Jira": "unverified",
+          "Notion": "unverified"
+        }
+      },
+      "local_recheck": {
+        "ranked": [
+          "Trello",
+          "Jira",
+          "Notion"
+        ],
+        "coverage": {
+          "pricing": 3,
+          "features": 4,
+          "positioning": 3,
+          "news": 0
+        },
+        "requirements": {
+          "Asana": "supported",
+          "Trello": "unverified",
+          "Jira": "unverified",
+          "Notion": "unverified"
+        }
+      }
+    },
+    {
+      "pass_number": 2,
+      "scope": {
+        "objective": "comparison",
+        "max_depth": "tavily",
+        "emerging_market": false,
+        "complex_pricing": false,
+        "multiple_markets": false,
+        "detailed_recommendations": false,
+        "company": "Shopify",
+        "industry": "ecommerce platforms",
+        "audience": "small merchants",
+        "region": "Canada",
+        "seats": 0,
+        "capability": "inventory tracking",
+        "follow_up": false,
+        "news_days": 30
+      },
+      "elapsed_ms": 5453,
+      "public_queries": 11,
+      "measurements": [
+        {
+          "query": "\"Shopify\" vs competitors ecommerce platforms comparison inventory tracking Canada",
+          "kind": "discovery",
+          "limit": 10,
+          "options": {},
+          "number": 1,
+          "ms": 1397,
+          "results": 10
+        },
+        {
+          "query": "best alternatives to Shopify ecommerce platforms for small merchants in Canada",
+          "kind": "discovery",
+          "limit": 10,
+          "options": {},
+          "number": 2,
+          "ms": 1380,
+          "results": 10
+        },
+        {
+          "query": "\"Shopify\" ecommerce checkout payments launch product updates announcement",
+          "kind": "news",
+          "limit": 5,
+          "options": {
+            "start_date": "2026-11-26",
+            "filter_by_published_date": true,
+            "include_published_date": true,
+            "topic": "news"
+          },
+          "number": 3,
+          "ms": 1318,
+          "results": 5
+        },
+        {
+          "query": "\"Shopify\" inventory tracking storefront checkout payments product features built for small merchants Canada",
+          "kind": "features",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "shopify.com"
+            ]
+          },
+          "number": 4,
+          "ms": 1272,
+          "results": 5
+        },
+        {
+          "query": "\"Shopify\" shopify.com/pricing official pricing plans per store transaction fees billed annually Canada",
+          "kind": "pricing",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "shopify.com"
+            ],
+            "max_age_hours": 24
+          },
+          "number": 5,
+          "ms": 1286,
+          "results": 5
+        },
+        {
+          "query": "\"Wix\"  official pricing plans per store transaction fees billed annually Canada",
+          "kind": "pricing",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "wix.com"
+            ],
+            "max_age_hours": 24
+          },
+          "number": 6,
+          "ms": 1319,
+          "results": 5
+        },
+        {
+          "query": "\"Wix\" inventory tracking storefront checkout payments product features built for small merchants Canada",
+          "kind": "features",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "wix.com"
+            ]
+          },
+          "number": 7,
+          "ms": 1583,
+          "results": 5
+        },
+        {
+          "query": "\"Wix\" ecommerce checkout payments launch product updates announcement",
+          "kind": "news",
+          "limit": 5,
+          "options": {
+            "start_date": "2026-11-26",
+            "filter_by_published_date": true,
+            "include_published_date": true,
+            "topic": "news"
+          },
+          "number": 8,
+          "ms": 1282,
+          "results": 5
+        },
+        {
+          "query": "\"WooCommerce\"  official pricing plans per store transaction fees billed annually Canada",
+          "kind": "pricing",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "woocommerce.com"
+            ],
+            "max_age_hours": 24
+          },
+          "number": 9,
+          "ms": 1171,
+          "results": 5
+        },
+        {
+          "query": "\"WooCommerce\" inventory tracking storefront checkout payments product features built for small merchants Canada",
+          "kind": "features",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "woocommerce.com"
+            ]
+          },
+          "number": 10,
+          "ms": 1165,
+          "results": 5
+        },
+        {
+          "query": "\"WooCommerce\" ecommerce checkout payments launch product updates announcement",
+          "kind": "news",
+          "limit": 5,
+          "options": {
+            "start_date": "2026-11-26",
+            "filter_by_published_date": true,
+            "include_published_date": true,
+            "topic": "news"
+          },
+          "number": 11,
+          "ms": 1513,
+          "results": 5
+        }
+      ],
+      "unreviewed": {
+        "ranked": [
+          "Wix",
+          "WooCommerce"
+        ],
+        "coverage": {
+          "pricing": 1,
+          "features": 3,
+          "positioning": 0,
+          "news": 0
+        },
+        "requirements": {
+          "Shopify": "unverified",
+          "Wix": "unverified",
+          "WooCommerce": "unverified"
+        }
+      },
+      "local_recheck": {
+        "ranked": [
+          "Wix",
+          "WooCommerce"
+        ],
+        "coverage": {
+          "pricing": 0,
+          "features": 3,
+          "positioning": 0,
+          "news": 0
+        },
+        "requirements": {
+          "Shopify": "unverified",
+          "Wix": "unverified",
+          "WooCommerce": "unverified"
+        }
+      }
+    },
+    {
+      "pass_number": 2,
+      "scope": {
+        "objective": "comparison",
+        "max_depth": "tavily",
+        "emerging_market": false,
+        "complex_pricing": false,
+        "multiple_markets": false,
+        "detailed_recommendations": false,
+        "company": "Airbnb",
+        "industry": "vacation rental marketplace",
+        "audience": "families",
+        "region": "United Kingdom",
+        "seats": 0,
+        "capability": "cancellation filters",
+        "follow_up": false,
+        "news_days": 30
+      },
+      "elapsed_ms": 6642,
+      "public_queries": 11,
+      "measurements": [
+        {
+          "query": "best alternatives to Airbnb vacation rental marketplace for families in United Kingdom",
+          "kind": "discovery",
+          "limit": 10,
+          "options": {},
+          "number": 1,
+          "ms": 1895,
+          "results": 10
+        },
+        {
+          "query": "\"Airbnb\" vs competitors vacation rental marketplace comparison cancellation filters United Kingdom",
+          "kind": "discovery",
+          "limit": 10,
+          "options": {},
+          "number": 2,
+          "ms": 1393,
+          "results": 10
+        },
+        {
+          "query": "\"Airbnb\" vacation rentals booking fees launch product updates announcement",
+          "kind": "news",
+          "limit": 5,
+          "options": {
+            "start_date": "2026-11-26",
+            "filter_by_published_date": true,
+            "include_published_date": true,
+            "topic": "news"
+          },
+          "number": 3,
+          "ms": 1389,
+          "results": 5
+        },
+        {
+          "query": "\"Airbnb\" cancellation filters vacation rental booking protection product features built for families United Kingdom",
+          "kind": "features",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "airbnb.com"
+            ]
+          },
+          "number": 4,
+          "ms": 2114,
+          "results": 5
+        },
+        {
+          "query": "\"Vrbo\"  official guest service fee percentage per booking United Kingdom",
+          "kind": "pricing",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "vrbo.com"
+            ],
+            "max_age_hours": 24
+          },
+          "number": 5,
+          "ms": 1163,
+          "results": 5
+        },
+        {
+          "query": "\"Airbnb\" airbnb.com/help/article/1857 official guest service fee percentage per booking United Kingdom",
+          "kind": "pricing",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "airbnb.com"
+            ],
+            "max_age_hours": 24
+          },
+          "number": 6,
+          "ms": 1100,
+          "results": 5
+        },
+        {
+          "query": "\"Vrbo\" cancellation filters vacation rental booking protection product features built for families United Kingdom",
+          "kind": "features",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "vrbo.com"
+            ]
+          },
+          "number": 7,
+          "ms": 2307,
+          "results": 5
+        },
+        {
+          "query": "\"Vrbo\" vacation rentals booking fees launch product updates announcement",
+          "kind": "news",
+          "limit": 5,
+          "options": {
+            "start_date": "2026-11-26",
+            "filter_by_published_date": true,
+            "include_published_date": true,
+            "topic": "news"
+          },
+          "number": 8,
+          "ms": 2206,
+          "results": 5
+        },
+        {
+          "query": "\"Booking.com\"  official guest service fee percentage per booking United Kingdom",
+          "kind": "pricing",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "booking.com"
+            ],
+            "max_age_hours": 24
+          },
+          "number": 9,
+          "ms": 1899,
+          "results": 5
+        },
+        {
+          "query": "\"Booking.com\" cancellation filters vacation rental booking protection product features built for families United Kingdom",
+          "kind": "features",
+          "limit": 5,
+          "options": {
+            "include_domains": [
+              "booking.com"
+            ]
+          },
+          "number": 10,
+          "ms": 1353,
+          "results": 5
+        },
+        {
+          "query": "\"Booking.com\" vacation rentals booking fees launch product updates announcement",
+          "kind": "news",
+          "limit": 5,
+          "options": {
+            "start_date": "2026-11-26",
+            "filter_by_published_date": true,
+            "include_published_date": true,
+            "topic": "news"
+          },
+          "number": 11,
+          "ms": 1414,
+          "results": 5
+        }
+      ],
+      "unreviewed": {
+        "ranked": [
+          "Vrbo",
+          "Booking.com"
+        ],
+        "coverage": {
+          "pricing": 0,
+          "features": 3,
+          "positioning": 0,
+          "news": 0
+        },
+        "requirements": {
+          "Airbnb": "unverified",
+          "Vrbo": "supported",
+          "Booking.com": "unverified"
+        }
+      },
+      "local_recheck": {
+        "ranked": [
+          "Vrbo",
+          "Booking.com"
+        ],
+        "coverage": {
+          "pricing": 0,
+          "features": 2,
+          "positioning": 0,
+          "news": 0
+        },
+        "requirements": {
+          "Airbnb": "unverified",
+          "Vrbo": "supported",
+          "Booking.com": "unverified"
+        }
+      }
+    }
+  ]
+}

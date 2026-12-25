@@ -1,0 +1,134 @@
+{
+  "provenance": "Synthetic fixture",
+  "request": {
+    "objective": "landscape",
+    "max_depth": "tavily",
+    "emerging_market": false,
+    "complex_pricing": false,
+    "multiple_markets": false,
+    "detailed_recommendations": false,
+    "company": "Airbnb",
+    "industry": "vacation rental marketplace",
+    "audience": "families",
+    "region": "United Kingdom",
+    "seats": 0,
+    "capability": "cancellation filters",
+    "follow_up": false,
+    "news_days": 30
+  },
+  "as_of": "2026-10-15",
+  "sources": [
+    {
+      "id": "E01",
+      "title": "Agoda · Offers",
+      "url": "https://agoda.com/pricing",
+      "excerpt": "Saver GBP 80 per night.",
+      "kind": "pricing",
+      "published": null
+    },
+    {
+      "id": "E02",
+      "title": "Agoda · Product",
+      "url": "https://agoda.com/product",
+      "excerpt": "Agoda provides search by property type.\nAgoda is designed for travelers.",
+      "kind": "features",
+      "published": null
+    },
+    {
+      "id": "E03",
+      "title": "Agoda · Release notes",
+      "url": "https://agoda.com/updates/dashboards",
+      "excerpt": "Agoda introduces neighborhood maps for stays.",
+      "kind": "news",
+      "published": null
+    },
+    {
+      "id": "E04",
+      "title": "Airbnb · Offers",
+      "url": "https://airbnb.com/help/article/1857",
+      "excerpt": "Guest service fee 12% of the booking subtotal.",
+      "kind": "pricing",
+      "published": null
+    },
+    {
+      "id": "E05",
+      "title": "Airbnb · Product",
+      "url": "https://airbnb.com/product",
+      "excerpt": "Airbnb supports cancellation filters for reservations.\nAirbnb is built for families.",
+      "kind": "features",
+      "published": null
+    },
+    {
+      "id": "E06",
+      "title": "Airbnb · Release notes",
+      "url": "https://airbnb.com/updates/dashboards",
+      "excerpt": "Airbnb introduces booking fee breakdowns for guests.",
+      "kind": "news",
+      "published": "2026-10-14"
+    },
+    {
+      "id": "E07",
+      "title": "Booking.com · Offers",
+      "url": "https://booking.com/pricing",
+      "excerpt": "Flexible GBP 95 per night.",
+      "kind": "pricing",
+      "published": null
+    },
+    {
+      "id": "E08",
+      "title": "Booking.com · Product",
+      "url": "https://booking.com/product",
+      "excerpt": "Booking.com offers messaging after reservations.\nBooking.com is designed for travelers.\nBooking.com supports cancellation filters.\nBooking.com does not support cancellation filters.",
+      "kind": "features",
+      "published": null
+    },
+    {
+      "id": "E09",
+      "title": "Booking.com · Release notes",
+      "url": "https://booking.com/updates/dashboards",
+      "excerpt": "Booking.com introduces messages after booking.",
+      "kind": "news",
+      "published": "2026-10-09"
+    },
+    {
+      "id": "E10",
+      "title": "Alternatives to Airbnb",
+      "url": "https://guide.test/options",
+      "excerpt": "Expedia supports vacation rentals for business travelers. Agoda lists vacation homes in the UK. Booking.com lists holiday homes for families in the UK. Google Flights compares flights to vacation homes. Vrbo supports cancellation filters for families booking vacation rentals in the UK. Plum Guide offers vacation homes but is unavailable in the UK.",
+      "kind": "discovery",
+      "published": null
+    },
+    {
+      "id": "E11",
+      "title": "Airbnb vs competitors",
+      "url": "https://review.test/comparison",
+      "excerpt": "Families in the United Kingdom use Vrbo for vacation rentals. Expedia lists short-term homes. Google Flights compares fares. Agoda offers private stays. Plum Guide offers lodging only available in Italy. Booking.com supports home rentals for families in the United Kingdom.",
+      "kind": "discovery",
+      "published": null
+    },
+    {
+      "id": "E12",
+      "title": "Vrbo · Offers",
+      "url": "https://vrbo.com/pricing",
+      "excerpt": "Family offer GBP 125 per night.",
+      "kind": "pricing",
+      "published": null
+    },
+    {
+      "id": "E13",
+      "title": "Vrbo · Product",
+      "url": "https://vrbo.com/product",
+      "excerpt": "Vrbo supports cancellation filters on listings.\nVrbo is designed for families.",
+      "kind": "features",
+      "published": null
+    },
+    {
+      "id": "E14",
+      "title": "Vrbo · Release notes",
+      "url": "https://vrbo.com/updates/dashboards",
+      "excerpt": "Vrbo introduces refund timelines on listings.",
+      "kind": "news",
+      "published": "2026-10-06"
+    }
+  ]
+}

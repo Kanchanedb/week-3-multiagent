@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MarketLens · Offline evaluation</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f4;color:#163d36;font:17px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{max-width:1190px;margin:0 auto;padding:0 34px 56px}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{padding:25px 0;border-bottom:1px solid #cedbd4}
+header strong{font-size:24px;letter-spacing:-1px}
+small,th{font-size:12px;font-weight:650;letter-spacing:1.2px;text-transform:uppercase}
+small{background:#d6f4e8;color:#125948;border-radius:5px;padding:6px 12px}
+h1{font:normal clamp(36px,4.5vw,60px)/1.03 Georgia,serif;margin:34px 0 12px;letter-spacing:-1.4px}
+h2{font-size:21px;letter-spacing:-.4px;margin:30px 0 10px}
+p{margin:6px 0 20px;color:#45625b}
+section{overflow-x:auto;border:1px solid #cfddd5;border-radius:12px;background:white}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:16px 20px;white-space:nowrap}
+th{color:#47645d;background:#e7f0eb}
+th:first-child,td:first-child{text-align:left}
+td{border-top:1px solid #dce6df;font-size:18px}
+b{font-weight:620}
+aside{border-radius:12px;background:#103e38;color:white;padding:22px 26px;margin:18px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+aside strong{display:block;font:40px Georgia,serif;letter-spacing:-1px;color:#abf1d8}
+span{font-size:15px;color:#536a62;display:block}
+aside span{color:#ebfbf4;margin-top:4px}
+a{color:#006754;text-underline-offset:4px}
+footer{font-size:15px;margin-top:22px}footer nav{display:flex;gap:18px}
+@media(max-width:700px){main{padding:0 16px 28px}aside{grid-template-columns:1fr}td,th{padding:10px}}
+</style></head>
+<body><main>
+<header><strong>MarketLens</strong><small>V1.4.1 · Offline evaluation</small></header>
+<h1>What the evidence supports</h1>
+<p>All fixture checks passed. One archive and two synthetic cases. Independent review and live accuracy remain open.</p>
+<aside aria-label="Auto results">
+<div><strong>38/38</strong><span>Supported fields found by Auto</span></div>
+<div><strong>10/10</strong><span>Unsupported fields left blank</span></div>
+<div><strong>12/12</strong><span>Capability verdicts with correct evidence</span></div>
+</aside>
+<h2>Two routes on the same evidence</h2>
+<section><table aria-label="Results by route"><thead><tr><th>Research mode</th><th>Rivals</th><th>Precision</th><th>Recall</th><th>Withheld</th><th>Searches</th><th>Model calls</th></tr></thead>
+<tbody><tr><td><b>Auto</b></td><td>9/9</td>
+        <td>38/38</td><td>38/38</td>
+        <td>10/10</td><td>42</td><td>0</td></tr><tr><td><b>Deep Agents</b></td><td>9/9</td>
+        <td>38/38</td><td>38/38</td>
+        <td>10/10</td><td>42</td><td>51</td></tr></tbody></table></section>
+<span>Both routes use simulated searches. Deep Agents uses scripted replies. No live charges.</span>
+<h2>Review the three Auto briefings</h2>
+<section><table aria-label="Case results"><thead><tr><th>Case</th><th>Evidence</th><th>Found</th><th>Withheld</th><th>Capability</th></tr></thead>
+<tbody><tr><td><a href="asana.md"><b>Asana</b></a> · Work management</td>
+            <td>Curated archive</td><td>12/12</td>
+            <td>4/4</td><td>4/4</td></tr><tr><td><a href="shopify.md"><b>Shopify</b></a> · E-commerce</td>
+            <td>Synthetic fixture</td><td>11/11</td>
+            <td>5/5</td><td>4/4</td></tr><tr><td><a href="airbnb.md"><b>Airbnb</b></a> · Travel</td>
+            <td>Synthetic fixture</td><td>15/15</td>
+            <td>1/1</td><td>4/4</td></tr></tbody></table></section>
+<footer><span>Auto · Synthetic rank positions 6/6 · Dated event sentences 9/9</span>
+<nav><a href="human-evaluation.md">Human review</a><a href="evaluation.json">Claim ledger</a><a href="../docs/evaluation.md">Method</a></nav></footer>
+</main></body></html>
