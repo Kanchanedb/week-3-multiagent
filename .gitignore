@@ -17,4 +17,5 @@ __pycache__/
 
 # Local deliverables
 /dist/
+/output/pdf/MarketLens-decisions.pdf
 .mypy_cache/

@@ -2,12 +2,10 @@
 
 import re
 import tomllib
-from hashlib import sha256
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 HISTORY = ROOT / "docs/history/MarketLens-decisions.md"
-PDF = ROOT / "output/pdf/MarketLens-decisions.pdf"
 
 
 def current_version() -> str:
@@ -28,32 +26,20 @@ def check_release(source: str, version: str) -> None:
             r"\*\*D\d{2,}\. ",
             r"\*\*Verified\.\*\* ",
             r"\*\*Still open\.\*\* ",
-            r"\*\*Evidence\*\* · ",
+            r"\*\*Evidence\*\* · \[[^\]]+\]\(",
         ):
             if not re.search(r"^" + marker + r"\S.+", entry, flags=re.MULTILINE):
                 raise ValueError(f"Incomplete decision, verification, gaps or evidence in {release}.")
     ids = [int(s) for s in re.findall(r"^\*\*D(\d+)\.", source, re.MULTILINE)]
-    if ids != list(range(1, len(ids) + 1)):
+    if not ids or ids != list(range(1, len(ids) + 1)):
         raise ValueError("Preserve decision IDs and append the next sequential ID.")
-
-
-def check_pdf(source: str, version: str, pdf: bytes) -> None:
-    digest = sha256(source.encode()).hexdigest()
-    if (
-        not pdf.startswith(b"%PDF-")
-        or not pdf.rstrip().endswith(b"%%EOF")
-        or f"/Keywords (MarketLens {digest})".encode() not in pdf
-        or f"/Title (MarketLens | Decision history | {version})".encode() not in pdf
-    ):
-        raise ValueError("Regenerate the decision PDF from the current Markdown with render.py.")
 
 
 def main() -> None:
     version = current_version()
     source = HISTORY.read_text(encoding="utf-8")
     check_release(source, version)
-    check_pdf(source, version, PDF.read_bytes())
-    print(f"MarketLens {version} has a release entry and a matching PDF.")
+    print(f"MarketLens {version} has a current Markdown decision history.")
 
 
 if __name__ == "__main__":

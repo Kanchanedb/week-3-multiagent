@@ -20,9 +20,9 @@ MarketLens started with a request to find three competitors. The harder question
 
 **V1.4.1 passed offline verification.** The release includes a captioned demo, a tested ZIP, a four-role architecture diagram and a workbook for independent review. The human evaluation is still pending.
 
-**The Asana live pilot is paused.** The proposed $0.42 cap is for planning only. Live testing and submission of the project remain separate decisions.
+**Public web scans are complete.** The [second pass](../../reports/public-web.md) filled seven of nine rival slots across three markets. The separately funded Asana pilot remains on hold. Its proposed $0.42 cap is an estimate only.
 
-> **How to use this record.** Each decision has an ID from D01 to D15. The two architecture records, dated 24 December 2026, describe the original plans. Where the shipped behavior differs, this history follows the implementation. Test counts come from separate reviews.
+> **How to use this record.** Each decision has an ID from D01 to D16. The two architecture records, dated 24 December 2026, describe the original plans. Where the shipped behavior differs, this history follows the implementation. Test counts come from separate reviews.
 
 **Evidence** · [Project overview](../../README.md) · [Architecture decisions](../ADR-001-deep-agents-and-langgraph.md) · [Quality review](../review.md) · [Offline results](../../reports/evaluation.md)
 
@@ -240,8 +240,14 @@ A first run on V1.3 found 37 of 38 supported fields. The missing monday.com anno
 
 The earlier saved Tavily search included Trello for a broader small-team query. The narrower Asana archive includes Wrike instead. The difference reflects the scope and evidence in each run. Neither list is a current market ranking.
 
-**D15. Keep the Asana pilot at estimate only.** If approved later, compare ten US seats for small teams requiring Gantt charts and 30 days of news. Use Auto capped at Standard with Strategic decision and Detailed recommendations. Keep follow-up and Deep off. Allow 14 basic searches, one optional model comparison and 120 seconds.
+**D15. Keep the funded Asana pilot at estimate only.** If approved later, compare ten US seats for small teams requiring Gantt charts and 30 days of news. Use Auto capped at Standard with Strategic decision and Detailed recommendations. Keep follow-up and Deep off. Allow 14 basic searches, one optional model comparison and 120 seconds.
 
 > **Before the next decision.** Confirm the rates and spending approval. Verify the shortlist, plan terms, capabilities, positioning, events and sources. Compare both exports and reconcile elapsed time, usage and charges before adding any live results to the demo or ZIP.
 
-**Evidence** · [Release tests](../../tests/test_release_141.py) · [Results](../../reports/evaluation.md) · [Human review](../../reports/human-evaluation.md) · [Saved Tavily run](../../samples/asana-tavily.md) · [Architecture](../architecture.pdf)
+### Public web validation on 25 December 2026
+
+**D16. Treat the shortlist as a starting point for review.** After anonymous Tavily reached its limit, a temporary Codex search connector supplied results for two Quick Scans each of Asana, Shopify and Airbnb. The six runs used 67 public queries. MarketLens recorded no usage on its Tavily or OpenAI accounts. Separate search tool charges were unavailable.
+
+The Asana shortlist changed completely between passes. The second pass returned only two rivals each for Shopify and Airbnb. Queries and ranking rules also changed, so the comparison cannot isolate the cause. Keep uncertain slots open and verify candidates before making a recommendation. The results leave paid provider costs and model quality unmeasured.
+
+**Evidence** · [Public web review](../../reports/public-web.md) · [Query records](../../reports/public-web.json) · [Release tests](../../tests/test_release_141.py) · [Results](../../reports/evaluation.md) · [Human review](../../reports/human-evaluation.md) · [Saved Tavily run](../../samples/asana-tavily.md) · [Four roles](../plan.md#four-roles)

@@ -1,5 +1,7 @@
 # MarketLens V1.4.1
 
+[Read the decision history](docs/history/MarketLens-decisions.md) · [Record a new release](docs/history/README.md)
+
 MarketLens compares one target with up to three direct competitors. The Competitive Workspace in Streamlit and its original Markdown and JSON briefings answer three questions.
 
 1. **Who are we really competing against?** A ranked shortlist explains the shared use case, audience fit, geography and evidence gaps. The target stays outside the ranking.
