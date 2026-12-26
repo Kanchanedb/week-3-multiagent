@@ -1,0 +1,328 @@
+"""Pre-dispatch market research. Only source-backed products enter the shortlist."""
+
+from collections.abc import Callable
+from dataclasses import dataclass
+from functools import partial
+
+from .discovery import DiscoveryPlan, validate_plan
+from .entities import entity_key, issuer_aliases, possible_symbol, target_keys
+from .models import Candidate, Depth, ResearchRequest, Source
+from .peers import market_peers
+from .products import brand_name, product_pattern
+from .search import WebResearch, _rank, _sector, keep_discovery
+from .target import resolve_target
+from .vocabulary import literal_topic, task_phrase, usable_topic
+
+Planner = Callable[[ResearchRequest, list[Source]], DiscoveryPlan | None]
+
+
+def _market_hints(plan: DiscoveryPlan, req: ResearchRequest, pages: list[Source]) -> tuple[str, ...]:
+    """Try a grounded task from each proposal even when the model omitted topics."""
+    if req.industry:
+        return tuple(plan.topics)
+    names = [brand_name(req.company), *issuer_aliases(req.company, pages), *(p.name for p in plan.proposals)]
+    terms = (p.task_terms[i] for i in range(3) for p in plan.proposals if i < len(p.task_terms))
+    hints: dict[str, str] = {}
+    for term in (*plan.topics, *terms):
+        if usable_topic(term, allow_single=True) and not any(product_pattern(n).search(term) for n in names):
+            hints.setdefault(term.casefold(), term)
+        if len(hints) == 8:
+            break
+    return tuple(hints.values())
+
+
+@dataclass
+class DiscoveryResult:
+    target: Candidate
+    rivals: list[Candidate]
+    pages: list[Source]
+    notes: list[str]
+    planner_failed: bool
+    scope: ResearchRequest
+    planner_note: str
+
+
+def _needs_help(rivals: list[Candidate]) -> bool:
+    matches = [c for c in rivals if c.confidence in ("moderate", "strong") and c.relationship == "direct"]
+    # One regional mention can earn moderate confidence while the buyer or
+    # required feature is still missing. Give that market another pass.
+    return not matches or (len(matches) == 1 and bool(matches[0].unconfirmed_scope))
+
+
+def improve_discovery(
+    provider: WebResearch,
+    req: ResearchRequest,
+    target: Candidate,
+    rivals: list[Candidate],
+    evidence: list[Source],
+    ceiling: Depth,
+    planner: Planner | None,
+    halted: Callable[[], bool] = lambda: False,
+) -> DiscoveryResult:
+    """Bound the exploration pass and keep one product search for each possible subject."""
+    pages = {s.id: s for s in evidence}
+    notes: list[str] = []
+    # A higher ceiling permits more exploration; it never requires spending the allowance.
+    submitted = req
+    original = target
+    # A name-only run uses one of its initial slots for identity. Allow
+    # another comparison angle without reducing the four product slots.
+    quick_limit = 1 if req.industry and target.domain else 2
+    limit = min(
+        {"tavily": quick_limit, "openai": 3, "deepagents": 6}[ceiling], provider.limit - provider.attempts - 4
+    )
+    explored = 0
+    planner_failed = False
+    planner_note = ""
+
+    def collect(search: Callable[[], list[Source]]) -> None:
+        nonlocal explored
+        explored += 1
+        try:
+            for source in search():
+                if source.kind == "discovery":
+                    keep_discovery(pages, source, req)
+        except (RuntimeError, ValueError):
+            notes.append("A discovery search was unavailable. Earlier comparisons were retained.")
+
+    def available() -> bool:
+        return explored < limit and not provider.blocked and not halted()
+
+    plan: DiscoveryPlan | None = None
+
+    def current_plan() -> tuple[DiscoveryPlan | None, tuple[str, ...]]:
+        if not plan:
+            return None, ()
+        sources = list(pages.values())
+        current = validate_plan(plan, submitted, sources)
+        return current, _market_hints(current, submitted, sources)
+
+    def resolve():
+        current, hints = current_plan()
+        return resolve_target(
+            provider, submitted, original, list(pages.values()), () if submitted.industry else hints, current
+        )
+
+    def scoped(category: str) -> ResearchRequest:
+        if submitted.industry or not category:
+            return submitted
+        return submitted.model_copy(update={"industry": category})
+
+    unknown = not target.domain
+    profile = resolve()
+    # Two independent descriptions can establish a market, but neither
+    # verifies the company's site. With a planner, reserve one further
+    # lookup for a targeted comparison. Without one, preserve room for
+    # both the general comparison and the supplier search.
+    outside_support = len(profile.company.source_ids) >= 2 and bool(profile.category)
+    if (
+        available()
+        and (not outside_support or limit >= (2 if planner else 3))
+        and (not profile.company.domain or (not req.industry and not profile.category))
+    ):
+        collect(lambda: provider.investigate_company(req, target.name))
+        profile = resolve()
+    target = profile.company
+    req = scoped(profile.category)
+    if req != submitted:
+        rivals = _rank(req, list(pages.values()))
+    # Lead with the target's own description when available. This is context,
+    # never an independent comparison vote or permission to follow a link.
+    context_ids = set(target.domain_source_ids + target.source_ids)
+    ordered = sorted(pages.values(), key=lambda p: p.id not in context_ids)
+    # Ranking validates proposals against the same first 20 pages as the planner.
+    pages = {p.id: p for p in ordered}
+
+    brand = product_pattern(brand_name(req.company))
+    named = [p for p in ordered if brand.search(p.title + " " + p.excerpt)]
+    if (
+        planner
+        and (req.industry or profile.description or named)
+        and (ordered or (available() and not provider.had_failure))
+        and not provider.blocked
+        and (_needs_help(rivals) or unknown or (_sector(req) == "other" and len(rivals) < 3))
+    ):
+        try:
+            # Keep a name-only request blank for the planner. An inferred
+            # marketing headline must not be treated as the buyer's scope.
+            proposed = planner(submitted, ordered)
+            if proposed is not None:
+                plan = validate_plan(proposed, submitted, ordered)
+                count = len(plan.proposals)
+                if count:
+                    noun = "name" if count == 1 else "names"
+                    planner_note = (
+                        f"Model-assisted discovery grounded {count} proposed {noun} in source excerpts. "
+                        "Each still had to pass the comparison checks."
+                    )
+                else:
+                    planner_note = (
+                        "The discovery model found no additional names supported by the initial excerpts."
+                    )
+        except Exception:
+            planner_failed = True
+            planner_note = "The discovery model was unavailable. Local evidence checks continued."
+        if plan and not submitted.industry:
+            profile = resolve()
+            target = profile.company
+            req = scoped(profile.category)
+    elif not planner:
+        planner_note = "Quick Scan used search results and local checks without a discovery model."
+    elif not named and not req.industry:
+        planner_note = "Discovery skipped the model because no result identified the requested company."
+    if planner_note:
+        notes.append(planner_note)
+
+    def rank() -> list[Candidate]:
+        return _rank(req, list(pages.values()), plan, (target.domain,) if target.domain else ())
+
+    rivals = rank()
+    # For an unknown market a phrase in a named excerpt may guide another
+    # search. It still cannot become a category without target attribution.
+    current, hints = current_plan()
+    topics = [
+        t
+        for t in hints
+        if t.casefold() != req.industry.casefold()
+        and (
+            submitted.industry or any(literal_topic(t, p.title) or literal_topic(t, p.excerpt) for p in named)
+        )
+    ]
+    if profile.unresolved_offerings and current:
+        # A shared term can prioritize a lookup, never settle a tie by itself.
+        paired = {
+            term.casefold()
+            for p in current.proposals
+            for term in p.task_terms
+            if any(task_phrase(term, offering) for offering in profile.unresolved_offerings)
+        }
+        topics.sort(key=lambda t: t.casefold() not in paired)
+    # A general buyer query and then targeted corroboration serve different
+    # purposes. Stop once comparisons cover the scope or give several credible options.
+    angles = list(topics) or [""]
+    has_focus = bool(rivals or (plan and plan.proposals))
+    if len(angles) == 1 and (ceiling == "deepagents" or (ceiling == "openai" and has_focus)):
+        angles.append("buyer migration alternatives")
+
+    # A category search can uncover suppliers that do not appear on pages
+    # comparing the target by name. Reserve room for it in sparse markets.
+    def can_search_market() -> bool:
+        if not req.industry:
+            return False
+        if profile.description:
+            return bool(target.domain and task_phrase(req.industry, profile.description))
+        return len(target.source_ids) >= 2 and req.industry == profile.category
+
+    allow_market = can_search_market()
+    checked_pairs: set[str] = set()
+    for index, topic in enumerate(angles):
+        if not available() or not _needs_help(rivals):
+            break
+        if not req.industry and topic not in topics:
+            break
+        focus = ""
+        # New evidence may invalidate a proposed company or search phrase.
+        current, valid_hints = current_plan()
+        if topic in hints and topic not in valid_hints:
+            continue
+        if not submitted.industry and not rivals and current:
+            # Ask for a comparison of the observed pair. A rival's task alone
+            # never establishes what the requested company actually sells.
+            focus = next(
+                (
+                    p.name
+                    for p in current.proposals
+                    if p.name not in checked_pairs
+                    and any(task_phrase(req.industry or topic, t) for t in p.task_terms)
+                ),
+                "",
+            )
+            if focus and req.industry:
+                # An unrelated second business line can obscure an exact
+                # buyer-task match. Search the identified pair on its own.
+                topic = ""
+                checked_pairs.add(focus)
+        elif index:
+            if rivals:
+                focus = rivals[0].name
+            elif current and current.proposals:
+                focus = current.proposals[0].name
+        if (
+            allow_market
+            and explored + 1 == limit
+            and not rivals
+            and (index or (not submitted.industry and not focus))
+        ):
+            break
+        collect(partial(provider.corroborate, req, topic, focus))
+        if not submitted.industry:
+            profile = resolve()
+            target = profile.company
+            req = scoped(profile.category)
+            allow_market = can_search_market()
+        rivals = rank()
+    # Before broadening the search to category peers, use an existing
+    # exploration slot to check an unexplained short name on the shortlist.
+    checked: set[str] = set()
+
+    def investigate(rival: Candidate) -> None:
+        if not available() or rival.name in checked:
+            return
+        if entity_key(rival.name) in target_keys(req.company, pages.values()):
+            return
+        if not provider.confirm_company(rival, list(pages.values())).domain:
+            checked.add(rival.name)
+            collect(partial(provider.investigate_company, req, rival.name))
+
+    for rival in rivals:
+        if possible_symbol(rival.name):
+            investigate(rival)
+            if checked:
+                rivals = rank()
+                break
+    explored_market = False
+    if allow_market and available() and _needs_help(rivals):
+        collect(partial(provider.explore_market, req))
+        explored_market = True
+        rivals = rank()
+
+    for rival in rivals:
+        investigate(rival)
+
+    final_pages = list(pages.values())
+    profile = resolve()
+    target = profile.company
+    req = scoped(profile.category)
+    if not target.domain:
+        notes.append("The target website could not be corroborated. Pricing remains unverified.")
+    if profile.description:
+        attribution = f"From {target.domain}" if target.domain else "Unconfirmed company overview"
+        notes.append(f"{attribution} — {profile.description}")
+    if not submitted.industry:
+        if req.industry:
+            basis = "a company overview" if profile.description else "two independent sources"
+            notes.append(f"Search category inferred from {basis} — {req.industry}.")
+        else:
+            if plan and plan.proposals:
+                notes.append(
+                    "The proposed names could not be ranked because the sources did not establish "
+                    "a shared product or service for the requested company."
+                )
+            notes.append("The business category is unclear. Add a product or service in New research.")
+    looked_up = [provider.confirm_company(c, final_pages) for c in rivals]
+    sites = tuple(c.domain for c in [target, *looked_up] if c.domain)
+    rivals = _rank(req, final_pages, plan, sites)
+    if explored_market and len(rivals) < 3 and can_search_market():
+        options = market_peers(req, target, final_pages, rivals)
+        if options:
+            rivals.extend(options)
+            notes.append(
+                "A category search found additional suppliers. Check whether they compete for the same buyers."
+            )
+    rivals = [provider.confirm_company(c, final_pages) for c in rivals]
+    if explored:
+        noun = "search" if explored == 1 else "searches"
+        notes.append(f"Used {explored} additional discovery {noun} within the selected cap.")
+    if rivals and _needs_help(rivals):
+        notes.append("Direct competition remains uncertain. Confirm buyer fit before pursuing a switch.")
+    return DiscoveryResult(target, rivals, final_pages, notes, planner_failed, req, planner_note)

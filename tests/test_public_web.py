@@ -82,11 +82,11 @@ class PublicTest(TestCase):
         ):
             report = public_scan(SCOPES["asana"])
         usage = report.usage
-        self.assertEqual(usage.searches, 5)
+        self.assertEqual(usage.searches, 6)
         self.assertEqual((usage.model_calls, usage.metrics.estimated_usd), (0, 0))
-        self.assertEqual(usage.metrics.search_receipts, 5)
-        self.assertEqual(usage.metrics.search_credits, 5)
-        self.assertEqual(usage.metrics.keyless_searches, 5)
+        self.assertEqual(usage.metrics.search_receipts, 6)
+        self.assertEqual(usage.metrics.search_credits, 6)
+        self.assertEqual(usage.metrics.keyless_searches, 6)
         self.assertIn("Public keyless", render_markdown(report))
         self.assertEqual(Briefing.model_validate_json(report.model_dump_json()), report)
 

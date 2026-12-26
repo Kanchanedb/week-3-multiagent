@@ -11,13 +11,14 @@ from urllib.parse import urlsplit
 
 from .icons import MINT, TEAL, WARNING, icon, logo
 from .models import Claim, Source
-from .report import BriefView
+from .report import BriefView, candidate_reason
 from .workspace_data import Advice, Cell, Row, Workspace, workspace
 
 
-def brand(view: BriefView, label: str) -> str:
+def brand(view: BriefView | None, label: str) -> str:
+    stamp = f' <span class="date-stamp">{view.brief.as_of:%d %b %Y}</span>' if view else ""
     return f"""<div class="ml-brand">{icon("brand")}MarketLens
-        <span class="ml-date"><span>{escape(label)}</span> <span class="date-stamp">{view.brief.as_of:%d %b %Y}</span></span>
+        <span class="ml-date"><span>{escape(label)}</span>{stamp}</span>
         </div>"""
 
 
@@ -141,6 +142,8 @@ class Reader:
     def _product(self, i: int, name: str, plan: str) -> str:
         badge = "<b>Baseline</b>" if i == 0 else ""
         detail = f"<small>{escape(plan)} {badge}</small>" if plan or badge else ""
+        if relationship := self.view.relationships.get(name):
+            detail += f"<small>{escape(relationship)}</small>"
         return f"""<th scope="col" class="col-{i}">
             <button type="button" popovertarget="ml-product-{i}" aria-label="View {escape(name)} profile">
             {logo(name)}<span>{escape(name)}</span>{icon("next")}</button>{detail}</th>"""
@@ -186,9 +189,13 @@ class Reader:
 
         profile = self.view.products[i][1]
         parts = []
+        if site := self.view.official_sites.get(name):
+            domain, ids = site
+            parts.append(f"<h3>Official site</h3>{escape(domain)}{self.refs(ids)}")
         if i and profile:
             c = profile.candidate
-            parts.append(f"<h3>Why it made the shortlist</h3>{escape(c.reason)}{self.refs(c.source_ids)}")
+            heading = self.view.relationships.get(name, "Why it made the shortlist")
+            parts.append(f"<h3>{escape(heading)}</h3>{escape(candidate_reason(c))}{self.refs(c.source_ids)}")
         price = next(r for r in self.edition.rows if r.key in ("pricing", "rate")).cells[i]
         label = self.edition.plans[i] or "Pricing"
         parts.append(f"<h3>{escape(label)}</h3>")
@@ -236,6 +243,16 @@ class Reader:
                 delta = f"<small>{delta} a year</small>"
             option = f"<b>{rival}{icon('next', TEAL)}</b><small>{escape(a.topic)}</small>{delta}"
             choices.append(_radio("advice", i, option, i == 1))
+            if name in self.view.contextual:
+                candidate = self.view.brief.profiles[i - 1].candidate
+                panels.append(f"""<article class="response show-{i}" aria-label="{escape(name)} market context">
+                    <div class="decision">
+                    <div class="overline">{icon("flag", MINT)}{escape(self.view.relationships[name])}</div>
+                    <h3>Check where buyers consider {escape(name)}.</h3></div>
+                    <div class="trial">{escape(candidate_reason(candidate))}{self.refs(candidate.source_ids)}
+                    <h4>What to verify</h4>Ask buyers which tasks overlap and whether one product
+                    could cover the full workflow on its own.</div></article>""")
+                continue
             panels.append(f"""<article class="response show-{i}" aria-label="{escape(name)} recommendation">
                 <div class="decision">
                 <div class="overline">{icon("flag", MINT)}Recommended response &nbsp; / &nbsp; {escape(name)}</div>
@@ -263,22 +280,34 @@ class Reader:
             escape(v) for v in (view.depth_summary, view.replay_note if view.simulated else "") if v
         )
         notes = ""
+        if view.brief.discovery_notes:
+            items = "".join(f"<li>{escape(note)}</li>" for note in view.brief.discovery_notes)
+            if view.brief.category_refs:
+                items += f"<li>Category evidence {self.refs(view.brief.category_refs)}</li>"
+            if view.brief.alias_refs:
+                items += f"<li>Company alias evidence {self.refs(view.brief.alias_refs)}</li>"
+            notes = _popup("discovery", "Discovery notes", f"<ul>{items}</ul>")
+            signals += (
+                '<button type="button" class="book" popovertarget="ml-discovery">Discovery notes</button>'
+            )
         if view.notes:
             items = "".join(f"<li>{escape(note)}</li>" for note in view.notes)
-            notes = _popup("notes", "Evidence gaps and research notes", f"<ul>{items}</ul>")
+            notes += _popup("notes", "Evidence gaps and research notes", f"<ul>{items}</ul>")
             count_label = "research note" if len(view.notes) == 1 else "research notes"
             signals += (
                 f'<button type="button" class="note-link" popovertarget="ml-notes">'
                 f"{icon('alert', WARNING)}{len(view.notes)} {count_label}</button>"
             )
         status = f'<div class="signals">{signals}</div>' if signals else ""
+        context = f'<div class="signals">{escape(view.context_note)}</div>' if view.context_note else ""
         title = escape(self.names[0]) + (" vs. competitors" if view.brief.profiles else " research")
+        scope = " ".join(filter(None, (escape(self.edition.scope), sources)))
+        scope_line = f'<div class="scope">{scope}</div>' if scope else ""
         profiles = "".join(self._profile(i, name) for i, name in enumerate(self.names))
         return f"""<div class="workspace {"curated" if self.edition.curated else "reported"}">
             <div class="compact-date">{escape(label)} · {view.brief.as_of:%d %b %Y}</div>
-            <div class="workspace-heading"><div><h1>{title}</h1>
-            <div class="scope">{escape(self.edition.scope)} {sources}</div></div>
+            <div class="workspace-heading"><div><h1>{title}</h1>{scope_line}</div>
             <div class="filters">{sources}{_controls(self.names)}</div></div>{status}
             {self.executive()}<div class="signals" aria-label="Evidence coverage">
             <strong>Evidence coverage</strong> · {escape(view.coverage)}</div>
-            {self.matrix()}{self.advisor()}{profiles}{notes}{_register(view)}</div>"""
+            {context}{self.matrix()}{self.advisor()}{profiles}{notes}{_register(view)}</div>"""

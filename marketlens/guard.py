@@ -77,6 +77,14 @@ class RunLimits:
             agent.turns += 1
             self.calls += 1
 
+    def reserve_planner(self) -> bool:
+        """Count structured discovery against the same run-wide ceiling as all delegates."""
+        with self.lock:
+            if self.blocked or self.calls >= DEEP_MODEL_LIMIT or (self.control and self.control.stopped):
+                return False
+            self.calls += 1
+            return True
+
     def authorize(self, agent, message):
         calls = message.tool_calls
         with self.lock:
@@ -105,16 +113,20 @@ class RunLimits:
             self.tools += len(calls)
 
     def unavailable(self, error):
+        route = self.control and self.control.policy.model_route
+        label = route.label if route else "OpenAI"
         if self.control and self.control.reason:
             reason = self.control.reason
-        elif getattr(error, "code", None) == "insufficient_quota":
-            reason = "OpenAI reported insufficient API quota. Check billing or choose Tavily only."
+        elif (
+            getattr(error, "code", None) == "insufficient_quota" or getattr(error, "status_code", None) == 402
+        ):
+            reason = f"{label} reported insufficient API quota. Check billing or choose Quick Scan."
         elif getattr(error, "status_code", None) == 429:
-            reason = "OpenAI rate limit reached. Check quota or try again later."
+            reason = f"{label} rate limit reached. Check quota or try again later."
         elif getattr(error, "status_code", None) in (401, 403):
-            reason = "OpenAI denied access. Check the API key and model permissions."
+            reason = f"{label} denied access. Check the API key and model permissions."
         else:
-            reason = "Deep Agents stopped after a model failure. Check OpenAI access and connectivity."
+            reason = f"Deep Agents stopped after a model failure. Check {label} access and connectivity."
         with self.lock:
             self.blocked = True
             self.warnings.add(reason)

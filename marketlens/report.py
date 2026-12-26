@@ -5,8 +5,9 @@ import re
 from urllib.parse import quote
 
 from .comparison import product_claims
-from .models import DEPTHS, OBJECTIVES, QUESTIONS, AnnualCost, Briefing, Profile, RequestedMode
+from .models import DEPTHS, OBJECTIVES, QUESTIONS, AnnualCost, Briefing, Candidate, Profile, RequestedMode
 from .pricing import check_annual_costs, primary_price
+from .providers import SEARCH_LABELS
 
 MODES: dict[RequestedMode, str] = {"auto": "Auto"}
 MODES.update(DEPTHS.items())
@@ -27,6 +28,14 @@ def _text(value: str) -> str:
     # citation URL should navigate away from the briefing.
     plain = re.sub(r"\b(https?|ftp)://", r"\1&#58;//", plain, flags=re.I)
     return re.sub(r"\b(www)\.", r"\1&#46;", plain, flags=re.I)
+
+
+def candidate_reason(candidate: Candidate) -> str:
+    """Pair the evidence for inclusion with any distinct relationship rationale."""
+    reason = candidate.relationship_reason
+    if reason and reason != candidate.reason:
+        return f"{candidate.reason} · {reason}"
+    return candidate.reason
 
 
 def price_terms(profile: Profile | None) -> list[tuple[str, str]]:
@@ -53,6 +62,11 @@ class BriefView:
 
     def __init__(self, brief: Briefing):
         self.brief = brief
+        metrics = brief.usage and brief.usage.metrics
+        route = metrics and metrics.policy.model_route
+        self.provider_label = route.label if route else "OpenAI"
+        provider = metrics and getattr(metrics.policy, "search_provider", None)
+        self.search_label = SEARCH_LABELS[provider or "tavily"]
         self.simulated = bool(brief.usage and brief.usage.simulated)
         self.auto = bool(brief.routing and brief.routing.requested == "auto")
         self.replay_label = ("Auto" if self.auto else "Deep Agents") + " replay · No API usage"
@@ -74,7 +88,10 @@ class BriefView:
             )
             for name, refs in disputes.items()
         }
-        self.scope = [req.region, req.industry, req.audience]
+        category = req.industry
+        if not category and brief.inferred_category:
+            category = f"Inferred category — {brief.inferred_category}"
+        self.scope = [item for item in (req.region, category, req.audience) if item]
         if brief.routing:
             self.scope.insert(0, OBJECTIVES[req.objective])
         if req.seats:
@@ -83,13 +100,42 @@ class BriefView:
             self.scope.append("Requires " + req.capability)
         self.products = [(req.company, brief.baseline)]
         self.products.extend((p.candidate.name, p) for p in brief.profiles)
+        self.official_sites: dict[str, tuple[str, list[str]]] = {}
+        for name, product in self.products:
+            if product and product.candidate.domain:
+                refs = [ref for ref in product.candidate.domain_source_ids if ref in self.sources]
+                if refs:
+                    self.official_sites[name] = (product.candidate.domain, refs)
+        self.relationships = {
+            p.candidate.name: f"{p.candidate.relationship.title()} competitor"
+            for p in brief.profiles
+            if p.candidate.relationship != "unclassified"
+        }
+        self.contextual = {
+            p.candidate.name
+            for p in brief.profiles
+            if p.candidate.relationship in ("indirect", "emerging", "potential")
+        }
+        relationships = {p.candidate.relationship for p in brief.profiles}
+        context = []
+        if "potential" in relationships:
+            context.append("Potential competitors share the category but lack an explicit comparison.")
+        if relationships.intersection(("indirect", "emerging")):
+            context.append("Indirect and emerging competitors provide market context.")
+        if self.contextual:
+            context.append("Verify buyer overlap and workflow coverage before considering a replacement.")
+        self.context_note = " ".join(context)
+        self.switching_heading = (
+            "Potential advantages and limitations" if self.contextual else f"Switching from {req.company}"
+        )
         self.notes = list(brief.warnings)
         if not brief.baseline:
             self.notes.append("Target baseline unavailable. Direct comparisons remain unverified.")
         for profile in brief.profiles:
             c = profile.candidate
             if c.confidence == "weak":
-                self.notes.append(f"{c.name} has weak evidence of direct competition. Confirm buyer overlap.")
+                subject = "shared workflows" if c.name in self.contextual else "direct competition"
+                self.notes.append(f"{c.name} has weak evidence of {subject}. Confirm buyer overlap.")
         self.method = brief.methodology or (
             "This saved briefing has no detailed method record. Use the links to check each finding."
         )
@@ -136,10 +182,15 @@ class BriefView:
         route = self.brief.routing
         if not route:
             return ""
-        return (
+        summary = (
             f"Requested {MODES[route.requested]} · Maximum {DEPTHS[route.ceiling]} · "
             f"Executed {DEPTHS[route.executed]}"
         )
+        usage = self.brief.usage
+        if route.executed == "tavily" and usage and usage.model_calls and not self.simulated:
+            count = usage.model_calls
+            summary += f" · {count} {self.provider_label} model request{'s' if count != 1 else ''}"
+        return summary
 
     def route_details(self) -> list[tuple[str, str, list[str]]]:
         route = self.brief.routing
@@ -163,9 +214,9 @@ class BriefView:
         usage = self.brief.usage
         if not usage:
             return []
-        rows = [("Tavily searches", usage.searches, usage.search_limit)]
+        rows = [(f"{self.search_label} searches", usage.searches, usage.search_limit)]
         if usage.model_limit or self.auto:
-            rows.append(("OpenAI model calls", usage.model_calls, usage.model_limit))
+            rows.append((f"{self.provider_label} model calls", usage.model_calls, usage.model_limit))
         if usage.tool_limit:
             rows.append(("Tool calls", usage.tool_calls, usage.tool_limit))
         return rows
@@ -213,14 +264,23 @@ class BriefView:
                 f"{m.extra_searches} further searches · {m.extra_model_calls} further model calls",
             ),
         ]
+        if route := m.policy.model_route:
+            rows.insert(2, ("Selected model", f"{route.label} · {route.model}"))
+        if m.router_cost_usd is not None:
+            rows.append(("OpenRouter reported cost", f"USD {m.router_cost_usd:f} · model calls only"))
         if usage.searches:
-            label = "Public keyless" if m.keyless_searches == usage.searches else "Account"
-            credits = (
-                f"{m.search_credits} credits reported" if m.search_receipts else "Credit usage unavailable"
-            )
-            rows.insert(
-                2, ("Search usage", f"{label} · {credits} · {m.search_receipts}/{usage.searches} receipts")
-            )
+            if self.search_label == "Exa":
+                cost = f"USD {m.exa_cost_usd:f}" if m.exa_cost_usd is not None else "unavailable"
+                details = f"Exa estimate {cost}"
+            else:
+                label = "Public keyless" if m.keyless_searches == usage.searches else "Account"
+                credits = (
+                    f"{m.search_credits} credits reported"
+                    if m.search_receipts
+                    else "Credit usage unavailable"
+                )
+                details = f"{label} · {credits}"
+            rows.insert(2, ("Search usage", f"{details} · {m.search_receipts}/{usage.searches} receipts"))
         if m.stopped:
             rows.insert(0, ("Run limit", m.stopped))
         return rows
@@ -239,6 +299,7 @@ class BriefView:
 
     def updates(self, profile):
         """Cite only dated news inside the actual window of this report."""
+        events: dict[tuple[str, str], list[str]] = {}
         if profile:
             for item in profile.news:
                 refs = [self.sources[i] for i in item.source_ids if i in self.sources]
@@ -251,7 +312,9 @@ class BriefView:
                 ]
                 if refs:
                     dates = sorted({str(s.published) for s in refs})
-                    yield ", ".join(dates), item.text, [s.id for s in refs]
+                    events.setdefault((", ".join(dates), item.text), []).extend(s.id for s in refs)
+        for (when, text), ids in events.items():
+            yield when, text, list(dict.fromkeys(ids))
 
     def costs(self) -> list[AnnualCost]:
         """No price parsing or extrapolation. Plot only documented annual totals."""
@@ -269,9 +332,9 @@ def render_markdown(report: Briefing) -> str:
     req = report.request
     labels = {
         "sample": "Curated offline example",
-        "tavily": "Tavily · source excerpts",
-        "openai": "Tavily + OpenAI · see research notes for any fallback",
-        "deepagents": "Deep Agents · Tavily + OpenAI",
+        "tavily": f"{view.search_label} · source excerpts",
+        "openai": f"{view.search_label} + {view.provider_label} · see research notes for any fallback",
+        "deepagents": f"Deep Agents · {view.search_label} + {view.provider_label}",
     }
 
     def url(ref):
@@ -291,8 +354,13 @@ def render_markdown(report: Briefing) -> str:
     rows = [
         f"# {_text(report.headline)}",
         "",
-        f"**{view.replay_label if view.simulated else labels[report.mode]}** · {report.as_of} · "
-        + " · ".join(map(_text, view.scope)),
+        " · ".join(
+            [
+                f"**{view.replay_label if view.simulated else labels[report.mode]}**",
+                str(report.as_of),
+                *map(_text, view.scope),
+            ]
+        ),
         *(["", _text(view.depth_summary)] if view.depth_summary else []),
         *(["", view.replay_note] if view.simulated else []),
         *(["", PARTIAL_NOTE] if report.usage and report.usage.partial else []),
@@ -307,14 +375,41 @@ def render_markdown(report: Briefing) -> str:
         "",
     ]
     if report.profiles:
-        rows += ["| Rank | Competitor | Confidence | Why it belongs on the shortlist |", "|---|---|---|---|"]
+        if view.context_note:
+            rows += [view.context_note, ""]
+        if view.relationships:
+            rows += [
+                "| Rank | Competitor | Relationship | Confidence | Why it belongs on the shortlist |",
+                "|---|---|---|---|---|",
+            ]
+        else:
+            rows += [
+                "| Rank | Competitor | Confidence | Why it belongs on the shortlist |",
+                "|---|---|---|---|",
+            ]
     else:
         rows += ["No candidates had enough evidence for a shortlist."]
+        if not req.industry:
+            rows += ["Add a product category or market to distinguish companies with similar names."]
     for rank, profile in enumerate(report.profiles, start=1):
         c = profile.candidate
+        relationship = f" {view.relationships.get(c.name, 'Unclassified')} |" if view.relationships else ""
         rows.append(
-            f"| {rank} | {_text(c.name)} | {c.confidence.title()} | {cited(c.reason, c.source_ids)} |"
+            f"| {rank} | {_text(c.name)} |{relationship} {c.confidence.title()} | "
+            f"{cited(candidate_reason(c), c.source_ids)} |"
         )
+    if report.discovery_notes:
+        rows += ["", "### Discovery notes", ""] + ["- " + _text(note) for note in report.discovery_notes]
+        if report.category_refs:
+            rows.append("- " + cited("Category evidence", report.category_refs))
+        if report.alias_refs:
+            rows.append("- " + cited("Company alias evidence", report.alias_refs))
+    if view.official_sites:
+        rows += ["", "### Official sites", ""]
+        rows += [
+            f"- **{_text(name)}** — {cited(domain, ids)}"
+            for name, (domain, ids) in view.official_sites.items()
+        ]
     if view.notes:
         rows += ["", "### Evidence gaps and research notes", ""] + ["- " + _text(w) for w in view.notes]
     rows += [
@@ -368,7 +463,7 @@ def render_markdown(report: Briefing) -> str:
     if report.profiles:
         rows += [
             "",
-            f"### Switching from {_text(req.company)} · Inferences",
+            f"### {_text(view.switching_heading)} · Inferences",
             "",
             "| Competitor | Potential advantage | Limitation |",
             "|---|---|---|",

@@ -4,14 +4,14 @@ import json
 import re
 from collections.abc import Iterator
 from datetime import date, timedelta
-from typing import TypedDict
 from urllib.parse import urlsplit
 
 from httpx import Client
-from pydantic import BaseModel, SecretStr
+from pydantic import BaseModel
 
 from .capabilities import assertions
-from .comparison import LIMITATION, Decision, eligible_rival, product_claims
+from .comparison import CODING_TASKS, LIMITATION, WORKLOAD_TASKS, Decision, eligible_rival, product_claims
+from .discovery import DiscoveryPlan, plan_discovery
 from .models import (
     QUESTIONS,
     STANDARD_OUTPUT_TOKENS,
@@ -24,6 +24,8 @@ from .models import (
 )
 from .pricing import MONEY, PERIOD, amount_supported, fee_matches_buyer, official, primary_price
 from .products import attributed, product_pattern
+from .providers import ModelRoute, chat_model
+from .vocabulary import task_phrase
 
 
 def current(source: Source, req: ResearchRequest, as_of: date) -> bool:
@@ -61,8 +63,12 @@ def clean(text: str) -> str:
 # Rules only select short passages already present in a result. They never
 # estimate prices, convert currencies, or treat a missing result as a negative.
 PRICE = MONEY
+_WORKLOAD_FEATURES = "|".join(pattern for pattern, _ in WORKLOAD_TASKS)
+_CODING_ACTION = re.compile("|".join(pattern for pattern, _ in CODING_TASKS), re.I)
 FEATURE = re.compile(
     r"\b(?:automations?|tasks?|integrations?|dashboards?|sprints?|boards?|kanban|"
+    rf"{_WORKLOAD_FEATURES}|"
+    r"process[- ](?:mining|intelligence)|"
     r"gantt|workflows?|templates?|reports?|views?|tracking|docs|analytics|"
     r"scheduling|sync|management|search|sharing|collaboration|messaging|planning|"
     r"checkout|inventory|payments?|shipping|online store|catalog|fulfillment|reservations?|bookings?|listings?|guests?|cancellations?|refunds?|stays?|search|filters?|customize|manage|create|connect|build|track|organize)\b",
@@ -91,6 +97,25 @@ NEWS = re.compile(
 )
 
 
+def _has_feature(text: str, req: ResearchRequest) -> bool:
+    """A concrete offering from the current category can qualify outside the fixed vocabulary."""
+    if FEATURE.search(text):
+        return True
+    return bool(
+        req.industry
+        and re.search(
+            r"\b(?:offers?|makes?|manufactures?|designs?|provides?|sells?|produces?|operates?|"
+            r"builds?|develops?|supplies|delivers?|supports?|specializes? in)\b",
+            text,
+            re.I,
+        )
+        and task_phrase(req.industry, text)
+        and not re.search(
+            r"\b(?:competitors?|alternatives?|integrates? with|partner(?:s|ed)? with)\b", text, re.I
+        )
+    )
+
+
 def _positioning(line: str, req: ResearchRequest) -> bool:
     """A buyer or value proposition needs more than a generic list of tools."""
     if (
@@ -112,7 +137,10 @@ def _positioning(line: str, req: ResearchRequest) -> bool:
         return False
     return bool(
         POSITION.search(line)
-        or re.search(rf"\b(?:for|helps?|serves) {re.escape(req.audience)}(?!\w)", line, re.I)
+        or (
+            req.audience
+            and re.search(rf"\b(?:for|helps?|serves) {re.escape(req.audience)}(?!\w)", line, re.I)
+        )
     )
 
 
@@ -283,7 +311,7 @@ def extract(candidate: Candidate, sources: list[Source], req: ResearchRequest, t
             continue
         if src.kind == "pricing":
             for line in _plan_audiences(src, candidate, req):
-                if req.audience.casefold() in line.casefold() or (
+                if (req.audience and req.audience.casefold() in line.casefold()) or (
                     "small" in req.audience.casefold() and "small teams" in line.casefold()
                 ):
                     positioning.append((9, Claim(text=line, source_ids=[src.id])))
@@ -315,10 +343,13 @@ def extract(candidate: Candidate, sources: list[Source], req: ResearchRequest, t
                 re.I,
             ):
                 continue
+            description = product_pattern(candidate.name).sub("", line).strip()
+            size = len(line.split())
             if (
-                len(line.split()) <= 24
-                and FEATURE.search(product_pattern(candidate.name).sub("", line))
-                and len(line.split()) >= 4
+                size <= 24
+                and _has_feature(description, req)
+                # A named subject and an explicit action can be complete in three words.
+                and (size >= 4 or (size == 3 and relevant and _CODING_ACTION.fullmatch(description)))
                 and "foundation of" not in line.lower()
                 and "single source" not in line.lower()
                 and not line.lower().startswith("for individuals")
@@ -343,7 +374,8 @@ def extract(candidate: Candidate, sources: list[Source], req: ResearchRequest, t
                 weight = 3 * int(vendor) + 3 * int(relevant) + int(direct) + int("for teams" in line.lower())
                 if relevant or direct:
                     weight += 4 * int(
-                        req.audience.lower() in line.lower() or "small businesses" in line.lower()
+                        bool(req.audience and req.audience.lower() in line.lower())
+                        or "small businesses" in line.lower()
                     )
                 positioning.append((weight, claim))
 
@@ -474,7 +506,7 @@ def verify(profile: Profile, sources: list[Source], req: ResearchRequest, today:
                 not _positioning(line, req) or "/templates/" in urlsplit(source.url).path.lower()
             ):
                 continue
-            if feature and not FEATURE.search(product_pattern(profile.candidate.name).sub("", line)):
+            if feature and not _has_feature(product_pattern(profile.candidate.name).sub("", line), req):
                 continue
             text = line
             ids.append(ref)
@@ -494,30 +526,21 @@ def verify(profile: Profile, sources: list[Source], req: ResearchRequest, today:
     return result, rejected
 
 
-class _ClientOptions(TypedDict, total=False):
-    http_client: Client
-
-
 class ModelAnalyst:
     """LangChain adapter. API clients remain outside serialized graph state."""
 
-    def __init__(self, api_key: str, model: str, *, http_client: Client | None = None):
-        from langchain_openai import ChatOpenAI
-
-        options: _ClientOptions = {} if http_client is None else {"http_client": http_client}
-        client = ChatOpenAI(
-            model=model,
-            api_key=SecretStr(api_key),
-            base_url="https://api.openai.com/v1",
-            max_retries=0,
-            timeout=50,
-            use_responses_api=True,
-            store=False,
-            max_completion_tokens=STANDARD_OUTPUT_TOKENS,
-            **options,
+    def __init__(
+        self, api_key: str, model: str, *, http_client: Client | None = None, route: ModelRoute | None = None
+    ):
+        client = chat_model(
+            route or ModelRoute(model=model), api_key, http_client, timeout=50, output=STANDARD_OUTPUT_TOKENS
         )
+        self._client = client
         self.select = client.with_structured_output(Selections, method="json_schema", strict=True)
         self.synthesize = client.with_structured_output(Decision, method="json_schema", strict=True)
+
+    def discover(self, req: ResearchRequest, pages: list[Source]) -> DiscoveryPlan:
+        return plan_discovery(self._client, req, pages)
 
     def analyze(self, candidate: Candidate, sources: list[Source], req: ResearchRequest) -> Profile:
         evidence = []

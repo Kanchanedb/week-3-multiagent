@@ -54,7 +54,7 @@ class V1Tests(TestCase):
                 }
             return {"results": []}
 
-        for enabled, n in [(True, 18), (False, 14)]:
+        for enabled, n in [(True, 15), (False, 14)]:
             with patch("marketlens.search.TavilyClient.search", side_effect=provider) as requests:
                 report = run_research(
                     ResearchRequest(follow_up=enabled), research=TavilyResearch("mock", follow_up=enabled)
@@ -64,7 +64,7 @@ class V1Tests(TestCase):
                 extra = [
                     a.kwargs["query"] for a in requests.call_args_list if "billing FAQ" in a.kwargs["query"]
                 ]
-                self.assertEqual(len(extra), 4 if enabled else 0)
+                self.assertEqual(len(extra), 1 if enabled else 0)
                 self.assertEqual(len(extra), len(set(extra)))
                 self.assertIn("too little", report.summary)
 

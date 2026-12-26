@@ -13,7 +13,7 @@ from langchain_core.tools import tool
 from .comparison import Decision, eligible_rival, product_claims, validate_decision
 from .guard import Halt, RunLimits, ScopedModel
 from .models import QUESTIONS, Candidate, Profile, ResearchRequest, Source
-from .search import TavilyResearch, _rank
+from .search import WebResearch, _rank, keep_discovery
 
 DISCOVER = "competitor-discovery"
 RESEARCH = "company-research"
@@ -52,6 +52,7 @@ class Job:
         self.gap = gap
         self.lock = Lock()
         self.attempted: set[tuple[str, str]] = set()
+        self.discovery_positions: dict[str, int] = {}
         self.note: tuple[str, str] | None = None
         self.suggestion: tuple[str, str] | None = None
         self.decision: Decision | None = None
@@ -85,7 +86,9 @@ class Job:
         return [read_source, save_note, read_note]
 
     def search_tool(self, kind):
-        @tool("search_" + kind, description=f"Search Tavily for {kind} evidence in the assigned scope.")
+        label = getattr(self.run.adapter, "label", "the web")
+
+        @tool("search_" + kind, description=f"Search {label} for {kind} evidence in the assigned scope.")
         def search(query: str) -> str:
             key = (kind, " ".join(query.casefold().split()) if kind == "discovery" else "")
             with self.lock:
@@ -107,15 +110,22 @@ class Job:
                 return TERMS
             except Exception:
                 self.run.limits.warn(
-                    f"Tavily {kind} search failed or reached its budget. Partial evidence retained."
+                    f"{label} {kind} search failed or reached its budget. Partial evidence retained."
                 )
                 return "Search unavailable. Do not repeat it."
             with self.lock:
-                for source in results:
+                for index, source in enumerate(results):
                     if source.kind == kind:
                         if self.gap:
                             # A richer passage can have the same URL-derived ID.
                             self.sources[source.id] = source
+                        elif kind == "discovery":
+                            # Preserve provider ordering for equal comparisons even
+                            # when the delegated queries complete in reverse order.
+                            self.discovery_positions[source.id] = min(
+                                self.discovery_positions.get(source.id, index), index
+                            )
+                            keep_discovery(self.sources, source, self.req)
                         else:
                             self.sources.setdefault(source.id, source)
             # The verifier retains the full passages. Send only a compact preview
@@ -146,6 +156,10 @@ class Job:
             self.required = {"features", "news"}
             if self.company.domain:
                 self.required.add("pricing")
+            if isinstance(self.run.adapter, WebResearch):
+                self.required.intersection_update(self.run.adapter.assigned(self.company))
+            if not self.required:
+                return []
             tools = [self.search_tool(k) for k in sorted(self.required)]
             instruction = (
                 "Research the assigned company. Call each available search tool once "
@@ -158,7 +172,7 @@ class Job:
                 )
             self.delegate(instruction + TERMS, tools)
         if self.role == DISCOVER:
-            return sorted(self.sources.values(), key=lambda s: s.id)
+            return sorted(self.sources.values(), key=lambda s: (self.discovery_positions[s.id], s.id))
         # Stable citation IDs even when the news search completes before pricing.
         return [
             s for kind in ("pricing", "features", "news") for s in self.sources.values() if s.kind == kind
@@ -292,7 +306,7 @@ class Job:
 class DeepSession:
     """One outer graph owns the adapter, budgets and all allowed follow-ups."""
 
-    def __init__(self, adapter: TavilyResearch, model):
+    def __init__(self, adapter: WebResearch, model):
         self.adapter, self.model = adapter, model
         self.limits = RunLimits(getattr(adapter, "control", None))
         self.notes = 0

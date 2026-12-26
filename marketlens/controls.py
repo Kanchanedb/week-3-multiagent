@@ -1,5 +1,6 @@
 """Research inputs and explicit run actions for the MarketLens workspace."""
 
+from collections.abc import Mapping
 from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import date
@@ -12,10 +13,13 @@ from pydantic import ValidationError
 
 from . import workflow
 from .models import (
+    DEEP_OUTPUT_TOKENS,
     DEEP_TOOL_LIMIT,
     DEEP_TURN_LIMIT,
     DEPTHS,
     OBJECTIVES,
+    SEARCH_LIMITS,
+    STANDARD_OUTPUT_TOKENS,
     Briefing,
     Depth,
     RequestedMode,
@@ -23,8 +27,19 @@ from .models import (
     RunPolicy,
     model_limit,
 )
+from .providers import (
+    DEFAULT_ROUTER,
+    ROUTER_CONTEXT,
+    ROUTER_RATES,
+    SEARCH_LABELS,
+    ModelRoute,
+    SearchProvider,
+    configured,
+    configured_search,
+)
 from .report import AUTO_REPLAY_NOTE, MODES, REPLAY_NOTE
-from .runtime import EvidenceCache, RunControl
+from .runtime import EvidenceCache, RunControl, missing_search_rate
+from .search import company_label
 
 REUSE_MINUTES = 10
 Replay = Literal["auto", "deepagents"]
@@ -42,9 +57,23 @@ class Submission:
     policy: RunPolicy = field(default_factory=RunPolicy)
 
 
+@dataclass(frozen=True)
+class FailedResearch:
+    """Keep a safe explanation visible across reruns without retaining an exception or retrying."""
+
+    company: str
+    reason: str
+    attempts: str
+
+
 def initialize() -> None:
     if "briefing" not in st.session_state:
         _show(workflow.load_sample())
+    elif not hasattr(st.session_state.briefing, "alias_refs"):
+        # Streamlit can preserve a report object across a code reload.
+        # Preserve the displayed snapshot but rerun discovery on the next submission.
+        st.session_state.briefing = Briefing.model_validate(st.session_state.briefing.model_dump())
+        st.session_state.pop("recent_live", None)
 
 
 def _scope(request: ResearchRequest) -> dict[str, object]:
@@ -61,13 +90,26 @@ def _recent_live() -> Briefing | None:
     if cached is None:
         return None
     expires, brief = cached
-    if monotonic() >= expires or brief.as_of != date.today():
+    # A rerun can inherit a baseline-only result from an earlier app version.
+    if (
+        monotonic() >= expires
+        or brief.as_of != date.today()
+        or not brief.profiles
+        or not brief.usage
+        or brief.usage.partial
+        or brief.usage.simulated
+    ):
         del st.session_state.recent_live
         return None
     return brief
 
 
+def restore_briefing() -> None:
+    st.session_state.pop("failed_research", None)
+
+
 def _show(brief: Briefing, *, snapshot: bool = False, reused: bool = False) -> None:
+    restore_briefing()
     st.session_state.briefing = brief
     st.session_state.snapshot = snapshot
     st.session_state.reused = reused
@@ -87,7 +129,7 @@ def _depth_controls() -> tuple[RequestedMode, Depth]:
         list(MODES),
         format_func=MODES.__getitem__,
         help="Auto chooses a depth from the objective and verified evidence. Manual modes pin one path. "
-        "Quick Scan selects sources locally. Standard Research uses OpenAI for interpretation. "
+        "Quick Scan selects sources locally. Standard Research uses your selected model for interpretation. "
         "Deep Research uses Deep Agents to delegate discovery, research and comparison, with "
         f"up to {DEEP_TURN_LIMIT} model turns per agent loop. Every path checks citations and dates.",
     )
@@ -102,26 +144,116 @@ def _depth_controls() -> tuple[RequestedMode, Depth]:
         format_func=DEPTHS.__getitem__,
         index=list(DEPTHS).index(previous),
         key="auto_depth",
-        help="Quick Scan keeps Auto at zero model calls. Higher levels permit paid OpenAI requests "
+        help="Quick Scan keeps Auto at zero model calls. Higher levels permit paid model requests "
         "only when they could improve the brief. Routing itself uses no model calls.",
     )
     st.session_state.last_auto_depth = maximum
     return mode, maximum
 
 
-def _budget_notice(mode: RequestedMode, ceiling: Depth) -> str:
+def _model_controls(ceiling: Depth, settings: Mapping[str, str | None] | None) -> ModelRoute | None:
+    if ceiling == "tavily":
+        return None
+    if settings is not None:
+        try:
+            default = configured(settings)
+            direct = default if not default.router else None
+            st.session_state.model_defaults = (default, direct)
+        except ValueError:
+            st.session_state.model_defaults = (None, None)
+    default, direct = st.session_state.get("model_defaults", (ModelRoute(), ModelRoute()))
+    if not default:
+        st.error("Check LLM_PROVIDER and model names in .env, or choose Quick Scan.")
+        return None
+    first, second = st.columns(2, wrap=False)
+    labels = {"openrouter": "OpenRouter", "openai": "OpenAI"}
+    provider = first.selectbox(
+        "AI provider",
+        list(labels),
+        format_func=labels.__getitem__,
+        index=list(labels).index(default.provider),
+        key="provider_" + default.provider,
+        help="Choose the account that receives model requests. Search is billed separately.",
+    )
+    if provider == "openrouter":
+        model = second.selectbox(
+            "AI model",
+            list(ROUTER_RATES),
+            index=list(ROUTER_RATES).index(default.model if default.router else DEFAULT_ROUTER),
+            format_func=lambda m: "GPT-4.1 Mini" if m == DEFAULT_ROUTER else "GPT-4.1 Nano",
+            key="router_model_" + default.provider,
+        )
+        return ModelRoute(provider="openrouter", model=model)
+    if direct is None and settings is not None:
+        try:
+            direct = configured(settings, "openai")
+            st.session_state.model_defaults = (default, direct)
+        except ValueError:
+            st.error("Check OPENAI_MODEL or select OpenRouter.")
+            return None
+    if direct:
+        second.text(direct.model)
+    return direct
+
+
+def _search_provider(settings: Mapping[str, str | None] | None) -> SearchProvider | None:
+    """Keep the selected provider independent of research depth and model choice."""
+    if settings is not None:
+        try:
+            st.session_state.search_default = configured_search(settings)
+        except ValueError:
+            st.session_state.search_default = None
+    default = st.session_state.get("search_default", "tavily")
+    if not default:
+        st.error("Set SEARCH_PROVIDER to exa or tavily in .env.")
+        return None
+    return st.selectbox(
+        "Search provider",
+        list(SEARCH_LABELS),
+        format_func=SEARCH_LABELS.__getitem__,
+        index=list(SEARCH_LABELS).index(default),
+        key="search_provider_" + default,
+        help="All agents use this provider for web searches. Set EXA_API_KEY or TAVILY_API_KEY in .env.",
+    )
+
+
+def _search_limit(ceiling: Depth, provider: SearchProvider) -> int:
+    """Preserve each depth's cap across mode changes, independently of the draft."""
+    maximum = SEARCH_LIMITS[ceiling]
+    limits = st.session_state.setdefault("search_limits", {})
+    limit = st.slider(
+        f"Maximum {SEARCH_LABELS[provider]} searches",
+        min_value=3,
+        max_value=maximum,
+        value=limits.get(ceiling, maximum),
+        key=f"search_limit_{ceiling}",
+        help="This total includes discovery, product research and any follow-up. "
+        "Lower limits can leave gaps in the comparison.",
+    )
+    limits[ceiling] = limit
+    return limit
+
+
+def _budget_notice(
+    mode: RequestedMode, ceiling: Depth, search_limit: int, provider: SearchProvider, route: ModelRoute | None
+) -> str:
+    searches = "basic searches" if provider == "tavily" else "searches"
     notice = (
-        "Live runs use credits. Tavily receives search terms for up to "
-        "14 basic searches, or 18 with follow-up. "
+        f"Live runs may incur charges. {SEARCH_LABELS[provider]} receives search terms for up to {search_limit} {searches} "
+        f"including optional follow-up ({DEPTHS[ceiling]} maximum {SEARCH_LIMITS[ceiling]}). "
     )
     limit = model_limit(mode, ceiling)
     if not limit:
-        return notice + "0 model calls. No data goes to OpenAI."
+        return notice + (
+            "Quick Scan prioritizes product evidence over pricing and news when searches are limited. "
+            "0 model calls. No data goes to OpenAI or OpenRouter."
+        )
+    recipient = "OpenRouter and its upstream model provider" if route and route.router else "OpenAI"
     if mode == "auto":
-        notice += f"Auto can escalate to {DEPTHS[ceiling]} and share scope and excerpts with OpenAI. "
+        notice += f"Auto can escalate to {DEPTHS[ceiling]} and share scope and excerpts with {recipient}. "
     else:
-        notice += "This mode shares scope and excerpts with OpenAI. "
-    notice += f"Up to {limit} model {'call' if limit == 1 else 'calls'}"
+        notice += f"This mode shares scope and excerpts with {recipient}. "
+    notice += f"Weak search results may trigger model-assisted discovery. Up to {limit} model calls"
     if ceiling == "deepagents":
         notice += f", {DEEP_TOOL_LIMIT} tool calls and {DEEP_TURN_LIMIT} turns per agent loop"
     return notice + "."
@@ -129,6 +261,8 @@ def _budget_notice(mode: RequestedMode, ceiling: Depth) -> str:
 
 def _copy_scope() -> None:
     """Start a fresh draft. Never copy an archived run's authorization to spend."""
+    if st.session_state.get("failed_research") or st.session_state.get("live_job"):
+        return
     st.session_state.scope_template = st.session_state.briefing.request.model_copy(
         update={"max_depth": ResearchRequest().max_depth, "follow_up": False}
     )
@@ -146,8 +280,13 @@ def _close_panel() -> None:
     st.session_state.panel_revision = st.session_state.get("panel_revision", 0) + 1
 
 
-def _run_policy(ceiling: Depth) -> RunPolicy:
-    with st.expander("Time and spending limits"):
+def _run_policy(
+    ceiling: Depth, search_limit: int, provider: SearchProvider, route: ModelRoute | None
+) -> RunPolicy:
+    label = SEARCH_LABELS[provider]
+    failure: FailedResearch | None = st.session_state.get("failed_research")
+    missing_rate = failure is not None and missing_search_rate(provider) in failure.reason
+    with st.expander("Time and spending limits", expanded=missing_rate):
         seconds = st.number_input("Deadline in seconds", min_value=1, max_value=900, value=120, step=5)
         cap = st.number_input(
             "Maximum estimated spend (USD)",
@@ -159,20 +298,39 @@ def _run_policy(ceiling: Depth) -> RunPolicy:
             format="%.6f",
         )
         st.caption(
-            "Leave the limit empty for request caps only. Zero allows cached searches only. "
-            "A spending limit blocks calls with missing rates. Use your account's highest applicable rates."
+            f"A positive spending limit requires the {label} rate below for new searches. "
+            "Zero allows cached searches only. A blank limit keeps the request caps."
         )
         search = st.number_input(
-            "USD per basic search",
+            "USD per Exa search" if provider == "exa" else "USD per basic search",
+            key="search_rate_" + provider,
             min_value=0.000001,
             max_value=100.0,
             value=None,
-            placeholder="Account rate",
+            placeholder=f"{label} rate for capped searches",
             step=0.001,
             format="%.6f",
         )
+        if provider == "exa":
+            st.caption(
+                "Enter your highest Exa rate for one auto search with up to 10 results and highlights."
+            )
+        else:
+            st.caption(
+                "A basic search uses one credit. Enter your highest applicable "
+                "[Tavily rate](https://www.tavily.com/pricing) per credit."
+            )
         inputs = outputs = context = None
-        if ceiling != "tavily":
+        if route and route.router:
+            rates = ROUTER_RATES[route.model]
+            output_limit = DEEP_OUTPUT_TOKENS if ceiling == "deepagents" else STANDARD_OUTPUT_TOKENS
+            reserve = (rates.prompt * ROUTER_CONTEXT + rates.completion * output_limit) / 1_000_000
+            st.caption(
+                f"OpenRouter · {route.model} · USD {rates.prompt} input and {rates.completion} output per million tokens. "
+                f"With a spend limit, each model request needs USD {reserve:.6f} of headroom for the full context. "
+                "This is a temporary reservation. Reported usage releases the unused balance. Search is separate."
+            )
+        elif ceiling != "tavily":
             st.caption("OpenAI rates in USD per million tokens")
             left, right = st.columns(2)
             inputs = left.number_input(
@@ -208,9 +366,11 @@ def _run_policy(ceiling: Depth) -> RunPolicy:
         st.caption(
             "Limits apply to this run. Sent requests may still incur charges after stopping. JSON exports include entered rates."
         )
-    return RunPolicy.model_validate(
+    policy = RunPolicy.model_validate(
         {
             "deadline_seconds": seconds,
+            "search_provider": provider,
+            "search_limit": search_limit,
             "limit_usd": cap,
             "search_usd": search,
             "input_per_million": inputs,
@@ -219,8 +379,10 @@ def _run_policy(ceiling: Depth) -> RunPolicy:
         }
     )
 
+    return policy.for_model(route) if route else policy
 
-def research() -> Submission | None:
+
+def research(*, opened: bool = False) -> Submission | None:
     """Show the live research form. Opening or prefilling it never submits it."""
     with st.container(key="research_form", width=438):
         with st.container(horizontal=True, vertical_alignment="center", horizontal_alignment="distribute"):
@@ -230,26 +392,55 @@ def research() -> Submission | None:
                 type="tertiary",
                 icon=":material/content_copy:",
                 on_click=_copy_scope,
+                disabled=bool(st.session_state.get("failed_research") or st.session_state.get("live_job")),
                 help="Copy the displayed briefing's scope. Keep your mode and maximum depth. "
                 "Extra searches switch off.",
             )
         mode, ceiling = _depth_controls()
+        # Opening live research is the only UI action that reads credentials.
+        settings = workflow.dotenv_values(workflow.ROOT / ".env", interpolate=False) if opened else None
+        route = _model_controls(ceiling, settings)
+        first, second = st.columns(2, wrap=False)
+        with first:
+            provider = _search_provider(settings)
+            if provider is None:
+                return None
+        with second:
+            search_limit = _search_limit(ceiling, provider)
         draft = st.session_state.get("draft_number", 0)
-        defaults: ResearchRequest = st.session_state.get("scope_template", ResearchRequest())
+        template: ResearchRequest | None = st.session_state.get("scope_template")
+        defaults = template or ResearchRequest()
         with st.form(f"research_{draft}", border=False, enter_to_submit=False):
+            st.caption(
+                "Start with a company name. Add a product category or market to distinguish similar names."
+            )
             first, second = st.columns(2, wrap=False)
             company = first.text_input(
-                "Company", defaults.company, max_chars=100, required=True, validate=_NON_BLANK
+                "Company",
+                template.company if template else "",
+                placeholder="Company name",
+                max_chars=100,
+                required=True,
+                validate=_NON_BLANK,
             )
             industry = second.text_input(
-                "Product category", defaults.industry, max_chars=120, required=True, validate=_NON_BLANK
+                "Product category",
+                template.industry if template else "",
+                placeholder="Optional category",
+                max_chars=120,
             )
             first, second = st.columns(2, wrap=False)
             audience = first.text_input(
-                "Target customers", defaults.audience, max_chars=100, required=True, validate=_NON_BLANK
+                "Target customers",
+                template.audience if template else "",
+                placeholder="Optional buyer group",
+                max_chars=100,
             )
             region = second.text_input(
-                "Market", defaults.region, max_chars=80, required=True, validate=_NON_BLANK
+                "Market",
+                template.region if template else "",
+                placeholder="Optional country or region",
+                max_chars=80,
             )
             objective = st.selectbox(
                 "Research objective",
@@ -270,7 +461,10 @@ def research() -> Submission | None:
                     "Seats (0 if unspecified)", min_value=0, max_value=100000, value=defaults.seats, step=1
                 )
                 capability = st.text_input(
-                    "Required capability", defaults.capability, placeholder="e.g. Gantt charts", max_chars=100
+                    "Required capability",
+                    defaults.capability,
+                    placeholder="Optional feature or task",
+                    max_chars=100,
                 )
                 st.caption("Select any that apply to this decision.")
                 emerging = st.checkbox("Unfamiliar or emerging market", defaults.emerging_market)
@@ -282,16 +476,16 @@ def research() -> Submission | None:
                 follow_up = st.toggle(
                     "Search once more for gaps",
                     value=False,
-                    help="Allow up to one additional search per company with a material evidence gap.",
+                    help="Allow one more search per company with a material gap, within the total search limit.",
                 )
             try:
-                policy = _run_policy(ceiling)
+                policy = _run_policy(ceiling, search_limit, provider, route)
             except ValidationError:
                 policy = None
                 st.error(
                     "Enter valid billing rates and a deadline. Monetary inputs accept six decimal places."
                 )
-            st.caption(_budget_notice(mode, ceiling))
+            st.caption(_budget_notice(mode, ceiling, search_limit, provider, route))
             with st.container(horizontal=True, gap="small"):
                 submitted = st.form_submit_button("Run live research", type="primary", on_click=_close_panel)
                 news_only = st.form_submit_button(
@@ -302,13 +496,14 @@ def research() -> Submission | None:
                 refresh = st.form_submit_button(
                     "Refresh",
                     on_click=_close_panel,
-                    help="Run the current settings again with fresh provider requests. API credits apply.",
+                    help="Run the current settings again with fresh provider requests. Charges may apply.",
                 )
             st.caption(
+                "Submitting hides the current briefing. "
                 f"Reuse a matching result for {REUSE_MINUTES} minutes in this session. "
-                "Update news rechecks news. Refresh bypasses all saved results. Both may use credits."
+                "Update news rechecks news. Refresh bypasses all saved results. Both may incur charges."
             )
-    if not (submitted or news_only or refresh) or policy is None:
+    if not (submitted or news_only or refresh) or policy is None or (ceiling != "tavily" and route is None):
         return None
     try:
         request = ResearchRequest(
@@ -319,16 +514,16 @@ def research() -> Submission | None:
             multiple_markets=multiple_markets,
             detailed_recommendations=recommendations,
             company=company,
-            industry=industry,
-            audience=audience,
-            region=region,
+            industry=industry.strip(),
+            audience=audience.strip(),
+            region=region.strip(),
             news_days=days,
             seats=seats,
             capability=capability,
             follow_up=follow_up,
         )
     except ValidationError:
-        st.error("Fill in the company, product category, target customers and market to run research.")
+        st.error("Enter a company name to run research.")
         return None
     return Submission(request, mode, refresh, news_only, policy)
 
@@ -437,6 +632,8 @@ def run(action: Submission | Replay | None) -> None:
                 job = _start(action)
                 st.session_state.live_job = job
             result = _finish(job, status)
+            if _scope(result.request) != _scope(action.request):
+                raise workflow.ResearchError("The returned briefing did not match the submitted research.")
         else:
             if action == "auto":
                 from .replay import run_auto_demo as runner
@@ -447,18 +644,28 @@ def run(action: Submission | Replay | None) -> None:
                 raise workflow.ResearchError("The replay is missing its simulation label.")
     except Exception as exc:
         status.update(label=f"{task} stopped", state="error")
-        if isinstance(exc, workflow.ResearchError):
-            status.text(str(exc))
-        elif isinstance(action, Submission):
-            status.text("Check the local API configuration and provider availability.")
+        if isinstance(action, Submission):
+            st.session_state.failed_research = FailedResearch(
+                company=company_label(action.request.company),
+                reason=str(exc)
+                if isinstance(exc, workflow.ResearchError)
+                else "Check the local API configuration and provider availability.",
+                attempts=job.control.attempted() if job else "",
+            )
         else:
-            status.text("Check that the local example files and Deep Agents installation are available.")
-        if job:
-            status.text(job.control.attempted())
-        st.error("The previous briefing is still on display.")
+            st.error("Replay failed. Check the local example files and Deep Agents installation.")
         return
     _show(result)
     usage = result.usage
+    if isinstance(action, Submission) and not result.profiles:
+        # Keep the baseline and actual activity, but let the next submission retry discovery.
+        tip = "Refine the product category" if action.request.industry else "Add a product category"
+        status.update(
+            label=f"Partial results · No competitors verified. {tip} in New research.",
+            state="error",
+            expanded=False,
+        )
+        return
     partial = usage and usage.partial
     if (
         isinstance(action, Submission)

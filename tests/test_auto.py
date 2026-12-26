@@ -140,7 +140,7 @@ class AutoGraphTests(TestCase):
         self.analyst.analyze.assert_not_called()
         self.analyst.conclude.assert_called_once()
         self.assertEqual((brief.routing.score, brief.mode, brief.usage.searches), (5, "openai", 14))
-        self.assertEqual((brief.usage.model_calls, brief.usage.model_limit), (1, 1))
+        self.assertEqual((brief.usage.model_calls, brief.usage.model_limit), (1, 2))
         self.assertIn(brief.profiles[-1].candidate.name, brief.summary)
         self.assertIn("Requested Auto", render_markdown(brief))
 
@@ -168,7 +168,7 @@ class AutoGraphTests(TestCase):
         self.missing = set(VENDORS)
         self.fail_extra = True
         brief = self.execute(self.strategic(), deep_model=ScriptedModel())
-        self.assertEqual((brief.usage.searches, brief.usage.search_limit), (18, 18))
+        self.assertEqual((brief.usage.searches, brief.usage.search_limit), (18, 25))
         self.assertEqual(brief.usage.delegations["company-research"], 4)
         self.assertTrue(brief.usage.partial)
         self.assertTrue(brief.baseline.features)
@@ -200,7 +200,7 @@ class AutoGraphTests(TestCase):
         self.assertNotIn("comparative-analysis", brief.usage.delegations)
         self.assertIn("Skipped the comparison specialist", render_markdown(brief))
 
-    def test_zero_model_cap_keeps_bounded_fixed_query(self):
+    def test_quick_ceiling_never_spends_follow_up_beyond_cap(self):
         self.missing = {"Wrike"}
         brief = self.execute(
             self.strategic(max_depth="tavily"), analyst=self.analyst, deep_model=ScriptedModel()
@@ -209,8 +209,9 @@ class AutoGraphTests(TestCase):
         self.assertEqual(
             (brief.mode, brief.routing.suggested, brief.usage.model_calls), ("tavily", "deepagents", 0)
         )
-        self.assertEqual((brief.usage.searches, brief.routing.gaps), (15, []))
-        self.assertIn("billing FAQ", self.search.call_args.kwargs["query"])
+        self.assertEqual((brief.usage.searches, brief.usage.search_limit), (8, 8))
+        self.assertTrue(any("Wrike" in gap for gap in brief.routing.gaps))
+        self.assertFalse(any("billing FAQ" in c.kwargs["query"] for c in self.search.call_args_list))
 
     def test_deep_disabled_preserves_missing_fact_with_only_useful_standard_call(self):
         self.missing = {"ClickUp"}
@@ -244,7 +245,7 @@ class AutoGraphTests(TestCase):
         self.analyst.analyze.side_effect = RuntimeError("unavailable")
         pinned = self.execute(ResearchRequest(max_depth="tavily"), mode="openai", analyst=self.analyst)
         self.assertEqual((pinned.routing.requested, pinned.routing.ceiling, pinned.mode), ("openai",) * 3)
-        self.assertEqual(pinned.usage.model_limit, 5)
+        self.assertEqual(pinned.usage.model_limit, 6)
         self.assertTrue(pinned.usage.partial)
 
     def test_missing_key_returns_checked_result_without_leaking_or_retrying(self):

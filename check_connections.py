@@ -10,8 +10,20 @@ import openai
 from dotenv import dotenv_values
 from tavily import TavilyClient, errors
 
+from marketlens.exa import ExaClient
+from marketlens.providers import (
+    DEFAULT_DIRECT,
+    ROUTER,
+    SEARCH_LABELS,
+    ModelRoute,
+    configured,
+    configured_search,
+)
+from marketlens.search import screened_source
+
 ENV_FILE = Path(__file__).resolve().with_name(".env")
-DEFAULT_MODEL = "gpt-5.4-mini"
+DEFAULT_MODEL = DEFAULT_DIRECT
+LABELS: dict[str, str] = dict(SEARCH_LABELS.items(), openai="OpenAI", openrouter="OpenRouter")
 QUERY = "Asana project management software alternatives for small teams"
 
 
@@ -46,6 +58,50 @@ def check_openai(key: str, model: str, *, auth_only: bool = False) -> str:
     return "The model replied OK."
 
 
+def check_router(key: str, route: ModelRoute, *, auth_only: bool) -> str:
+    """The key endpoint is separate from text generation. Never log the reply."""
+    with httpx.Client(
+        headers={"Authorization": f"Bearer {key}"}, timeout=20, follow_redirects=False, trust_env=False
+    ) as client:
+        if auth_only:
+            response = client.get(ROUTER + "/key")
+            response.raise_for_status()
+            if not isinstance(response.json().get("data"), dict):
+                raise UnexpectedReply("Invalid key metadata response.")
+            return "Key authenticated. No text generated or search made."
+        response = client.post(
+            route.endpoint,
+            json={
+                "model": route.model,
+                "messages": [{"role": "user", "content": "Reply with only the word OK."}],
+                "max_completion_tokens": 32,
+                **route.parameters(),
+            },
+        )
+        response.raise_for_status()
+        message = response.json()["choices"][0]["message"]
+        if message["content"].strip().upper() != "OK":
+            raise UnexpectedReply("The model did not return the expected OK.")
+    return "The model replied OK."
+
+
+def _search_hosts(response: dict, key: str) -> list[str]:
+    hits = []
+    for item in response.get("results") or []:
+        if source := screened_source(item, "discovery", key):
+            hits.append(urlsplit(source.url).hostname or "")
+    if not hits:
+        raise UnexpectedReply("The search returned no usable links with excerpts.")
+    return hits
+
+
+def check_exa(key: str) -> str:
+    with ExaClient(api_key=key) as client:
+        response = client.search(query=QUERY, max_results=1, topic="general", timeout=10)
+    _search_hosts(response, key)
+    return "Asana search returned a usable link with an excerpt."
+
+
 def check_tavily(key: str) -> str:
     # Passing an empty string explicitly selects the SDK's keyless mode.
     with TavilyClient(api_key=key) as client:
@@ -53,19 +109,27 @@ def check_tavily(key: str) -> str:
         response = client.search(
             query=QUERY, search_depth="basic", max_results=3, include_answer=False, timeout=20
         )
-    hits = []
-    for item in response.get("results") or []:
-        url = urlsplit(item.get("url") or "")
-        excerpt = (item.get("content") or "").strip()
-        if url.scheme in ("http", "https") and url.hostname and excerpt:
-            hits.append(url.hostname)
-    if not hits:
-        raise UnexpectedReply("The search returned no usable links with excerpts.")
+    hits = _search_hosts(response, key)
     return f"Asana search returned {len(hits)} usable links from {', '.join(hits)}."
 
 
-def explain_error(exc: Exception) -> str:
+def explain_error(exc: Exception, provider: str = "") -> str:
     # Provider errors can contain part of a submitted key. Never echo their text.
+    if isinstance(exc, httpx.HTTPStatusError):
+        status = exc.response.status_code
+        if provider == "exa":
+            return {
+                401: "Exa rejected the key. Check EXA_API_KEY.",
+                402: "Check Exa credits and spending limits.",
+                403: "Check Exa key permissions.",
+                429: "Exa rate limit reached. Try later.",
+            }.get(status, f"Exa returned HTTP {status}. Check the search service and account settings.")
+        return {
+            401: "OpenRouter rejected the key. Check OPENROUTER_API_KEY.",
+            402: "Check OpenRouter credits and the key spending limit.",
+            403: "OpenRouter access blocked. Check permissions and budget settings.",
+            429: "OpenRouter rate limit reached. Try later.",
+        }.get(status, f"OpenRouter returned HTTP {status}. Check model availability and rate ceilings.")
     if isinstance(exc, UnexpectedReply):
         return str(exc)
     if isinstance(exc, (openai.AuthenticationError, errors.InvalidAPIKeyError)):
@@ -92,7 +156,7 @@ def explain_error(exc: Exception) -> str:
         return "HTTP 429. Check API usage limits and credits."
     if isinstance(exc, errors.UsageLimitExceededError):
         return "Check Tavily credits and rate limits before retrying."
-    if isinstance(exc, (openai.APIConnectionError, OSError, errors.TimeoutError)):
+    if isinstance(exc, (openai.APIConnectionError, httpx.RequestError, OSError, errors.TimeoutError)):
         return "Connection failed. Check internet access and try again."
     return f"{type(exc).__name__}. Check the provider configuration and service status."
 
@@ -103,8 +167,20 @@ def main(argv=None) -> int:
         "service",
         nargs="?",
         default="all",
-        choices=("all", "openai", "openai-auth", "tavily", "tavily-keyless"),
-        help="Default: generate text and run a keyed search. openai-auth only looks up "
+        choices=(
+            "all",
+            "config",
+            "openrouter",
+            "openrouter-auth",
+            "openai",
+            "openai-auth",
+            "exa",
+            "tavily",
+            "tavily-keyless",
+        ),
+        help="config checks local settings offline. Default generates text and runs a keyed search "
+        "with the configured providers. exa runs one search that may incur charges. "
+        "openrouter-auth checks the key only. openai-auth only looks up "
         "a model. tavily-keyless only tests public search.",
     )
     service = parser.parse_args(argv).service
@@ -114,11 +190,32 @@ def main(argv=None) -> int:
         return (os.getenv(name) or config.get(name) or "").strip()
 
     success = True
-    services = ("openai", "tavily") if service == "all" else (service,)
+    if service in {"all", "config"}:
+        try:
+            route = configured(config)
+        except ValueError:
+            print("[FAIL] Check LLM_PROVIDER and the selected model name.")
+            return 1
+        try:
+            search = configured_search(config)
+        except ValueError:
+            print("[FAIL] Set SEARCH_PROVIDER to exa or tavily.")
+            return 1
+        if service == "config":
+            print(
+                f"Selected {route.label} · {route.model} · {SEARCH_LABELS[search]} · "
+                "local configuration only, no requests."
+            )
+            for variable in (route.key_name, f"{search.upper()}_API_KEY"):
+                present = bool(setting(variable))
+                print(f"{variable} is {'set' if present else 'missing'}.")
+                success &= present
+            return int(not success)
+    services = (route.provider, search) if service == "all" else (service,)
     for name in services:
         keyless = name == "tavily-keyless"
         provider = name.split("-")[0]
-        label = "OpenAI" if provider == "openai" else "Tavily"
+        label = LABELS[provider]
         if keyless:
             label += " (keyless)"
         variable = f"{provider.upper()}_API_KEY"
@@ -128,13 +225,21 @@ def main(argv=None) -> int:
             success = False
             continue
         try:
-            if provider == "openai":
+            if provider == "openrouter":
+                summary = check_router(key, configured(config, provider), auth_only=name == "openrouter-auth")
+            elif provider == "openai":
                 model = setting("OPENAI_MODEL") or DEFAULT_MODEL
                 summary = check_openai(key, model, auth_only=name == "openai-auth")
+            elif provider == "exa":
+                print(
+                    "Running one Exa search for Asana alternatives. This request may incur charges.",
+                    flush=True,
+                )
+                summary = check_exa(key)
             else:
                 summary = check_tavily(key)
         except Exception as exc:
-            print(f"[FAIL] {label} — {explain_error(exc)}")
+            print(f"[FAIL] {label} — {explain_error(exc, provider)}")
             success = False
         else:
             print(f"[PASS] {label} — {summary}")

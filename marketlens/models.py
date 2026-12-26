@@ -8,6 +8,8 @@ from urllib.parse import parse_qsl, urlsplit
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
+from .providers import ROUTER_CONTEXT, ROUTER_RATES, ModelRoute, SearchProvider
+
 QUESTIONS = (
     "Who are we really competing against?",
     "Why would customers choose them over us?",
@@ -27,6 +29,8 @@ DEPTHS: dict[Depth, str] = {
     "openai": "Standard Research",
     "deepagents": "Deep Research",
 }
+SEARCH_LIMITS: dict[Depth, int] = {"tavily": 8, "openai": 15, "deepagents": 25}
+Relationship = Literal["direct", "indirect", "emerging", "potential", "unclassified"]
 OBJECTIVES: dict[Objective, str] = {
     "landscape": "Competitive landscape",
     "comparison": "Product and pricing comparison",
@@ -65,13 +69,21 @@ class ResearchRequest(Record):
     multiple_markets: bool = False
     detailed_recommendations: bool = False
     company: str = Field(default="Asana", min_length=1, max_length=100)
-    industry: str = Field(default="project management software", min_length=1, max_length=120)
-    audience: str = Field(default="small teams", min_length=1, max_length=100)
-    region: str = Field(default="United States", min_length=1, max_length=80)
+    industry: str = Field(default="project management software", max_length=120)
+    audience: str = Field(default="small teams", max_length=100)
+    region: str = Field(default="United States", max_length=80)
     seats: int = Field(default=0, ge=0, le=100000)
     capability: str = Field(default="", max_length=100)
     follow_up: bool = False
     news_days: int = Field(default=30, ge=1, le=365)
+
+    @model_validator(mode="before")
+    @classmethod
+    def explicit_company(cls, data):
+        """The zero-argument example's assumptions never follow a submitted company."""
+        if isinstance(data, dict) and "company" in data:
+            return {"industry": "", "audience": "", "region": "", **data}
+        return data
 
 
 SourceKind = Literal["discovery", "pricing", "features", "news"]
@@ -130,6 +142,10 @@ class Candidate(Record):
     reason: str = Field(min_length=1)
     confidence: Confidence = "unrated"
     source_ids: list[str] = Field(default_factory=list)
+    domain_source_ids: list[str] = Field(default_factory=list, exclude_if=lambda v: not v)
+    unconfirmed_scope: list[str] = Field(default_factory=list, exclude_if=lambda v: not v)
+    relationship: Relationship = Field(default="unclassified", exclude_if=lambda v: v == "unclassified")
+    relationship_reason: str = Field(default="", exclude_if=lambda v: not v)
 
 
 class Claim(Record):
@@ -195,7 +211,8 @@ def model_limit(mode: RequestedMode, ceiling: Depth) -> int:
     if path == "deepagents":
         return DEEP_MODEL_LIMIT
     if path == "openai":
-        return 1 if mode == "auto" else 5
+        # One discovery pass, then synthesis and (in manual Standard) up to four profiles.
+        return 2 if mode == "auto" else 6
     return 0
 
 
@@ -203,12 +220,28 @@ class RunPolicy(Record):
     """Optional contract rates in USD. The input bound is supplied by the operator."""
 
     model_config = ConfigDict(frozen=True)
+    model_route: ModelRoute | None = Field(default=None, exclude_if=lambda v: v is None)
+    search_provider: SearchProvider | None = Field(default=None, exclude_if=lambda v: v is None)
+    search_limit: int | None = Field(default=None, ge=3, le=25, strict=True, exclude_if=lambda v: v is None)
     deadline_seconds: int = Field(default=120, ge=1, le=900)
     limit_usd: Decimal | None = Field(default=None, ge=0, le=10000, decimal_places=6)
     search_usd: Decimal | None = Field(default=None, gt=0, le=100, decimal_places=6)
     input_per_million: Decimal | None = Field(default=None, gt=0, le=10000, decimal_places=6)
     output_per_million: Decimal | None = Field(default=None, gt=0, le=10000, decimal_places=6)
     context_tokens: int | None = Field(default=None, ge=1, le=10000000)
+
+    def for_model(self, route: ModelRoute) -> "RunPolicy":
+        if not route.router:
+            return self.model_copy(update={"model_route": route})
+        rates = ROUTER_RATES[route.model]
+        return self.model_copy(
+            update={
+                "model_route": route,
+                "input_per_million": rates.prompt,
+                "output_per_million": rates.completion,
+                "context_tokens": ROUTER_CONTEXT,
+            }
+        )
 
 
 class RunMetrics(Record):
@@ -221,6 +254,8 @@ class RunMetrics(Record):
     input_tokens: int = Field(ge=0)
     output_tokens: int = Field(ge=0)
     reported_calls: int = Field(ge=0)
+    router_cost_usd: Decimal | None = Field(default=None, ge=0, exclude_if=lambda v: v is None)
+    exa_cost_usd: Decimal | None = Field(default=None, ge=0, exclude_if=lambda v: v is None)
     keyless_searches: int = Field(default=0, ge=0)
     search_receipts: int = Field(default=0, ge=0)
     search_credits: int = Field(default=0, ge=0)
@@ -242,8 +277,8 @@ class AgentUsage(Record):
     partial: bool = False
     model_calls: int = Field(ge=0, le=DEEP_MODEL_LIMIT)
     model_limit: int = Field(default=DEEP_MODEL_LIMIT, ge=0, le=DEEP_MODEL_LIMIT)
-    searches: int = Field(ge=0, le=18)
-    search_limit: int = Field(ge=0, le=18)
+    searches: int = Field(ge=0, le=25)
+    search_limit: int = Field(ge=0, le=25)
     tool_calls: int = Field(ge=0, le=DEEP_TOOL_LIMIT)
     tool_limit: int = Field(default=DEEP_TOOL_LIMIT, ge=0, le=DEEP_TOOL_LIMIT)
     delegations: dict[str, int] = Field(default_factory=dict)
@@ -259,10 +294,13 @@ class AgentUsage(Record):
             raise ValueError("Reported activity exceeds the run budget")
         m = self.metrics
         if m and (
-            m.reported_calls > self.model_calls
+            (m.policy.search_limit is not None and self.search_limit > m.policy.search_limit)
+            or m.reported_calls > self.model_calls
             or m.search_receipts > self.searches
             or m.keyless_searches > self.searches
             or (m.search_credits and not m.search_receipts)
+            or (m.policy.search_provider == "exa" and (m.search_credits or m.keyless_searches))
+            or (m.exa_cost_usd is not None and (m.policy.search_provider != "exa" or not m.search_receipts))
             or m.extra_model_calls > self.model_calls
             or m.extra_searches > self.searches
             or m.before_fields + m.added_fields - m.lost_fields != m.after_fields
@@ -289,11 +327,29 @@ class Briefing(Record):
     change_trigger: str = ""
     change_ids: list[str] = Field(default_factory=list)
     methodology: str = ""
+    discovery_notes: list[str] = Field(default_factory=list, exclude_if=lambda v: not v)
+    alias_refs: list[str] = Field(default_factory=list, exclude_if=lambda v: not v)
+    inferred_category: str = Field(default="", exclude_if=lambda v: not v)
     assumptions: list[str] = Field(default_factory=list)
     profiles: list[Profile] = Field(max_length=3)
     sources: list[Source]
     warnings: list[str] = Field(default_factory=list)
     annual_costs: list[AnnualCost] = Field(default_factory=list)
+
+    @property
+    def category_refs(self) -> list[str]:
+        """Only target passages containing the actual category can support the inference."""
+        if not self.baseline or self.request.industry or not self.inferred_category:
+            return []
+        target = self.baseline.candidate
+        ids = set(target.domain_source_ids + target.source_ids)
+        return [
+            s.id
+            for s in self.sources
+            if s.id in ids
+            and s.kind == "discovery"
+            and self.inferred_category.casefold() in (s.title + "\n" + s.excerpt).casefold()
+        ]
 
     @model_validator(mode="after")
     def validate_links(self):
@@ -305,14 +361,25 @@ class Briefing(Record):
             raise ValueError("Duplicate source ID")
         if self.baseline and self.baseline.candidate.name.casefold() != self.request.company.casefold():
             raise ValueError("Baseline must be the requested target")
+        if self.inferred_category and not self.category_refs:
+            raise ValueError(
+                "An inferred category requires a matching target citation and an empty input category"
+            )
         names = [self.request.company.casefold()] + [p.candidate.name.casefold() for p in self.profiles]
         if len(names) != len(set(names)):
             raise ValueError("Ranked companies must be distinct and exclude the baseline")
-        refs = [*self.summary_ids, *self.counterpoint_ids, *self.action_ids, *self.change_ids]
+        refs = [
+            *self.summary_ids,
+            *self.counterpoint_ids,
+            *self.action_ids,
+            *self.change_ids,
+            *self.alias_refs,
+        ]
         for p in [self.baseline, *self.profiles]:
             if p is None:
                 continue
             refs.extend(p.candidate.source_ids)
+            refs.extend(p.candidate.domain_source_ids)
             if p.requirement:
                 if not self.request.capability:
                     raise ValueError("Capability evidence needs a research requirement")
@@ -337,9 +404,15 @@ class Briefing(Record):
         if self.routing:
             if self.routing.requested == "auto" and self.request.max_depth != self.routing.ceiling:
                 raise ValueError("Reported ceiling differs from the authorized Auto depth")
+            # Historical replays predate selectable search ceilings.
+            configured = self.usage and self.usage.metrics and self.usage.metrics.policy.search_limit
+            cap = (
+                SEARCH_LIMITS[self.routing.ceiling] if configured else (18 if self.request.follow_up else 14)
+            )
             if self.usage and (
                 self.usage.model_calls > model_limit(self.routing.requested, self.routing.ceiling)
-                or (not self.request.follow_up and self.usage.searches > 14)
+                or self.usage.searches > cap
+                or (configured and configured > cap)
                 or (self.routing.ceiling != "deepagents" and self.usage.tool_calls)
             ):
                 raise ValueError("Reported activity exceeds the requested research allowance")

@@ -25,6 +25,28 @@ class WorkspaceControlTests(unittest.TestCase):
     def choice(self, label):
         return next(field for field in self.app.selectbox if field.label == label)
 
+    def test_opening_live_settings_uses_only_the_nonsecret_search_default(self):
+        config = {"EXA_API_KEY": "fake-private-credential"}
+        with (
+            patch("marketlens.workflow.dotenv_values", return_value=config) as settings,
+            patch.dict("os.environ", {"SEARCH_PROVIDER": ""}),
+        ):
+            self.app.run()
+            settings.assert_not_called()
+            panel = AppTest.from_string(
+                "from marketlens.controls import research\nresearch(opened=True)"
+            ).run()
+            self.assertFalse(panel.exception)
+            settings.assert_called_once()
+            self.assertEqual(next(f for f in panel.selectbox if f.label == "Search provider").value, "exa")
+            self.assertNotIn(config["EXA_API_KEY"], str(panel.session_state))
+            self.assertNotIn(config["EXA_API_KEY"], str(panel.main))
+            config["SEARCH_PROVIDER"] = "invalid"
+            panel.run()
+            self.assertIn("SEARCH_PROVIDER", panel.error[0].value)
+            self.assertFalse(panel.form_submit_button)
+            self.live.assert_not_called()
+
     def test_copy_scope_is_explicit_no_spend_and_preserves_zero_model_limit(self):
         self.assertEqual(self.app.number_input[0].value, 0)
         self.assertEqual(self.app.text_input[4].value, "")

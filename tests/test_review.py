@@ -159,7 +159,7 @@ class RunReviewTests(TestCase):
         self.assertEqual(rejected, 1)
         self.assertFalse(profile.features)
 
-    def test_five_request_budget_and_stop_after_error(self):
+    def test_six_request_budget_and_stop_after_error(self):
         budget = ModelBudget()
 
         def try_reserve(_):
@@ -170,7 +170,7 @@ class RunReviewTests(TestCase):
             return True
 
         with ThreadPoolExecutor(max_workers=12) as workers:
-            self.assertEqual(sum(workers.map(try_reserve, range(40))), 5)
+            self.assertEqual(sum(workers.map(try_reserve, range(40))), 6)
         for status in (401, 402, 403, 429):
             fresh = ModelBudget()
             fresh.response(httpx.Response(status))

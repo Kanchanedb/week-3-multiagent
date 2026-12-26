@@ -15,14 +15,17 @@ from dotenv import dotenv_values
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Send
 from langsmith import tracing_context
-from pydantic import SecretStr
 
 from .analysis import ModelAnalyst, check_requirement, eligible, extract, verify
 from .comparison import all_claims, comparisons, eligible_rival, product_claims, refs, validate_decision
+from .discovery import DiscoveryPlan, plan_discovery
 from .dispatch import plan
+from .entities import entity_key, issuer_aliases, target_keys
+from .intelligence import improve_discovery
 from .models import (
     DEEP_OUTPUT_TOKENS,
     DEPTHS,
+    SEARCH_LIMITS,
     STANDARD_OUTPUT_TOKENS,
     AgentUsage,
     Briefing,
@@ -37,9 +40,11 @@ from .models import (
     model_limit,
 )
 from .pricing import check_annual_costs, terms_for
+from .providers import ModelRoute, chat_model, configured, configured_search
 from .routing import Assessment, assess, follow_up_target
 from .runtime import RunControl
-from .search import TavilyResearch, domain_for
+from .search import ExaResearch, TavilyResearch, WebResearch, discovery_gap, domain_for
+from .target import AmbiguousCompany
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -49,9 +54,10 @@ class ResearchError(Exception):
 
 
 class ModelBudget:
-    """Count actual requests, including failures. Only the fixed OpenAI path uses this budget."""
+    """Count actual requests, including failures. Standard Research uses this budget."""
 
-    def __init__(self, limit: int = model_limit("openai", "openai")):
+    def __init__(self, limit: int = model_limit("openai", "openai"), label: str = "OpenAI"):
+        self.label = label
         self.limit = limit
         self.calls = 0
         self._lock = Lock()
@@ -60,22 +66,22 @@ class ModelBudget:
     def reserve(self, request: httpx.Request | None = None) -> None:
         with self._lock:
             if self.failure or self.calls >= self.limit:
-                raise ResearchError("OpenAI request budget closed.")
+                raise ResearchError(f"{self.label} request budget closed.")
             self.calls += 1
 
     def response(self, reply: httpx.Response) -> None:
         if reply.status_code in {401, 402, 403, 429}:
             with self._lock:
                 self.failure = (
-                    "OpenAI rate limit or quota reached. Check API billing and limits."
+                    f"{self.label} rate limit or quota reached. Check API billing and limits."
                     if reply.status_code in (402, 429)
-                    else "OpenAI access denied. Check your model and API key."
+                    else f"{self.label} access denied. Check your model and API key."
                 )
 
 
 @dataclass
 class ModelPath:
-    """A run activates at most one paid path. No assignment gets a new allowance."""
+    """A model assignment shares its run's request allowance."""
 
     analyst: Any = None
     deep: Any = None
@@ -101,10 +107,14 @@ class Finding(TypedDict):
 
 class State(TypedDict, total=False):
     request: ResearchRequest
+    submitted: ResearchRequest
     as_of: date
     target: Candidate
     candidates: list[Candidate]
     discovery: list[Source]
+    discovery_notes: list[str]
+    planner_note: str
+    alias_evidence: dict[str, Source]
     packets: Annotated[list[Packet], operator.add]
     evidence: dict[str, Packet]
     findings: Annotated[list[Finding], operator.add]
@@ -134,6 +144,11 @@ def _subjects(state: State) -> list[Candidate]:
     return [state["target"], *state["candidates"]]
 
 
+def _issuer_evidence(company: str, sources: list[Source]) -> dict[str, Source]:
+    by_id = {s.id: s for s in sources}
+    return {name: by_id[ref] for name, ref in issuer_aliases(company, sources).items()}
+
+
 def _gap(candidate: Candidate, sources: list[Source], req: ResearchRequest, today: date) -> str | None:
     # Select at most one gap for this worker. Never initiate a second retry.
     result, _ = verify(extract(candidate, sources, req, today), sources, req, today)
@@ -161,6 +176,7 @@ def _verified_set(
             used.update(check.conflict_ids[name])
         profile.terms = terms_for(profile, req)
         used.update(profile.candidate.source_ids)
+        used.update(profile.candidate.domain_source_ids)
         used.update(refs(*all_claims(profile)))
     baseline = profiles[0]
     baseline.comparability = (
@@ -227,9 +243,41 @@ def build_graph(
     partial = Event()
     path = ModelPath() if requested == "auto" else activate(requested)
     research = path.deep or provider
+    planner_path: ModelPath | None = None
+    search_label = provider.label if isinstance(provider, WebResearch) else "search provider"
+    adaptive = not getattr(provider, "offline_only", False) and isinstance(provider, WebResearch)
 
     def stopped():
         return bool(control and control.stopped)
+
+    def propose(req: ResearchRequest, pages: list[Source]) -> DiscoveryPlan | None:
+        """Discovery and synthesis share one meter. Auto keeps profile extraction local."""
+        nonlocal planner_path
+        if stopped():
+            return None
+        if path.deep:
+            if not path.deep.limits.reserve_planner():
+                return None
+
+            def run_deep():
+                return plan_discovery(path.deep.model, req, pages)
+
+            try:
+                return control.invoke(run_deep) if control else run_deep()
+            except Exception as exc:
+                if getattr(exc, "status_code", None) in (401, 402, 403, 429):
+                    path.deep.limits.unavailable(exc)
+                raise
+        planner_path = activate("openai") if requested == "auto" else path
+        if not callable(getattr(type(planner_path.analyst), "discover", None)):
+            return None
+        planner_path.before_standard()
+        discover_model = planner_path.analyst.discover
+
+        def run_standard():
+            return discover_model(req, pages)
+
+        return control.invoke(run_standard) if control else run_standard()
 
     def discover(state: State):
         req = state["request"]
@@ -239,19 +287,44 @@ def build_graph(
             reason="Unranked target specified in the research request.",
         )
         warnings = []
+        notes: list[str] = []
+        planner_note = ""
         try:
             candidates, evidence = research.discover(req)
         except Exception:
             partial.set()
             candidates, evidence = [], []
             warnings.append(
-                "Discovery failed. Check Tavily access and limits. Showing available target evidence."
+                f"Discovery failed. Check {search_label} access and limits. Showing available target evidence."
             )
         evidence = [s for s in evidence if s.kind == "discovery"]
+        ceiling = req.max_depth if requested == "auto" else requested
+        if adaptive and not warnings and not stopped() and not (path.deep and path.deep.limits.blocked):
+            try:
+                result = improve_discovery(
+                    provider,
+                    req,
+                    target,
+                    candidates,
+                    evidence,
+                    ceiling,
+                    propose if ceiling != "tavily" else None,
+                    lambda: stopped() or bool(path.deep and path.deep.limits.blocked),
+                )
+            except AmbiguousCompany as exc:
+                raise ResearchError(str(exc)) from None
+            req = result.scope
+            target, candidates, evidence, notes = result.target, result.rivals, result.pages, result.notes
+            planner_note = result.planner_note
+            if result.planner_failed:
+                partial.set()
+                if planner_path and planner_path.meter.failure:
+                    warnings.append(planner_path.meter.failure)
         ids = {s.id for s in evidence}
-        seen, domains, ranked = {req.company.casefold()}, {target.domain}, []
+        seen = target_keys(req.company, evidence)
+        domains, ranked = {target.domain}, []
         for candidate in candidates:
-            name = candidate.name.casefold()
+            name = entity_key(candidate.name)
             domain = candidate.domain.casefold().removeprefix("www.")
             links = [ref for ref in candidate.source_ids if ref in ids]
             if not links or name in seen or (domain and domain in domains):
@@ -261,9 +334,29 @@ def build_graph(
             ranked.append(candidate.model_copy(update={"source_ids": links}))
             if len(ranked) == 3:
                 break
-        if len(ranked) < 3:
+        if not req.industry and not ranked:
+            warnings.append(
+                "Could not establish what this company offers. Add a product category or a market to narrow the search."
+            )
+        elif not ranked and (evidence or not warnings):
+            warnings.append(discovery_gap(req, evidence))
+        elif ranked and sum(c.relationship in ("direct", "unclassified") for c in ranked) < 3:
             warnings.append("Fewer than three direct competitors had sufficient comparison evidence.")
-        return {"target": target, "candidates": ranked, "discovery": evidence, "warnings": warnings}
+        if adaptive:
+            omitted = provider.allocate(req, [target, *ranked])
+            if omitted:
+                priority = "Dated news" if control and control.refresh == "news" else "Product features"
+                notes.append(f"The search cap left {omitted} product searches out. {priority} took priority.")
+        return {
+            "submitted": state["request"],
+            "request": req,
+            "target": target,
+            "candidates": ranked,
+            "discovery": evidence,
+            "warnings": warnings,
+            "discovery_notes": notes,
+            "planner_note": planner_note,
+        }
 
     def dispatch(state):
         return [
@@ -281,7 +374,7 @@ def build_graph(
         except Exception:
             partial.set()
             sources = []
-            issues.append("Research failed. Check Tavily access and limits.")
+            issues.append(f"Research failed. Check {search_label} access and limits.")
         if (
             requested != "auto"
             and not stopped()
@@ -291,7 +384,7 @@ def build_graph(
             and (not path.deep or path.deep.can_follow_up(candidate))
         ):
             kind = _gap(candidate, sources, req, today)
-            if kind:
+            if kind and (not adaptive or provider.reserve_follow_up()):
                 try:
                     sources = sources + research.follow_up(req, candidate, kind)
                     issues.append(f"Used one follow-up search for {kind}.")
@@ -303,9 +396,18 @@ def build_graph(
         return {"packets": [Packet(candidate=candidate, sources=scoped, issues=issues)]}
 
     def screen(state: State):
+        # Product research can be the first place an issuer is identified.
+        # Remove aliases before analysis and keep their citations separate
+        # from the evidence required to produce a usable briefing.
+        pages = [s for packet in state["packets"] for s in packet["sources"]]
+        aliases = _issuer_evidence(state["request"].company, [*state["discovery"], *pages])
+        excluded = {entity_key(name) for name in aliases}
+        rivals = [c for c in state["candidates"] if entity_key(c.name) not in excluded]
         packets = {}
         for packet in state["packets"]:
             c = packet["candidate"]
+            if c.name != state["target"].name and c not in rivals:
+                continue
             usable, seen = [], set()
             for s in packet["sources"]:
                 identity = (s.url, s.kind, s.excerpt)
@@ -314,7 +416,11 @@ def build_graph(
                 seen.add(identity)
                 usable.append(s)
             packets[c.name] = Packet(candidate=c, sources=usable, issues=packet["issues"])
-        return {"evidence": packets}
+        return {
+            "evidence": packets,
+            "candidates": rivals,
+            "alias_evidence": aliases,
+        }
 
     def assign(state):
         return [
@@ -340,7 +446,11 @@ def build_graph(
                 partial.set()
                 issues.append(
                     "Model analysis failed. Showing source excerpts instead. "
-                    + ((control and control.reason) or path.meter.failure or "Check OpenAI access.")
+                    + (
+                        (control and control.reason)
+                        or path.meter.failure
+                        or f"Check {path.meter.label} access."
+                    )
                 )
         if profile is None:
             profile = extract(c, sources, req, job["as_of"])
@@ -394,18 +504,23 @@ def build_graph(
         if not snapshot["sources"]:
             if control and control.reason:
                 raise ResearchError(f"{control.reason} No usable evidence was collected.")
+            # No briefing will be rendered, so keep the discovery explanation
+            # alongside provider errors in the stopped-run message.
+            reasons = [*provider_warnings, *state["warnings"]]
+            if state["planner_note"]:
+                reasons.append(state["planner_note"])
             if path.deep:
-                reason = " ".join([*provider_warnings, *sorted(path.deep.limits.warnings)])
+                reason = " ".join([*reasons, *sorted(path.deep.limits.warnings)])
                 raise ResearchError(
                     f"Deep Agents found no usable evidence. {reason} Check the scope or choose Quick Scan."
                 )
-            reason = " ".join(provider_warnings) or "Check Tavily access and the product category."
+            reason = " ".join(reasons) or f"Check {search_label} access and the product category."
             raise ResearchError(f"No usable evidence for the target or rivals. {reason}")
         if control:
             models = (
                 control.http_calls
                 if control.tracks_http
-                else (path.deep.limits.calls if path.deep else path.meter.calls)
+                else (path.deep.limits.calls if path.deep else (planner_path or path).meter.calls)
             )
             control.baseline(_coverage(profiles), getattr(provider, "attempts", 0), models)
         snapshot["warnings"] = warnings
@@ -414,10 +529,21 @@ def build_graph(
     def enable(route: RouteInfo):
         nonlocal path
         try:
-            path = activate(route.executed)
+            if planner_path and planner_path.meter.failure:
+                raise ResearchError(planner_path.meter.failure)
+            if planner_path and route.executed == "openai":
+                path = planner_path
+            else:
+                path = activate(route.executed)
+                if planner_path and path.deep:
+                    path.deep.limits.calls += planner_path.meter.calls
         except Exception as exc:
             partial.set()
-            message = str(exc) if isinstance(exc, ResearchError) else "Check OpenAI configuration."
+            message = (
+                str(exc)
+                if isinstance(exc, ResearchError)
+                else "Check the selected model provider configuration."
+            )
             route.reasons.append(f"{DEPTHS[route.executed]} unavailable. {message} Kept Quick Scan.")
             route.executed = "tavily"
 
@@ -436,7 +562,9 @@ def build_graph(
         if requested == "auto" and selected.executed == "deepagents":
             enable(selected)
             if not path.deep:
-                selected.reasons.append("Using the permitted fixed Tavily queries for the same gaps.")
+                selected.reasons.append(
+                    f"Using the permitted fixed {search_label} queries for the same gaps."
+                )
         return {"routing": selected, "targets": targets}
 
     def dispatch_gaps(state: State):
@@ -486,7 +614,11 @@ def build_graph(
         packets = dict(state["evidence"])
         added = {p["candidate"].name: p for p in state["additions"]}
         warnings = list(state["warnings"])
-        profiles = [p.model_copy(deep=True) for p in [state["baseline"], *state["profiles"]]]
+        pages = [s for packet in state["additions"] for s in packet["sources"]]
+        aliases = _issuer_evidence(req.company, pages) | state["alias_evidence"]
+        excluded = {entity_key(name) for name in aliases}
+        rivals = [p for p in state["profiles"] if entity_key(p.candidate.name) not in excluded]
+        profiles = [p.model_copy(deep=True) for p in [state["baseline"], *rivals]]
         for profile in profiles:
             name = profile.candidate.name
             if name not in added:
@@ -512,7 +644,7 @@ def build_graph(
         if selected.executed == "openai" and not result["assessment"].can_interpret:
             selected.executed = "tavily"
             selected.reasons.append("The updated evidence no longer warrants a model comparison.")
-        result.update(State(evidence=packets, routing=selected, warnings=warnings))
+        result.update(State(evidence=packets, routing=selected, warnings=warnings, alias_evidence=aliases))
         return result
 
     def compile_briefing(state: State):
@@ -526,8 +658,10 @@ def build_graph(
             else:
                 enable(selected)
         analyst, deep, meter = path.analyst, path.deep, path.meter
+        if planner_path and not analyst and not deep:
+            meter = planner_path.meter
         warnings.extend(getattr(provider, "warnings", ()))
-        if getattr(provider, "had_failure", False):
+        if getattr(provider, "had_failure", False) or (adaptive and not profiles):
             partial.set()
         for p in [baseline, *profiles]:
             missing = []
@@ -626,7 +760,7 @@ def build_graph(
             )
         else:
             method += (
-                "OpenAI selected decision references. Local rules checked passages and filled supported gaps."
+                f"{meter.label} selected decision references. Local rules checked passages and filled supported gaps."
                 if decision
                 else "The conclusion uses rules applied to verified evidence."
             )
@@ -639,7 +773,7 @@ def build_graph(
                 searches=provider.attempts,
                 search_limit=provider.limit,
                 model_calls=meter.calls,
-                model_limit=meter.limit if analyst else 0,
+                model_limit=meter.limit if analyst or planner_path else 0,
                 tool_calls=0,
                 tool_limit=0,
                 notes=0,
@@ -657,20 +791,32 @@ def build_graph(
                 reason = usage.metrics.stopped + " Kept available verified evidence."
                 warnings.append(reason)
                 selected.reasons.append(reason)
+        submitted = state["submitted"]
+        notes = list(state.get("discovery_notes", []))
+        sources = {s.id: s for s in state["sources"]}
+        aliases = state["alias_evidence"]
+        if aliases:
+            notes.append(f"Excluded names linked to {req.company} in the sources — {', '.join(aliases)}.")
+            sources.update((s.id, s) for s in aliases.values())
         report = Briefing(
-            request=req,
+            request=submitted,
+            inferred_category=req.industry if not submitted.industry else "",
             as_of=state["as_of"],
             mode=selected.executed,
             routing=selected,
             usage=usage,
-            headline=f"Which alternatives to {req.company} matter most to {req.audience}?",
+            headline=f"Which alternatives to {req.company} matter most to {req.audience or 'prospective customers'}?",
             baseline=baseline,
             profiles=profiles,
-            sources=state["sources"],
+            sources=list(sources.values()),
             warnings=warnings,
             methodology=method,
+            discovery_notes=notes,
+            alias_refs=list(dict.fromkeys(s.id for s in aliases.values())),
             assumptions=[
-                "The requested buyer and market define the scope. A search match does not prove local availability.",
+                "The requested buyer and market define the scope. A search match does not prove local availability."
+                if req.audience and req.region
+                else "Unspecified buyer groups and markets remain open. Confirm fit and local availability.",
                 "Switching arguments are hypotheses to test. A missing mention does not prove a feature is absent.",
                 "No live totals or savings are inferred from partial plan terms.",
             ],
@@ -739,14 +885,29 @@ def run_research(
             raise ResearchError(f"Set {name} in the local .env file first.")
         return value
 
-    model = os.getenv("OPENAI_MODEL") or config.get("OPENAI_MODEL") or "gpt-5.4-mini"
+    route = ModelRoute()
+    allows_model = model_limit(requested, req.max_depth) > 0
+    if allows_model and not getattr(research, "offline_only", False):
+        try:
+            route = (control and control.policy.model_route) or configured(config)
+        except ValueError:
+            raise ResearchError("Check LLM_PROVIDER and the selected model in .env.") from None
     # Real adapters share the same admission control across every path. Saved
     # replays remain deterministic and carry no wall time or billing metadata.
     live_adapter = research is None or (
-        not getattr(research, "offline_only", False) and isinstance(research, TavilyResearch)
+        not getattr(research, "offline_only", False) and isinstance(research, WebResearch)
     )
     if control is None and live_adapter:
         control = RunControl()
+    if control and live_adapter:
+        ceiling = req.max_depth if requested == "auto" else requested
+        maximum = SEARCH_LIMITS[ceiling]
+        selected_limit = control.policy.search_limit or maximum
+        if selected_limit > maximum:
+            raise ResearchError(f"{DEPTHS[ceiling]} allows at most {maximum} searches.")
+        control.policy = control.policy.model_copy(update={"search_limit": selected_limit})
+    if control and live_adapter and allows_model:
+        control.policy = control.policy.for_model(route)
     if (
         control
         and control.policy.limit_usd is not None
@@ -763,7 +924,12 @@ def run_research(
         else:
             resources.callback(clients.close)
         if research is None:
-            research = TavilyResearch(api_key=key("TAVILY_API_KEY"), follow_up=req.follow_up)
+            try:
+                provider = (control and control.policy.search_provider) or configured_search(config)
+            except ValueError:
+                raise ResearchError("Set SEARCH_PROVIDER to exa or tavily in .env.") from None
+            adapter = ExaResearch if provider == "exa" else TavilyResearch
+            research = adapter(api_key=key(provider.upper() + "_API_KEY"), follow_up=req.follow_up)
             resources.callback(research.close)
         if hasattr(research, "validate_scope"):
             try:
@@ -775,6 +941,8 @@ def run_research(
                 ) from None
 
         if live_adapter and control:
+            if control.policy.search_provider and control.policy.search_provider != research.provider:
+                raise ResearchError("The search adapter does not match the run policy.")
             research.bind_run(control, req.company)
 
         def transport(timeout: int, output_limit: int, budget: ModelBudget | None = None) -> httpx.Client:
@@ -782,6 +950,15 @@ def run_research(
                 control.tracks_http = True
 
             def reserve(request):
+                if request.method != "POST" or str(request.url) != route.endpoint:
+                    raise ResearchError("Unexpected model endpoint. No request sent.")
+                if route.router:
+                    # The compatible SDK can inherit OpenAI headers from its environment.
+                    # Only this provider's authorization may cross this boundary.
+                    if request.headers.get("authorization") != "Bearer " + key(route.key_name):
+                        raise ResearchError("Unexpected model authorization. No request sent.")
+                    for header in ("openai-organization", "openai-project"):
+                        request.headers.pop(header, None)
                 if budget:
                     budget.reserve(request)
                 if control:
@@ -805,35 +982,21 @@ def run_research(
             if depth == "tavily":
                 return ModelPath()
             if depth == "openai":
-                budget = ModelBudget(model_limit(requested, depth))
+                budget = ModelBudget(model_limit(requested, depth), route.label)
                 if analyst is not None:
                     return ModelPath(analyst=analyst, meter=budget)
-                credential = key("OPENAI_API_KEY")
+                credential = key(route.key_name)
                 client = transport(50, STANDARD_OUTPUT_TOKENS, budget)
                 return ModelPath(
-                    analyst=ModelAnalyst(credential, model, http_client=client),
+                    analyst=ModelAnalyst(credential, route.model, http_client=client, route=route),
                     meter=budget,
                     metered_http=True,
                 )
             worker = deep_model
             if worker is None:
-                credential = key("OPENAI_API_KEY")
-                from langchain_openai import ChatOpenAI
-
+                credential = key(route.key_name)
                 client = transport(45, DEEP_OUTPUT_TOKENS)
-                worker = ChatOpenAI(
-                    api_key=SecretStr(credential),
-                    model=model,
-                    base_url="https://api.openai.com/v1",
-                    http_client=client,
-                    max_retries=0,
-                    timeout=45,
-                    store=False,
-                    max_completion_tokens=DEEP_OUTPUT_TOKENS,
-                    use_responses_api=True,
-                    streaming=False,
-                    cache=False,
-                )
+                worker = chat_model(route, credential, client, timeout=45, output=DEEP_OUTPUT_TOKENS)
             from .autonomous import DeepSession
 
             return ModelPath(deep=DeepSession(research, worker))

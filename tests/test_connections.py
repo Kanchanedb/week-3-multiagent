@@ -6,6 +6,8 @@ from contextlib import redirect_stdout
 from types import SimpleNamespace
 from unittest.mock import patch
 
+import httpx
+
 import check_connections as checks
 
 
@@ -16,6 +18,11 @@ class ConnectionTests(unittest.TestCase):
         self.enterContext(patch.object(checks, "dotenv_values", return_value=self.config))
         self.openai = self.enterContext(patch.object(checks.openai, "OpenAI"))
         self.tavily = self.enterContext(patch.object(checks, "TavilyClient"))
+        self.exa = self.enterContext(patch.object(checks, "ExaClient"))
+        self.exa_search = self.exa.return_value.__enter__.return_value.search
+        self.exa_search.return_value = {
+            "results": [{"url": "https://private.example/compare", "content": "private excerpt"}]
+        }
         self.generate = self.openai.return_value.__enter__.return_value.responses.create
         self.generate.return_value = SimpleNamespace(status="completed", output_text="OK")
         self.search = self.tavily.return_value.__enter__.return_value.search
@@ -41,6 +48,97 @@ class ConnectionTests(unittest.TestCase):
         self.assertEqual(output.count("[MISSING]"), 2)
         self.openai.assert_not_called()
         self.tavily.assert_not_called()
+
+    def test_explicit_exa_check_uses_only_one_search(self):
+        self.config.update(SEARCH_PROVIDER="tavily", EXA_API_KEY="fake-exa")
+        code, output = self.run_check("exa")
+        self.assertEqual(code, 0)
+        self.assertIn("may incur charges", output)
+        self.assertIn("[PASS] Exa", output)
+        self.assertNotIn("private", output)
+        self.assertNotIn("fake-exa", output)
+        self.exa.assert_called_once_with(api_key="fake-exa")
+        self.exa_search.assert_called_once_with(
+            query=checks.QUERY, max_results=1, topic="general", timeout=10
+        )
+        self.openai.assert_not_called()
+        self.tavily.assert_not_called()
+
+    def test_config_and_default_use_selected_search_provider(self):
+        self.config["EXA_API_KEY"] = "fake-exa"
+        code, output = self.run_check("config")
+        self.assertEqual(code, 0)
+        self.assertIn("EXA_API_KEY is set", output)
+        self.assertNotIn("TAVILY_API_KEY", output)
+        self.assertNotIn("fake-exa", output)
+        self.openai.assert_not_called()
+        self.exa.assert_not_called()
+        code, output = self.run_check()
+        self.assertEqual(code, 0)
+        self.assertIn("[PASS] OpenAI", output)
+        self.assertIn("[PASS] Exa", output)
+        self.exa_search.assert_called_once()
+        self.tavily.assert_not_called()
+        self.config["SEARCH_PROVIDER"] = "tavily"
+        code, output = self.run_check("config")
+        self.assertEqual(code, 0)
+        self.assertIn("TAVILY_API_KEY is set", output)
+        self.assertNotIn("EXA_API_KEY", output)
+
+    def test_invalid_search_config_stops_before_any_live_call(self):
+        self.config.update(SEARCH_PROVIDER="invalid")
+        code, output = self.run_check()
+        self.assertEqual(code, 1)
+        self.assertIn("SEARCH_PROVIDER", output)
+        self.openai.assert_not_called()
+        self.exa.assert_not_called()
+        self.tavily.assert_not_called()
+
+    def test_exa_requires_its_own_key_and_usable_excerpts(self):
+        self.config.update(SEARCH_PROVIDER="exa")
+        for service in ("config", "exa"):
+            code, output = self.run_check(service)
+            self.assertEqual(code, 1)
+            self.assertIn("EXA_API_KEY", output)
+        self.exa.assert_not_called()
+        self.config["EXA_API_KEY"] = "fake-exa"
+        self.exa_search.return_value = {"results": [{"url": "https://example.org", "content": " "}]}
+        code, output = self.run_check("exa")
+        self.assertEqual(code, 1)
+        self.assertIn("no usable links", output)
+        self.tavily.assert_not_called()
+        self.openai.assert_not_called()
+
+    def test_exa_probe_rejects_private_and_key_reflecting_results(self):
+        self.config["EXA_API_KEY"] = "fake-exa-key"
+        self.exa_search.return_value = {
+            "results": [
+                {"url": "http://127.0.0.1/", "content": "Private page"},
+                {"url": "https://guide.test/", "content": "fake-exa-key"},
+            ]
+        }
+        code, output = self.run_check("exa")
+        self.assertEqual(code, 1)
+        self.assertIn("no usable links", output)
+        self.assertNotIn("fake-exa-key", output)
+
+    def test_exa_failure_is_private_and_never_falls_back(self):
+        self.config["EXA_API_KEY"] = "fake-exa"
+        for status, hint in ((401, "EXA_API_KEY"), (402, "credits"), (429, "rate limit"), (500, "500")):
+            with self.subTest(status=status):
+                self.exa_search.side_effect = httpx.HTTPStatusError(
+                    "private fake-exa",
+                    request=httpx.Request("POST", "https://example.org"),
+                    response=httpx.Response(status),
+                )
+                code, output = self.run_check("exa")
+                self.assertEqual(code, 1)
+                self.assertIn("[FAIL] Exa", output)
+                self.assertIn(hint, output)
+                self.assertNotIn("fake-exa", output)
+                self.assertNotIn("OpenRouter", output)
+        self.tavily.assert_not_called()
+        self.openai.assert_not_called()
 
     def test_failure_is_private_and_does_not_block_other_service(self):
         self.generate.side_effect = RuntimeError("Rejected secret fake-one")

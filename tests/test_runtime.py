@@ -11,7 +11,7 @@ from unittest import TestCase
 from unittest.mock import patch
 
 import httpx
-from pydantic import ValidationError
+from pydantic import ValidationError, create_model
 
 from marketlens.models import Briefing, ResearchRequest, RunPolicy, Source
 from marketlens.report import render_markdown
@@ -38,6 +38,37 @@ class MeterTests(TestCase):
         meter = RunControl(RunPolicy(limit_usd=cap, **RATES), **options)
         self.addCleanup(meter.close)
         return meter
+
+    def test_failed_search_distinguishes_missing_receipts_from_zero_credits(self):
+        meter = self.meter()
+        self.assertEqual(meter.attempted(), "0 search attempts · 0 model requests")
+        for _ in range(4):
+            meter.search()
+        meter.search_receipt({"credits": False})
+        summary = meter.attempted()
+        self.assertIn("4 search attempts · 0 model requests", summary)
+        self.assertIn("Tavily credit usage unavailable", summary)
+        self.assertNotIn("0 credits", summary)
+        self.assertNotIn("Model usage", summary)
+        meter.search_receipt({"credits": 0})
+        self.assertIn("Tavily reported 0 credits (1/4 receipts)", meter.attempted())
+
+    def test_attempts_separate_tavily_receipts_from_model_reports(self):
+        meter = self.meter()
+        for _ in range(2):
+            meter.search()
+        meter.search_receipt({"credits": 1})
+        a, b = request(), request()
+        for req in (a, b):
+            meter.request(req, output_limit=1000)
+        self.assertIn("Model usage reports received (0/2)", meter.attempted())
+        meter.response(reply(a, 500, 250))
+        summary = meter.attempted()
+        self.assertIn("Tavily reported 1 credit (1/2 receipts)", summary)
+        self.assertIn("Model usage reports received (1/2)", summary)
+        self.assertIn("Check provider billing", summary)
+        meter.search_receipt({"credits": 2})
+        self.assertIn("Tavily reported 3 credits (2/2 receipts)", meter.attempted())
 
     def test_concurrent_modalities_never_overbook_the_same_allowance(self):
         meter = self.meter()
@@ -112,7 +143,7 @@ class MeterTests(TestCase):
                 RunPolicy.model_validate(invalid)
         meter = RunControl(RunPolicy(limit_usd=10))
         self.addCleanup(meter.close)
-        with self.assertRaises(InterruptedRun):
+        with self.assertRaisesRegex(InterruptedRun, "USD per basic search"):
             meter.search()
         with self.assertRaises(InterruptedRun):
             meter.request(request(), output_limit=1200)
@@ -288,6 +319,24 @@ class RuntimeGraphTests(TestCase):
         self.assertEqual(len(report.profiles), 1)
         self.assertIn("spending limit", render_markdown(report))
 
+    def test_cached_sources_from_before_a_module_reload_survive_standard_comparison(self):
+        first = self.execute()
+        self.search.reset_mock()
+        earlier_source = create_model("Source", **Source.__annotations__)
+        get = self.cache.get
+
+        def before_reload(*args):
+            pages, age = get(*args)
+            return [earlier_source(**page.model_dump()) for page in pages], age
+
+        with patch.object(self.cache, "get", side_effect=before_reload):
+            result = self.execute(STRATEGY)
+        self.assertEqual(result.sources, first.sources)
+        self.assertEqual(result.usage.metrics.cache_hits, 8)
+        self.assertEqual((result.usage.searches, result.usage.model_calls), (0, 1))
+        self.search.assert_not_called()
+        self.http.assert_called_once()
+
     def test_incremental_news_full_refresh_account_and_session_isolation(self):
         first = self.execute()
         self.assertEqual(first.usage.searches, 8)
@@ -396,6 +445,9 @@ class RuntimeGraphTests(TestCase):
         field("Maximum estimated spend (USD)").set_value(0.50)
         field("USD per basic search").set_value(0.01)
         self.search.assert_not_called()
+        scope = ("Asana", "project management software", "small teams", "United States")
+        for field_input, value in zip(app.text_input, scope, strict=False):
+            field_input.set_value(value)
         metrics = submit()
         self.assertEqual(metrics.policy.deadline_seconds, 30)
         self.assertEqual(metrics.estimated_usd, Decimal("0.08"))

@@ -1,6 +1,6 @@
 # MarketLens decision history
 
-**25 December 2026 · Foundation through V1.4.1**
+**25 December 2026 · Foundation through V1.8.0**
 
 MarketLens started with a request to find three competitors. The harder question was whether a buyer had a good reason to switch. We used concrete failures to guide each change, then replayed the same cases to see what improved.
 
@@ -15,14 +15,47 @@ MarketLens started with a request to find three competitors. The harder question
 | [V1.3](#v13) | Reserve spending before dispatch and reuse cited evidence. | Teams can refresh a report without paying for every search again. |
 | [V1.4](#v14) | Compare two routes on the same three offline cases. | Repeatable tests reveal both missed facts and unsupported claims. |
 | [V1.4.1](#release-141) | Check offer eligibility, rival order and dated events. | A buyer needs the terms of the actual plan and a description of what changed. |
+| [V1.5.0](#release-150) | Keep model billing separate from research depth. | Teams can use OpenRouter credits while retaining Tavily search and an explicit fallback policy. |
+| [V1.5.1](#release-151) | Show the requested company when research stops. | A failed Celonis search previously left a downloadable Asana sample on screen. |
+| [V1.5.2](#release-152) | Match database and analytics competitors by workload and product aliases. | Relevant comparisons disappeared when publishers used different names or category wording. |
+| [V1.5.3](#release-153) | Recognize AI development tasks and keep the stronger excerpt for repeated URLs. | A Blitzy run found 17 potential comparisons and still produced no briefing. |
+| [V1.6.0](#release-160) | Expand weak searches before ranking, classify competitors and cap the entire run. | Buyers can find unfamiliar products and see why a candidate needs more evidence. |
+| [V1.7.0](#release-170) | Begin with a company name and derive the market from cited descriptions. | A new business no longer inherits the example’s category, buyers or geography. |
+| [V1.7.1](#release-171) | Exclude the target’s stock symbols and use the buyer’s scope to choose market language. | A comparison had treated Baker Hughes and BKR as competitors. |
+| [V1.7.2](#release-172) | Let the planner inspect company evidence before requiring a category. | A broad heading or an unparsed description could block a useful comparison. |
+| [V1.7.3](#release-173) | Use corroborated market headings and flag empty shortlists. | CrowdStrike returned only news even though multiple comparisons named the market. |
+| [V1.7.4](#release-174) | Check competing business lines and reserve room for a targeted comparison. | A company-only search can identify a common market even when the vendor site remains unverified. |
+| [V1.8.0](#release-180) | Choose Exa or Tavily independently of the model. | Every agent uses the selected account and the briefing identifies its search costs. |
 
 ### Where we stand
+
+**V1.8.0 adds Exa search.** One authorized Exa request returned a usable source. The [verification notes](../../reports/exa-search-1.8.0.md) separate this connection check from the simulated multi-agent runs.
+
+**V1.7.4 produced a live Baker Hughes briefing.** The [authorized search](../../reports/baker-hughes-2026-12-25.md) found two oilfield services rivals from the company name alone. The price and product coverage gaps preclude a switching recommendation.
+
+**V1.7.3 recovered two rivals from saved CrowdStrike results.** The [CrowdStrike verification](../../reports/crowdstrike-2026-12-25.md) distinguishes the original report, a paid reproduction and the corrected offline replay.
+
+**V1.7.2 improves company-only discovery.** The [company discovery checks](../../reports/company-discovery-1.7.2.md) separate the reported failures, simulated model calls and a targeted public excerpt replay.
+
+**V1.7.1 checks the company behind a name.** The [adaptive search audit](../../reports/adaptive-search-1.7.1.md) records the ticker failure, the remaining configured hints and the limits of the synthetic checks and archived replays.
+
+**V1.7.0 accepts company-only searches.** The [company search checks](../../reports/company-search-1.7.0.md) cover manufacturers, service businesses, companies sharing a name and an archived Blitzy replay. Market coverage still depends on the available public evidence.
+
+**V1.6.0 adds adaptive discovery.** The [offline checks](../../reports/discovery-1.6.0.md) show how additional evidence changed the Blitzy shortlist. The selected limit includes discovery, product research and optional follow-up. A live provider comparison is still open.
+
+**V1.5.3 recovered Blitzy alternatives.** Two public search samples yielded different candidates for the same enterprise AI SDLC request. The [briefing and replay notes](../../reports/blitzy-2026-12-25.md) record the evidence and remaining gaps.
+
+**V1.5.2 improved competitor discovery.** A [public excerpt replay](../../reports/data-discovery-2026-12-25.md) found one candidate for EDB and three for Databricks. Both shortlists had been empty on the same excerpts. No account credits were used.
+
+**V1.5.1 verified the Celonis workflow.** One approved live Quick Scan used 13 Tavily credits and zero model calls. The [Celonis briefing](../../reports/celonis-2026-12-25.md) lists three rivals with moderate confidence. All four prices remain unverified.
+
+**V1.5.0 added OpenRouter.** A read-only authentication check succeeded. Model generation, tool use and cost reporting were exercised offline for that release. A subsequent interrupted Standard attempt is recorded separately below.
 
 **V1.4.1 passed offline verification.** The release includes a captioned demo, a tested ZIP, a four-role architecture diagram and a workbook for independent review. The human evaluation is still pending.
 
 **Public web scans are complete.** The [second pass](../../reports/public-web.md) filled seven of nine rival slots across three markets. The separately funded Asana pilot remains on hold. Its proposed $0.42 cap is an estimate only.
 
-> **How to use this record.** Each decision has an ID from D01 to D16. The two architecture records, dated 24 December 2026, describe the original plans. Where the shipped behavior differs, this history follows the implementation. Test counts come from separate reviews.
+> **How to use this record.** Each decision has an ID from D01 to D39. The two architecture records, dated 24 December 2026, describe the original plans. Where the shipped behavior differs, this history follows the implementation. Test counts come from separate reviews.
 
 **Evidence** · [Project overview](../../README.md) · [Architecture decisions](../ADR-001-deep-agents-and-langgraph.md) · [Quality review](../review.md) · [Offline results](../../reports/evaluation.md)
 
@@ -251,3 +284,187 @@ The earlier saved Tavily search included Trello for a broader small-team query. 
 The Asana shortlist changed completely between passes. The second pass returned only two rivals each for Shopify and Airbnb. Queries and ranking rules also changed, so the comparison cannot isolate the cause. Keep uncertain slots open and verify candidates before making a recommendation. The results leave paid provider costs and model quality unmeasured.
 
 **Evidence** · [Public web review](../../reports/public-web.md) · [Query records](../../reports/public-web.json) · [Release tests](../../tests/test_release_141.py) · [Results](../../reports/evaluation.md) · [Human review](../../reports/human-evaluation.md) · [Saved Tavily run](../../samples/asana-tavily.md) · [Four roles](../plan.md#four-roles)
+
+---
+
+## Release 1.5.0
+
+### Use an existing model balance without changing the research workflow
+
+**D17. Select a billing provider separately from research depth.** Keep the four roles and the V1.1 Auto policy. Read the provider from local configuration and let the operator choose it in New research. Direct OpenAI retains the Responses API. OpenRouter uses the existing LangChain client against its fixed Chat Completions endpoint. Only two model presets are available, each with a price ceiling. This limits choice and may reduce availability. It protects against silent substitution and keeps provider-specific pricing and usage auditable.
+
+Tavily still handles discovery, web and news searches. Changes to the model invalidate reuse of the full briefing. A matching Tavily excerpt can be reused after verification. Entered limits govern one run across workers, including incomplete requests. The application reserves the full context and permitted output before dispatch. The D15 pilot estimate predates this provider choice and must be recalculated before any funded run.
+
+**Verified.** On 25 December 2026, one approved read-only OpenRouter key lookup returned HTTP 200. It generated no text and made no Tavily request. In a separate offline run, 287 tests passed, including 13 OpenRouter tests. Simulated HTTP replies exercised schema selection, SDK delegation, missing keys, 401, 402 and 429 responses, request ceilings, cost receipts, report reuse and exports. Formatting, lint, type checks, six benchmark graph runs and all four saved report reproductions passed. A local browser check confirmed the Mini default, Nano selection, spending guidance and direct OpenAI override.
+
+**Still open.** No funded inference, new search, live latency or invoice reconciliation was authorized. Check current rate ceilings and obtain a separate spending decision before a live pilot. Reassess presets if authorized tests show weaker accuracy, missing features or unavailable endpoints. Prior walkthroughs and independent evaluation status remain unchanged.
+
+**Evidence** · [Provider configuration](../../marketlens/providers.py) · [Run accounting](../../marketlens/runtime.py) · [Transport tests](../../tests/test_openrouter.py) · [Checks and rate limits](../setup.md#openrouter-spending-controls) · [Local connection checks](../../check_connections.py)
+
+---
+
+## Release 1.5.1
+
+### Keep a failed search separate from the last completed briefing
+
+**D18. Hide the previous report and downloads during live research.** A Celonis submission with a $5 cap and no Tavily rate stopped before sending any requests. The prior Asana sample remained visible and the explanation disappeared on reopening the form. The workspace now keeps the requested company, reason and attempt counts visible across reruns. It identifies the missing rate and offers explicit restoration of the previous briefing. A result with a different scope cannot replace the report or enter the reuse cache.
+
+**D19. Recognize process intelligence and process mining in comparison evidence.** The literal category “Process intelligence tool” missed relevant passages in synthetic tests. Vendor domains now guide retrieval while the existing comparison and citation requirements still determine the shortlist. Search filters alone no longer imply a travel task. The reader groups identical dated updates and retains both citations. Cached sources pass through the current schema after an application reload.
+
+**Verified.** On 25 December 2026 the user authorized one Celonis search in Auto with a Standard ceiling. The completed Quick Scan for US enterprise customers took 3.97 seconds and returned UiPath, IBM Process Mining and SAP Signavio. Tavily reported 13 credits on 13 receipts. Auto made zero model requests. The $0.104 estimate uses $0.008 per search. The account charge was not measured. Local corrections to the comparison and duplicate IBM update used the same evidence. All 55 citation links in the corrected export matched its 23 source entries.
+
+The offline suite passed 298 tests covering provider error handling, scope mismatch, a capped retry and reuse after a module reload. Formatting, lint, type checks and all six offline benchmark runs passed.
+
+A separate interrupted run in the browser showed eight search attempts and one model request. Replaying a module reload with synthetic providers reproduced a source validation failure after model comparison. The fix preserved eight cached results in a regression test. The original exception from the interrupted attempt was unavailable.
+
+**Still open.** Neither the shortlist nor the enterprise pricing has independent review. The interrupted Standard attempt has no completed report or reconciled bill. Validate that path live only under a separate authorization. The D15 Asana pilot remains on hold.
+
+**Evidence** · [Live Celonis export](../../reports/celonis-2026-12-25.md) · [Workspace](../../app.py) · [Submission handling](../../marketlens/controls.py) · [Discovery and cache](../../marketlens/search.py) · [Comparison rules](../../marketlens/comparison.py) · [UI tests](../../tests/test_app.py) · [Synthetic Celonis cases](../../tests/test_process_intelligence.py) · [Spending and reload tests](../../tests/test_runtime.py)
+
+---
+
+## Release 1.5.2
+
+### Recover named competitors when publishers use different market terms
+
+**D20. Expand discovery within the existing two searches.** EDB and Databricks both produced empty shortlists in a controlled replay. D19 covered process intelligence. These buyers also need PostgreSQL, lakehouse and warehouse terms. The second query now uses related language and the matcher recognizes names such as EnterpriseDB and BigQuery. It reads labeled rows in target comparisons and checks explicit substitution statements in relevant excerpts. Each candidate still needs a shared workload and either a direct comparison or two distinct outside publishers. Known vendor claims remain separate. Product attribution rules restrict evidence on shared cloud domains.
+
+**D21. Explain missing rivals and use workload-specific evidence.** The workspace and exports distinguish missing search results, missing comparisons and insufficient corroboration. If there is no usable baseline either, the stopped-run message retains the discovery explanation. Product searches now look for database subscriptions or compute and storage terms. Verified passages can support trials such as recovering a database or running an analytical query.
+
+**Verified.** On 25 December 2026 the previous and revised matchers ranked identical public search excerpts. The previous matcher returned zero rivals for 15 EDB results and 17 Databricks results. The revised matcher returned Percona for EDB and Snowflake, Google BigQuery and Microsoft Fabric for Databricks. A simulated provider replay checked Streamlit and Markdown citations. All 312 offline tests, six offline benchmark runs, formatting, lint, type checks and lockfile validation passed.
+
+**Still open.** The exact failed searches were unavailable. The public replay used assumed US enterprise scopes and no paid provider calls. One third-party EDB comparison could be read only as a search excerpt. Removing it reduced confidence in Percona to weak. Revisit the rules if fresh results miss named rivals, overstate independent support or select integrations as substitutes. No independent buyer review or live pricing assessment was performed.
+
+**Evidence** · [Public excerpt replay](../../reports/data-discovery-2026-12-25.md) · [Discovery](../../marketlens/search.py) · [Product attribution](../../marketlens/products.py) · [Workflow](../../marketlens/workflow.py) · [Synthetic discovery tests](../../tests/test_data_discovery.py) · [Product tests](../../tests/test_data_products.py) · [Workload tests](../../tests/test_data_features.py) · [Workspace tests](../../tests/test_app.py)
+
+---
+
+## Release 1.5.3
+
+### Recover AI development comparisons and explain search usage
+
+**D22. Match the work behind AI SDLC and preserve direct evidence.** The reported Blitzy attempt found 17 of 19 results with target and comparison language, skipped pricing and stopped before model analysis. D20 still required literal wording in unfamiliar markets and overlooked product names in formatted lists and prose. Discovery now recognizes software development tasks, accepts more comparison formats and can drop generic category suffixes when a specific phrase remains. Both discovery paths retain one original excerpt for a repeated URL, preferring direct comparisons. Blitzy has a verified domain for product searches. Shared sites require product attribution. The evidence threshold and search budget remain unchanged.
+
+**D23. Separate search receipts and model usage on stopped runs.** The previous caption used a model-only counter for all provider usage. A run with four search attempts and zero model requests could appear to have no billable activity. The caption now shows Tavily’s reported credits and receipt count when available. It marks missing search usage explicitly and reports model usage separately.
+
+**Verified.** On 25 December 2026 two public web samples used the supplied company, category and audience with the United States assumed. Each contained 19 distinct URLs. V1.5.2 selected no rivals from either sample. V1.5.3 selected Devin from the original query sample and Claude Code and OpenAI Codex from the expanded query sample. A simulated provider replay checked the Streamlit display, exported citations and official domain used for the pricing search. A separate synthetic case reproduced the reported 17-of-19 pattern. All 324 offline tests, six benchmark runs, lint, formatting, type checks and lockfile validation passed.
+
+**Still open.** Each replay candidate had weak evidence and each sample yielded a different shortlist. The original Tavily results and final charges were unavailable. No live account requests, independent buyer review or pricing verification were performed. Revisit the rules if direct comparisons remain hard to retrieve or task-level overlap is mistaken for complete lifecycle coverage.
+
+**Evidence** · [Blitzy briefing and public replay](../../reports/blitzy-2026-12-25.md) · [Discovery](../../marketlens/search.py) · [Delegated search](../../marketlens/autonomous.py) · [Product attribution](../../marketlens/products.py) · [Usage reporting](../../marketlens/runtime.py) · [Synthetic discovery](../../tests/test_coding_discovery.py) · [Feature checks](../../tests/test_coding_features.py) · [Receipt tests](../../tests/test_runtime.py)
+
+---
+
+## Release 1.6.0
+
+### Find additional competitors when the first searches leave gaps
+
+**D24. Expand weak searches before committing to the shortlist.** D20 and D22 improved the initial queries and matching rules. The Blitzy samples still produced different weak candidates depending on the wording. The graph now checks company identity and can seek further comparisons before assigning product research. A single optional planner request can suggest search topics and propose names from up to 20 excerpts. Local checks require cited names and task phrases, reject unsupported matches and group related publishers. Quick Scan uses local rules throughout. A lone credible rival with missing audience, region or capability evidence can prompt another search.
+
+**D25. Distinguish buyer fit from evidence strength.** A comparison may cover a single part of a workflow. New briefings identify direct, indirect and emerging rivals and explain the classification. Indirect and emerging candidates provide context and cannot lead a switching recommendation. This extends D08. The graph can verify an unfamiliar official site for the current run using a brand-matching domain, an attributed product description and a second confirming page. Conflicting domains leave pricing unverified. This conservative rule can miss companies whose public web addresses differ from their names.
+
+**D26. Share a selectable limit across discovery and follow-up.** This revises the original budgets in D05 while retaining D10’s spending and deadline controls. Quick, Standard and Deep allow up to 8, 15 and 25 basic searches respectively, including optional follow-up. Auto follows its selected ceiling. Product searches are allocated before parallel work begins. A tight cap can exclude pricing and news. An explicit news refresh prioritizes news. The optional planner brings the maximum model requests to two for Auto Standard and six for manual Standard. Deep shares 36 across discovery and delegation. A terminal provider rejection closes the model path for that run.
+
+**Verified.** On 25 December 2026 all 354 offline tests, six archived or synthetic benchmark runs, lint, formatting, type checks and lockfile validation passed. Replays of saved public excerpts returned Percona for EDB and three candidates for Databricks. The initial Blitzy sample yielded two weak indirect matches. Adding results from a related saved query yielded three moderate direct matches. The Streamlit test runner displayed the requested targets and the exports retained citations. Simulated OpenAI and OpenRouter transports checked request counts, receipts and quota handling. The local server health check passed. Browser automation was unavailable.
+
+**Still open.** The original failed Tavily payload was unavailable. The extra Blitzy sample came from a differently worded query, and its results do not establish live retrieval quality. No account credits, live generation or independent buyer review were used for this release. Revisit the thresholds if comparison pages frequently omit buyer context, new website matches prove ambiguous or a partial substitute is promoted as a full replacement.
+
+**Evidence** · [Offline verification and replay limits](../../reports/discovery-1.6.0.md) · [Discovery orchestration](../../marketlens/intelligence.py) · [Structured planner](../../marketlens/discovery.py) · [Company identity](../../marketlens/identity.py) · [Ranking and allocation](../../marketlens/search.py) · [Replacement checks](../../marketlens/comparison.py) · [Graph and accounting](../../marketlens/workflow.py) · [Run controls](../../marketlens/controls.py) · [Adaptive discovery tests](../../tests/test_adaptive.py) · [Simulated provider tests](../../tests/test_planner_transport.py) · [Sector coverage tests](../../tests/test_sectors.py)
+
+---
+
+## Release 1.7.0
+
+### Start research from a company name across unfamiliar markets
+
+**D27. Keep the submitted scope separate from inferred context.** D24 expanded searches within the supplied scope. The new form starts blank and requires only a company. An explicit company in the Python API also leaves omitted scope fields blank. The zero-argument example remains available. The graph uses a separate effective category for research and preserves the original request for display and reuse. Each inferred category must appear in a target citation. Explicit product, audience and market details remain the buyer’s choice.
+
+**D28. Separate company discovery from website confirmation.** A branded overview can guide an initial search. Two independent descriptions can also support a category without establishing a website. The resolver handles legal suffixes, punctuation, accented names and corroborated references to differently named domains. A website still needs confirmation for pricing under D25. The workflow checks the supplied market and category against competing identities. An unresolved company-only collision prompts the user to narrow the scope before product research. These checks can leave legitimate small businesses unverified.
+
+**D29. Find category suppliers when comparisons are scarce.** When the evidence supports a market, the graph can search it without naming the target. A potential competitor needs matching product or service descriptions from two independent publishers. This extends D25 with a separate contextual label. Potential matches cannot lead a switching recommendation. Under D26 the existing search and model limits still apply. A Quick run can allocate a second exploratory search to unfamiliar companies when there is room for product evidence.
+
+**Verified.** On 25 December 2026 all 378 offline tests, six archived or synthetic benchmark runs, lint, formatting, type checking and lockfile validation passed. The Streamlit test runner submitted an invented manufacturer by name alone and displayed a potential supplier from two publishers. An ambiguous fixture stopped after two simulated searches. Adding Canada selected a fleet service. A separate name-only replay extracted Blitzy’s category from a saved title and returned three moderate candidates in eight simulated searches. The archived public samples came from differently worded queries. No live provider calls were made.
+
+**Still open.** The tests establish behavior on supplied evidence. A company may have little public coverage, and the current extraction patterns favor English. Independent review and live coverage measurements across industries remain open. Revisit the resolver if namesakes are conflated, a marketing slogan becomes a category or an unsupported supplier is treated as a replacement.
+
+**Evidence** · [Company search checks](../../reports/company-search-1.7.0.md) · [Request and citation schema](../../marketlens/models.py) · [Target resolution](../../marketlens/target.py) · [Website checks](../../marketlens/identity.py) · [Category vocabulary](../../marketlens/vocabulary.py) · [Supplier evidence](../../marketlens/peers.py) · [Discovery](../../marketlens/intelligence.py) · [Form](../../marketlens/controls.py) · [Graph](../../marketlens/workflow.py) · [Synthetic company tests](../../tests/test_company_search.py) · [Identity tests](../../tests/test_identity.py) · [Form and reader tests](../../tests/test_app.py)
+
+---
+
+## Release 1.7.1
+
+### Keep issuer aliases out of the shortlist and let the buyer’s scope guide discovery
+
+**D30. Resolve issuer identities throughout research.** A buyer reported that MarketLens ranked BKR against Baker Hughes. D28 checked company websites but the ranking could still treat a stock symbol as a separate company. Discovery now uses observed exchange labels, ticker statements, short names and legal forms to check proposed names and category peers before reserving the three slots. If the same URL yields different passages, an issuer declaration takes precedence over a conflicting comparison. A short uppercase name can receive an identity lookup within D26’s cap. Later evidence can remove a candidate before the briefing is compiled. Discovery notes link the source. This can use a slot that might otherwise find another supplier.
+
+**D31. Use the market description to choose search language.** This revises the company-specific shortcuts introduced with D20 and D22. The supplied or cited category drives expansion. A directory can suggest spellings and domains. A corroborated namesake with a conflicting site requires a distinguishing category. Industry-specific lists of excluded companies have been removed. The search checks for evidence of a supplier’s own work, discounts customer and integration mentions, and uses retrieval order to break otherwise equal direct comparisons before the alphabetical tie-break. D29’s independent publisher requirement remains in place. Local vocabulary and product attribution rules can still miss unfamiliar phrasing.
+
+**Verified.** On 25 December 2026 all 404 offline tests, six archived or synthetic benchmark runs, lint, formatting, type checking and offline lockfile validation passed. A Streamlit test submitted Baker Hughes against simulated evidence and displayed SLB, Halliburton and Weatherford with BKR excluded and its identity cited. Tests covered another issuer, a misleading model proposal, late identity evidence, legitimate uppercase brands, industrial suppliers and a domain conflict. Saved comparison excerpts still yielded one candidate for EDB and three for Databricks. Blitzy yielded two indirect candidates in one saved sample and three direct candidates with extra excerpts. The local server health check passed.
+
+**Still open.** The original provider payload was unavailable. The issuer’s public stock page corroborates the ticker. Synthetic comparisons and archived excerpts do not measure fresh retrieval quality. No paid search, live model call or independent buyer evaluation was used in this release. Revisit the rules when a source omits issuer context, an abbreviation describes another business or a relevant supplier is lost during disambiguation.
+
+**Evidence** · [Adaptive search audit](../../reports/adaptive-search-1.7.1.md) · [Issuer checks](../../marketlens/entities.py) · [Search ranking](../../marketlens/search.py) · [Proposal screening](../../marketlens/discovery.py) · [Adaptive exploration](../../marketlens/intelligence.py) · [Target resolution](../../marketlens/target.py) · [Supplier screening](../../marketlens/peers.py) · [Workflow](../../marketlens/workflow.py) · [Issuer and category tests](../../tests/test_entities.py) · [Synthetic graph and form tests](../../tests/test_ticker_workflow.py) · [Profile tests](../../tests/test_generic_profiles.py)
+
+---
+
+## Release 1.7.2
+
+### Recover company-only searches when the first category is missing or too broad
+
+**D32. Let the model examine named evidence before local classification succeeds.** A user reported empty results for CrowdStrike, Baker Hughes and Genesys. The D24 planner could be skipped if D27 had no usable category or retained description. The graph now sends the buyer’s original scope and named evidence to the permitted discovery pass, keeping inferred language separate. A short search phrase can guide a further lookup. An inferred category still needs a target citation. Quick Scan remains model-free. Stopped runs include the available planner status. This can use an existing model slot on a previously skipped search.
+
+**D33. Compare supported offerings before settling on a market.** D27’s first branded title sometimes displaced specific offerings described on the same page. The resolver now checks up to eight literal offerings against comparison evidence, preferring stronger support. D28’s category checks accept branded product headings on matching sites even when the offering has its own URL path. Site confirmation and pricing checks remain separate. An explicit category still wins. D30’s issuer checks apply to the resulting shortlist.
+
+**Verified.** On 25 December 2026 all 411 offline tests and six archived or synthetic benchmark runs passed, along with lint, formatting, type checking and offline lockfile validation. Three Quick Scan fixtures reproduced empty shortlists under the earlier rules and recovered cited rivals after the change. Three separate simulated OpenRouter runs each sent one structured discovery request. A targeted public search excerpt replay with manually supplied topic hints recovered SentinelOne, Halliburton and Five9. The Halliburton match was weak. The local Streamlit server was restarted and returned HTTP 200 on its homepage and health endpoint.
+
+**Still open.** The original failed inputs and provider responses were unavailable. The public searches explicitly named comparison pairs. The replay does not demonstrate fresh discovery from a name alone. No live Tavily or OpenRouter call or independent buyer evaluation was made for this release. Revisit the selection rules if a company’s most frequently covered business line displaces the buyer’s intended one or provider excerpts omit the relevant offering.
+
+**Evidence** · [Company discovery checks and public references](../../reports/company-discovery-1.7.2.md) · [Planner scope](../../marketlens/intelligence.py) · [Model contract](../../marketlens/discovery.py) · [Target evidence](../../marketlens/target.py) · [Branded pages](../../marketlens/identity.py) · [Category language](../../marketlens/vocabulary.py) · [Run diagnostics](../../marketlens/workflow.py) · [Graph and simulated HTTP checks](../../tests/test_discovery_scope.py)
+
+---
+
+## Release 1.7.3
+
+### Recover the comparison market when company descriptions are sparse
+
+**D34. Check shared offerings and market headings before abandoning a company-only search.** The original CrowdStrike report recorded two model proposals, yet D33 lacked a category to rank them against. Validated proposal tasks can now guide a bounded follow-up. Two independent sources can establish a category from joint descriptions or explicit headings for the target's alternatives. A shorter phrase nested in a corroborated offering no longer creates a false conflict. A branded promotional passage needs separate comparison support. The buyer's explicit scope and the existing pricing checks still apply. This increases coverage at the cost of reading more possible categories locally.
+
+**D35. Count distinct rivals and report an empty shortlist as partial.** A replay exposed two listings for one product. Ranking now merges a prefix and full name only if the citations match, all shorter mentions belong to that product and the verified sites do not conflict. A live search with only the target remains available for export, explains the gap and allows a retry. It no longer counts as a successful reusable comparison. Retrying may use provider credits.
+
+**Verified.** On 25 December 2026 the user authorized one Auto run with a Standard ceiling, up to eight Tavily searches and two OpenRouter requests. Six searches and one model call reproduced the failure. Replaying the four saved discovery responses and original model output after the heading fix identified endpoint protection, Bitdefender GravityZone and SentinelOne. Streamlit tests displayed both the partial and recovered results. All 430 offline tests and six archived or synthetic benchmarks passed, as did lint, formatting, type checks and offline lockfile validation. After restart, the local homepage and health endpoint returned HTTP 200.
+
+**Still open.** No second paid run was made. The replay had no answers for the new product queries. It establishes a shortlist for the captured evidence and leaves prices, product capabilities and provider variability unresolved. Revisit the category rules if comparisons for unrelated business lines start displacing buyer intent.
+
+**Evidence** · [Live reproduction and offline recovery](../../reports/crowdstrike-2026-12-25.md) · [Target attribution](../../marketlens/target.py) · [Adaptive follow-up](../../marketlens/intelligence.py) · [Ranking](../../marketlens/search.py) · [Briefing status](../../marketlens/workflow.py) · [Workspace controls](../../marketlens/controls.py) · [Guidance](../../marketlens/comparison.py) · [Discovery tests](../../tests/test_discovery_scope.py) · [Duplicate checks](../../tests/test_rank_duplicates.py) · [Workspace tests](../../tests/test_app.py)
+
+---
+
+## Release 1.7.4
+
+### Identify the offering shared by companies with several business lines
+
+**D36. Evaluate corroborated business lines separately.** A user reported seven searches and one model request for Baker Hughes. Two names had evidence but the category remained unresolved. D34 could discard multiple supported categories as conflicting or miss a later product description. The resolver now checks named divisions, multiple offerings and direct statements about a shared market. It removes stock exchange annotations for matching while keeping the original citations. The stronger comparison evidence can distinguish business lines. An explicit buyer category takes priority and unresolved ties still require evidence.
+
+**D37. Preserve comparison capacity when checking identity.** A name-only identity lookup now asks what the company does and which segments it operates. When outside sources establish the market, the graph can still check the website if that leaves room for a targeted comparison with a planner or two searches without one. A cited task shared with a proposed rival can prioritize the next query. An unrelated business line no longer needs to appear in that query. No company-specific rival list was added.
+
+**Verified.** On 25 December 2026 the user authorized one Auto run with a Standard ceiling, up to eight Tavily searches and two OpenRouter requests. The live run used eight credits and one model request. MarketLens inferred oilfield services, identified SLB and Halliburton with moderate confidence and excluded BKR. The live export contains eight sources. After further refinements, offline checks using the recorded responses preserved both rivals and the category at limits of eight and fifteen. The final logic used an already cited source for BKR, leaving seven citations. Three additional queries in the higher-limit simulation returned no data. Streamlit displayed the live briefing and both download options. A Quick Scan regression in search allocation was corrected. All 462 offline tests and six archived or synthetic benchmark runs passed, along with lint, formatting, static types and offline lockfile validation. Both local endpoints returned HTTP 200 after restart.
+
+**Still open.** The original failed run's excerpts were unavailable. Synthetic tests demonstrate possible causes. Only the eight-search check used live providers. No price comparison or preferred supplier was verified. Revisit the market selection if a buyer's preferred division differs from the one best documented in comparison sources.
+
+**Evidence** · [Live briefing and usage](../../reports/baker-hughes-2026-12-25.md) · [Company evidence](../../marketlens/identity.py) · [Offerings](../../marketlens/vocabulary.py) · [Category selection](../../marketlens/target.py) · [Query planning](../../marketlens/intelligence.py) · [Comparison rules](../../marketlens/search.py) · [Business line tests](../../tests/test_offering_options.py) · [Market recovery tests](../../tests/test_market_recovery.py) · [Search budget tests](../../tests/test_company_search.py)
+
+---
+
+## Release 1.8.0
+
+### Choose one search provider across the research team
+
+**D38. Separate web search from research depth and model choice.** This revises D01 after the user requested Exa. Exa becomes the default when its key is present, unless the operator selects a provider explicitly. Existing Tavily-only installations keep their default. The workflow gives discovery, research workers and delegated follow-ups one provider per run. Exa highlights and publication dates pass through the existing source, vendor and news checks. An unavailable provider cannot trigger a charge on the other account. The historical `tavily` identifier still means Quick Scan in saved reports.
+
+**D39. Keep provider evidence and costs separate.** Both search caches distinguish the selected provider. The ledger counts attempts against the same shared limits while keeping Exa dollar estimates separate from Tavily credits and model usage. A capped run reserves the entered search rate before dispatch. A higher Exa estimate stops further calls, although parallel requests already sent may finish. A conservative rate can leave part of the budget unused.
+
+**Verified.** On 25 December 2026 the user approved one live Exa search for Asana alternatives. The connection check received a usable public link and excerpt with no model call. The local research panel selected Exa and OpenRouter. All 462 offline tests passed, including simulated requests across all four modes, source screening, isolation between providers and failure handling. Six archived or synthetic benchmark runs reproduced their expected outputs. Lint, formatting, type checks and offline lockfile validation passed.
+
+**Still open.** No complete live Exa briefing or account charge comparison was performed. Revisit the default or search options if a controlled comparison shows lower source coverage or unexpected costs.
+
+**Evidence** · [Live check and offline verification](../../reports/exa-search-1.8.0.md) · [Setup](../setup.md) · [Search transport](../../marketlens/exa.py) · [Provider selection](../../marketlens/workflow.py) · [Search controls](../../marketlens/controls.py) · [Usage ledger](../../marketlens/runtime.py) · [Integration tests](../../tests/test_exa.py) · [Connection checks](../../tests/test_connections.py)

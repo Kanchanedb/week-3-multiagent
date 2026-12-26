@@ -133,7 +133,9 @@ def terms_for(profile: Profile, req: ResearchRequest) -> Terms:
     geography = re.sub(r"\b(?:US|CA|AU)\s*(?=\$)", "", text, flags=re.I)
     if re.search(r"\bunited states\b|\bu\.s\.(?!\w)|\busa\b", v) or re.search(r"\bUS\b", geography):
         t.region = "United States"
-    elif re.search(r"\b" + re.escape(req.region) + r"\b", geography, 0 if len(req.region) <= 3 else re.I):
+    elif req.region and re.search(
+        r"\b" + re.escape(req.region) + r"\b", geography, 0 if len(req.region) <= 3 else re.I
+    ):
         t.region = req.region
     # Counts of included seats/stores are not evidence of the billing unit.
     if re.search(r"\bper\s+night\b|/\s*night\b", v):

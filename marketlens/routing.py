@@ -213,7 +213,7 @@ def _assess_subject(
             if req.seats and terms.unit == "per seat":
                 required.append("quantity")
             missing = [name for name in required if not getattr(terms, name)]
-            if req.objective == "market_entry":
+            if req.objective == "market_entry" and req.region:
                 # The terms parser expands explicit US abbreviations. A US offer
                 # still leaves local eligibility unanswered in another market.
                 expected = normalized(req.region)

@@ -4,7 +4,7 @@ import re
 
 from pydantic import BaseModel, ConfigDict
 
-from .models import Claim, Profile, ResearchRequest
+from .models import Briefing, Claim, Profile, ResearchRequest
 from .pricing import comparison_status
 
 
@@ -26,7 +26,7 @@ def refs(*claims: Claim | None) -> list[str]:
 # them as affirmative evidence of a switching advantage.
 LIMITATION = re.compile(
     r"\b(?:no(?![- ]code\b)|not|never|cannot|without(?! leaving\b)|lacks?|missing|excludes?|excluded|unsupported|unavailable|discontinued|removed|"
-    r"(?:does|do|is|are|ca|wo)n['’]t)\b",
+    r"(?:does|do|is|are|ca|wo|has|have|could|would)n['’]t)\b",
     re.I,
 )
 
@@ -38,7 +38,8 @@ def product_claims(p: Profile) -> list[Claim]:
 def eligible_rival(p: Profile) -> bool:
     """A ranked competitor can remain in the research without qualifying as a replacement."""
     return (
-        p.candidate.confidence != "weak"
+        p.candidate.relationship not in ("indirect", "emerging", "potential")
+        and p.candidate.confidence != "weak"
         and bool(product_claims(p))
         and (p.requirement is None or p.requirement.status == "supported")
     )
@@ -69,7 +70,79 @@ def validate_decision(decision: Decision, baseline: Profile, profiles: list[Prof
 
 # A hypothesis pairs a cited capability with a buyer test. Absence from the
 # other company's snippets does not establish that the capability is exclusive.
+# These patterns also identify concrete workloads during source screening.
+DATA_TASKS = (
+    (
+        r"point[- ]in[- ]time recovery|(?:database|postgres(?:ql)?|automatic|automated) (?:failover|backups?)",
+        "recovering data after a failure",
+    ),
+    (
+        r"(?:database|postgres(?:ql)?|logical|streaming|synchronous) replication|read replicas?",
+        "keeping a database replica in sync",
+    ),
+    (
+        r"managed postgres(?:ql)?|postgres(?:ql)? (?:clusters?|databases?|instances?|workloads?|hosting|high availability)"
+        r"|(?:runs?|hosts?|deploys?|manages?) (?:a )?postgres(?:ql)?",
+        "running a PostgreSQL workload",
+    ),
+    (
+        r"lakehouses?|(?:data|sql)[- ]warehous(?:es?|ing)|sql (?:analytics|queries)|analytical queries",
+        "running an analytical query on the same dataset",
+    ),
+    (
+        r"(?:data|etl|elt) pipelines?|data (?:ingestion|transformation)|(?:batch|stream) data processing",
+        "processing incoming data",
+    ),
+)
+
+# "AI coding platform" describes a category. Look for an operation a buyer
+# can actually try, and keep writing tests distinct from executing them.
+_SUPPORTS = (
+    r"(?:supports?|offers?|includes?|provides?|performs?|automates?|enables?) "
+    r"(?:(?:automated|automatic|AI(?:[- ]powered|[- ]assisted)?|inline) )?"
+)
+_CODE = r"(?:(?:your|existing|legacy|new|source|production[- ]ready|production[- ]grade) ){0,2}code"
+_SOFTWARE_TESTS = (
+    r"(?:unit|regression|integration|end[- ]to[- ]end|automated|software) tests?|tests? for (?:your )?code"
+)
+CODING_TASKS = (
+    (
+        rf"review(?:s|ing)? (?:{_CODE}|(?:a |your )?pull requests?)|{_SUPPORTS}(?:code|pull[- ]request) reviews?",
+        "reviewing a code change",
+    ),
+    (
+        rf"refactor(?:s|ing)? (?:{_CODE}|(?:a |an |your )?(?:legacy |existing )?codebases?)"
+        rf"|{_SUPPORTS}code refactoring",
+        "refactoring an existing module",
+    ),
+    (
+        rf"(?:generat(?:es?|ing)|writ(?:es?|ing)) (?:{_SOFTWARE_TESTS})"
+        rf"|{_SUPPORTS}(?:unit )?test generation",
+        "writing tests for a code change",
+    ),
+    (
+        rf"(?:runs?|running|execut(?:es?|ing)) (?:{_SOFTWARE_TESTS}|test suites?)"
+        rf"|test(?:s|ing)? (?:{_CODE}|software)"
+        rf"|{_SUPPORTS}(?:software|unit|integration|regression) testing",
+        "testing a code change",
+    ),
+    (
+        r"(?:open(?:s|ing)?|creat(?:es?|ing)|submit(?:s|ting)?) (?:a )?(?:draft )?pull requests?",
+        "opening a pull request",
+    ),
+    (
+        rf"(?:generat(?:es?|ing)|writ(?:es?|ing)|produc(?:es?|ing)|build(?:s|ing)?) "
+        rf"(?:{_CODE}|(?:production[- ](?:grade|ready) )?software)"
+        r"(?! (?:reviews?|documentation|tests?|reports?|specifications?|requirements?|summaries|teams?)\b)"
+        rf"|{_SUPPORTS}(?:code generation|code completion|software generation|AI[- ]assisted coding)",
+        "writing code for a small feature",
+    ),
+)
+WORKLOAD_TASKS = DATA_TASKS + CODING_TASKS
+
 TESTS = [
+    (r"process[- ](?:mining|intelligence)", "finding delays in a business process"),
+    (r"data model search|find objects and events", "finding objects and events in a data model"),
     (r"chat|messages?|comments?", "turning a conversation into assigned work"),
     (r"gantt|dependencies|timeline", "rescheduling dependent work"),
     (r"assign new requests|routing requests", "routing requests to the right person"),
@@ -83,10 +156,11 @@ TESTS = [
     (r"storefront|catalog|online store", "publishing a product catalog"),
     (r"cancellation|refund", "changing a reservation"),
     (r"entire homes?|private homes?|vacation homes?", "finding an entire home"),
-    (r"listings?|filters?|accommodation|stays?", "finding a suitable stay"),
+    (r"listings?|accommodation|stays?", "finding a suitable stay"),
     (r"reservations?|bookings?", "confirming a booking"),
     (r"workflows?", "coordinating a workflow"),
     (r"tasks?|subtasks?", "assigning and tracking tasks"),
+    (r"filters?", "narrowing search results"),
 ]
 
 
@@ -97,17 +171,38 @@ def buyer_task(
     items = product_claims(profile)
     if preferred_id:
         items = [c for c in items if preferred_id in c.source_ids]
-    options = [
-        (label, c)
-        for c in items
-        for pattern, label in TESTS
-        if re.search(r"\b(?:" + pattern + r")\b", c.text, re.I)
-    ]
-    if options:
-        return next((x for x in options if x[0] != avoid), options[0])
+    # A specific workload takes priority over generic words like "analytics".
+    for tests in (WORKLOAD_TASKS, TESTS):
+        options = [
+            (label, c)
+            for c in items
+            for pattern, label in tests
+            if re.search(r"\b(?:" + pattern + r")\b", c.text, re.I)
+        ]
+        if options:
+            return next((x for x in options if x[0] != avoid), options[0])
     if items:
         return "the workflow described in the cited product evidence", items[0]
     return "", None
+
+
+def current_comparison(brief: Briefing) -> Briefing:
+    """Keep a live Quick Scan's derived guidance in sync with the reader after a rule update."""
+    if (
+        brief.mode != "tavily"
+        or not brief.baseline
+        or not brief.usage
+        or brief.usage.simulated
+        or not brief.usage.metrics
+    ):
+        return brief
+    # Reuse only checked evidence. Leave archived reports, model choices and the session cache intact.
+    profiles = [profile.model_copy() for profile in brief.profiles]
+    scope = brief.request
+    if not scope.industry and brief.inferred_category:
+        scope = scope.model_copy(update={"industry": brief.inferred_category})
+    narrative = comparisons(scope, brief.baseline, profiles)
+    return brief.model_copy(update={"profiles": profiles, **narrative})
 
 
 def comparisons(
@@ -115,8 +210,31 @@ def comparisons(
 ):
     """Generate the case for and against, plus the three-question executive decision."""
     target = req.company
+    audience = req.audience or "prospective customers"
     usable = [p for p in profiles if eligible_rival(p) and (not req.capability or p.requirement)]
     lead = validate_decision(decision, baseline, usable) if decision else next(iter(usable), None)
+    if not profiles:
+        summary = f"This search found no verified competitors for {target}."
+        news_only = bool(baseline.news) and len(all_claims(baseline)) == len(baseline.news)
+        if news_only:
+            summary += " The company profile contains only dated news."
+        action = (
+            "Narrow the product category to the task buyers need to complete, then search again."
+            if req.industry
+            else "Add a product category or service and search again."
+        )
+        required = f" and supports {req.capability}" if req.capability else ""
+        return {
+            "summary": summary,
+            "counterpoint": "Other providers may describe the same offering in different terms.",
+            "action": action,
+            "change_trigger": f"Compare providers once sources show another company meets the same buyer need{required}.",
+            # News supports the profile summary, not a claim about the market.
+            "summary_ids": refs(*baseline.news) if news_only else [],
+            "counterpoint_ids": [],
+            "action_ids": [],
+            "change_ids": [],
+        }
     base_test, base_fact = buyer_task(baseline, decision.baseline_feature_id if decision else None)
     if not base_fact:
         lead = None
@@ -126,6 +244,19 @@ def comparisons(
         preferred = decision.rival_feature_id if decision and rival is lead else None
         test, fact = buyer_task(rival, preferred, avoid=base_test)
         both = refs(fact, base_fact)
+        if rival.candidate.relationship in ("indirect", "emerging", "potential"):
+            evidence = list(dict.fromkeys(rival.candidate.source_ids[:1] + both))
+            rival.comparability = "Confirm scope and maturity before comparing offers."
+            if evidence:
+                rival.advantage = Claim(
+                    text=f"Evaluate {name} for the overlapping task. A replacement advantage remains unverified.",
+                    source_ids=evidence,
+                )
+                rival.limitation = Claim(
+                    text=f"Confirm coverage of the full {target} workflow and availability for {audience}.",
+                    source_ids=evidence,
+                )
+            continue
         if req.capability and (not rival.requirement or rival.requirement.status != "supported"):
             status = rival.requirement.status if rival.requirement else "unverified"
             evidence = requirement_refs(rival) or refs(fact) or rival.candidate.source_ids[:1]
@@ -154,7 +285,7 @@ def comparisons(
                 else "Comparable product evidence is incomplete"
             )
             rival.advantage = Claim(
-                text=f"{gap}. No verified advantage for {req.audience} over {target}.", source_ids=evidence
+                text=f"{gap}. No verified advantage for {audience} over {target}.", source_ids=evidence
             )
             rival.limitation = Claim(
                 text=f"Check the same buyer workflow in {name} and {target} before judging fit.",
@@ -163,13 +294,13 @@ def comparisons(
             continue
         if test == base_test:
             upside = (
-                f"Both address {test}. For {req.audience}, {name} would need to finish that task "
+                f"Both address {test}. For {audience}, {name} would need to finish that task "
                 f"with less effort than {target}."
             )
             downside = f"The evidence shows overlap. A switch from {target} needs a demonstrated improvement."
         else:
             upside = (
-                f"For {req.audience} who prioritize {test}, trial {name} alongside {target}. "
+                f"For {audience} who prioritize {test}, trial {name} alongside {target}. "
                 f"Check whether it saves a step."
             )
             risk = {
@@ -199,6 +330,7 @@ def comparisons(
                     if p.requirement
                     and p.requirement.status == "unverified"
                     and p.candidate.confidence != "weak"
+                    and p.candidate.relationship not in ("indirect", "emerging", "potential")
                     and product_claims(p)
                     and base_fact
                 ),
@@ -219,7 +351,7 @@ def comparisons(
             disputed = [
                 p.candidate.name for p in profiles if p.requirement and p.requirement.status == "conflicting"
             ]
-            action = f"Ask vendors for current plan documentation and a demonstration of {req.capability} for {req.audience}."
+            action = f"Ask vendors for current plan documentation and a demonstration of {req.capability} for {audience}."
             if disputed:
                 action = (
                     f"Resolve conflicting evidence for {', '.join(disputed)} before recommending a switch. "
@@ -238,7 +370,7 @@ def comparisons(
         return {
             "summary": "There is too little corroborated evidence on both sides to name a preferred alternative.",
             "counterpoint": "An incomplete product profile can hide a direct substitute. Missing evidence does not establish a feature gap.",
-            "action": f"Ask {req.audience} to demonstrate the same task on {target} and the shortlisted products. Obtain the missing official terms.",
+            "action": f"Ask {audience} to demonstrate the same task on {target} and the shortlisted products. Obtain the missing official terms.",
             "change_trigger": "Revisit the shortlist when comparable product evidence and a customer trial support the same use case.",
             "summary_ids": evidence,
             "action_ids": evidence,
@@ -259,7 +391,7 @@ def comparisons(
     prefix = requirement + prefix
     return {
         "summary": (
-            f"Start with {name} as a challenger to {target} for {req.audience}. {requirement}"
+            f"Start with {name} as a challenger to {target} for {audience}. {requirement}"
             f"Compare the effort involved in {chosen} before deciding whether to switch."
         ),
         "summary_ids": list(dict.fromkeys(lead.candidate.source_ids[:1] + both)),

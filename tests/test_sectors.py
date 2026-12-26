@@ -58,9 +58,14 @@ def offline_analyst():
 
 class SectorIntegrationTests(TestCase):
     mode = "tavily"
+    auto_ceiling = "openai"
 
-    def scenario(self, req, vendors, adjacent, task, price_pair, expected_units):
+    def scenario(self, req, vendors, adjacent, task, price_pair, expected_units, comparison_note):
         """Mock at the SDK boundary so all ranking, filtering and verification run."""
+        if self.mode == "auto":
+            req = req.model_copy(update={"max_depth": self.auto_ceiling})
+        ceiling = req.max_depth if self.mode == "auto" else self.mode
+        quick = ceiling == "tavily"
         target = req.company
         rivals = set(vendors) - {target}
 
@@ -142,6 +147,8 @@ class SectorIntegrationTests(TestCase):
 
             model = ScriptedModel()
 
+        provider = TavilyResearch("offline-only")
+        self.addCleanup(provider.close)
         with (
             patch("marketlens.search.date", FixedDate),
             patch("marketlens.search.TavilyClient.search", side_effect=replies) as search,
@@ -151,12 +158,13 @@ class SectorIntegrationTests(TestCase):
                 mode=self.mode,
                 deep_model=model,
                 analyst=analyst,
-                research=TavilyResearch("offline-only"),
+                research=provider,
                 as_of=FixedDate.today(),
             )
         self.assertEqual(report.routing.requested, self.mode)
+        self.assertEqual(report.routing.ceiling, ceiling)
         self.assertEqual(report.mode, "tavily" if self.mode == "auto" else self.mode)
-        if self.mode == "auto":
+        if self.mode in {"auto", "tavily"}:
             self.assertEqual(report.usage.model_calls, 0)
             self.assertFalse(report.usage.partial)
         if analyst:
@@ -176,14 +184,27 @@ class SectorIntegrationTests(TestCase):
             self.assertIn("comparison specialist selected verified decision references", report.methodology)
             self.assertEqual(report.usage.notes, 4)
             self.assertEqual(report.usage.searches, 14)
-            self.assertEqual(report.usage.search_limit, 14)
             self.assertGreater(report.usage.model_calls, 0)
             self.assertGreater(report.usage.tool_calls, 14)
             for phrase in ("direct alternatives", "workflow comparison"):
                 self.assertEqual(sum(c.kwargs["query"].endswith(phrase) for c in search.call_args_list), 1)
-        self.assertEqual(search.call_count, 14)
-        self.assertTrue(all(c.kwargs["search_depth"] == "basic" for c in search.call_args_list))
-        self.assertEqual(sum(c.kwargs["topic"] == "news" for c in search.call_args_list), 4)
+        # Two discovery queries and four feature searches leave two pricing
+        # slots at Quick depth. Higher ceilings cover every price and news item.
+        self.assertEqual(report.usage.search_limit, {"tavily": 8, "openai": 15, "deepagents": 25}[ceiling])
+        self.assertEqual(report.usage.searches, 8 if quick else 14)
+        self.assertEqual(search.call_count, report.usage.searches)
+        calls = [c.kwargs for c in search.call_args_list]
+        self.assertTrue(all(c["search_depth"] == "basic" for c in calls))
+        priced = {target, report.profiles[0].candidate.name} if quick else set(vendors)
+        self.assertCountEqual(
+            [c["query"].split('"')[1] for c in calls if "product features" in c["query"]], vendors
+        )
+        self.assertCountEqual([c["query"].split('"')[1] for c in calls if "official" in c["query"]], priced)
+        self.assertCountEqual(
+            [c["query"].split('"')[1] for c in calls if c["topic"] == "news"], [] if quick else vendors
+        )
+        if quick:
+            self.assertIn("6 product searches", " ".join(report.discovery_notes))
         self.assertEqual(report.baseline.candidate.name, target)
         self.assertEqual(report.baseline.candidate.confidence, "unrated")
         self.assertCountEqual([p.candidate.name for p in report.profiles], rivals)
@@ -205,17 +226,32 @@ class SectorIntegrationTests(TestCase):
         for ids in (report.summary_ids, report.action_ids, report.counterpoint_ids, report.change_ids):
             self.assertTrue(ids)
             self.assertLessEqual(set(ids), sources.keys())
-        self.assertIn("news", {sources[i].kind for i in report.action_ids})
+        self.assertEqual(
+            {sources[i].kind for i in report.action_ids}, {"features"} if quick else {"features", "news"}
+        )
 
         for profile in [report.baseline, *report.profiles]:
             name = profile.candidate.name
-            self.assertEqual(profile.terms.unit, expected_units[int(name != target)])
-            self.assertIn(req.capability, " ".join(c.text for c in profile.features))
-            self.assertEqual(len(profile.news), 1)
-            self.assertEqual(sources[profile.news[0].source_ids[0]].published, date(2026, 10, 10))
+            self.assertEqual(
+                [c.text for c in profile.features], [f"{name} supports {req.capability} for {task}"]
+            )
+            self.assertEqual(len(profile.news), 0 if quick else 1)
+            if not quick:
+                self.assertEqual(sources[profile.news[0].source_ids[0]].published, date(2026, 10, 10))
             self.assertIsNotNone(profile.positioning)
-            self.assertIsNotNone(profile.pricing)
-            for claim in [profile.pricing, *profile.features, profile.positioning, *profile.news]:
+            claims = [*profile.features, profile.positioning, *profile.news]
+            if name in priced:
+                self.assertIsNotNone(profile.pricing)
+                self.assertEqual(profile.pricing.text, price_pair[int(name != target)].rstrip("."))
+                self.assertEqual(profile.terms.unit, expected_units[int(name != target)])
+                if name != target:
+                    self.assertIn(comparison_note, profile.comparability)
+                claims.append(profile.pricing)
+            else:
+                self.assertIsNone(profile.pricing)
+                self.assertEqual(profile.terms.unit, "")
+                self.assertIn("Unverified price", profile.comparability)
+            for claim in claims:
                 for ref in claim.source_ids:
                     self.assertIn(name, sources[ref].title)
                     self.assertNotIn("/blog/", sources[ref].url)
@@ -232,10 +268,9 @@ class SectorIntegrationTests(TestCase):
                     {sources[i].title for i in claim.source_ids}, {f"{target} product", f"{name} product"}
                 )
             self.assertNotRegex(profile.comparability, r"\$|savings|cheaper")
-        return report
 
     def test_asana_per_seat_mixed_cadence(self):
-        report = self.scenario(
+        self.scenario(
             ResearchRequest(capability="Kanban boards", seats=10),
             {"Asana": "asana.com", "ClickUp": "clickup.com", "Trello": "trello.com", "Wrike": "wrike.com"},
             "Slack",
@@ -245,11 +280,11 @@ class SectorIntegrationTests(TestCase):
                 "Basic USD 14 per seat per month billed monthly.",
             ),
             ("per seat", "per seat"),
+            "cadence",
         )
-        self.assertTrue(all("cadence" in p.comparability for p in report.profiles))
 
     def test_shopify_store_pricing_mixed_currency(self):
-        report = self.scenario(
+        self.scenario(
             ResearchRequest(
                 company="Shopify",
                 industry="ecommerce platforms",
@@ -270,11 +305,11 @@ class SectorIntegrationTests(TestCase):
                 "Pro USD 40 per store per month billed monthly.",
             ),
             ("per store", "per store"),
+            "currency",
         )
-        self.assertTrue(all("currency" in p.comparability for p in report.profiles))
 
     def test_airbnb_fees_versus_nightly_prices(self):
-        report = self.scenario(
+        self.scenario(
             ResearchRequest(
                 company="Airbnb",
                 industry="vacation rental marketplace",
@@ -287,8 +322,8 @@ class SectorIntegrationTests(TestCase):
             "vacation rentals",
             ("Guest service fee 12% of the booking subtotal.", "Family offer GBP 125 per night."),
             ("percentage fee", "per night"),
+            "same stay",
         )
-        self.assertTrue(all("same stay" in p.comparability for p in report.profiles))
 
 
 class DeepSectorIntegrationTests(SectorIntegrationTests):
@@ -304,6 +339,12 @@ class OpenAISectorIntegrationTests(SectorIntegrationTests):
 
 
 class AutoSectorIntegrationTests(SectorIntegrationTests):
-    """Three landscape searches reuse the initial pass with no paid model stages."""
+    """The default Standard ceiling can cover all evidence without paid model stages."""
 
     mode = "auto"
+
+
+class AutoQuickSectorIntegrationTests(AutoSectorIntegrationTests):
+    """Auto with a Quick ceiling must observe the same cap as a manual Quick Scan."""
+
+    auto_ceiling = "tavily"

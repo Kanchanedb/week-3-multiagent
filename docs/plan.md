@@ -1,19 +1,23 @@
-# V1.1 implementation and validation notes
+# V1.8.0 implementation and validation notes
 
 ## Four roles
 
-[ADR 002](ADR-002-auto-research.md) makes Auto the default for new research. [ADR 001](ADR-001-deep-agents-and-langgraph.md) describes the Deep Agents boundaries. LangGraph owns all four choices. Only a manually pinned Deep run delegates initial discovery. Auto begins with fixed Tavily workers and can delegate targeted follow-up to the SDK.
+[ADR 002](ADR-002-auto-research.md) makes Auto the default for new research. [ADR 001](ADR-001-deep-agents-and-langgraph.md) describes the Deep Agents boundaries. LangGraph owns all four choices. Only a manually pinned Deep run delegates initial discovery. Auto starts with two comparison searches, can request help with discovery before ranking and can delegate targeted follow-up to the SDK.
 
 | Role | Responsibility | Where to inspect |
 |---|---|---|
 | Orchestrator | Owns run state, delegates the target and up to three rivals, joins the workers and compiles the decision | `marketlens/workflow.py` |
-| Discovery | Finds comparison pages, screens for direct substitutes and ranks evidence | `marketlens/search.py` |
-| Research | Collects product pages, official price or fee information and dated coverage for each subject | `TavilyResearch.gather` and `follow_up` |
+| Discovery | Checks company identity, explores related terms and ranks cited candidates | `marketlens/intelligence.py`, `identity.py`, `discovery.py` and `search.py` |
+| Research | Collects product pages, official price or fee information and dated coverage for each subject | `WebResearch.gather` and `follow_up` |
 | Analysis | Selects product passages and makes the case for and against switching | `marketlens/analysis.py` and `marketlens/comparison.py` |
 
 ```mermaid
 flowchart TD
-    Scope[Buyer and target] --> Discover[Discover direct rivals]
+    Scope[Company and optional buyer scope] --> Initial[Find comparisons and check company identity]
+    Initial --> Expand{Weak evidence or unfamiliar market?}
+    Expand -->|Yes| Plan[Verify proposed names and try additional searches within budget]
+    Expand -->|No| Discover[Rank and classify rivals]
+    Plan --> Discover
     Discover --> Target[Unranked target]
     Discover --> Rivals[Up to three ranked rivals]
     Target --> Research[Parallel research workers]
@@ -38,11 +42,11 @@ flowchart TD
 
 The diagram shows Auto. The [evidence assessment](../marketlens/routing.py) checks the first verified profiles once per decision. An explicit emerging-market flag, pricing complexity and multiple markets or segments each add two points. A material evidence gap adds three once. Market entry or a strategic decision adds three. Detailed recommendations add two. Verified mixed offer terms can support the pricing signal. Punctuation in a region or buyer name never adds points.
 
-The provisional bands are 0–3 Quick, 4–7 Standard and 8–14 Deep. The [dispatch rules](../marketlens/dispatch.py) also require a useful next action. The default ceiling is Standard. In V1.1 Auto uses a stricter **one-call** implementation within the five-call Standard allowance in ADR 002. Manual Standard retains the five-call cap. The Quick ceiling prohibits model clients. A user must enable both Deep and follow-up before Auto delegates an investigation.
+The provisional bands are 0–3 Quick, 4–7 Standard and 8–14 Deep. The [dispatch rules](../marketlens/dispatch.py) also require a useful next action. The default ceiling is Standard. Auto Standard permits up to one discovery request and one comparison. Manual Standard can also use up to four profile calls. Auto Deep counts discovery against its 36 model requests. The Quick ceiling prohibits model clients. A user must enable both Deep and follow-up before Auto delegates an investigation.
 
 - A simple landscape scan can end after verification. For monitoring, a missing dated update takes priority. A pricing comparison does not spend a follow-up on incidental news.
 - Auto Standard can ask once for a lead rival and evidence IDs from verified profiles. It skips model extraction. Unverified facts cannot be supplied by synthesis. Missing features on either side or a weak-only shortlist prevents this call.
-- Auto Deep needs a material, actionable gap and a credible rival. The same search adapter and one Deep session serve all selected subjects and the optional comparison. The supervisor gives each investigator one subject, one approved search kind and scoped source previews. The comparison specialist runs only if the updated evidence still warrants interpretation. No new discovery or intermediate Standard call occurs.
+- Auto Deep needs a material, actionable gap and a credible rival. The same search adapter and one Deep session serve all selected subjects and the optional comparison. The supervisor gives each investigator one subject, one approved search kind and scoped source previews. The comparison specialist runs only if the updated evidence still warrants interpretation. Delegation reuses the checked shortlist and any earlier discovery counts against the same budget.
 - A fixed follow-up can still run when a model is unavailable or prohibited, within the same opt-in allowance. The graph retains the original score and refreshes remaining gaps. A failed provider call is counted even when the final report falls back to Quick. The activity table shows the active path limit. The decision retains the user's maximum.
 - Distinct official passages with conflicting single rates for the same offer and matching context trigger a hold. The report links the disputed evidence. A follow-up may surface additional terms, but the system never resolves a dispute by majority vote. Differently worded offers or bundles require human review.
 - Manual overrides use the original V1 identifiers. The graph applies the same objective-specific gap priorities before the manual workers finish and reports their score for context. The score cannot upgrade a pinned mode.
@@ -63,9 +67,15 @@ After discovery, LangGraph launches up to four parallel research jobs, including
 
 - `marketlens/guard.py` registers a static, application-specific SDK profile. The registry carries no provider clients or per-run data. General-purpose delegation, automatic summarization and file tools are disabled. Every agent binds only permitted tools. A second check rejects unrecognized tools, wrong roles, repeat delegation and excess batches before parallel execution.
 - The SDK uses [StateBackend](https://docs.langchain.com/oss/python/deepagents/backends) with file permissions denied. No local filesystem, command executor, persistent agent store or arbitrary URL fetcher is attached. `read_source` accepts only an ID from that assignment. `save_note` and `read_note` use a private, in-memory scratchpad with one short note per job. Notes expire at the end of an assignment.
-- A single adapter locks and counts all Tavily requests, including failures and the optional follow-ups. Search terms are short phrases. The application controls provider destinations, product identity, domain hints, dates and limits. Retrieving an already returned source uses no search credit.
+- One search adapter per run locks and counts every Exa or Tavily attempt, including failures and optional follow-ups. Search terms are short phrases. The application controls provider destinations, product identity, domain hints, dates and limits. Retrieving an already returned source uses no search credit.
 - One locked counter admits up to 36 model attempts per run. Each supervisor or specialist has six turns per loop. The tool ceiling of 48 includes accepted planning, delegation, search, source, note, proposal and comparison calls. A graph-authorized follow-up is charged against the shared search budget. The model client has no automatic retries. Redirects are disabled for both providers in this mode.
 - Model failure stops further model dispatch. A failed search consumes its slot. Already running parallel requests may finish. The graph keeps usable evidence and skips unsupported conclusions. No usable evidence produces a visible error. There is no automatic paid rerun.
+
+### Search provider
+
+The workflow binds one search provider to the shared run policy. MarketLens sends [Exa Search](https://exa.ai/docs/reference/search) a fixed `auto` request with a maximum of ten results and up to 2,200 characters of highlights per page. Domain filters constrain known vendors, pricing requests set a 24-hour freshness preference, and news queries include the publication window start. The verifier rechecks domains and dates locally. It accepts source highlights or page text and ignores generated summaries. Agent tools cannot select providers, destinations, limits or credentials.
+
+The ledger keeps Exa’s estimated USD totals separate from Tavily credits and model charges. A capped run reserves the entered search rate before each request. If an Exa estimate exceeds that rate, MarketLens records the higher amount and stops admitting further requests. Already dispatched work may still incur charges. The cache separates providers and account keys, even for identical queries.
 
 ### Code map
 
@@ -73,19 +83,37 @@ After discovery, LangGraph launches up to four parallel research jobs, including
 
 ## How a shortlist is formed
 
-Discovery uses up to two basic searches. A known product or a name extracted from comparison text must appear near evidence of the buying task. The rules discount add-ons, irrelevant product categories and explicit market exclusions. A single generic list mention does not qualify. A direct head-to-head can qualify with limited support.
+An explicit company name starts with blank scope fields unless the user supplies them. An empty category triggers one search for a company description and another for comparisons. [Target resolution](../marketlens/target.py) checks credible identities against the supplied scope. If multiple confirmed businesses remain and the category is unspecified, the workflow stops before product research and suggests adding detail. A branded title, an attributed description or matching descriptions from two independent publishers can establish a category. The original request remains the cache key. The briefing records a separate inferred category that must appear in a cited target source.
 
-Discovery prioritizes outside evidence over vendor-only comparisons. It then considers the required capability, buyer and market fit, corroboration, direct comparisons and the number of independent publishers. Related hosts and repeated excerpts count once. Known vendors and copies of their claims cannot increase independent confidence. Alphabetical order resolves remaining ties. Evidence strength is qualitative. The proposed 35/25/20/10/10 weights have not been calibrated, so they do not determine rankings. Price segment is difficult to establish at discovery and is checked later when terms are available. Search prominence does not establish competitive strength.
+[Issuer matching](../marketlens/entities.py) checks legal forms, short names, stock symbols and exchange labels across the available sources. It screens model proposals, comparison results and category peers before ranking. An unexplained uppercase name can receive an identity check within the existing discovery allowance. New evidence can remove a provisional rival before product research or analysis. The briefing links alias evidence separately so a ticker alone cannot establish product fit. A known website hint that conflicts with a corroborated identity requires a distinguishing category.
 
-The vocabulary is strongest for project management, online stores and rental marketplaces. Aliases, publisher bias and missing regional evidence can affect the results. The user can change scope and review the cited comparisons.
+The [category search](../marketlens/peers.py) can also find suppliers on pages that omit the target. Each potential competitor needs a named offering in two independent sources and stays outside replacement recommendations. The same [market phrases](../marketlens/vocabulary.py) help recognize concrete product and service descriptions during feature extraction and verification.
+
+Discovery starts with up to two basic searches. The graph protects space for up to four feature searches before allocating further discovery searches, up to two for Quick when the category or target is unfamiliar, one for other Quick runs, three for Standard and six for Deep. The graph can check an unknown target, seek comparisons using different terminology and check unfamiliar rivals. A new website requires a brand-matching HTTPS domain, an attributed description and corroboration on another page. Conflicting sites leave pricing unverified.
+
+A single optional planner call receives the original buyer scope and up to 20 excerpts. In a company-only run, a named result can trigger this pass even when local checks have yet to identify the category. The resolver checks up to eight distinct offerings against existing comparison evidence, favoring corroborated candidates before total candidate count. Branded product pages can support a category without granting pricing authority. A single-word model category needs support in both the overview and a qualifying comparison. It may return up to three plain search topics and six proposals. Local validation requires a name and task phrase in the supplied text for each cited page. A search topic alone carries no evidentiary weight. An empty initial result can still justify a new query if there is room to search.
+
+Without a buyer category, validated proposal tasks can guide a targeted comparison even if the model returns no topics. The resolver rechecks proposed names and terms as new sources arrive. Two independent publishers can corroborate a market through a shared offering or an explicit category heading for the named company's alternatives. A narrower phrase within the same offering need not cause ambiguity. A promotional statement on a branded overview needs separate comparison evidence. These checks confer no authority to quote a price.
+
+For companies with several divisions, the resolver reads later offering sentences, product subtitles and named segments. It can also identify a shared activity in explicit statements that two vendors compete in a market. It removes exchange annotations for matching and retains the original citations. If several categories have independent support, the quality and number of qualifying comparisons can distinguish them. An unresolved tie can guide a targeted lookup. No model suggestion can settle that tie by itself.
+
+When external publishers already establish the market, an additional company lookup must leave room for a targeted comparison with a planner, or for both a general comparison and a supplier lookup without a planner. See the [live briefing](../reports/baker-hughes-2026-12-25.md) and [offline regression tests](../tests/test_market_recovery.py).
+
+A known product or a name extracted from comparison text must appear near evidence of the buying task. The rules discount add-ons, irrelevant product categories and explicit market exclusions. A single generic list mention does not qualify. A direct head-to-head can qualify with limited support.
+
+Before selecting three results, ranking collapses a name prefix and a product when their citations agree and every occurrence of the prefix belongs to the longer name. Conflicting verified domains or distinct evidence keep them separate. A live result with zero rivals is partial and ineligible for reuse as a completed report. See the [CrowdStrike verification](../reports/crowdstrike-2026-12-25.md).
+
+Discovery prioritizes outside evidence over vendor-only comparisons. It then prioritizes direct rivals over indirect and emerging candidates and considers the required capability, buyer and market fit, corroboration, direct comparisons and the number of independent publishers. Related hosts and repeated excerpts count once. Known vendors and copies of their claims cannot increase independent confidence. For otherwise equal direct comparisons, earlier results take priority. Alphabetical order resolves remaining ties. Evidence strength is qualitative. The proposed 35/25/20/10/10 weights have not been calibrated, so they do not determine rankings. Price segment is difficult to establish at discovery and is checked later when terms are available. Search prominence does not establish competitive strength.
+
+The local vocabulary covers project management, online stores, vacation rentals, process intelligence, PostgreSQL, data platforms and AI development tools. Aliases, publisher bias and missing regional evidence can affect the results. The user can change scope and review the cited comparisons.
 
 ## Verification and cost controls
 
-- One fresh search adapter reserves every request under a lock before network access. Two discovery searches plus three per subject give a 14-search ceiling. The opt-in pass permits one extra request for each subject, prioritizing gaps relevant to the objective. The ceiling becomes 18. There is no retry loop.
+- One fresh search adapter reserves every request under a lock before network access. The selected ceiling is 3–8 searches for Quick, 3–15 for Standard or 3–25 for Deep. Discovery, product evidence and opt-in follow-up share the cap. Workers receive assigned categories before parallel research begins. The opt-in pass allows up to one extra search per subject if slots remain. There is no retry loop.
 - Product facts must match a passage from the same subject and evidence type. News requires an event signal and a publication date in the selected inclusive window. Publisher dates can differ from release dates. Missing coverage is a gap.
 - Prices require a recognized vendor domain and a pricing, plan or fee path. Vendor blogs, unknown domains and incomplete prices remain unverified. The requested country and quantity do not prove eligibility. A bare dollar symbol does not establish currency. No live cross-plan arithmetic is performed.
 - The curated example calculates monthly seat rate × 10 × 12 using decimal arithmetic. Before rendering, the loader checks the rates against the cited official pages' saved excerpts, units, region, quantity, cadence, offer notes, common capability and annual totals. Discounts are assumptions to confirm.
-- Manual Standard Research with LangChain structured output selects cited passages in four profile calls at most. A fifth call may select the lead rival, opposing product evidence and an update. The decision is rendered from checked identifiers. Invalid or unavailable model selections are rejected or replaced with rules and a visible warning. Deterministic verification is a stage within the four-role workflow.
+- Manual Standard Research with LangChain structured output selects cited passages in four profile calls at most. A comparison call may select the lead rival, opposing product evidence and an update. With the optional discovery call this totals at most six requests. The decision is rendered from checked identifiers. Invalid or unavailable model selections are rejected or replaced with rules and a visible warning. Deterministic verification is a stage within the four-role workflow.
 
 ## Cost and failure handling
 

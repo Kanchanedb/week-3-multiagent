@@ -15,11 +15,25 @@ from typing import Literal, TypeVar
 import httpx
 
 from .models import RunMetrics, RunPolicy, Source, SourceKind
+from .providers import SEARCH_LABELS, SearchProvider
 
 T = TypeVar("T")
 Refresh = Literal["expired", "news", "all"]
 TTL = {"discovery": 1800, "features": 7200, "pricing": 1800, "news": 600}
 ZERO = Decimal(0)
+MISSING_SEARCH_RATE = (
+    "Your spending limit requires a Tavily rate. In New research → Time and spending limits, "
+    "enter your account rate in “USD per basic search”."
+)
+
+
+def missing_search_rate(provider: SearchProvider) -> str:
+    if provider == "exa":
+        return (
+            "Your spending limit requires an Exa rate. In New research → Time and spending limits, "
+            "enter your account rate in “USD per Exa search”."
+        )
+    return MISSING_SEARCH_RATE
 
 
 class InterruptedRun(RuntimeError):
@@ -97,6 +111,9 @@ class RunControl:
         self._pool = ThreadPoolExecutor(max_workers=4, thread_name_prefix="marketlens-model")
         self._stages: dict[str, int] = {}
         self._spent = self._held = ZERO
+        self._exa_total = ZERO
+        self._router_total = ZERO
+        self._router_receipts = 0
         self._priced = True
         self._searches = 0
         self._keyless = self._credits = self._receipts = 0
@@ -118,7 +135,9 @@ class RunControl:
 
     def _stop(self) -> str:
         if self._overrun:
-            return "Reported usage exceeded the configured token bound. Further calls stopped."
+            return (
+                self._reason or "Reported usage exceeded the configured token bound. Further calls stopped."
+            )
         if self._cancel.is_set():
             return "Research cancelled."
         if not self.remaining:
@@ -175,19 +194,30 @@ class RunControl:
         self.check()
         limit = self.policy.limit_usd
         if limit is not None and (amount is None or self._spent + self._held + amount > limit):
-            self._reason = (
-                f"{provider} blocked by the spending limit."
-                if amount is not None or limit == 0
-                else f"{provider} blocked because a rate or model context limit is missing."
-            )
+            if amount is not None or limit == 0:
+                self._reason = f"{provider} blocked by the spending limit."
+            elif provider in SEARCH_LABELS.values():
+                self._reason = missing_search_rate(self.policy.search_provider or "tavily")
+            else:
+                self._reason = f"{provider} blocked because a rate or model context limit is missing."
             raise InterruptedRun(self._reason)
         if amount is None:
             self._priced = False
 
     def search(self, *, keyless: bool = False) -> None:
         with self._lock:
+            provider = self.policy.search_provider or "tavily"
+            label = SEARCH_LABELS[provider]
+            if keyless and provider != "tavily":
+                raise InterruptedRun("Exa requires an API key.")
+            if self.policy.search_limit is not None and self._searches >= self.policy.search_limit:
+                self._reason = f"{label} search limit reached."
+                raise InterruptedRun(self._reason)
             amount = ZERO if keyless else self.policy.search_usd
-            self._reserve(amount, "Tavily")
+            # Without a cap Exa can supply the estimate after the call.
+            if provider == "exa" and self.policy.limit_usd is None and amount is None:
+                amount = ZERO
+            self._reserve(amount, label)
             # Include every attempted search, even when a response is lost.
             self._spent += amount or ZERO
             self._searches += 1
@@ -195,7 +225,22 @@ class RunControl:
 
     def search_receipt(self, usage: object) -> None:
         """Track reported search units separately from conservative spend estimates."""
-        credits = usage.get("credits") if isinstance(usage, dict) else None
+        if not isinstance(usage, dict):
+            return
+        if self.policy.search_provider == "exa":
+            total = usage.get("total")
+            if total is not None and type(total) in (int, float) and 0 <= total < float("inf"):
+                receipt = Decimal(str(total))
+                reserved = self.policy.search_usd or ZERO
+                with self._lock:
+                    self._exa_total += receipt
+                    self._receipts += 1
+                    self._spent += max(ZERO, receipt - reserved)
+                    if self.policy.limit_usd is not None and receipt > reserved:
+                        self._overrun = True
+                        self._reason = "Exa reported more than the reserved amount. Further calls stopped."
+            return
+        credits = usage.get("credits")
         if type(credits) is int and credits >= 0:
             with self._lock:
                 self._credits += credits
@@ -204,11 +249,30 @@ class RunControl:
     def attempted(self) -> str:
         """Show attempts even when no evidence survived to create a report."""
         with self._lock:
-            return (
-                f"{self._searches} search attempts · {self.http_calls} model requests · "
-                f"Provider usage received for {self._reported} calls. "
-                "Check provider billing for any dispatched requests."
-            )
+            details = [
+                f"{self._searches} search attempt{'s' if self._searches != 1 else ''}",
+                f"{self.http_calls} model request{'s' if self.http_calls != 1 else ''}",
+            ]
+            if self._searches:
+                if self.policy.search_provider == "exa":
+                    details.append(
+                        f"Exa estimated USD {self._exa_total:f} ({self._receipts}/{self._searches} receipts)"
+                        if self._receipts
+                        else "Exa cost estimate unavailable"
+                    )
+                elif self._receipts:
+                    unit = "credit" if self._credits == 1 else "credits"
+                    details.append(
+                        f"Tavily reported {self._credits} {unit} ({self._receipts}/{self._searches} receipts)"
+                    )
+                else:
+                    details.append("Tavily credit usage unavailable")
+            if self.http_calls:
+                details.append(f"Model usage reports received ({self._reported}/{self.http_calls})")
+            summary = " · ".join(details)
+            if self._searches > self._keyless or self.http_calls:
+                summary += ". Check provider billing for actual charges."
+            return summary
 
     def _model_cost(self, inputs: int, outputs: int) -> Decimal | None:
         p = self.policy
@@ -220,22 +284,41 @@ class RunControl:
         """Reserve the configured full input context and enforced output ceiling atomically."""
         with self._lock:
             p = self.policy
+            route = p.model_route
+            label = route.label if route else "OpenAI"
+            router = bool(route and route.router)
             amount = self._model_cost(p.context_tokens, output_limit) if p.context_tokens else None
-            if p.limit_usd is not None:
+            if p.limit_usd is not None or router:
                 try:
-                    bound = json.loads(request.content)["max_output_tokens"]
+                    payload = json.loads(request.content)
+                    bound = payload["max_completion_tokens" if router else "max_output_tokens"]
+                    if (
+                        route
+                        and router
+                        and (
+                            payload.get("model") != route.model
+                            or payload.get("provider") != route.parameters()["provider"]
+                            or "max_tokens" in payload
+                            or payload.get("stream")
+                            or payload.get("n", 1) != 1
+                        )
+                    ):
+                        bound = None
                 except (KeyError, ValueError, TypeError):
                     bound = None
                 if type(bound) is not int or not 0 < bound <= output_limit:
-                    self._reason = "OpenAI blocked because the request lacks a verified output limit."
+                    self._reason = f"{label} blocked because the request lacks a verified output limit."
                     raise InterruptedRun(self._reason)
                 if p.context_tokens and p.context_tokens < output_limit:
-                    self._reason = "OpenAI blocked because the configured context is below the output limit."
+                    self._reason = (
+                        f"{label} blocked because the configured context is below the output limit."
+                    )
                     raise InterruptedRun(self._reason)
-                self._reserve(amount, "OpenAI")
+                self._reserve(amount, label)
             self.check()
             self.http_calls += 1
             self._held += amount or ZERO
+            request.extensions["marketlens_router"] = router
             request.extensions["marketlens_hold"] = amount or ZERO
             request.extensions["marketlens_output"] = output_limit
             timeout = request.extensions.get("timeout", {})
@@ -243,13 +326,17 @@ class RunControl:
                 timeout[key] = min(self.remaining, value) if value is not None else self.remaining
 
     def response(self, reply: httpx.Response) -> None:
-        """Read only the non-streamed Responses usage totals. Retain unconfirmed reservations."""
+        """Read token counts for the selected protocol. Retain unconfirmed reservations."""
         if not reply.is_success:
             return
         reply.read()
         try:
             usage = reply.json()["usage"]
-            inputs, outputs = usage["input_tokens"], usage["output_tokens"]
+            router = reply.request.extensions.get("marketlens_router", False)
+            if router:
+                inputs, outputs = usage["prompt_tokens"], usage["completion_tokens"]
+            else:
+                inputs, outputs = usage["input_tokens"], usage["output_tokens"]
         except (KeyError, TypeError, ValueError):
             return
         if any(type(n) is not int or n < 0 for n in (inputs, outputs)):
@@ -264,6 +351,18 @@ class RunControl:
             self._output += outputs
             self._reported += 1
             cost = self._model_cost(inputs, outputs)
+            if router:
+                charge = usage.get("cost")
+                if type(charge) in (int, float) and 0 <= charge < float("inf"):
+                    receipt = Decimal(str(charge))
+                    self._router_total += receipt
+                    self._router_receipts += 1
+                    cost = max(cost or ZERO, receipt)
+                    if self.policy.limit_usd is not None and receipt > hold:
+                        self._overrun = True
+                        self._reason = (
+                            "OpenRouter reported more than the reserved amount. Further calls stopped."
+                        )
             if cost is None:
                 self._priced = False
             self._spent += cost or ZERO
@@ -312,7 +411,9 @@ class RunControl:
 
     def metrics(self, fields: set[tuple[str, str]], searches: int, models: int) -> RunMetrics:
         with self._lock:
-            known = self._priced and self._reported == models
+            exa = self.policy.search_provider == "exa"
+            missing_search_cost = exa and self.policy.search_usd is None and self._receipts < self._searches
+            known = self._priced and not missing_search_cost and self._reported == models
             return RunMetrics(
                 policy=self.policy,
                 elapsed_ms=round((self.clock() - self.started) * 1000),
@@ -323,6 +424,8 @@ class RunControl:
                 input_tokens=self._input,
                 output_tokens=self._output,
                 reported_calls=self._reported,
+                router_cost_usd=self._router_total if models and self._router_receipts == models else None,
+                exa_cost_usd=self._exa_total if exa and self._receipts else None,
                 keyless_searches=self._keyless,
                 search_receipts=self._receipts,
                 search_credits=self._credits,

@@ -9,16 +9,18 @@ from urllib.parse import urlsplit
 import streamlit as st
 
 from marketlens import controls
+from marketlens.comparison import current_comparison
 from marketlens.models import QUESTIONS, Briefing
-from marketlens.report import PARTIAL_NOTE, BriefView, price_terms, render_markdown
+from marketlens.report import PARTIAL_NOTE, BriefView, candidate_reason, price_terms, render_markdown
+from marketlens.search import company_label
 from marketlens.workspace import Reader, brand
 
 ASSETS = Path(__file__).resolve().parent / "marketlens"
 LABELS = {
     "sample": "Curated · Offline sample · No API usage",
-    "tavily": "Tavily · Source excerpts",
-    "openai": "Tavily + OpenAI mode",
-    "deepagents": "Deep Agents · Tavily + OpenAI",
+    "tavily": "{search} · Source excerpts",
+    "openai": "{search} + {model} mode",
+    "deepagents": "Deep Agents · {search} + {model}",
 }
 
 
@@ -122,6 +124,23 @@ def details(view: BriefView) -> None:
                 {assignments}
               </div>""")
 
+    if brief.discovery_notes or view.official_sites or brief.category_refs:
+        with st.expander("Discovery notes", expanded=not brief.profiles):
+            for note in brief.discovery_notes:
+                st.text(note)
+            if brief.category_refs:
+                st.html(
+                    f'<div class="ml">Category evidence · {escape(brief.inferred_category)} '
+                    f"{cites(brief.category_refs)}</div>"
+                )
+            if brief.alias_refs:
+                st.html(f'<div class="ml">Company alias evidence {cites(brief.alias_refs)}</div>')
+            if view.official_sites:
+                sites = "".join(
+                    entry(name, f"{escape(domain)} {cites(ids)}")
+                    for name, (domain, ids) in view.official_sites.items()
+                )
+                st.html(f'<div class="ml"><h3>Official sites</h3>{sites}</div>')
     if view.notes:
         with st.expander("Evidence gaps and research notes"):
             for note in view.notes:
@@ -131,11 +150,15 @@ def details(view: BriefView) -> None:
     switches = []
     for rank, rival in enumerate(brief.profiles, start=1):
         c = rival.candidate
+        confidence = (
+            f"{c.confidence.title()} confidence" if c.confidence != "unrated" else "Confidence unrated"
+        )
+        relationship = view.relationships.get(c.name)
         landscape.append(
             entry(
                 f"{rank}. {c.name}",
-                f"{escape(c.reason)} {cites(c.source_ids)}",
-                f"{c.confidence.title()} confidence" if c.confidence != "unrated" else "Confidence unrated",
+                f"{escape(candidate_reason(c))} {cites(c.source_ids)}",
+                f"{relationship} · {confidence}" if relationship else confidence,
             )
         )
         switches.append(
@@ -148,7 +171,16 @@ def details(view: BriefView) -> None:
             <p><b>{escape(brief.headline)}</b> {escape(brief.summary)} {cites(brief.summary_ids)}</p>
             {"".join(landscape)}</div>""")
     if not landscape:
-        st.info("No candidates had enough evidence. Try a more specific company or category.")
+        if brief.category_refs:
+            hint = (
+                "Check the inferred category against its sources in Discovery notes. "
+                "If it misses your use case, enter a more specific category in New research."
+            )
+        elif req.industry:
+            hint = "Narrow the product category to the task buyers need to complete."
+        else:
+            hint = "Check the company name and add a product category or market to narrow the search."
+        st.info(f"No candidates had enough evidence for a shortlist. {hint}")
 
     rows, terms, news = [], [], []
     for name, p in view.products:
@@ -194,7 +226,7 @@ def details(view: BriefView) -> None:
         if switches:
             st.html(f"""
               <div class="ml">
-                <h3>Switching from {escape(req.company)} · Inferences</h3>
+                <h3>{escape(view.switching_heading)} · Inferences</h3>
                 <div class="compare"><table aria-label="Reasons to switch">
                   <thead><tr><th>Competitor</th><th>Potential advantage</th>
                   <th>Limitation</th></tr></thead><tbody>{"".join(switches)}</tbody></table></div>
@@ -238,8 +270,15 @@ def downloads(view: BriefView) -> None:
     )
     stem = re.sub(r"[^a-z0-9]+", "-", req.company.lower()).strip("-") or "research"
     mode: str = brief.mode
+    if view.search_label == "Exa":
+        # The historical Quick Scan mode ID is "tavily", even when Exa supplied the sources.
+        mode = {
+            "tavily": "exa",
+            "openai": f"exa-{view.provider_label.lower()}",
+            "deepagents": "exa-deepagents",
+        }.get(mode, mode)
     if view.auto:
-        mode = "auto-replay" if view.simulated else f"auto-{brief.mode}"
+        mode = "auto-replay" if view.simulated else f"auto-{mode}"
     elif view.simulated:
         mode = "deepagents-replay"
     filename = f"marketlens-{stem}-{mode}-{brief.as_of}"
@@ -262,6 +301,16 @@ def downloads(view: BriefView) -> None:
         )
 
 
+def stopped(failure: controls.FailedResearch) -> None:
+    title = f"No briefing for {failure.company}" if failure.company else "No briefing available"
+    st.html(f'<div class="workspace"><h1>{escape(title)}</h1></div>')
+    st.error(failure.reason)
+    if failure.attempts:
+        st.caption(failure.attempts)
+    st.markdown("Open **New research** to review your settings and try again.")
+    st.button("Show previous briefing", on_click=controls.restore_briefing)
+
+
 def main() -> None:
     st.set_page_config(page_title="MarketLens · Competitive Workspace", layout="wide")
     st.html(ASSETS / "workspace.css")
@@ -271,21 +320,51 @@ def main() -> None:
         mast = st.empty()
         with st.popover("Examples", key=controls.panel_key("examples")):
             example = controls.examples()
-        export_panel = st.popover("Export", icon=":material/download:", key="export_panel")
-        with st.popover(
-            "New research", type="primary", icon=":material/add:", key=controls.panel_key("research")
-        ):
-            live = controls.research()
+        export_slot = st.empty()
+        panel = st.popover(
+            "New research",
+            type="primary",
+            icon=":material/add:",
+            key=controls.panel_key("research"),
+            on_change="rerun",
+        )
+        with panel:
+            live = controls.research(opened=bool(panel.open))
 
-    controls.run(live or example)
-    brief: Briefing = st.session_state.briefing
+    # Replace the previous report and its downloads before waiting on the worker.
+    activity = st.empty()
+    output = st.empty()
+    job = st.session_state.get("live_job")
+    active = job.action if job else live
+    if active:
+        company = company_label(active.request.company)
+        mast.html(brand(None, f"Researching {company}" if company else "Research in progress"))
+    if active or example:
+        with activity.container():
+            controls.run(live or example)
+    if failure := st.session_state.get("failed_research"):
+        mast.html(brand(None, "Research stopped"))
+        with output.container():
+            stopped(failure)
+        return
+    brief: Briefing = current_comparison(st.session_state.briefing)
     view = BriefView(brief)
-    label = "Archive · Saved Tavily run · No API usage" if st.session_state.snapshot else LABELS[brief.mode]
+    label = (
+        "Archive · Saved Tavily run · No API usage"
+        if st.session_state.snapshot
+        else LABELS[brief.mode].format(search=view.search_label, model=view.provider_label)
+    )
     if view.simulated:
         label = "Simulated · " + view.replay_label
     mast.html(brand(view, label))
-    with export_panel:
+    with export_slot.popover("Export", icon=":material/download:", key="export_panel"):
         downloads(view)
+    with output.container():
+        show_report(view, label)
+
+
+def show_report(view: BriefView, label: str) -> None:
+    brief = view.brief
     if st.session_state.get("reused"):
         st.info(
             "Reused the previous matching briefing. No new API calls. Activity reflects the original run."
