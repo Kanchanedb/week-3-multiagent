@@ -144,6 +144,8 @@ Tracing and retrieval scoring add no provider calls. Exa receives search terms. 
 
 ## Reproduce the offline checks
 
+The [walkthrough notebook](../notebooks/marketlens.ipynb) includes saved outputs and [local launch instructions](../README.md#try-the-offline-walkthrough). Section 4 compares worker traces with evidence and briefing scores. Section 5 deliberately sends an unrelated query to a scripted provider. Section 6 holds the evidence fixed while varying the objective, then varies the remaining search count. Section 7 separates synthetic checks from recorded live results.
+
 Run from the project root with the locked environment installed. These commands require no API keys. They are separate from the checks that run automatically during research.
 
 ```sh

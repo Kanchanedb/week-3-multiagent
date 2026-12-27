@@ -4,6 +4,8 @@ Use **Start MarketLens.command** to read the offline Asana briefing or start new
 
 Try **Offline runs · Asana → Replay Auto** or **Replay Deep Agents** without keys. These run the workflow on saved evidence with scripted decisions. **View offline sample** and **View saved Tavily run** open existing reports without generating new traces.
 
+To explore the same decisions in Python, open the [executed notebook](../notebooks/marketlens.ipynb) or [run it locally](../README.md#try-the-offline-walkthrough). You can skip the API key and connection steps for the notebook. Its synthetic spending example stays in memory and leaves your app settings unchanged.
+
 **New research** starts with **Who are my competitors?** Only **Company** is required. Add a **Product category** or **Market** to distinguish similar names. **Refine your research (optional)** brings the most relevant criteria forward for each question. Its nested **Advanced settings** holds the other criteria. Switching questions preserves edits. A fresh draft uses the past 30 days, a blank team size, no required capability and no checked options. **What has changed recently?** runs a one-time news check.
 
 **Research depth** defaults to **Auto** with a **Standard Research** ceiling. Under **Advanced research settings**, select the search provider, AI account and Auto’s **Maximum allowed depth**. For a first live test, choose **Quick Scan** as the ceiling for zero model calls. Search charges can still apply.

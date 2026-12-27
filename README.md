@@ -1,12 +1,25 @@
 # MarketLens V1.16.0
 
-[Read the decision history](docs/history/MarketLens-decisions.md) · [Record a new release](docs/history/README.md)
+[Start locally](#start-locally) · [Open the notebook](notebooks/marketlens.ipynb) · [Run new research](#run-new-research) · [Developer workspace](#developer-workspace) · [Decision history](docs/history/MarketLens-decisions.md)
 
 MarketLens compares one target with up to three competitors. The Competitive Workspace in Streamlit and its original Markdown and JSON briefings answer three questions.
 
 1. **Who are we really competing against?** A ranked shortlist explains the shared use case, audience fit, geography and evidence gaps. The target stays outside the ranking.
 2. **Why would customers choose them over us?** Compare the target and rivals on product capabilities, pricing terms and positioning. Each competitor has a potential advantage and a limitation to test.
 3. **What is changing, and what should we do about it?** Read dated developments, a counterargument, a specific action and the evidence that would change that decision.
+
+## Try the offline walkthrough
+
+**Should Asana match ClickUp’s price?** The [executed notebook](notebooks/marketlens.ipynb) compares the offer with the regular rate for ten seats, then shows what to test before recommending a discount. You can read the saved outputs on GitHub or run the cells from a local checkout.
+
+~~~sh
+uv run --locked --cache-dir .uv-cache --with jupyterlab jupyter lab notebooks/marketlens.ipynb
+~~~
+
+From the project root, run the command above and select **Run All** in JupyterLab. The first launch may download dependencies. The exercises use saved evidence and scripted providers. They need no keys and make no live research or judge requests.
+
+- **For readers**, start with the price comparison, original exports and research limits. Section 6 shows how changing just the question changes the evidence checks.
+- **For developers**, replay Auto and Deep Research in sections 1–4. In sections 5–7, find a deliberately wrong query, change the search budget and inspect a partial briefing from a recorded run.
 
 ## V1.16.0 · Choose the question and check the limits
 
@@ -32,7 +45,7 @@ The [live Asana study using Exa](reports/asana-exa-deep-2026-12-26.md) follows o
 
 ## V1.14.1 · Retry an empty shortlist with Deep Research
 
-Select **Auto** and set **Advanced research settings → Maximum allowed depth** to **Deep Research**. If the first discovery pass verifies no competitors and the budget allows it, Auto delegates a second pass. The progress window explains the choice. To start with a specialist immediately, select **Deep Research** under **Research depth**. See [The Gen Academy verification](reports/auto-discovery-1.14.1.md) for the offline results and limits.
+Select **Auto** and set **Advanced research settings → Maximum allowed depth** to **Deep Research**. If the first discovery pass verifies no competitors and the budget allows it, Auto delegates a second pass. To start with a specialist immediately, select **Deep Research** under **Research depth**. The [recorded Tavily retry](reports/auto-discovery-1.14.1.md) and [Exa run with a Standard ceiling](reports/gen-academy-exa-standard-2026-12-27.md) show why a verified company description can still leave the shortlist empty.
 
 ## V1.14.0 · Research an unfamiliar company
 
@@ -156,7 +169,7 @@ The new integration has been tested with simulated provider responses. A separat
 
 ## Public web validation · 25 December 2026
 
-Start with the [review dashboard](reports/public-web.html), [claim checks and limitations](reports/public-web.md) or [captioned walkthrough](dist/MarketLens-public-demo.mp4) ([captions](dist/MarketLens-public-demo.srt)). The public review follows the archived demonstration at 1 minute 41 seconds.
+Start with the [review dashboard](reports/public-web.html) or [claim checks and limitations](reports/public-web.md). In the original local distribution, the public review starts at 1 minute 41 seconds in `dist/MarketLens-public-demo.mp4`. English captions are in `dist/MarketLens-public-demo.srt`.
 
 Two public Quick Scans per company tested retrieval and briefing generation for Asana, Shopify and Airbnb. A temporary Codex search connector supplied the web results after anonymous Tavily reached its limit. See the [query and timing records](reports/public-web.json). No account API calls were made. The second pass filled seven of nine rival slots. Retrieval changed between runs and automatic news coverage remains incomplete.
 
@@ -166,7 +179,7 @@ Reproduce the archived positioning check offline with `.venv/bin/python -m bench
 
 ## V1.4.1 offline submission
 
-Start with the [captioned walkthrough](dist/MarketLens-public-demo.mp4) ([English subtitles](dist/MarketLens-public-demo.srt)) or open the [evidence scorecard](reports/index.html) locally. The [assessment](reports/evaluation.md) links to three offline comparison briefs. Asana uses archived excerpts. Shopify and Airbnb use invented inputs for regression testing. The full [Asana Auto briefing](samples/asana-auto.md) includes citations to the original pages.
+Open the historical [evidence scorecard](reports/index.html) locally or use the [notebook](notebooks/marketlens.ipynb) for the current walkthrough. The [assessment](reports/evaluation.md) links to three offline comparison briefs. Asana uses archived excerpts. Shopify and Airbnb use invented inputs for regression testing. The full [Asana Auto briefing](samples/asana-auto.md) includes citations to the original pages.
 
 See the [one-page architecture](docs/architecture.pdf) for the four roles and evidence checks. In the [curated comparison](samples/asana.md), the saved offers explicitly list Gantt charts for only Asana and ClickUp. Wrike and monday.com retain quoted unit rates without comparable annual totals. ClickUp lists Gantt charts and forms without specifying their limits. Buyer fit is labelled as analyst interpretation. All four products lack verified vendor positioning.
 
@@ -243,11 +256,28 @@ The curated and Tavily examples use different scopes and evidence. The saved Tav
 
 ## Run new research
 
-1. Follow the [connection guide](docs/setup.md), then open **New research**. Choose a question and enter a company. Product category, target customers and market are optional. **Who are my competitors?** is the default.
-2. Open **Refine your research (optional)**. For a pricing comparison, enter a team size and required capability. Leave team size blank when seat counts do not apply. Market entry highlights the market and buyer segments. Strategy brings detailed recommendations forward. **What has changed recently?** checks the selected news window once. Other criteria remain available under **Advanced settings**. The initial window is 30 days and the four complexity options start off.
-3. Choose **Research depth** or leave **Auto** selected. **Advanced research settings** holds the search provider, model and maximum allowed depth. The default Standard Research ceiling permits two AI calls in Auto. Quick Scan prevents model calls. Deep Research requires an explicit selection. Check **Research limits** and choose **Edit limits** to change the deadline, spending cap, request count or **Search once more for gaps**. This last option starts off and permits at most one extra lookup per affected company within the request limit.
-4. Check the provider notice before clicking **Run live research**. Use public terms only. The selected search provider receives search queries. If page reads are enabled, Context.dev also receives selected public result URLs. Model-assisted paths share the research scope and selected public evidence with the selected provider. OpenRouter forwards this input to an upstream model provider.
-5. Watch time remaining, searches, AI calls and estimated cost during the run. The time bar shows how much of the deadline remains. A short summary follows the supporting evidence. When the cost cannot be established, the app displays **Estimate unavailable**. Inspect the decision, unverified fields and source register. Download Markdown or JSON before refreshing the browser.
+Follow the [connection guide](docs/setup.md), then select **New research**. Only **Company** is required. Product category, target customers and market help distinguish similar companies.
+
+**A fresh draft** starts with **Who are my competitors?**, the past 30 days, a blank team size and no required capability. All four optional checkboxes and **Search once more for gaps** start off. **Auto** has a **Standard Research** ceiling, a 120-second deadline, up to 15 search or page requests and up to two AI calls. **There is no spending cap by default.** Live requests can incur charges.
+
+### Choose the question
+
+Each question changes what the [research workflow checks](marketlens/routing.py). Open **Refine your research (optional)** for the most relevant settings. Its **Advanced settings** section keeps the other criteria available. Switching questions preserves your edits.
+
+| Question | Settings shown first | What the workflow checks |
+|---|---|---|
+| Who are my competitors? | Required capability, multiple segments or markets | Which rivals qualify and where evidence about buyers or product fit is missing |
+| How do products and prices compare? | Team size, required capability, complex pricing | Whether the plans, billing terms and seat counts support a comparison |
+| Should we enter this market? | Emerging market, multiple segments or markets | Whether an offer applies in the specified market and which claims need confirmation |
+| How should we respond to competitors? | Detailed recommendations | Which buyer trade-offs warrant further analysis within the selected depth |
+| What has changed recently? | News window | Which dated updates are verified in the window. This runs once. |
+
+### Review the run
+
+1. Choose **Research depth**. Under **Advanced research settings**, check the search provider, model and maximum allowed depth. A Quick Scan ceiling prevents AI calls. Search charges can still apply.
+2. Check [Research limits](#time-and-spending-limits) above the run buttons. Select **Edit limits** to change the deadline, spending cap or request count. **Search once more for gaps** permits at most one extra lookup per affected company within that count.
+3. Read the provider notice before selecting **Run live research**. Use public terms only. The search provider receives search queries. If page reads are enabled, Context.dev also receives selected public result URLs. Model-assisted paths share the research scope and selected public evidence with the model provider. OpenRouter forwards this input to an upstream provider.
+4. Watch the time remaining, requests, AI calls and estimated cost. A short usage summary follows the supporting evidence. **Estimate unavailable** means the total is unknown. Check unverified fields and the source register before acting. Download Markdown or JSON before refreshing the browser.
 
 **Use this scope** copies the displayed briefing’s settings and turns follow-up searches off. If you change the company, the form keeps your edits and clears unchanged copied criteria on submission. Turn on **Keep copied settings if I change companies** to reuse the same criteria. Your chosen depth and ceiling stay in place.
 
@@ -263,7 +293,7 @@ The curated and Tavily examples use different scopes and evidence. The saved Tav
 
 Set the search limit from **3** to the selected maximum. Opting into follow-up keeps that limit in place. When space is tight, MarketLens prioritizes product features. **Update news** puts dated coverage first. Archived examples retain their recorded budgets. Deep Agents permits at most six turns per agent loop and 48 tool calls per run. Failed requests count. These limits measure requests. Charges depend on provider usage and model tokens.
 
-#### How Auto decides
+### How Auto decides
 
 Auto checks for an empty shortlist before it scores the profiles. With Deep Research allowed, it reserves two searches for a discovery specialist and one product search per possible subject. That requires six remaining searches, or five when the target product lookup already ran. A blocked provider, unavailable model, cancellation or spending limit can prevent the retry. The specialist looks for the target’s offering and independent comparisons. The same checks apply to every candidate. The optional **Search once more for gaps** switch controls subsequent searches for missing company facts. It can remain off during this discovery retry.
 
@@ -298,6 +328,8 @@ The last two actions may use model calls. Search reuse requires the same session
 Open **Developer workspace → Run activity** for request counts, provider-reported tokens, the USD estimate, time by stage, reused searches and the change in verified fields after initial verification. Markdown and JSON carry the same measurements. Field coverage counts one category per product. It cannot assess whether an interpretation was useful. The counts belong to the original run. No additional provider calls are needed to render or export it. The activity limit describes the active provider path. The research decision also records the original ceiling, the suggested level and the depth that delivered the result.
 
 ## Interpret and verify
+
+Use the [decision history](docs/history/MarketLens-decisions.md) to trace a change to its tests and examples. Follow the [release instructions](docs/history/README.md) when recording a new version.
 
 The [Auto decision](docs/ADR-002-auto-research.md), [Deep Agents decision](docs/ADR-001-deep-agents-and-langgraph.md) and [implementation notes](docs/plan.md) explain the four roles, screening rules and limits. The [briefing template](docs/briefing-template.md) documents the decision structure. Verification checks links, passages, dates and plan evidence. Buyer preferences, switching friction and competitive position remain judgments to validate with customers.
 
