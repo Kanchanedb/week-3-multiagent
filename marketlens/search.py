@@ -1601,6 +1601,7 @@ class WebResearch(ABC):
         query: str,
         *,
         discovery_slot: int = 0,
+        retry_discovery: bool = False,
         earlier: tuple[str, ...] = (),
         need: Need | None = None,
         prior: list[Source] | None = None,
@@ -1623,7 +1624,15 @@ class WebResearch(ABC):
             intent = "substitutes"
             if discovery_slot in (1, 2):
                 buyers = _buyer_scope(req)
-                if discovery_slot == 1:
+                if retry_discovery and discovery_slot == 1:
+                    # Separate the target's actual offering from an independent comparison.
+                    scope = f'"{subject}" {req.industry} {req.capability}{buyers} services and offerings'
+                    intent = "offering"
+                elif retry_discovery:
+                    scope = (
+                        f'"{subject}" {req.industry} {req.capability}{buyers} competing providers comparison'
+                    )
+                elif discovery_slot == 1:
                     scope = f'"{subject}" {req.industry} {req.capability}{buyers} direct alternatives'
                 else:
                     # Seek independent evidence on the costs of switching the buyer's workflow.

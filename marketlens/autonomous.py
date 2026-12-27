@@ -66,6 +66,7 @@ class Job:
         self.need = need
         self.lock = Lock()
         self.discovery_lock = Lock()
+        self.discovery_completed = False
         self.attempted: set[tuple[str, str]] = set()
         self.invalid_topics: set[str] = set()
         self.exhausted = False
@@ -107,7 +108,7 @@ class Job:
 
         return [read_source, save_note, read_note]
 
-    def search_tool(self, kind):
+    def search_tool(self, kind, *, retry_discovery: bool = False):
         label = getattr(self.run.adapter, "label", "the web")
 
         @tool(
@@ -148,6 +149,8 @@ class Job:
                 if isinstance(self.run.adapter, WebResearch):
                     if kind == "discovery":
                         options.update(discovery_slot=slot, earlier=earlier)
+                        if retry_discovery:
+                            options["retry_discovery"] = True
                         if earlier and isinstance(self.run.adapter, ExaResearch):
                             options["prior"] = list(self.sources.values())
                     elif self.need:
@@ -176,6 +179,9 @@ class Job:
                 return "Search unavailable. Do not repeat it."
             # The archive adapter can accept arbitrary text. Record only public query terms.
             receipt = active_details()
+            if kind == "discovery" and receipt.get("status") != "skipped":
+                # A valid search with zero hits still ran. A model turn alone is insufficient.
+                self.discovery_completed = True
             try:
                 receipt["args"] = {"query": _model_terms(query, "", self.req, self.company, kind)}
             except ValueError:
@@ -208,7 +214,7 @@ class Job:
 
         return search
 
-    def investigate(self):
+    def investigate(self, *, retry_discovery: bool = False):
         @tool
         def suggest_follow_up(kind: Literal["pricing", "features", "news"], query: str) -> str:
             """Suggest one revised topic. The workflow checks the gap before any extra search."""
@@ -221,11 +227,15 @@ class Job:
                 return "Recorded. Only a matching verified gap can trigger this search."
 
         if self.role == DISCOVER:
-            self.delegate(
-                "Find direct substitutes for this buyer. Use search_discovery twice with "
-                "distinct angles to corroborate alternatives. " + TERMS,
-                [self.search_tool("discovery")],
+            task = (
+                "Earlier comparisons verified no rivals. Use search_discovery twice with distinct "
+                "angles. Seek evidence of the specific product or service and independent comparisons "
+                "of alternatives for that buyer. Use concrete task terms beyond the supplied category. "
+                if retry_discovery
+                else "Find direct substitutes for this buyer. Use search_discovery twice with "
+                "distinct angles to corroborate alternatives. "
             )
+            self.delegate(task + TERMS, [self.search_tool("discovery", retry_discovery=retry_discovery)])
         else:
             self.required = {"features", "news"}
             if self.company.domain:
@@ -433,6 +443,12 @@ class DeepSession:
     def discover(self, req: ResearchRequest):
         evidence = Job(self, DISCOVER, req).investigate()
         return _rank(req, evidence), evidence
+
+    def retry_discovery(self, req: ResearchRequest) -> tuple[bool, list[Source]]:
+        """Delegate two new angles. The host rechecks the combined evidence before ranking."""
+        job = Job(self, DISCOVER, req)
+        pages = job.investigate(retry_discovery=True)
+        return job.discovery_completed, pages
 
     def gather(self, req: ResearchRequest, candidate: Candidate):
         job = Job(self, RESEARCH, req, candidate)

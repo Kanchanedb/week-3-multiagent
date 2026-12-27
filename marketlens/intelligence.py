@@ -65,6 +65,7 @@ def improve_discovery(
     halted: Callable[[], bool] = lambda: False,
     *,
     verifier: Verifier | None = None,
+    retry_discovery: Callable[[ResearchRequest, int, bool], list[Source]] | None = None,
 ) -> DiscoveryResult:
     """Bound the exploration pass and keep one product search for each possible subject."""
     pages = {s.id: s for s in evidence}
@@ -166,6 +167,14 @@ def improve_discovery(
             hint = " ".join(hint.replace("&", " and ").split())
             if _comparisons(submitted, list(pages.values())):
                 collect(partial(provider.check_offering, submitted, hint))
+            elif (
+                not profile.company.domain
+                and limit - explored >= 2
+                and (scope_hint := literal_topic(submitted.industry, hint))
+            ):
+                # Check the seller's offering before spending two slots on similar
+                # comparisons. Leave room for the normal competitor search below.
+                collect(partial(provider.check_offering, submitted, scope_hint))
             else:
                 collect(partial(provider.corroborate, submitted, hint))
             profile = resolve()
@@ -385,13 +394,18 @@ def improve_discovery(
     for rival in rivals:
         investigate(rival)
 
-    final_pages = list(pages.values())
-    profile = resolve()
-    target = profile.company
-    req = scoped(profile.category)
-    looked_up = [provider.confirm_company(c, final_pages) for c in rivals]
-    sites = tuple(c.domain for c in [target, *looked_up] if c.domain)
-    rivals = _rank(req, final_pages, plan, sites)
+    def finalize_ranking(shortlist: list[Candidate] | None):
+        nonlocal profile, target, req
+        final = list(pages.values())
+        profile = resolve()
+        target = profile.company
+        req = scoped(profile.category)
+        proposed = rank() if shortlist is None else shortlist
+        looked_up = [provider.confirm_company(c, final) for c in proposed]
+        domains = tuple(c.domain for c in [target, *looked_up] if c.domain)
+        return final, domains, _rank(req, final, plan, domains)
+
+    final_pages, sites, rivals = finalize_ranking(rivals)
     reviewed: tuple[str, ...] = ()
     screen = ReviewScreen()
     if (
@@ -436,6 +450,29 @@ def improve_discovery(
         note = "Semantic verification skipped. " + screen.explanation()
         notes.append(note)
         planner_note = f"{planner_note} {note}".strip()
+
+    def add_suppliers() -> None:
+        # Try existing evidence before authorizing another paid discovery search.
+        if (explored_market or not rivals) and len(rivals) < 3 and can_search_market():
+            options = market_peers(req, target, final_pages, rivals, reviewed=reviewed)
+            if options:
+                rivals.extend(options)
+                notes.append(
+                    "Independent sources identified other suppliers. Check whether they compete for the same buyers."
+                )
+
+    add_suppliers()
+    if not rivals and retry_discovery:
+        extra = retry_discovery(req, reserved, planner_failed)
+        if extra:
+            for source in extra:
+                if source.kind == "discovery":
+                    keep_discovery(pages, source, req)
+            # Recheck identity, offer, publisher independence and comparison citations
+            # together. Never turn an agent's proposed name directly into a candidate.
+            final_pages, sites, rivals = finalize_ranking(None)
+            add_suppliers()
+
     if not target.domain:
         notes.append("The target website could not be corroborated. Pricing remains unverified.")
     if profile.description:
@@ -454,15 +491,6 @@ def improve_discovery(
                     "a shared product or service for the requested company."
                 )
             notes.append("The business category is unclear. Add a product or service in New research.")
-    # Existing results can already describe suppliers, even when the budget
-    # leaves no room for a separate category lookup.
-    if (explored_market or not rivals) and len(rivals) < 3 and can_search_market():
-        options = market_peers(req, target, final_pages, rivals, reviewed=reviewed)
-        if options:
-            rivals.extend(options)
-            notes.append(
-                "Independent sources identified other suppliers. Check whether they compete for the same buyers."
-            )
     rivals = [provider.confirm_company(c, final_pages) for c in rivals]
     if explored:
         noun = "search" if explored == 1 else "searches"

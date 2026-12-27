@@ -1,4 +1,4 @@
-# MarketLens V1.14.0
+# MarketLens V1.14.1
 
 [Read the decision history](docs/history/MarketLens-decisions.md) · [Record a new release](docs/history/README.md)
 
@@ -13,6 +13,10 @@ MarketLens compares one target with up to three competitors. The Competitive Wor
 Start with the [pipeline diagram and evaluation guide](docs/evaluation-pipeline.md). It connects the input, agent assignments, tools, retrieval, claim verification and final answer to the offline benchmarks, user feedback, optional LLM judge and independent review.
 
 The [live Asana study using Exa](reports/asana-exa-deep-2026-12-26.md) follows one partial run through all 111 events. All 11 Exa requests succeeded, yet one worker reached no sources and the comparison needed a fallback. The report includes every check, per-agent scores and two extraction errors found by inspecting the evidence.
+
+## V1.14.1 · Retry an empty shortlist with Deep Research
+
+Select **Auto** and set **Maximum allowed depth** to **Deep Research**. If the first discovery pass verifies no competitors and the budget allows it, Auto delegates a second pass. The progress window explains the choice. To start with a specialist immediately, select **Deep Research** under **Research mode**. See [The Gen Academy verification](reports/auto-discovery-1.14.1.md) for the offline results and limits.
 
 ## V1.14.0 · Research an unfamiliar company
 
@@ -212,8 +216,8 @@ The curated and Tavily examples use different scopes and evidence. The saved Tav
 
 ## Run new research
 
-1. Follow the [connection guide](docs/setup.md), then open **New research**. Choose **Context.dev**, **Exa** or **Tavily** under **Search provider**. With **Auto** selected, set **Maximum depth** to **Quick Scan** to block all model calls. The default **Standard Research** ceiling permits two model requests across planning, semantic verification and final comparison. A **Deep Research** ceiling requires an explicit selection.
-2. Enter the company. Add a product category, audience or market when you want to narrow the results. **Use this scope** copies the displayed briefing’s settings and turns follow-up searches off. If you change the company, the form keeps your edits and clears unchanged copied criteria on submission. Turn on **Keep copied settings if I change companies** to reuse the same criteria. Your chosen mode and maximum depth stay in place. Monitoring checks the selected news window once per run.
+1. Follow the [connection guide](docs/setup.md), then open **New research**. Choose **Context.dev**, **Exa** or **Tavily** under **Search provider**. With **Auto** selected, set **Maximum allowed depth** to **Quick Scan** to block all model calls. The default **Standard Research** ceiling permits two model requests across planning, semantic verification and final comparison. A **Deep Research** ceiling requires an explicit selection.
+2. Enter the company. Add a product category, audience or market when you want to narrow the results. **Use this scope** copies the displayed briefing’s settings and turns follow-up searches off. If you change the company, the form keeps your edits and clears unchanged copied criteria on submission. Turn on **Keep copied settings if I change companies** to reuse the same criteria. Your chosen mode and maximum allowed depth stay in place. Monitoring checks the selected news window once per run.
 3. In **Comparison settings**, add a capability, seats and any known complexity factors. Leave seats at zero for products billed by other units. **Search once more for gaps** is off by default. It allows at most one extra search per affected company.
 4. Check the provider notice before clicking **Run live research**. Use public terms only. The selected search provider receives search queries. If page reads are enabled, Context.dev also receives selected public result URLs. Model-assisted paths share the research scope and selected public evidence with the selected provider. OpenRouter forwards this input to an upstream model provider.
 5. Inspect the decision, activity, missing evidence and source register. Download Markdown or JSON before refreshing the browser.
@@ -223,7 +227,7 @@ The curated and Tavily examples use different scopes and evidence. The saved Tav
 | Offline examples | 0 | 0 | Saved evidence, no network fallback |
 | Auto · Quick Scan ceiling | 8 | 0 | Expand queries and check evidence locally |
 | Auto · Standard ceiling, default | 15 | 2 | Optional planning, then semantic verification or final comparison within the cap |
-| Auto · Deep ceiling | 25 | 36 | Discovery assistance and optional delegation for permitted follow-up |
+| Auto · Deep ceiling | 25 | 36 | One delegated retry for an empty shortlist and optional follow-up on evidence gaps |
 | Quick Scan | 8 | 0 | Local discovery and verification |
 | Standard Research | 15 | 6 | Planning, verification, up to four profile selections and a comparison if budget remains |
 | Deep Research | 25 | 36 | Delegated discovery, company research and comparison with one shared allowance |
@@ -231,6 +235,8 @@ The curated and Tavily examples use different scopes and evidence. The saved Tav
 Set the search limit from **3** to the selected maximum. Opting into follow-up keeps that limit in place. When space is tight, MarketLens prioritizes product features. **Update news** puts dated coverage first. Archived examples retain their recorded budgets. Deep Agents permits at most six turns per agent loop and 48 tool calls per run. Failed requests count. These limits measure requests. Charges depend on provider usage and model tokens.
 
 #### How Auto decides
+
+Auto checks for an empty shortlist before it scores the profiles. With Deep Research allowed, it reserves two searches for a discovery specialist and one product search per possible subject. That requires six remaining searches, or five when the target product lookup already ran. A blocked provider, unavailable model, cancellation or spending limit can prevent the retry. The specialist looks for the target’s offering and independent comparisons. The same checks apply to every candidate. The optional **Search once more for gaps** switch controls subsequent searches for missing company facts. It can remain off during this discovery retry.
 
 LangGraph checks the first comparisons and can request model assistance before finalizing the shortlist. It then scores the verified profiles to choose the depth for follow-up and synthesis. An Auto report can finish at Quick Scan after using a model during discovery. The activity section records those requests. Scoring is deterministic and provisional. A score of 0–3 suggests Quick, 4–7 Standard and 8–14 Deep. The graph checks whether more work can help, the allowed depth and the remaining budget. An unanswered factual question alone cannot justify a model comparison. Auto can go directly to a Deep specialist without a Standard call. The shortlist, baseline, sources and search allowance stay with the same run.
 

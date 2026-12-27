@@ -3,6 +3,7 @@
 import re
 from collections import defaultdict
 from dataclasses import dataclass
+from urllib.parse import urlsplit
 
 from .discovery import DiscoveryPlan
 from .entities import entity_key, target_keys, without_listings
@@ -18,6 +19,7 @@ from .identity import (
     possible_offering,
 )
 from .models import Candidate, ResearchRequest, Source
+from .peers import seller_task
 from .products import _LEGAL, brand_name, product_pattern
 from .search import (
     _VENDOR_SITES,
@@ -256,6 +258,43 @@ def _scoped_phrase(required: str, offering: str) -> str:
     ):
         return ""
     return quoted
+
+
+def company_profile_offer(req: ResearchRequest, pages: list[Source]) -> tuple[Source, Source] | None:
+    """Keep one complete, scoped self-description for the target, never a market vote."""
+    name = brand_name(req.company)
+    slug = "-".join(re.findall(r"[a-z0-9]+", name.casefold()))
+    if not usable_topic(req.industry, allow_single=True) or len(slug) < 3:
+        return None
+    brand = product_pattern(name)
+    for page in pages:
+        # Only a dedicated organization page, not a post, search or lookalike.
+        url = urlsplit(page.url)
+        if (
+            page.kind != "discovery"
+            or url.scheme != "https"
+            or url.netloc not in {"linkedin.com", "www.linkedin.com"}
+            or url.path.removesuffix("/").casefold() != f"/company/{slug}"
+            or url.query
+            or page.title.casefold().removesuffix(" | linkedin") != name.casefold()
+        ):
+            continue
+        for line in _PUBLISHER_BREAK.split(page.excerpt):
+            line = line.strip()
+            if not 16 <= len(line) <= 200 or not line.endswith(".") or line.endswith("..."):
+                continue
+            subject = brand.match(line)
+            if not subject or _publisher_claim(line, subject) != line:
+                continue
+            if not seller_task(req.industry, line[subject.end() :].lstrip()):
+                continue
+            if not any(_scoped_phrase(req.industry, t) for t in _seller_topics(name, line, title=False)):
+                continue
+            # Do not pass unrelated profile sections, contact details or offers to analysis.
+            return page, page.model_copy(
+                update={"kind": "features", "id": f"profile_{page.id}", "excerpt": line}
+            )
+    return None
 
 
 def _outside_descriptions(

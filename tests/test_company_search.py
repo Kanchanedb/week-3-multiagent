@@ -219,7 +219,7 @@ class CompanySearchTests(TestCase):
 
     def test_real_streamlit_form_and_export_keep_market_context_separate(self):
         app = AppTest.from_file("../app.py", default_timeout=12).run()
-        next(s for s in app.selectbox if s.label == "Maximum depth").select("tavily").run()
+        next(s for s in app.selectbox if s.label == "Maximum allowed depth").select("tavily").run()
         app.text_input[0].set_value("Windglass")
         next(b for b in app.form_submit_button if b.label == "Run live research").click().run()
         self.assertFalse(app.exception)

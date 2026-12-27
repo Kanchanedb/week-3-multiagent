@@ -219,7 +219,7 @@ class ReaderTests(unittest.TestCase):
                 lambda: self.app.checkbox[1].check(),
                 lambda: self.app.checkbox[2].check(),
                 lambda: self.app.checkbox[3].check(),
-                lambda: self._choice("Maximum depth").select("tavily"),
+                lambda: self._choice("Maximum allowed depth").select("tavily"),
                 # Same ceiling and executed mode as Auto, distinct manual request.
                 lambda: self._choice("Research mode").select("tavily"),
                 lambda: self._choice("Research mode").select("openai"),
@@ -266,6 +266,8 @@ class ReaderTests(unittest.TestCase):
         label = self.app.status[0].label
         self.assertIn("Partial results", label)
         self.assertIn("No competitors verified", label)
+        self.assertIn("Auto chose Quick Scan", label)
+        self.assertIn(report.routing.reasons[0], label)
         self.assertIn("Add a product category", label)
         self.assertNotIn("Research complete", label)
         self.assertNotIn("recent_live", self.app.session_state)
@@ -305,7 +307,7 @@ class ReaderTests(unittest.TestCase):
         mode = self._choice("Research mode")
         self.assertEqual(mode.options, ["Auto", "Quick Scan", "Standard Research", "Deep Research"])
         self.assertEqual(mode.value, "auto")
-        self.assertEqual(self._choice("Maximum depth").value, "openai")
+        self.assertEqual(self._choice("Maximum allowed depth").value, "openai")
         self.assertEqual(self._choice("Research objective").options, list(OBJECTIVES.values()))
         for text in (
             "15 basic searches",
@@ -316,14 +318,19 @@ class ReaderTests(unittest.TestCase):
             "2 model calls",
         ):
             self.assertIn(text, self._caption())
-        self._choice("Maximum depth").select("deepagents").run()
+        self.assertNotIn("retry discovery", self._caption())
+        self._choice("Maximum allowed depth").select("deepagents").run()
+        self.assertEqual(self._choice("Research mode").value, "auto")
+        self.assertIn("If no competitors are verified and enough budget remains", self._caption())
+        self.assertIn("retry discovery even when “Search once more for gaps” is off", self._caption())
         self.assertIn("25 basic searches", self._caption())
         self.assertIn(f"{DEEP_MODEL_LIMIT} model calls", self._caption())
         self.assertIn(f"{DEEP_TOOL_LIMIT} tool calls", self._caption())
-        self._choice("Maximum depth").select("tavily").run()
+        self._choice("Maximum allowed depth").select("tavily").run()
         self._choice("Research mode").select("openai").run()
-        self.assertNotIn("Maximum depth", [field.label for field in self.app.selectbox])
+        self.assertNotIn("Maximum allowed depth", [field.label for field in self.app.selectbox])
         self.assertNotIn("Auto can escalate", self._caption())
+        self.assertNotIn("retry discovery", self._caption())
         self.assertIn("6 model calls", self._caption())
         self._choice("Research mode").select("auto").run()
         self.assertIn("8 basic searches", self._caption())
@@ -359,7 +366,7 @@ class ReaderTests(unittest.TestCase):
 
     def test_search_provider_pins_requests_labels_and_report_reuse(self):
         self.live.side_effect = self._metered_report
-        self._choice("Maximum depth").select("tavily").run()
+        self._choice("Maximum allowed depth").select("tavily").run()
         self._choice("Search provider").select("exa").run()
         self.assertIn("Exa receives search terms for up to 8 searches", self._caption())
         self.assertIn("0 model calls", self._caption())
@@ -409,9 +416,9 @@ class ReaderTests(unittest.TestCase):
         slider.set_value(5).run()
         self.assertIn("5 basic searches", self._caption())
         self.assertIn("Standard Research maximum 15", self._caption())
-        self._choice("Maximum depth").select("tavily").run()
+        self._choice("Maximum allowed depth").select("tavily").run()
         self.assertEqual(self.app.slider[0].value, 8)
-        self._choice("Maximum depth").select("openai").run()
+        self._choice("Maximum allowed depth").select("openai").run()
         self.assertEqual(self.app.slider[0].value, 5)
         self._enter_sample_scope()
         self.live.assert_not_called()
@@ -427,7 +434,7 @@ class ReaderTests(unittest.TestCase):
         self.assertIn("| Tavily searches | 3 | 3 |", render_markdown(self.app.session_state.briefing))
 
     def test_routing_explains_partial_fallback_and_escapes_evidence(self):
-        self._choice("Maximum depth").select("deepagents").run()
+        self._choice("Maximum allowed depth").select("deepagents").run()
         self._enter_sample_scope()
         brief = self._live_report(
             ASANA.model_copy(update={"max_depth": "deepagents"}), "auto", None, partial=True

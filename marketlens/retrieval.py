@@ -30,6 +30,11 @@ def capture(data: dict, subject: str, pages: list[Source]) -> None:
         data["capture_error"] = True
 
 
+def profile_origin(page: Source, quote: Source) -> dict[str, str]:
+    """Trace a selected sentence back to the exact search passage without storing either text."""
+    return {"original": _passage(page), "quote": _passage(quote)}
+
+
 def _pct(hits: int, total: int) -> float | None:
     return round(100 * hits / total, 1) if total else None
 
@@ -59,6 +64,10 @@ def quality(events: list[dict], brief: Briefing | None) -> dict:
                 feature = _passage(page.model_copy(update={"kind": "features"}))
                 if feature in previews:
                     register[feature].append(page.id)
+        for event in events:
+            origin = event["details"].get("profile_origin")
+            if event["name"] == "screen" and origin and origin["quote"] in register:
+                register[origin["original"]].extend(register[origin["quote"]])
     retained = set(register) if brief is not None else None
 
     def owner(event: dict) -> str:

@@ -153,13 +153,14 @@ def _depth_controls() -> tuple[RequestedMode, Depth]:
     # Keep a zero-model preference when switching through manual modes.
     previous = st.session_state.get("last_auto_depth", ResearchRequest().max_depth)
     maximum = second.selectbox(
-        "Maximum depth",
+        "Maximum allowed depth",
         list(DEPTHS),
         format_func=DEPTHS.__getitem__,
         index=list(DEPTHS).index(previous),
         key="auto_depth",
-        help="Quick Scan keeps Auto at zero model calls. Higher levels permit paid model requests "
-        "only when they could improve the brief. Routing itself uses no model calls.",
+        help="Auto may finish at a lower depth. To start with Deep Research, select it under Research mode. "
+        "Quick Scan keeps Auto at zero model calls. Higher levels permit paid model requests. "
+        "Choosing the depth itself uses no model calls.",
     )
     st.session_state.last_auto_depth = maximum
     return mode, maximum
@@ -292,6 +293,11 @@ def _budget_notice(
     recipient = "OpenRouter and its upstream model provider" if route and route.router else "OpenAI"
     if mode == "auto":
         notice += f"Auto can escalate to {DEPTHS[ceiling]}. "
+        if ceiling == "deepagents":
+            notice += (
+                "If no competitors are verified and enough budget remains, Auto can use Deep Research "
+                "to retry discovery even when “Search once more for gaps” is off. "
+            )
     notice += (
         f"{recipient} may receive your buyer scope and short source excerpts. "
         "Weak search results may trigger model-assisted discovery. "
@@ -480,8 +486,8 @@ def research(*, opened: bool = False) -> Submission | None:
                 icon=":material/content_copy:",
                 on_click=_copy_scope,
                 disabled=bool(st.session_state.get("failed_research") or st.session_state.get("live_job")),
-                help="Copy the displayed briefing's scope. Keep your mode and maximum depth. "
-                "Extra searches switch off.",
+                help="Copy the displayed briefing's scope. Keep your mode and maximum allowed depth. "
+                "“Search once more for gaps” switches off.",
             )
         mode, ceiling = _depth_controls()
         # Read provider settings only while the live research panel is open.
@@ -818,11 +824,18 @@ def run(action: Submission | Replay | None) -> None:
     snapshot = _completed_trace(trace, result, isinstance(action, Submission) and action.archive_trace)
     _show(result, trace=snapshot)
     usage = result.usage
+    decision = ""
+    if isinstance(action, Submission) and action.mode == "auto" and result.routing:
+        decision = f" · Auto chose {DEPTHS[result.routing.executed]} · {result.routing.reasons[0]}"
     if isinstance(action, Submission) and not result.profiles:
         # Keep the baseline and actual activity, but let the next submission retry discovery.
         tip = "Refine the product category" if action.request.industry else "Add a product category"
+        outcome = "No competitors verified."
+        if decision and result.mode == "deepagents":
+            decision = " · Auto chose Deep Research"
+            outcome = "No competitors verified after two discovery passes."
         status.update(
-            label=f"Partial results · No competitors verified. {tip} in New research.",
+            label=f"Partial results{decision} · {outcome} {tip} in New research.",
             state="error",
             expanded=False,
         )
@@ -842,4 +855,4 @@ def run(action: Submission | Replay | None) -> None:
             ttl = min(ttl, usage.metrics.reuse_seconds)
         st.session_state.recent_live = (monotonic() + ttl, result)
     outcome = "partial results" if partial else "complete"
-    status.update(label=f"{task} {outcome} · View steps", state="complete", expanded=False)
+    status.update(label=f"{task} {outcome}{decision} · View steps", state="complete", expanded=False)

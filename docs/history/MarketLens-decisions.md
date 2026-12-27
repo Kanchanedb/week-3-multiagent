@@ -1,6 +1,6 @@
 # MarketLens decision history
 
-**27 December 2026 · Foundation through V1.14.0**
+**27 December 2026 · Foundation through V1.14.1**
 
 MarketLens started with a request to find three competitors. The harder question was whether a buyer had a good reason to switch. We used concrete failures to guide each change, then replayed the same cases to see what improved.
 
@@ -35,8 +35,11 @@ MarketLens started with a request to find three competitors. The harder question
 | [V1.13.0](#release-1130) | Separate search intents and rank eligible passages before analysis. | The previous run used no evidence from its second discovery query or either follow-up. |
 | [V1.13.1](#release-1131) | Check corroboration and verified gaps before another lookup. Count new evidence per attempt. | A second query can add evidence, duplicate a lookup or chase an already answered question. |
 | [V1.14.0](#release-1140) | Establish the company’s offering before finalizing the shortlist. | Product evidence can guide a search outside familiar markets, and copied example settings no longer follow a new company by default. |
+| [V1.14.1](#release-1141) | Let Auto retry an empty shortlist when Deep Research is allowed. | The Gen Academy run finished at Quick Scan with 17 searches unused. |
 
 ### Where we stand
+
+**V1.14.1 explains the selected depth and retries empty discovery.** [The Gen Academy check](../../reports/auto-discovery-1.14.1.md) reproduced the earlier Quick Scan and verified a Deep Research assignment with the same offline inputs.
 
 **V1.14.0 brings company evidence into discovery.** In the [offline comparison](../../reports/cross-industry-1.14.0.md), the prior workflow missed all 12 cases where a product lookup supplied the key description. The revised workflow recovered the expected rival in each case. The six industries and two simulated provider paths measure a specific failure mode. Live coverage across industries remains unmeasured.
 
@@ -82,7 +85,7 @@ MarketLens started with a request to find three competitors. The harder question
 
 **Public web scans are complete.** The [second pass](../../reports/public-web.md) filled seven of nine rival slots across three markets. The separately funded Asana pilot remains on hold. Its proposed $0.42 cap is an estimate only.
 
-> **How to use this record.** Each decision has an ID from D01 to D61. The two architecture records, dated 24 December 2026, describe the original plans. Where the shipped behavior differs, this history follows the implementation. Test counts come from separate reviews.
+> **How to use this record.** Each decision has an ID from D01 to D62. The two architecture records, dated 24 December 2026, describe the original plans. Where the shipped behavior differs, this history follows the implementation. Test counts come from separate reviews.
 
 **Evidence** · [Project overview](../../README.md) · [Architecture decisions](../ADR-001-deep-agents-and-langgraph.md) · [Quality review](../review.md) · [Offline results](../../reports/evaluation.md)
 
@@ -649,3 +652,19 @@ A separate interrupted run in the browser showed eight search attempts and one m
 **Still open.** The fixtures exercise known failure modes. Sparse public evidence, unfamiliar wording, multiple businesses with the same name and divergent product lines can still require clarification. Review independently labelled, varied live cases before drawing conclusions about general coverage, latency or cost.
 
 **Evidence** · [Cross-industry evaluation](../../reports/cross-industry-1.14.0.md) · [Earlier diagnosis](../../reports/baker-hughes-discovery-2026-12-27.md) · [Graph tests](../../tests/test_cross_industry_workflow.py) · [Offering tests](../../tests/test_unfamiliar_offerings.py) · [Evidence checks](../../tests/test_unfamiliar_evidence.py) · [Draft and concurrency tests](../../tests/test_research_drafts.py) · [Discovery sequence](../../marketlens/intelligence.py) · [Worker handoff](../../marketlens/workflow.py)
+
+---
+
+## Release 1.14.1
+
+### What happens when Auto finds no competitors?
+
+**D62. Give an empty shortlist one bounded discovery retry.** Auto can delegate two searches before product research when the user permits Deep Research. Keep the existing product reservations and count the initial planner on the same model budget. Recheck the combined sources before naming any rival. Later product follow-ups still require separate permission. The form labels the ceiling “Maximum allowed depth” and the progress window explains the choice and any fallback.
+
+**Verified.** On 27 December 2026 the offline Gen Academy comparison moved from Quick Scan to one Deep Research assignment. The request counts changed from eight searches and one model call to ten searches and four model calls. Five remaining search slots allowed delegation after the target product lookup. Four did not. The Streamlit test used simulated Tavily and OpenRouter responses.
+
+**Follow-up checks.** A separate authorized live run confirmed the Deep Research handoff. A Standard Research run with Exa exposed a gap when the company lookup returned a complete description that the product search missed. The revised checks retained a partial briefing from a matching organization profile. Its self-description did not verify a competitor or a price.
+
+**Still open.** Delegation can still finish without verified competitors. Evaluate evidence quality across more companies before adjusting the budget threshold.
+
+**Evidence** · [Offline comparison](../../reports/auto-discovery-1.14.1.md) · [Discovery tests](../../tests/test_auto_discovery.py) · [Form and transport tests](../../tests/test_openrouter.py) · [Workflow](../../marketlens/workflow.py) · [Controls](../../marketlens/controls.py)

@@ -83,11 +83,11 @@ class WorkspaceControlTests(unittest.TestCase):
     def test_copy_scope_is_explicit_no_spend_and_preserves_zero_model_limit(self):
         self.assertEqual(self.app.number_input[0].value, 0)
         self.assertEqual(self.app.text_input[4].value, "")
-        self.choice("Maximum depth").select("tavily").run()
+        self.choice("Maximum allowed depth").select("tavily").run()
         self.button("Use this scope").click().run()
         self.assertFalse(self.app.exception)
         self.assertNotIn("panel_revision", self.app.session_state)
-        self.assertEqual(self.choice("Maximum depth").value, "tavily")
+        self.assertEqual(self.choice("Maximum allowed depth").value, "tavily")
         self.assertEqual(self.app.number_input[0].value, self.sample.request.seats)
         self.assertEqual(self.app.text_input[4].value, self.sample.request.capability)
         self.assertEqual(self.app.text_input[2].value, self.sample.request.audience)

@@ -65,7 +65,20 @@ class SemanticBudgetTests(TestCase):
             ]
         return results
 
-    def discover(self, provider, req, target, rivals, pages, ceiling, planner, halted, *, verifier):
+    def discover(
+        self,
+        provider,
+        req,
+        target,
+        rivals,
+        pages,
+        ceiling,
+        planner,
+        halted,
+        *,
+        verifier,
+        retry_discovery=None,
+    ):
         self.verifier = verifier
         if planner:
             planner(req, pages)

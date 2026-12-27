@@ -106,7 +106,9 @@ class RouterTests(TestCase):
                 ],
             }
         else:
-            if body["response_format"]["json_schema"]["name"] == "Selections":
+            if body["response_format"]["json_schema"]["name"] == "DiscoveryPlan":
+                result = {"proposals": [], "topics": []}
+            elif body["response_format"]["json_schema"]["name"] == "Selections":
                 result = {"features": [], "pricing": None, "positioning": None, "news": []}
             else:
                 scope = json.loads(body["messages"][-1]["content"])
@@ -230,6 +232,71 @@ class RouterTests(TestCase):
         self.assertIn("OpenRouter", " ".join(result.warnings))
         self.verify_requests(DEFAULT_ROUTER, 1600)
         self.assertEqual({x["function"]["name"] for x in self.calls[0][1]["tools"]}, {"task", "write_todos"})
+
+    def test_academy_form_delegates_empty_discovery_with_one_shared_budget(self):
+        def lookup(query, **kwargs):
+            if "product features" in query:
+                return {
+                    "results": [
+                        {
+                            "url": "https://example.org/training",
+                            "title": "The Gen Academy",
+                            "content": "The Gen Academy delivers tailored AI training and workshops for teams at every level of technical expertise.",
+                        }
+                    ]
+                }
+            return {"results": []}
+
+        self.search.side_effect = lookup
+        self.script = [
+            ("task", {"subagent_type": "competitor-discovery", "description": "Check the initial gap."}),
+            ("search_discovery", {"query": "agentic training courses"}),
+            ("search_discovery", {"query": "provider comparison"}),
+        ]
+        app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=15)
+        app.session_state.model_defaults = (configured(self.config), None)
+        app.run()
+
+        def choice(label):
+            return next(s for s in app.selectbox if s.label == label)
+
+        choice("Maximum allowed depth").select("deepagents").run()
+        self.assertEqual(choice("Research mode").value, "auto")
+        self.assertEqual(choice("AI provider").value, "openrouter")
+        self.assertEqual(choice("AI model").value, DEFAULT_ROUTER)
+        self.assertEqual(choice("Search provider").value, "tavily")
+        self.assertEqual(app.slider[0].value, 25)
+        app.text_input[0].set_value("The Gen Academy")
+        app.text_input[1].set_value("AI or Agentic trainings")
+        next(b for b in app.button if b.label == "Run live research").click().run()
+        self.assertFalse(app.exception)
+        self.assertFalse(app.error)
+        report = app.session_state.briefing
+        self.assertEqual(
+            report.request,
+            ResearchRequest(
+                company="The Gen Academy", industry="AI or Agentic trainings", max_depth="deepagents"
+            ),
+        )
+        self.assertEqual(
+            (report.routing.requested, report.routing.ceiling, report.mode),
+            ("auto", "deepagents", "deepagents"),
+        )
+        self.assertIn("Auto chose Deep Research", app.status[0].label)
+        self.assertIn("No competitors verified after two discovery passes", app.status[0].label)
+        self.assertTrue(any(report.routing.reasons[0] in t.value for t in app.text))
+        self.assertTrue(any("escalating to Deep Research" in t.value for t in app.text))
+        self.assertFalse(report.profiles)
+        self.assertTrue(report.usage.partial)
+        self.assertEqual(report.usage.delegations, {"competitor-discovery": 1})
+        self.assertEqual(
+            (self.http.call_count, report.usage.model_calls, report.usage.metrics.reported_calls), (4, 4, 4)
+        )
+        self.assertEqual((self.search.call_count, report.usage.searches), (10, 10))
+        self.assertEqual(report.usage.tool_calls, 3)
+        self.assertEqual(self.script, [])
+        self.assertNotIn("recent_live", app.session_state)
+        self.assertIn("Executed Deep Research", " ".join(h.value for h in app.html))
 
     def test_invalid_route_never_silently_switches_providers(self):
         for change in ({"LLM_PROVIDER": "openrotuer"}, {"OPENROUTER_MODEL": "bad-model"}):

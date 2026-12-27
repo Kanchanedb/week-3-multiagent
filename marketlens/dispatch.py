@@ -11,6 +11,8 @@ def plan(
     *,
     remaining: int,
     blocked: bool,
+    deep_discovery: bool = False,
+    discovery_reason: str = "",
 ) -> tuple[RouteInfo, dict[str, SourceKind]]:
     """Select a single model path and a bounded, deterministic follow-up queue."""
     ceiling: Depth = request.max_depth if requested == "auto" else requested
@@ -20,11 +22,13 @@ def plan(
         depth = requested
         reasons = [f"Manual selection pinned {DEPTHS[depth]}. The score did not change the research path."]
     else:
-        reasons = list(assessment.reasons)
-        depth = assessment.preferred
+        reasons = [discovery_reason] if discovery_reason else []
+        reasons.extend(assessment.reasons)
+        # This is work already performed before scoring, independent of product gap searches.
+        depth = "deepagents" if deep_discovery and ceiling == "deepagents" else assessment.preferred
         if assessment.targets:
             if not request.follow_up:
-                reasons.append("Additional searches were disabled. Unverified facts remain gaps.")
+                reasons.append("Additional product follow-ups were disabled. Unverified facts remain gaps.")
             elif blocked or remaining <= 0:
                 reasons.append("Search access or budget was exhausted. Further searches were skipped.")
             else:
@@ -32,15 +36,16 @@ def plan(
                 targets = dict(list(assessment.targets.items())[:remaining])
                 if len(targets) < len(assessment.targets):
                     reasons.append("The remaining search allowance covers only part of the follow-up list.")
-        if depth == "deepagents" and (ceiling != "deepagents" or not targets):
-            if ceiling != "deepagents":
-                reasons.append(f"The {DEPTHS[ceiling]} ceiling excludes Deep Research.")
-            else:
-                reasons.append("Deep Research needs a permitted, actionable search.")
-            depth = "openai" if assessment.can_interpret else "tavily"
-        if depth == "openai" and ceiling == "tavily":
-            reasons.append("The Quick Scan ceiling disables all model calls.")
+        if ceiling == "tavily":
+            if not discovery_reason:
+                reasons.insert(0, "Your maximum allowed depth is Quick Scan.")
             depth = "tavily"
+        elif depth == "deepagents" and (ceiling != "deepagents" or (not targets and not deep_discovery)):
+            if ceiling != "deepagents":
+                reasons.insert(0, f"Your maximum allowed depth is {DEPTHS[ceiling]}.")
+            else:
+                reasons.insert(0, "Deep Research needs a permitted, actionable search.")
+            depth = "openai" if assessment.can_interpret else "tavily"
         if targets:
             name = "Delegate" if depth == "deepagents" else "Search"
             subjects = ", ".join(f"{company} ({topic})" for company, topic in targets.items())
