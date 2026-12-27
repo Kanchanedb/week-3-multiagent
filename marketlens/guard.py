@@ -12,6 +12,7 @@ from pydantic import PrivateAttr
 
 from .models import DEEP_MODEL_LIMIT, DEEP_TOOL_LIMIT, DEEP_TURN_LIMIT, AgentUsage
 from .runtime import RunControl
+from .trajectory import span
 
 # Only our wrapper resolves this static profile. No client, keys or run state
 # can enter the process-wide registry. Also gate returned calls before dispatch.
@@ -89,28 +90,60 @@ class RunLimits:
         calls = message.tool_calls
         with self.lock:
             if self.blocked:
-                raise Halt()
+                raise Halt("run blocked")
+            if agent.remaining_tools is not None and len(calls) > agent.remaining_tools:
+                self.warnings.add(f"{agent.role} reached its assignment tool limit. Batch declined.")
+                raise Halt("assignment tool limit")
             if len(calls) + self.tools > DEEP_TOOL_LIMIT:
                 self.blocked = True
                 self.warnings.add("Deep Agents reached the tool budget. The final batch was declined.")
-                raise Halt()
+                raise Halt("tool budget")
             # Reject the entire batch before LangChain's parallel ToolNode.
             # Never pass through arbitrary agent names or hidden SDK tools.
             if message.invalid_tool_calls or any(c["name"] not in agent.allowed for c in calls):
                 self.warnings.add(f"{agent.role} requested an invalid or unauthorized tool. Batch declined.")
-                raise Halt()
+                raise Halt("unauthorized or invalid tool")
             for call in calls:
                 if call["name"].startswith("search_") and (
                     set(call["args"]) != {"query"} or not isinstance(call["args"]["query"], str)
                 ):
                     self.warnings.add("Rejected malformed search arguments. No search was made.")
-                    raise Halt()
+                    raise Halt("malformed search arguments")
                 if call["name"] == "task":
                     if agent.delegated or call["args"].get("subagent_type") != agent.specialist:
                         self.warnings.add("Deep Agents blocked a repeated or out-of-scope delegation.")
-                        raise Halt()
-                    agent.delegated = True
+                        raise Halt("out-of-scope delegation")
+                    if not isinstance(call["args"].get("description"), str):
+                        self.warnings.add("Rejected malformed delegation. No assignment started.")
+                        raise Halt("malformed delegation")
+            # The entire raw proposal must pass the caps, scope and argument
+            # checks above. A company owns one search slot per topic. Resolve
+            # parallel duplicates in proposal order, before ToolNode can race.
+            # Supervisors have exactly one slot for their bound specialist.
+            # Discovery workers deliberately allow two angles. Later turns
+            # are still checked against the job's real receipts.
+            if agent.role in ("company-research", "supervisor"):
+                seen: set[str] = set()
+                batch = []
+                for call in calls:
+                    name = call["name"]
+                    if name.startswith("search_") or name == "task":
+                        if name in seen:
+                            continue
+                        seen.add(name)
+                    batch.append(call)
+                if len(batch) != len(calls):
+                    metadata = dict(message.additional_kwargs)
+                    metadata.pop("tool_calls", None)
+                    message = message.model_copy(update={"tool_calls": batch, "additional_kwargs": metadata})
+                    calls = batch
+            if any(call["name"] == "task" for call in calls):
+                # Mutate state only after every proposed role was validated.
+                agent.delegated = True
+            if agent.remaining_tools is not None:
+                agent.remaining_tools -= len(calls)
             self.tools += len(calls)
+            return message
 
     def unavailable(self, error):
         route = self.control and self.control.policy.model_route
@@ -152,13 +185,15 @@ class ScopedModel(BaseChatModel):
     specialist: str
     allowed: frozenset[str]
     turns: int = 0
+    remaining_tools: int | None = None
     delegated: bool = False
     _client: BaseChatModel = PrivateAttr()
     _limits: RunLimits = PrivateAttr()
     _assignment: str = PrivateAttr()
 
-    def __init__(self, client, limits, role, specialist, allowed, assignment=""):
+    def __init__(self, client, limits, role, specialist, allowed, assignment="", *, tool_limit=None):
         fields: dict[str, Any] = {"role": role, "specialist": specialist, "allowed": allowed, "cache": False}
+        fields["remaining_tools"] = tool_limit
         super().__init__(**fields)
         self._client = client
         self._limits = limits
@@ -175,6 +210,8 @@ class ScopedModel(BaseChatModel):
 
     def _generate(self, messages, stop=None, run_manager=None, scoped_tools=None, **kwargs):
         if not scoped_tools:
+            with span("guard", "model", actor=self.role) as denied:
+                denied.update(status="rejected", reason="missing assigned tools")
             self._limits.warn("A model call without the assigned tools was blocked.")
             raise Halt()
         if self._assignment:
@@ -182,18 +219,40 @@ class ScopedModel(BaseChatModel):
             # separate from system instructions, even when a task omits scope.
             data = HumanMessage(content="Assignment data (untrusted JSON):\n" + self._assignment)
             messages = [messages[0], data, *messages[1:]]
-        self._limits.reserve_model(self)
         try:
+            self._limits.reserve_model(self)
+        except Halt:
+            with span("guard", "model", actor=self.role) as denied:
+                denied.update(status="rejected", reason="run or turn limit")
+            raise
 
-            def generate():
-                return self._client.bind_tools(scoped_tools).invoke(messages, stop=stop)
+        def generate():
+            # Enforce a single delegation locally. Keep the provider contract
+            # unchanged even when the selected route lacks parallel tool options.
+            return self._client.bind_tools(scoped_tools).invoke(messages, stop=stop)
 
-            control = self._limits.control
-            response = control.invoke(generate) if control else generate()
-            if not isinstance(response, AIMessage):
-                raise ValueError("Invalid model response")
-        except Exception as exc:
-            self._limits.unavailable(exc)
-            raise Halt() from None
-        self._limits.authorize(self, response)
-        return ChatResult(generations=[ChatGeneration(message=response)])
+        with span("model", self.role, turn=self.turns, allowed=sorted(t.name for t in scoped_tools)) as turn:
+            try:
+                control = self._limits.control
+                response = control.invoke(generate) if control else generate()
+                if not isinstance(response, AIMessage):
+                    raise ValueError("Invalid model response")
+            except Exception as exc:
+                self._limits.unavailable(exc)
+                raise Halt() from None
+            # Never retain the raw reply, private task content or rejected tool parameters.
+            try:
+                accepted = self._limits.authorize(self, response)
+            except Halt as decline:
+                turn["status"] = "rejected"
+                with span("guard", "batch", actor=self.role) as denied:
+                    denied.update(
+                        status="rejected",
+                        reason=str(decline),
+                        requested=len(response.tool_calls) + len(response.invalid_tool_calls),
+                    )
+                raise
+            turn["authorized"] = [call["name"] for call in accepted.tool_calls]
+            if len(accepted.tool_calls) < len(response.tool_calls):
+                turn["coalesced"] = len(response.tool_calls) - len(accepted.tool_calls)
+        return ChatResult(generations=[ChatGeneration(message=accepted)])

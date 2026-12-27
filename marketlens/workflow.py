@@ -3,7 +3,7 @@
 import operator
 import os
 from collections.abc import Callable
-from contextlib import ExitStack
+from contextlib import ExitStack, nullcontext
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -18,9 +18,12 @@ from langsmith import tracing_context
 
 from .analysis import ModelAnalyst, check_requirement, eligible, extract, verify
 from .comparison import all_claims, comparisons, eligible_rival, product_claims, refs, validate_decision
+from .context_pages import enrich_product
 from .discovery import DiscoveryPlan, plan_discovery
 from .dispatch import plan
 from .entities import entity_key, issuer_aliases, target_keys
+from .evidence import EvidenceIndex
+from .evidence import identity as passage_identity
 from .intelligence import improve_discovery
 from .models import (
     DEEP_OUTPUT_TOKENS,
@@ -40,11 +43,14 @@ from .models import (
     model_limit,
 )
 from .pricing import check_annual_costs, terms_for
-from .providers import ModelRoute, chat_model, configured, configured_search
-from .routing import Assessment, assess, follow_up_target
+from .providers import SEARCH_KEYS, ModelRoute, chat_model, configured, configured_search
+from .retrieval_plan import Need
+from .routing import Assessment, assess, follow_up_need
 from .runtime import RunControl
-from .search import ExaResearch, TavilyResearch, WebResearch, discovery_gap, domain_for
+from .search import ContextResearch, ExaResearch, TavilyResearch, WebResearch, discovery_gap, domain_for
+from .semantic import ReviewRequest, SemanticReview, review_competitors
 from .target import AmbiguousCompany
+from .trajectory import Trajectory, active_details, active_trace, observe_node, span
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -63,6 +69,15 @@ class ModelBudget:
         self._lock = Lock()
         self.failure = ""
 
+    @property
+    def available(self) -> bool:
+        with self._lock:
+            return not self.failure and self.calls < self.limit
+
+    def close(self, reason: str) -> None:
+        with self._lock:
+            self.failure = self.failure or reason
+
     def reserve(self, request: httpx.Request | None = None) -> None:
         with self._lock:
             if self.failure or self.calls >= self.limit:
@@ -71,12 +86,11 @@ class ModelBudget:
 
     def response(self, reply: httpx.Response) -> None:
         if reply.status_code in {401, 402, 403, 429}:
-            with self._lock:
-                self.failure = (
-                    f"{self.label} rate limit or quota reached. Check API billing and limits."
-                    if reply.status_code in (402, 429)
-                    else f"{self.label} access denied. Check your model and API key."
-                )
+            self.close(
+                f"{self.label} rate limit or quota reached. Check API billing and limits."
+                if reply.status_code in (402, 429)
+                else f"{self.label} access denied. Check your model and API key."
+            )
 
 
 @dataclass
@@ -149,10 +163,10 @@ def _issuer_evidence(company: str, sources: list[Source]) -> dict[str, Source]:
     return {name: by_id[ref] for name, ref in issuer_aliases(company, sources).items()}
 
 
-def _gap(candidate: Candidate, sources: list[Source], req: ResearchRequest, today: date) -> str | None:
+def _gap(candidate: Candidate, sources: list[Source], req: ResearchRequest, today: date) -> Need | None:
     # Select at most one gap for this worker. Never initiate a second retry.
     result, _ = verify(extract(candidate, sources, req, today), sources, req, today)
-    return follow_up_target(req, result, sources, today)
+    return follow_up_need(req, result, sources, today)
 
 
 def _verified_set(
@@ -238,12 +252,18 @@ def build_graph(
     requested: RequestedMode,
     activate: Callable[[Depth], ModelPath],
     control: RunControl | None = None,
+    *,
+    allow_review: bool = True,
 ):
     """One graph per run. State contains evidence and decisions, never provider clients."""
     partial = Event()
+    index = EvidenceIndex()
+    followups: dict[str, Need] = {}
+    followup_lock = Lock()
     path = ModelPath() if requested == "auto" else activate(requested)
     research = path.deep or provider
     planner_path: ModelPath | None = None
+    review_ready = False
     search_label = provider.label if isinstance(provider, WebResearch) else "search provider"
     adaptive = not getattr(provider, "offline_only", False) and isinstance(provider, WebResearch)
 
@@ -252,7 +272,7 @@ def build_graph(
 
     def propose(req: ResearchRequest, pages: list[Source]) -> DiscoveryPlan | None:
         """Discovery and synthesis share one meter. Auto keeps profile extraction local."""
-        nonlocal planner_path
+        nonlocal planner_path, review_ready
         if stopped():
             return None
         if path.deep:
@@ -260,25 +280,66 @@ def build_graph(
                 return None
 
             def run_deep():
-                return plan_discovery(path.deep.model, req, pages)
+                with span("model", "discovery-planner"):
+                    return plan_discovery(path.deep.model, req, pages)
 
             try:
-                return control.invoke(run_deep) if control else run_deep()
+                proposal = control.invoke(run_deep) if control else run_deep()
             except Exception as exc:
                 if getattr(exc, "status_code", None) in (401, 402, 403, 429):
                     path.deep.limits.unavailable(exc)
                 raise
-        planner_path = activate("openai") if requested == "auto" else path
-        if not callable(getattr(type(planner_path.analyst), "discover", None)):
+        else:
+            planner_path = activate("openai") if requested == "auto" else path
+            if not callable(getattr(type(planner_path.analyst), "discover", None)):
+                return None
+            planner_path.before_standard()
+            discover_model = planner_path.analyst.discover
+
+            def run_standard():
+                with span("model", "discovery-planner"):
+                    return discover_model(req, pages)
+
+            proposal = control.invoke(run_standard) if control else run_standard()
+        review_ready = proposal is not None
+        return proposal
+
+    def verify_competitors(review: ReviewRequest) -> SemanticReview | None:
+        """Allow one review on the planner's existing path, including when the call fails."""
+        nonlocal review_ready
+        if not review_ready or stopped():
             return None
-        planner_path.before_standard()
-        discover_model = planner_path.analyst.discover
+        review_ready = False
+        if path.deep:
+            if not path.deep.limits.reserve_planner():
+                return None
+
+            def run_deep():
+                with span("model", "competitor-verification"):
+                    return review_competitors(path.deep.model, review)
+
+            try:
+                return control.invoke(run_deep) if control else run_deep()
+            except Exception as exc:
+                path.deep.limits.unavailable(exc)
+                raise
+        if not planner_path or not planner_path.meter.available:
+            return None
+        assignment = planner_path
 
         def run_standard():
-            return discover_model(req, pages)
+            assignment.before_standard()
+            with span("model", "competitor-verification"):
+                return assignment.analyst.verify_competitors(review)
 
-        return control.invoke(run_standard) if control else run_standard()
+        try:
+            return control.invoke(run_standard) if control else run_standard()
+        except Exception:
+            # Auto must not open a fresh Deep client after an interrupted review.
+            assignment.meter.close("Competitor verification was interrupted. Skipped further model calls.")
+            raise
 
+    @observe_node("discover")
     def discover(state: State):
         req = state["request"]
         target = Candidate(
@@ -310,6 +371,7 @@ def build_graph(
                     ceiling,
                     propose if ceiling != "tavily" else None,
                     lambda: stopped() or bool(path.deep and path.deep.limits.blocked),
+                    verifier=verify_competitors if allow_review and ceiling != "tavily" else None,
                 )
             except AmbiguousCompany as exc:
                 raise ResearchError(str(exc)) from None
@@ -366,6 +428,7 @@ def build_graph(
             for i, c in enumerate(_subjects(state))
         ]
 
+    @observe_node("research")
     def gather(job):
         candidate, req, today = job["candidate"], job["request"], job["as_of"]
         issues = []
@@ -383,11 +446,27 @@ def build_graph(
             and not getattr(provider, "blocked", False)
             and (not path.deep or path.deep.can_follow_up(candidate))
         ):
-            kind = _gap(candidate, sources, req, today)
-            if kind and (not adaptive or provider.reserve_follow_up()):
+            need = _gap(candidate, sources, req, today)
+            if need and (not adaptive or provider.reserve_follow_up()):
+                kind = need.kind
                 try:
-                    sources = sources + research.follow_up(req, candidate, kind)
-                    issues.append(f"Used one follow-up search for {kind}.")
+                    if adaptive:
+                        active_details().update(field=need.field, reason=need.reason)
+                        added = research.follow_up(req, candidate, kind, need=need, prior=sources)
+                        if provider.skipped_follow_up(candidate.name):
+                            issues.append(f"Skipped a redundant follow-up for {need.field}.")
+                        else:
+                            with followup_lock:
+                                followups[candidate.name] = need
+                            issues.append(f"Used one follow-up search for {kind}.")
+                        prior = {passage_identity(s) for s in sources if s.kind == kind}
+                        active_details()["new_passages"] = sum(
+                            passage_identity(s) not in prior for s in added
+                        )
+                    else:
+                        added = research.follow_up(req, candidate, kind)
+                        issues.append(f"Used one follow-up search for {kind}.")
+                    sources = sources + added
                 except Exception:
                     partial.set()
                     issues.append(f"The follow-up for {kind} failed. Initial evidence retained.")
@@ -395,18 +474,41 @@ def build_graph(
         scoped = [s.model_copy(update={"id": f"c{job['index']}_{i}_{s.id}"}) for i, s in enumerate(sources)]
         return {"packets": [Packet(candidate=candidate, sources=scoped, issues=issues)]}
 
+    @observe_node("screen")
     def screen(state: State):
         # Product research can be the first place an issuer is identified.
         # Remove aliases before analysis and keep their citations separate
         # from the evidence required to produce a usable briefing.
-        pages = [s for packet in state["packets"] for s in packet["sources"]]
+        gathered = state["packets"]
+        if isinstance(provider, ContextResearch) and provider.can_read():
+            # Wait for all assigned searches, then use spare slots in subject order.
+            by_name = {p["candidate"].name: p for p in gathered}
+            gathered = []
+            for subject in _subjects(state):
+                packet = by_name[subject.name]
+                sources = enrich_product(
+                    provider, state["request"], subject, packet["sources"], state["as_of"]
+                )
+                gathered.append(Packet(candidate=subject, sources=sources, issues=packet["issues"]))
+        pages = [s for packet in gathered for s in packet["sources"]]
         aliases = _issuer_evidence(state["request"].company, [*state["discovery"], *pages])
         excluded = {entity_key(name) for name in aliases}
         rivals = [c for c in state["candidates"] if entity_key(c.name) not in excluded]
         packets = {}
-        for packet in state["packets"]:
+        if adaptive:
+            index.seed(state["target"].name, state["discovery"])
+            order = {c.name: i for i, c in enumerate(_subjects(state))}
+            gathered = sorted(gathered, key=lambda p: order[p["candidate"].name])
+        for packet in gathered:
             c = packet["candidate"]
             if c.name != state["target"].name and c not in rivals:
+                continue
+            if adaptive:
+                need = followups.get(c.name)
+                usable = index.rank(
+                    c, packet["sources"], state["request"], state["as_of"], need.field if need else ""
+                )
+                packets[c.name] = Packet(candidate=c, sources=usable, issues=packet["issues"])
                 continue
             usable, seen = [], set()
             for s in packet["sources"]:
@@ -416,6 +518,8 @@ def build_graph(
                 seen.add(identity)
                 usable.append(s)
             packets[c.name] = Packet(candidate=c, sources=usable, issues=packet["issues"])
+        if adaptive:
+            active_details().update(registry=index.summary(), scores=index.scores.copy())
         return {
             "evidence": packets,
             "candidates": rivals,
@@ -428,17 +532,24 @@ def build_graph(
             for c in _subjects(state)
         ]
 
+    @observe_node("analysis")
     def analyze(job):
         c, sources, req = job["candidate"], job["sources"], job["request"]
         issues = list(job["issues"])
         profile = None
         model_failed = False
-        if path.analyst is not None and sources and not stopped():
+        if (
+            sources
+            and not stopped()
+            and path.meter.available
+            and callable(getattr(path.analyst, "analyze", None))
+        ):
             try:
                 path.before_standard()
 
                 def select():
-                    return path.analyst.analyze(c, sources, req)
+                    with span("model", "profile-analysis"):
+                        return path.analyst.analyze(c, sources, req)
 
                 profile = Profile.model_validate(control.invoke(select) if control else select())
             except Exception:
@@ -464,6 +575,23 @@ def build_graph(
             ]
         }
 
+    def record_outcomes(snapshot: State, needs: dict[str, Need]) -> None:
+        index.mark_cited(snapshot["sources"])
+        remaining = snapshot["assessment"].needs
+        outcomes = {}
+        for name, need in needs.items():
+            unresolved = {n.field for n in remaining.get(name, [])}
+            # A newly disputed price or a missing quote cannot count as a repair.
+            failures = {need.field}
+            if need.kind == "pricing":
+                failures.update(("price", "conflict"))
+            outcomes[name] = {
+                "field": need.field,
+                "resolved": name in remaining and failures.isdisjoint(unresolved),
+            }
+        active_details().update(registry=index.summary(), followups=outcomes)
+
+    @observe_node("verify")
     def audit(state: State):
         answers = {entry["profile"].candidate.name: entry for entry in state["findings"]}
         req, today = state["request"], state["as_of"]
@@ -474,7 +602,9 @@ def build_graph(
         for candidate in _subjects(state):
             name = candidate.name
             finding, packet = answers[name], state["evidence"][name]
-            profile, rejected = verify(finding["profile"], packet["sources"], req, today)
+            with span("verification", "claims", subject=name) as checked:
+                profile, rejected = verify(finding["profile"], packet["sources"], req, today)
+                checked.update(rejected=rejected, accepted=len(all_claims(profile)))
             # A failed selection can hide valid facts. Recover only absent fields
             # from independently verified local passages, without any new request.
             if (
@@ -501,14 +631,18 @@ def build_graph(
                 warnings.append(f"{name} — removed {rejected} unsupported claim(s).")
             profiles.append(profile)
         snapshot = _verified_set(req, today, profiles, state["evidence"], state["discovery"])
+        if adaptive:
+            record_outcomes(snapshot, followups)
         if not snapshot["sources"]:
             if control and control.reason:
-                raise ResearchError(f"{control.reason} No usable evidence was collected.")
+                note = f" {state['planner_note']}" if state["planner_note"] else ""
+                raise ResearchError(f"{control.reason} No usable evidence was collected.{note}")
             # No briefing will be rendered, so keep the discovery explanation
             # alongside provider errors in the stopped-run message.
-            reasons = [*provider_warnings, *state["warnings"]]
+            reasons = list(state["warnings"])
             if state["planner_note"]:
                 reasons.append(state["planner_note"])
+            reasons.extend(provider_warnings)
             if path.deep:
                 reason = " ".join([*reasons, *sorted(path.deep.limits.warnings)])
                 raise ResearchError(
@@ -547,6 +681,7 @@ def build_graph(
             route.reasons.append(f"{DEPTHS[route.executed]} unavailable. {message} Kept Quick Scan.")
             route.executed = "tavily"
 
+    @observe_node("route")
     def route(state: State):
         req = state["request"]
         remaining = getattr(provider, "limit", 18 if req.follow_up else 14) - getattr(provider, "attempts", 0)
@@ -559,6 +694,17 @@ def build_graph(
         )
         if stopped() and requested == "auto":
             selected.executed = "tavily"
+        if (
+            requested == "auto"
+            and selected.executed == "openai"
+            and planner_path
+            and not planner_path.meter.available
+        ):
+            selected.executed = "tavily"
+            selected.reasons.append(
+                planner_path.meter.failure
+                or "Discovery used the Standard model allowance. Local rules will compare the verified evidence."
+            )
         if requested == "auto" and selected.executed == "deepagents":
             enable(selected)
             if not path.deep:
@@ -579,19 +725,25 @@ def build_graph(
                     "as_of": state["as_of"],
                     "index": i,
                     "kind": kind,
+                    "need": state["assessment"].needs[name][0],
                     "reason": next((s for s in state["assessment"].gaps if s.startswith(name + " — ")), ""),
                 },
             )
             for i, (name, kind) in enumerate(state["targets"].items())
         ]
 
+    @observe_node("investigate")
     def investigate(job):
         packet, req, kind = job["packet"], job["request"], job["kind"]
         c = packet["candidate"]
         issues = []
         try:
             if path.deep:
-                added = path.deep.investigate_gap(req, c, kind, packet["sources"], reason=job["reason"])
+                added = path.deep.investigate_gap(
+                    req, c, kind, packet["sources"], reason=job["reason"], need=job["need"]
+                )
+            elif adaptive:
+                added = provider.follow_up(req, c, kind, need=job["need"], prior=packet["sources"])
             else:
                 added = provider.follow_up(req, c, kind)
             seen = {(s.url, s.kind, s.excerpt) for s in packet["sources"]}
@@ -609,6 +761,7 @@ def build_graph(
             issues.append(f"The follow-up for {kind} failed. Initial evidence retained.")
         return {"additions": [Packet(candidate=c, sources=usable, issues=issues)]}
 
+    @observe_node("reconcile")
     def reconcile(state: State):
         req, today = state["request"], state["as_of"]
         packets = dict(state["evidence"])
@@ -619,12 +772,19 @@ def build_graph(
         excluded = {entity_key(name) for name in aliases}
         rivals = [p for p in state["profiles"] if entity_key(p.candidate.name) not in excluded]
         profiles = [p.model_copy(deep=True) for p in [state["baseline"], *rivals]]
+        pending = {name: state["assessment"].needs[name][0] for name in added}
         for profile in profiles:
             name = profile.candidate.name
             if name not in added:
                 continue
             extra = added[name]
             warnings.extend(f"{name} — {issue}" for issue in extra["issues"])
+            if adaptive:
+                extra = Packet(
+                    candidate=profile.candidate,
+                    issues=extra["issues"],
+                    sources=index.rank(profile.candidate, extra["sources"], req, today, pending[name].field),
+                )
             if extra["sources"]:
                 _merge_gap(profile, extra, req, today)
                 packets[name] = Packet(
@@ -636,6 +796,9 @@ def build_graph(
                     profile.candidate, packets[name]["sources"], req, today
                 )
         result = _verified_set(req, today, profiles, packets, state["discovery"])
+        if adaptive:
+            record_outcomes(result, pending)
+            active_details()["scores"] = {sid: v for sid, v in index.scores.items() if sid.startswith("gap")}
         selected = state["routing"].model_copy(deep=True)
         selected.gaps = result["assessment"].gaps
         selected.reasons.append(
@@ -647,6 +810,7 @@ def build_graph(
         result.update(State(evidence=packets, routing=selected, warnings=warnings, alias_evidence=aliases))
         return result
 
+    @observe_node("compile")
     def compile_briefing(state: State):
         req, baseline = state["request"], state["baseline"]
         profiles = [p.model_copy(deep=True) for p in state["profiles"]]
@@ -681,6 +845,10 @@ def build_graph(
                 selected.reasons.append(
                     "No useful model comparison remains. Skipped the comparison specialist."
                 )
+            elif can_compare and not deep.limits.can_delegate():
+                selected.reasons.append(
+                    "No further delegation was available. Local rules compared the evidence."
+                )
             elif can_compare:
                 try:
                     selection = deep.conclude(req, baseline, profiles, state["sources"])
@@ -694,16 +862,23 @@ def build_graph(
             warnings.extend(sorted(deep.limits.warnings))
         elif analyst is not None:
             failed = any(f["model_failed"] for f in state["findings"])
-            if failed or not can_compare:
+            if failed or not can_compare or not callable(getattr(analyst, "conclude", None)):
                 warnings.append(
                     "Using rules for the decision because model access or product evidence was incomplete."
+                )
+            elif not meter.available:
+                selected.reasons.append(
+                    meter.failure
+                    or "Discovery and profile analysis used the Standard model allowance. "
+                    "Local rules compared the verified evidence."
                 )
             else:
                 try:
                     path.before_standard()
 
                     def conclude():
-                        return analyst.conclude(req, baseline, profiles)
+                        with span("model", "comparison"):
+                            return analyst.conclude(req, baseline, profiles)
 
                     selection = control.invoke(conclude) if control else conclude()
                     validate_decision(selection, baseline, profiles)
@@ -751,6 +926,11 @@ def build_graph(
             "Disputed rates are withheld. News dates are "
             "publication metadata. The target is unranked. "
         )
+        if any(p.candidate.semantic_evidence for p in profiles):
+            method += (
+                "Semantic review inferred buyer overlap from the cited task phrases. "
+                "It filled open shortlist slots after local ranking. Product claims require separate evidence. "
+            )
         if deep and selected.executed == "deepagents":
             method += "Deep Research uses scoped searches and rules to select supporting passages. "
             method += (
@@ -781,7 +961,15 @@ def build_graph(
             )
         if control and usage:
             if control.tracks_http:
-                usage.model_calls = control.http_calls
+                # Auto may pair an injected planner with a metered Deep worker
+                # or the reverse. HTTP receipts only cover the metered part.
+                injected = 0
+                if deep and planner_path:
+                    if not planner_path.metered_http:
+                        injected = planner_path.meter.calls
+                    elif not path.metered_http:
+                        injected = usage.model_calls - planner_path.meter.calls
+                usage.model_calls = control.http_calls + injected
             control.mark("Briefing")
             usage.metrics = control.metrics(
                 _coverage([baseline, *profiles]), usage.searches, usage.model_calls
@@ -848,6 +1036,38 @@ def build_graph(
 
 
 def run_research(
+    req: ResearchRequest,
+    mode: str = "auto",
+    progress: Callable[[str], object] | None = None,
+    *,
+    research=None,
+    analyst=None,
+    as_of: date | None = None,
+    deep_model=None,
+    control: RunControl | None = None,
+) -> Briefing:
+    """Trace each graph without changing the briefing, cache keys or research ledger."""
+    current = active_trace()
+    trace = current or (control.trajectory if control else Trajectory())
+    result = None
+    with nullcontext() if current else trace:
+        try:
+            result = _research(
+                req,
+                mode,
+                progress,
+                research=research,
+                analyst=analyst,
+                as_of=as_of,
+                deep_model=deep_model,
+                control=control,
+            )
+            return result
+        finally:
+            trace.finish(req, mode, result, simulated=bool(getattr(research, "offline_only", False)))
+
+
+def _research(
     req: ResearchRequest,
     mode: str = "auto",
     progress: Callable[[str], object] | None = None,
@@ -927,18 +1147,29 @@ def run_research(
             try:
                 provider = (control and control.policy.search_provider) or configured_search(config)
             except ValueError:
-                raise ResearchError("Set SEARCH_PROVIDER to exa or tavily in .env.") from None
-            adapter = ExaResearch if provider == "exa" else TavilyResearch
-            research = adapter(api_key=key(provider.upper() + "_API_KEY"), follow_up=req.follow_up)
+                raise ResearchError("Set SEARCH_PROVIDER to exa, tavily or context in .env.") from None
+            adapters: dict[str, type[WebResearch]] = {
+                "exa": ExaResearch,
+                "context": ContextResearch,
+                "tavily": TavilyResearch,
+            }
+            research = adapters[provider](api_key=key(SEARCH_KEYS[provider]), follow_up=req.follow_up)
             resources.callback(research.close)
-        if hasattr(research, "validate_scope"):
-            try:
-                research.validate_scope(req)
-            except ValueError:
-                raise ResearchError(
-                    "Use public company and market terms only. Remove URLs, credentials "
-                    "and search operators from the scope."
-                ) from None
+        with span("input", "scope") as scope:
+            if hasattr(research, "validate_scope"):
+                try:
+                    research.validate_scope(req)
+                except ValueError:
+                    scope["status"] = "rejected"
+                    raise ResearchError(
+                        "Use public company and market terms only. Remove URLs, credentials "
+                        "and search operators from the scope."
+                    ) from None
+                # Record public inputs only after the provider has accepted the scope.
+                scope["request"] = req.model_dump(mode="json")
+            else:
+                scope["status"] = "unchecked"
+            scope["mode"] = requested
 
         if live_adapter and control:
             if control.policy.search_provider and control.policy.search_provider != research.provider:
@@ -999,9 +1230,16 @@ def run_research(
                 worker = chat_model(route, credential, client, timeout=45, output=DEEP_OUTPUT_TOKENS)
             from .autonomous import DeepSession
 
-            return ModelPath(deep=DeepSession(research, worker))
+            return ModelPath(deep=DeepSession(research, worker), metered_http=deep_model is None)
 
-        graph = build_graph(research, requested, activate, control)
+        # An injected analyst may implement planning only. Do not infer support
+        # from dynamic attributes or replace it with a configured client.
+        allow_review = (
+            requested == "deepagents"
+            or analyst is None
+            or callable(getattr(type(analyst), "verify_competitors", None))
+        )
+        graph = build_graph(research, requested, activate, control, allow_review=allow_review)
         report = _execute(graph, req, progress or (lambda text: None), as_of, mode, control)
         if control:
             control.publish(report.sources)

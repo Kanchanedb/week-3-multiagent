@@ -8,7 +8,9 @@ from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from langchain_core.outputs import ChatGeneration, ChatResult
 
 from .autonomous import COMPARE, DISCOVER, RESEARCH
-from .search import _rank
+from .retrieval import capture
+from .search import _rank, _terms
+from .trajectory import span
 from .workflow import load_sample, run_research
 
 
@@ -41,14 +43,33 @@ class ArchivedSearch:
 
     def scoped_search(self, req, candidate, kind, query):
         self.validate_scope(req)
-        with self.lock:
-            if self.attempts >= self.limit:
-                raise RuntimeError("Replay limit")
-            self.attempts += 1
-        pages = [s for s in self.saved.sources if s.kind == kind]
-        if kind == "discovery":
-            return [pages[0 if "alternatives" in query else 1]]
-        return [s for s in pages if s.title.startswith(candidate.name + " ·")]
+        subject = candidate.name if candidate else req.company
+        try:
+            topic = _terms(query, "", model=True) if query else ""
+        except ValueError:
+            topic = "[redacted]"
+        with span(
+            "retrieval",
+            kind,
+            subject=subject,
+            provider="archive",
+            query=topic,
+            cached=False,
+            page_read=False,
+            attempted=False,
+        ) as data:
+            with self.lock:
+                if self.attempts >= self.limit:
+                    data["status"] = "blocked"
+                    raise RuntimeError("Replay limit")
+                self.attempts += 1
+            pages = [s for s in self.saved.sources if s.kind == kind]
+            if kind == "discovery":
+                pages = [pages[0 if "alternatives" in query else 1]]
+            else:
+                pages = [s for s in pages if s.title.startswith(candidate.name + " ·")]
+            capture(data, subject, pages)
+            return pages
 
 
 class ScriptedModel(BaseChatModel):

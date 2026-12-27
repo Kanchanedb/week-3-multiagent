@@ -8,7 +8,7 @@ from urllib.parse import unquote, urlsplit
 from .models import Candidate, Source
 from .products import _LEGAL, attributed, product_pattern
 from .products import brand_name as _brand
-from .vocabulary import OFFERING_VERBS, offering_options, segment_label
+from .vocabulary import OFFERING_VERBS, branded_predicate, offering_options, segment_label
 
 
 @dataclass(frozen=True)
@@ -172,6 +172,11 @@ _UNSAFE_PASSAGE = re.compile(
 )
 
 
+def possible_offering(text: str) -> bool:
+    """Screen out instructions and references to buyers, partners or integrations."""
+    return not (_UNSAFE_PASSAGE.search(text) or _OTHER_ROLE.search(text))
+
+
 def overview_passages(name: str, domain: str, page: Source, *, promotional: bool = False) -> list[str]:
     """Let a planner point to a short labelled offering even in promotional copy.
 
@@ -183,23 +188,27 @@ def overview_passages(name: str, domain: str, page: Source, *, promotional: bool
         _host(page) != domain
         or _PUBLICATION.search(_path(page))
         or _UNSUITABLE.search(page.title)
-        or _UNSAFE_PASSAGE.search(page.title)
-        or _OTHER_ROLE.search(page.title)
+        or not possible_offering(page.title)
         or not attributed(vendor, page)
     ):
         return []
     brand = product_pattern(_fold(vendor.name))
     titled = brand.search(_fold(page.title))
+    own_host = brand_host(name, domain)
     passages = [page.title] if titled else []
     for text in re.split(r"[\r\n]+|(?<!\b\w\.)(?<=[.!?])\s+(?=[A-Z])", page.excerpt[:1200]):
-        text = text.strip()
+        # Keep a contiguous quotation. Strip only an outer heading, list
+        # marker or emphasis pair, never combine separate search highlights.
+        text = re.sub(r"^(?:#{1,6}|[-*+•]|\d{1,2}[.)])\s+", "", text.strip())
+        if text.startswith(("**", "__")) and text.endswith(text[:2]) and text.count(text[:2]) == 2:
+            text = text[2:-2].strip()
+        plain = text.replace("**", "").replace("__", "")
         if (
             not 10 <= len(text) <= 300
             or text.endswith(("?", "...", "…"))
-            or _UNSUITABLE.search(text)
+            or _UNSUITABLE.search(plain)
             or "|" in text
-            or _UNSAFE_PASSAGE.search(text)
-            or _OTHER_ROLE.search(text)
+            or not possible_offering(plain)
             or (
                 re.search(r"\busing\b", text, re.I)
                 and not re.search(r"\b(?:helps?|enables?|empowers?) [\w -]{3,90} using\b", text, re.I)
@@ -219,8 +228,18 @@ def overview_passages(name: str, domain: str, page: Source, *, promotional: bool
             if re.search(r"\b(?:clients?|customers?)\b", text, re.I):
                 continue
         else:
+            # Ignore inline styling only while locating the subject. The
+            # cited passage below retains its original marks and spelling.
+            subject = _fold(plain.replace("™", "").replace("®", ""))
+            labelled = re.match(
+                r"(?:products?|services?|solutions?|platform|offerings?|(?:product )?portfolio)"
+                r"\s*[:–—]\s*\w",
+                subject,
+                re.I,
+            )
             anchored = bool(
-                brand.match(_fold(text))
+                brand.match(subject)
+                or (own_host and (branded_predicate(vendor.name, plain) or (titled and labelled)))
                 or (
                     titled
                     and re.match(r"(?:we|our|(?:operating|reportable|business) segments)\b", text, re.I)

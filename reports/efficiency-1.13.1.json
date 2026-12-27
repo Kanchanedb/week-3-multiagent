@@ -1,0 +1,63 @@
+{
+  "scope": "Synthetic regression checks on the same test methods and fixed mocked provider. One count per test method. The earlier code lacks the contribution metric.",
+  "before": {
+    "attempts": 18,
+    "by_actor": {
+      "company-research": 12,
+      "competitor-discovery": 2,
+      "research": 4
+    },
+    "checks": 13,
+    "checks_passed": 13,
+    "followups": {
+      "Asana": {
+        "field": "positioning",
+        "resolved": false
+      },
+      "Smartsheet": {
+        "field": "price",
+        "resolved": false
+      },
+      "Trello": {
+        "field": "positioning",
+        "resolved": false
+      },
+      "Wrike": {
+        "field": "price",
+        "resolved": false
+      }
+    },
+    "passed": false,
+    "scope": "Synthetic comparison publishers, official pages and scripted model. No live calls.",
+    "verified_fields": {
+      "Asana": 4,
+      "Smartsheet": 4,
+      "Trello": 4,
+      "Wrike": 4
+    }
+  },
+  "after": {
+    "attempts": 14,
+    "by_actor": {
+      "company-research": 12,
+      "competitor-discovery": 1,
+      "research": 1
+    },
+    "checks": 13,
+    "checks_passed": 13,
+    "followups": {
+      "Smartsheet": {
+        "field": "price",
+        "resolved": true
+      }
+    },
+    "passed": true,
+    "scope": "Synthetic comparison publishers, official pages and scripted model. No live calls.",
+    "verified_fields": {
+      "Asana": 5,
+      "Smartsheet": 5,
+      "Trello": 5,
+      "Wrike": 5
+    }
+  }
+}

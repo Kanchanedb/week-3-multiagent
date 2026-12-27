@@ -30,6 +30,7 @@ DEPTHS: dict[Depth, str] = {
     "deepagents": "Deep Research",
 }
 SEARCH_LIMITS: dict[Depth, int] = {"tavily": 8, "openai": 15, "deepagents": 25}
+CONTEXT_SCRAPE_LIMIT = 2
 Relationship = Literal["direct", "indirect", "emerging", "potential", "unclassified"]
 OBJECTIVES: dict[Objective, str] = {
     "landscape": "Competitive landscape",
@@ -110,6 +111,7 @@ class Source(Record):
     excerpt: str = ""
     kind: SourceKind
     published: date | None = None
+    scraped: bool = Field(default=False, strict=True, exclude_if=lambda value: not value)
 
     @field_validator("url")
     @classmethod
@@ -136,6 +138,27 @@ class Source(Record):
         return value
 
 
+class SemanticEvidence(Record):
+    """Quoted discovery tasks supporting a model's inference about buyer overlap."""
+
+    target_task: str = Field(min_length=1, max_length=120)
+    target_source_id: str
+    rival_task: str = Field(min_length=1, max_length=72)
+    rival_source_ids: list[str] = Field(min_length=1, max_length=3)
+
+    def explanation(self, rival: str, target: str, relationship: Relationship) -> list[tuple[str, list[str]]]:
+        conclusion = (
+            "may meet the same buyer need through different approaches."
+            if relationship == "indirect"
+            else "appear to address the same buyer need."
+        )
+        return [
+            (f"Semantic review — {rival}’s “{self.rival_task}”", self.rival_source_ids),
+            (f"and {target}’s “{self.target_task}”", [self.target_source_id]),
+            (conclusion, []),
+        ]
+
+
 class Candidate(Record):
     name: str = Field(min_length=1)
     domain: str = ""
@@ -146,6 +169,7 @@ class Candidate(Record):
     unconfirmed_scope: list[str] = Field(default_factory=list, exclude_if=lambda v: not v)
     relationship: Relationship = Field(default="unclassified", exclude_if=lambda v: v == "unclassified")
     relationship_reason: str = Field(default="", exclude_if=lambda v: not v)
+    semantic_evidence: SemanticEvidence | None = Field(default=None, exclude_if=lambda v: v is None)
 
 
 class Claim(Record):
@@ -222,6 +246,7 @@ class RunPolicy(Record):
     model_config = ConfigDict(frozen=True)
     model_route: ModelRoute | None = Field(default=None, exclude_if=lambda v: v is None)
     search_provider: SearchProvider | None = Field(default=None, exclude_if=lambda v: v is None)
+    context_scrape: bool = Field(default=False, strict=True, exclude_if=lambda v: not v)
     search_limit: int | None = Field(default=None, ge=3, le=25, strict=True, exclude_if=lambda v: v is None)
     deadline_seconds: int = Field(default=120, ge=1, le=900)
     limit_usd: Decimal | None = Field(default=None, ge=0, le=10000, decimal_places=6)
@@ -229,6 +254,12 @@ class RunPolicy(Record):
     input_per_million: Decimal | None = Field(default=None, gt=0, le=10000, decimal_places=6)
     output_per_million: Decimal | None = Field(default=None, gt=0, le=10000, decimal_places=6)
     context_tokens: int | None = Field(default=None, ge=1, le=10000000)
+
+    @model_validator(mode="after")
+    def check_context_scrape(self):
+        if self.context_scrape and self.search_provider != "context":
+            raise ValueError("Page reads require Context.dev as the selected search provider.")
+        return self
 
     def for_model(self, route: ModelRoute) -> "RunPolicy":
         if not route.router:
@@ -257,6 +288,9 @@ class RunMetrics(Record):
     router_cost_usd: Decimal | None = Field(default=None, ge=0, exclude_if=lambda v: v is None)
     exa_cost_usd: Decimal | None = Field(default=None, ge=0, exclude_if=lambda v: v is None)
     keyless_searches: int = Field(default=0, ge=0)
+    context_scrapes: int = Field(
+        default=0, ge=0, le=CONTEXT_SCRAPE_LIMIT, strict=True, exclude_if=lambda v: not v
+    )
     search_receipts: int = Field(default=0, ge=0)
     search_credits: int = Field(default=0, ge=0)
     estimated_usd: Decimal | None = Field(default=None, ge=0)
@@ -269,6 +303,16 @@ class RunMetrics(Record):
     lost_fields: int = Field(ge=0)
     extra_searches: int = Field(ge=0)
     extra_model_calls: int = Field(ge=0)
+
+    @model_validator(mode="after")
+    def check_context_activity(self):
+        if self.context_scrapes and (
+            self.policy.search_provider != "context" or not self.policy.context_scrape
+        ):
+            raise ValueError("Page reads require permission in the Context.dev run policy.")
+        if self.policy.search_provider == "context" and self.keyless_searches:
+            raise ValueError("Context.dev requires an API key.")
+        return self
 
 
 class AgentUsage(Record):
@@ -298,6 +342,7 @@ class AgentUsage(Record):
             or m.reported_calls > self.model_calls
             or m.search_receipts > self.searches
             or m.keyless_searches > self.searches
+            or m.context_scrapes > self.searches
             or (m.search_credits and not m.search_receipts)
             or (m.policy.search_provider == "exa" and (m.search_credits or m.keyless_searches))
             or (m.exa_cost_usd is not None and (m.policy.search_provider != "exa" or not m.search_receipts))
@@ -335,6 +380,14 @@ class Briefing(Record):
     sources: list[Source]
     warnings: list[str] = Field(default_factory=list)
     annual_costs: list[AnnualCost] = Field(default_factory=list)
+
+    @property
+    def offering_refs(self) -> list[str]:
+        """Show target evidence without relabelling a buyer-supplied category as an inference."""
+        if not self.request.industry or not self.baseline:
+            return []
+        ids = set(self.baseline.candidate.source_ids)
+        return [s.id for s in self.sources if s.kind == "discovery" and s.id in ids]
 
     @property
     def category_refs(self) -> list[str]:
@@ -380,6 +433,23 @@ class Briefing(Record):
                 continue
             refs.extend(p.candidate.source_ids)
             refs.extend(p.candidate.domain_source_ids)
+            if overlap := p.candidate.semantic_evidence:
+                if p is self.baseline or len(set(overlap.rival_source_ids)) != len(overlap.rival_source_ids):
+                    raise ValueError("Semantic evidence requires a rival and distinct comparison citations")
+                for ref, task in [
+                    (overlap.target_source_id, overlap.target_task),
+                    *((ref, overlap.rival_task) for ref in overlap.rival_source_ids),
+                ]:
+                    if (
+                        ref not in p.candidate.source_ids
+                        or ref not in indexed
+                        or indexed[ref].kind != "discovery"
+                        or task.casefold()
+                        not in (indexed[ref].title + "\n" + indexed[ref].excerpt).casefold()
+                    ):
+                        raise ValueError(
+                            "A semantic match needs both quoted tasks in its discovery citations"
+                        )
             if p.requirement:
                 if not self.request.capability:
                     raise ValueError("Capability evidence needs a research requirement")

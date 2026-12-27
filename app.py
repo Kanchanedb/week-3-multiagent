@@ -1,4 +1,4 @@
-"""MarketLens workspace. Only an explicit form submission can start live work."""
+"""MarketLens workspace. Live work starts only through explicit actions."""
 
 import re
 from collections.abc import Callable
@@ -10,9 +10,11 @@ import streamlit as st
 
 from marketlens import controls
 from marketlens.comparison import current_comparison
+from marketlens.eval_panel import evaluations
 from marketlens.models import QUESTIONS, Briefing
-from marketlens.report import PARTIAL_NOTE, BriefView, candidate_reason, price_terms, render_markdown
+from marketlens.report import PARTIAL_NOTE, BriefView, cited_reason, price_terms, render_markdown
 from marketlens.search import company_label
+from marketlens.trace_panel import trajectory_panel
 from marketlens.workspace import Reader, brand
 
 ASSETS = Path(__file__).resolve().parent / "marketlens"
@@ -99,7 +101,10 @@ def details(view: BriefView) -> None:
 
     if brief.usage:
         usage = brief.usage
-        activity = f"{view.activity} · {usage.searches} searches"
+        reads = getattr(usage.metrics, "context_scrapes", 0)
+        activity = f"{view.activity} · {usage.searches - reads} searches"
+        if reads:
+            activity += f" · {reads} page read{'s' if reads != 1 else ''}"
         if usage.model_limit or view.auto:
             activity += f" · {usage.model_calls} model calls"
         with st.expander(activity):
@@ -124,7 +129,7 @@ def details(view: BriefView) -> None:
                 {assignments}
               </div>""")
 
-    if brief.discovery_notes or view.official_sites or brief.category_refs:
+    if brief.discovery_notes or view.official_sites or brief.category_refs or brief.offering_refs:
         with st.expander("Discovery notes", expanded=not brief.profiles):
             for note in brief.discovery_notes:
                 st.text(note)
@@ -133,6 +138,8 @@ def details(view: BriefView) -> None:
                     f'<div class="ml">Category evidence · {escape(brief.inferred_category)} '
                     f"{cites(brief.category_refs)}</div>"
                 )
+            if brief.offering_refs:
+                st.html(f'<div class="ml">Target offering evidence {cites(brief.offering_refs)}</div>')
             if brief.alias_refs:
                 st.html(f'<div class="ml">Company alias evidence {cites(brief.alias_refs)}</div>')
             if view.official_sites:
@@ -157,7 +164,7 @@ def details(view: BriefView) -> None:
         landscape.append(
             entry(
                 f"{rank}. {c.name}",
-                f"{escape(candidate_reason(c))} {cites(c.source_ids)}",
+                cited_reason(c, brief.request.company, lambda text, ids: escape(text) + cites(ids)),
                 f"{relationship} · {confidence}" if relationship else confidence,
             )
         )
@@ -254,7 +261,10 @@ def details(view: BriefView) -> None:
             for s in brief.sources:
                 host = escape(urlsplit(s.url).hostname or "")
                 when = f" · {s.published}" if s.published else ""
-                entries.append(f'<li>{link(s, s.title)}<div class="meta">{host} · {s.kind}{when}</div></li>')
+                origin = " · Context.dev page" if getattr(s, "scraped", False) else ""
+                entries.append(
+                    f'<li>{link(s, s.title)}<div class="meta">{host} · {s.kind}{when}{origin}</div></li>'
+                )
             st.html('<div class="ml"><ol>' + "".join(entries) + "</ol></div>")
 
     else:
@@ -270,12 +280,13 @@ def downloads(view: BriefView) -> None:
     )
     stem = re.sub(r"[^a-z0-9]+", "-", req.company.lower()).strip("-") or "research"
     mode: str = brief.mode
-    if view.search_label == "Exa":
-        # The historical Quick Scan mode ID is "tavily", even when Exa supplied the sources.
+    if view.search_label in ("Exa", "Context.dev"):
+        # The historical Quick Scan mode ID is "tavily" for all search providers.
+        prefix = "exa" if view.search_label == "Exa" else "context"
         mode = {
-            "tavily": "exa",
-            "openai": f"exa-{view.provider_label.lower()}",
-            "deepagents": "exa-deepagents",
+            "tavily": prefix,
+            "openai": f"{prefix}-{view.provider_label.lower()}",
+            "deepagents": f"{prefix}-deepagents",
         }.get(mode, mode)
     if view.auto:
         mode = "auto-replay" if view.simulated else f"auto-{mode}"
@@ -308,6 +319,7 @@ def stopped(failure: controls.FailedResearch) -> None:
     if failure.attempts:
         st.caption(failure.attempts)
     st.markdown("Open **New research** to review your settings and try again.")
+    trajectory_panel(getattr(failure, "trace", None))
     st.button("Show previous briefing", on_click=controls.restore_briefing)
 
 
@@ -374,6 +386,8 @@ def show_report(view: BriefView, label: str) -> None:
 
     st.html(Reader(view).render(label))
     with st.container(key="evidence", gap="small"):
+        evaluations(view)
+        trajectory_panel(st.session_state.get("displayed_trace"))
         details(view)
 
 

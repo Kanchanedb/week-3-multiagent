@@ -1,6 +1,6 @@
 [project]
 name = "marketlens"
-version = "1.8.0"
+version = "1.13.1"
 description = "Multi-agent competitor research and sourced market briefings"
 requires-python = ">=3.11,<3.15"
 dependencies = [

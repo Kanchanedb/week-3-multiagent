@@ -25,6 +25,39 @@ class WorkspaceControlTests(unittest.TestCase):
     def choice(self, label):
         return next(field for field in self.app.selectbox if field.label == label)
 
+    def test_reload_migrates_the_displayed_report_and_clears_old_discovery(self):
+        previous = self.sample.model_copy(deep=True)
+        del previous.profiles[0].candidate.semantic_evidence
+        self.app.session_state["briefing"] = previous
+        self.app.session_state["recent_live"] = (float("inf"), previous)
+        self.app.run()
+        self.assertFalse(self.app.exception)
+        self.assertNotIn("recent_live", self.app.session_state)
+        self.assertIsNone(self.app.session_state["briefing"].profiles[0].candidate.semantic_evidence)
+        self.live.assert_not_called()
+
+    def test_verification_disclosure_tracks_provider_and_existing_model_limits(self):
+        def notice():
+            return next(c.value for c in self.app.caption if "Live runs may incur charges" in c.value)
+
+        self.assertIn("OpenAI may receive your buyer scope and short source excerpts", notice())
+        self.assertIn("2 model calls total", notice())
+        self.assertIn(
+            "After planning, at most one call within this limit may verify unresolved competitors", notice()
+        )
+        self.assertIn("Verification may leave no model call for comparison", notice())
+        self.choice("AI provider").select("openrouter").run()
+        self.assertIn("OpenRouter and its upstream model provider may receive your buyer scope", notice())
+        for mode, calls in (("openai", 6), ("deepagents", 36)):
+            self.choice("Research mode").select(mode).run()
+            self.assertIn(f"{calls} model calls total", notice())
+            self.assertIn("verify unresolved competitors", notice())
+            self.assertNotIn("no model call for comparison", notice())
+        self.choice("Research mode").select("tavily").run()
+        self.assertIn("0 model calls. No data goes to OpenAI or OpenRouter", notice())
+        self.assertNotIn("verify unresolved competitors", notice())
+        self.live.assert_not_called()
+
     def test_opening_live_settings_uses_only_the_nonsecret_search_default(self):
         config = {"EXA_API_KEY": "fake-private-credential"}
         with (

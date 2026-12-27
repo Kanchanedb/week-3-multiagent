@@ -37,8 +37,12 @@ class ExaClient:
         include_domains: list[str] | None = None,
         start_date: str | None = None,
         max_age_hours: int | None = None,
+        page_text: bool = False,
     ) -> dict:
-        contents: dict[str, object] = {"highlights": {"maxCharacters": 2200}}
+        # A missing price after a highlights search warrants a contiguous
+        # excerpt of the plan table. Request just one content view per lookup.
+        view = "text" if page_text else "highlights"
+        contents: dict[str, object] = {view: {"maxCharacters": 2200}}
         if max_age_hours is not None:
             contents["maxAgeHours"] = max_age_hours
         # Exa recommends describing the type of page in the query instead of the legacy category.
@@ -64,7 +68,7 @@ class ExaClient:
                 continue
             highlights = row.get("highlights")
             excerpt = ""
-            if isinstance(highlights, list):
+            if not page_text and isinstance(highlights, list):
                 excerpt = "\n".join(h.strip() for h in highlights if isinstance(h, str) and h.strip())
             results.append(
                 {

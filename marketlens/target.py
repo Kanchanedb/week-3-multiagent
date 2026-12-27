@@ -16,10 +16,21 @@ from .identity import (
     overview_domain,
     overview_offerings,
     overview_passages,
+    possible_offering,
 )
 from .models import Candidate, ResearchRequest, Source
 from .products import brand_name, product_pattern
-from .search import _VENDOR_SITES, WebResearch, _independent, _market, _Match, _names, _publisher, _rank
+from .search import (
+    _VENDOR_SITES,
+    WebResearch,
+    _independent,
+    _market,
+    _Match,
+    _names,
+    _publisher,
+    _rank,
+    _short_forms,
+)
 from .vocabulary import (
     OFFERING_VERBS,
     literal_topic,
@@ -116,8 +127,32 @@ def _comparison_label(text: str, brand: re.Pattern[str]) -> str:
     return task[1].strip() if task else ""
 
 
+def _scoped_phrase(required: str, offering: str) -> str:
+    """Keep the exact typed task inside a more specific seller's offering."""
+    quoted = literal_topic(required, offering)
+    if not quoted:
+        return ""
+    before, _, after = offering.partition(quoted)
+    # Allow short modifiers such as "cloud" or "zero trust", not a
+    # second seller's predicate or the purpose of a different product.
+    if not re.fullmatch(r"(?:[\w-]+ ){0,3}", before) or re.search(
+        rf"\b(?:{OFFERING_VERBS}|is|are|and|or|using|via|from|for|to|of|with|on|by)\b", before, re.I
+    ):
+        return ""
+    if after and not re.fullmatch(
+        r" (?:services?|solutions?|software|platforms?|systems?|tools?)", after, re.I
+    ):
+        return ""
+    return quoted
+
+
 def _outside_descriptions(
-    target: Candidate, pages: list[Source], topics: tuple[str, ...], plan: DiscoveryPlan | None
+    target: Candidate,
+    pages: list[Source],
+    topics: tuple[str, ...],
+    plan: DiscoveryPlan | None,
+    *,
+    required: str = "",
 ) -> list[TargetEvidence]:
     """Two distinct publisher descriptions can supply a topic, never a website."""
     claims: dict[str, list[_Match]] = defaultdict(list)
@@ -137,6 +172,8 @@ def _outside_descriptions(
     if target.domain:
         vendors.add(_publisher("https://" + target.domain))
     for page in pages:
+        if page.kind != "discovery":
+            continue
         site = _publisher(page.url)
         if brand_host(target.name, site) or any(brand_host(name, site) for name in pair_names):
             # Keep the mention in the deduplicator so a syndicated copy of
@@ -145,7 +182,7 @@ def _outside_descriptions(
         for raw in [page.title, *re.split(r"\n+|(?<=[.!?;])\s+", page.excerpt)]:
             sentence = without_listings(raw).strip(" \t#*•")
             subject = brand.search(sentence)
-            if len(sentence) > 500 or not subject:
+            if len(sentence) > 500 or not subject or (required and not possible_offering(sentence)):
                 continue
             shared = _shared_offering(sentence, brand, pairs)
             phrases: list[str] = []
@@ -176,7 +213,9 @@ def _outside_descriptions(
                 ):
                     phrases.extend(literal_topic(t, claim) for t in topics)
             for phrase in dict.fromkeys(filter(None, phrases)):
-                if phrase not in raw:
+                if required:
+                    phrase = _scoped_phrase(required, phrase)
+                if not phrase or phrase not in raw:
                     continue
                 claims[phrase.casefold()].append(
                     _Match(page, phrase, False, False, False, False, "potential")
@@ -319,4 +358,15 @@ def resolve_target(
         field = "domain_source_ids" if target.domain else "source_ids"
         refs = list(dict.fromkeys([*getattr(target, field), page.id]))
         return TargetEvidence(target.model_copy(update={field: refs}), description, topic, unresolved)
+    if not target.domain and usable_topic(req.industry, allow_single=True):
+        forms = _short_forms(req, pages, target_keys(name, pages))
+        if len(forms) == 1:
+            topic, ref = next(iter(forms.values()))
+            heading = next(page.title for page in pages if page.id == ref)
+            return TargetEvidence(target.model_copy(update={"source_ids": [ref]}), heading, topic)
+        # Corroborate the buyer's own wording without inferring a different
+        # category or granting authority to research an unconfirmed website.
+        outside = _outside_descriptions(target, pages, (), plan, required=req.industry)
+        if outside:
+            return outside[0]
     return TargetEvidence(target, unresolved_offerings=unresolved)

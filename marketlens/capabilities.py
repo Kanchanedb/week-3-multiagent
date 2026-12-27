@@ -51,7 +51,50 @@ def _mention(capability: str) -> re.Pattern[str]:
     return re.compile(rf"(?<!\w){pattern}(?!\w)", re.I)
 
 
-def assertions(line: str, capability: str) -> Iterator[tuple[Polarity, str]]:
+# A named plan can add a capability directly or in an enumerated list.
+# A reference such as "adds a guide to ..." does not assert availability.
+_PLAN_ADDS = re.compile(
+    r"(?:[\w-]+ ){0,3}(?:plan|tier|edition|subscription)"
+    r"(?: is (?:designed|intended|built) for [^.;!?]{1,120} and)? adds "
+    r"(?:(?:(?:useful|new|advanced) )?(?:tools|features) (?:like|such as|including) )?"
+    r"(?:(?:[\w/-]+ ){0,4}[\w/-]+, (?:and )?){0,12}"
+    r"(?:(?:[\w/-]+ ){0,4}[\w/-]+ and )?",
+    re.I,
+)
+
+
+def _affirmative(before: str, after: str, product: str) -> bool:
+    if product:
+        owner = rf"{re.escape(product)}(?:['’]s)? "
+        if re.search(r"\b(?:plan|tier|edition|subscription)\b.*\badds ", before, re.I):
+            # Do not let a generic word such as "features" bypass ownership,
+            # or infer support from "adds Gantt chart tutorials".
+            named = re.match(rf"(?:the )?{owner}", before, re.I)
+            return bool(
+                named
+                and _PLAN_ADDS.fullmatch(before[named.end() :])
+                and re.match(r"(?:$|,| (?:and|or|for|on)\b)", after, re.I)
+            )
+        if re.fullmatch(rf"use {owner}(?:online |native |built-in )?", before, re.I):
+            return bool(re.match(r" (?:tool|view|software) to \w+", after, re.I))
+    return bool(_AFFIRMATIVE.search(before))
+
+
+def _gantt_instruction(before: str, after: str) -> bool:
+    """Require a direct operation on the product, without an external tool."""
+    return bool(
+        re.fullmatch(
+            r"(?:you can )?(?:create interactive|view (?:your )?(?:tasks|projects|boards) as) "
+            r"|(?:easily )?(?:turn|convert) [\w, -]{1,100} (?:that |which )?you can view as ",
+            before,
+            re.I,
+        )
+        and re.match(r"(?:$|,| (?:and|or|for|to)\b)", after, re.I)
+        and not re.search(r"\b(?:via|plugin|integration|third[- ]party|add-on)\b", after, re.I)
+    )
+
+
+def assertions(line: str, capability: str, *, product: str = "") -> Iterator[tuple[Polarity, str]]:
     """Yield exact clauses. A mere mention, question or roadmap is insufficient."""
     if not capability or line.endswith("?") or not _mention(capability).search(line):
         return
@@ -69,17 +112,20 @@ def assertions(line: str, capability: str) -> Iterator[tuple[Polarity, str]]:
                 r"\b(?:excluded|not|unavailable|unsupported|discontinued|removed)\b", after, re.I
             )
             and (
-                _AFFIRMATIVE.search(before)
+                _affirmative(before, after, product)
                 or (
                     capability.casefold() == "cancellation filters"
                     and re.search(r"\b(?:use|using)\s+(?:[\w.’'-]+\s+){0,3}[“\"]?$", before, re.I)
                 )
                 or (
                     capability.casefold() == "gantt charts"
-                    and re.search(
-                        r"\b(?:allows? making|create|turn tasks into clear|with the help of)\s+$",
-                        before,
-                        re.I,
+                    and (
+                        (product and _gantt_instruction(before, after))
+                        or re.search(
+                            r"\b(?:allows? making|create|turn tasks into clear|with the help of)\s+$",
+                            before,
+                            re.I,
+                        )
                     )
                 )
                 or (
