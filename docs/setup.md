@@ -1,8 +1,10 @@
 # Setup and connection checks
 
-Try **Replay Auto** and **Replay Deep Agents** without keys. Live Quick Scan uses Exa or Tavily. Standard and Deep Research also use the selected model account. Auto defaults to a Standard ceiling and can send the scope and excerpts once for discovery and once for comparison. Set its ceiling to Quick Scan for zero model calls.
+Try **Replay Auto** and **Replay Deep Agents** without keys. Live Quick Scan uses Context.dev, Exa or Tavily. Standard and Deep Research also use the selected model account. Auto defaults to a Standard ceiling and can send the scope and excerpts in up to two model requests. An optional semantic review can use the second request after planning. In that case local rules handle the final comparison. Set its ceiling to Quick Scan for zero model calls.
 
 **New research** starts with a blank company field. Only the name is required. For a first test, enter a public company name and choose a Quick Scan ceiling to avoid model calls. If the name is ambiguous, add a product or service and a location. Live Quick Scan can incur search charges.
+
+The optional [LLM judge](briefing-evaluations.md) uses the configured model accounts. **Run LLM judge** can incur one additional model charge outside any research limit. Rating the briefing yourself is free and requires no keys.
 
 ## 1. Open the project
 
@@ -34,9 +36,17 @@ EXA_API_KEY=
 
 Open **New research → Search provider** and check that **Exa** is selected. For a first run, select **Quick Scan** and lower **Maximum Exa searches** to three. This limits retrieval and can leave evidence gaps. In **Run activity**, check the search count and the number of Exa cost estimates received.
 
-Leave `SEARCH_PROVIDER` blank to use Exa when its key is present and Tavily otherwise. To pin Tavily, set `SEARCH_PROVIDER=tavily` and add a [Tavily key](https://app.tavily.com/) as `TAVILY_API_KEY`. The panel overrides the default for a submitted run. Missing keys or service errors never trigger a switch. Both providers use the same checks for public links, official domains, dates and citations.
+Leave `SEARCH_PROVIDER` blank to use the first available key in this order — Exa, Tavily, Context.dev. To pin Tavily, set `SEARCH_PROVIDER=tavily` and add a [Tavily key](https://app.tavily.com/) as `TAVILY_API_KEY`. The panel overrides the default for a submitted run. Missing keys or service errors never trigger a switch. All three search providers use the same checks for public links, official domains, dates and citations.
 
 For a positive spending limit, enter your highest [Exa rate](https://exa.ai/docs/admin/pricing) for an auto search with highlights and up to ten results. Each attempt reserves that amount. If Exa reports a higher estimate, MarketLens counts the higher amount and stops new requests. With no rate or limit, a missing receipt leaves the total estimate unavailable. The search count and any partial estimates remain visible. Check your account for actual charges.
+
+### Context.dev search and page reads
+
+Add `CONTEXT_DEV_API_KEY` to the local `.env` and select **New research → Search provider → Context.dev**. To make it the default, set `SEARCH_PROVIDER=context`. No other search key is required. Keep the existing model provider if you use one.
+
+MarketLens requests [web search highlights](https://docs.context.dev/search/web) and dated news. **Scrape up to 2 relevant public pages** is off by default. When checked, MarketLens can send selected HTTPS result URLs to the [Markdown scraper](https://docs.context.dev/api-reference/web-scraping/scrape). It excludes query strings, private addresses and credential-bearing links. Model-assisted paths may share the selected excerpts with the configured model. Scraping grants no direct browsing tool to a model.
+
+Each search or page read counts as one request, including failed attempts. A [standard search with highlights](https://docs.context.dev/account/credits) for up to ten results can cost two credits. A basic Markdown read costs one credit. Burst Mode can double the cost for requests over the normal concurrency limit. For a spending limit, enter a conservative **USD per Context.dev credit** rate that covers your plan and any premium. A receipt above the reserved credit count stops new requests on capped runs. Outstanding calls may still complete. Use **Run activity** for attempts and reported credits. Check the provider account for final charges.
 
 ### Model accounts
 
@@ -57,6 +67,8 @@ For direct OpenAI, select `LLM_PROVIDER=openai` and set `OPENAI_API_KEY`. This i
 | Command after `.venv/bin/python check_connections.py` | Effect |
 |---|---|
 | `config` | Local check of both selected providers and their keys. Quick Scan works without a model key. No network. |
+| `context` | One potentially billable search for Asana alternatives using the Context.dev key. |
+| `context-scrape` | One potentially billable Markdown read of the public Asana pricing page. Only this explicit command requests a scrape. |
 | `openrouter-auth` | One authenticated [key metadata lookup](https://openrouter.ai/docs/api/reference/limits). Prints no account details. No generation or search. |
 | `openrouter` | One paid model request capped at 32 output tokens, with no search. |
 | `all` or no argument | Generate a model reply using the configured account and request one search using the selected provider. Both can incur charges. |
@@ -65,7 +77,7 @@ Authentication cannot establish model availability, output quality, remaining pu
 
 ### OpenRouter spending controls
 
-In **New research**, set the search limit for the selected provider between 3 and the selected maximum of 8 for Quick, 15 for Standard or 25 for Deep. This includes discovery and optional follow-up. Auto uses its chosen ceiling. Open **Time and spending limits** to adjust the deadline or spending limit. To cap spending, enter a USD limit and the highest applicable price per Exa search or basic Tavily search. Zero permits cached searches only. A blank limit leaves the request-count and model price ceilings in force. The current [routing controls](https://openrouter.ai/docs/guides/routing/provider-selection) require compatible parameters, disable provider fallback and set maximum token prices and a zero extra per-request fee.
+In **New research**, set the search limit for the selected provider between 3 and the selected maximum of 8 for Quick, 15 for Standard or 25 for Deep. This includes discovery, optional follow-up and any Context.dev page reads. Auto uses its chosen ceiling. Open **Time and spending limits** to adjust the deadline or spending limit. To cap spending, enter a USD limit and the highest applicable price per Context.dev credit, Exa search or basic Tavily search. Zero permits cached searches only. A blank limit leaves the request-count and model price ceilings in force. The current [routing controls](https://openrouter.ai/docs/guides/routing/provider-selection) require compatible parameters, disable provider fallback and set maximum token prices and a zero extra per-request fee.
 
 | Preset | Input USD per million | Output USD per million | Standard hold per request | Deep hold per request |
 |---|---:|---:|---:|---:|
@@ -95,6 +107,8 @@ Next, verify that the model can generate a reply.
 The script makes one [Responses API](https://developers.openai.com/api/docs/quickstart) request to [GPT-5.4 mini](https://developers.openai.com/api/docs/models/gpt-5.4-mini), asks for `OK`, sets `store=False` and caps output at 32 tokens. A successful result reads `[PASS] OpenAI — The model replied OK.` You can set `OPENAI_MODEL` in `.env` to another available Responses model.
 
 ## 4. Check the search provider
+
+Use `.venv/bin/python check_connections.py config` for an offline check of the active account settings. For a live Context.dev check, append `context` or `context-scrape` in place of `config`. Each command sends only the selected request and can use credits.
 
 For Exa, the following optional command makes one [Exa Search](https://exa.ai/docs/reference/search) request for Asana alternatives. It requests one result with highlights, requires a usable public link and excerpt, and makes no model calls. The search can incur charges.
 

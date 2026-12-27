@@ -117,35 +117,55 @@ def measure(mode: str, delay: float) -> dict:
             if hasattr(provider, "close"):
                 provider.close()
         elapsed = perf_counter() - start
-    if (
-        not result.baseline
-        or len(result.profiles) != 3
-        or not all(p.pricing and p.features for p in [result.baseline, *result.profiles])
+    usage = result.usage
+    if not usage or not usage.metrics:
+        raise RuntimeError("Missing stage measurements")
+    if usage.searches != counts["searches"] or usage.model_calls != counts["models"]:
+        raise RuntimeError("Recorded activity differs from simulated provider attempts")
+    if not result.baseline or len(result.profiles) != 3:
+        raise RuntimeError("Incomplete benchmark comparison")
+    profiles = [result.baseline, *result.profiles]
+    priced = [p.candidate.name for p in profiles if p.pricing]
+    coverage = {
+        "features": sum(bool(p.features) for p in profiles),
+        "positioning": sum(bool(p.positioning) for p in profiles),
+        "prices": len(priced),
+        "news": sum(bool(p.news) for p in profiles),
+    }
+    # Pinned Quick Scan spends two searches on discovery, four on features and
+    # two on pricing. Auto can execute a Quick path with the larger Standard budget.
+    quick = mode == "tavily"
+    if quick and (
+        result.mode != "tavily"
+        or usage.search_limit != 8
+        or usage.searches != 8
+        or usage.model_calls
+        or usage.tool_calls
+        or priced != ["Asana", "ClickUp"]
     ):
+        raise RuntimeError("Unexpected Quick Scan allocation")
+    expected = {"features": 4, "positioning": 4, "prices": 2 if quick else 4, "news": 0 if quick else 4}
+    if coverage != expected or usage.metrics.after_fields != sum(expected.values()) or usage.partial:
         raise RuntimeError("Incomplete benchmark evidence")
     if mode == "auto" and (counts["models"] or result.mode != "tavily"):
         raise RuntimeError("Unexpected Auto escalation")
     if targeted and (
-        counts["searches"] != 15
-        or not result.usage
-        or result.usage.delegations != {"company-research": 1, "comparative-analysis": 1}
+        counts["searches"] != 15 or usage.delegations != {"company-research": 1, "comparative-analysis": 1}
     ):
         raise RuntimeError("Auto did not isolate the one missing offer")
     if mode in ("deepagents", "auto-gap") and (
-        not result.usage
-        or result.usage.delegations.get("comparative-analysis") != 1
+        usage.delegations.get("comparative-analysis") != 1
         or "comparison specialist selected" not in result.methodology
     ):
         raise RuntimeError("Comparison specialist did not finish")
-    if not result.usage or not result.usage.metrics:
-        raise RuntimeError("Missing stage measurements")
-    m = result.usage.metrics
+    m = usage.metrics
     if incremental and (
         m.cache_hits != (10 if mode == "auto-news" else 14) or counts["searches"] != 14 - m.cache_hits
     ):
         raise RuntimeError("Unexpected cache or refresh boundary")
     return {
         **counts,
+        **coverage,
         "cache_hits": m.cache_hits,
         "added_fields": m.added_fields,
         "covered_fields": m.after_fields,

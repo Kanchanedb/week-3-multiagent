@@ -23,6 +23,12 @@ class ConnectionTests(unittest.TestCase):
         self.exa_search.return_value = {
             "results": [{"url": "https://private.example/compare", "content": "private excerpt"}]
         }
+        self.context = self.enterContext(patch.object(checks, "ContextClient"))
+        self.context_client = self.context.return_value.__enter__.return_value
+        self.context_client.search.return_value = self.exa_search.return_value
+        self.context_client.scrape.return_value = {
+            "results": [{"url": checks.CONTEXT_PAGE, "content": "private page content"}]
+        }
         self.generate = self.openai.return_value.__enter__.return_value.responses.create
         self.generate.return_value = SimpleNamespace(status="completed", output_text="OK")
         self.search = self.tavily.return_value.__enter__.return_value.search
@@ -62,6 +68,99 @@ class ConnectionTests(unittest.TestCase):
             query=checks.QUERY, max_results=1, topic="general", timeout=10
         )
         self.openai.assert_not_called()
+        self.tavily.assert_not_called()
+
+    def test_context_config_is_offline_and_all_only_searches(self):
+        self.config.update(SEARCH_PROVIDER="context", CONTEXT_DEV_API_KEY="fake-context")
+        code, output = self.run_check("config")
+        self.assertEqual(code, 0)
+        self.assertIn("Context.dev", output)
+        self.assertIn("CONTEXT_DEV_API_KEY is set", output)
+        self.assertNotIn("fake-context", output)
+        self.context.assert_not_called()
+        self.openai.assert_not_called()
+        code, output = self.run_check("all")
+        self.assertEqual(code, 0)
+        self.assertIn("[PASS] Context.dev", output)
+        self.assertNotIn("private", output)
+        self.generate.assert_called_once()
+        self.context_client.search.assert_called_once()
+        self.context_client.scrape.assert_not_called()
+        self.exa.assert_not_called()
+        self.tavily.assert_not_called()
+
+    def test_context_probes_are_separate_single_requests(self):
+        self.config.update(SEARCH_PROVIDER="tavily", CONTEXT_DEV_API_KEY="fake-context")
+        for service in ("context", "context-scrape"):
+            code, output = self.run_check(service)
+            self.assertEqual(code, 0)
+            self.assertIn("may incur charges", output)
+            self.assertIn("[PASS] Context.dev", output)
+            self.assertNotIn("private", output)
+            self.assertNotIn("fake-context", output)
+            self.context.assert_called_once_with(api_key="fake-context")
+            if service == "context":
+                self.context_client.search.assert_called_once_with(
+                    query=checks.QUERY, max_results=1, topic="general", timeout=10
+                )
+                self.context_client.scrape.assert_not_called()
+            else:
+                self.assertIn("https://asana.com/pricing", output)
+                self.context_client.scrape.assert_called_once_with(
+                    url="https://asana.com/pricing", timeout=20
+                )
+                self.context_client.search.assert_not_called()
+            self.context.reset_mock()
+        self.openai.assert_not_called()
+        self.exa.assert_not_called()
+        self.tavily.assert_not_called()
+
+    def test_context_requires_the_configured_key_and_screens_results(self):
+        self.config.update(SEARCH_PROVIDER="context", CONTEXT_API_KEY="wrong-key")
+        for service in ("config", "context", "context-scrape"):
+            code, output = self.run_check(service)
+            self.assertEqual(code, 1)
+            self.assertIn("CONTEXT_DEV_API_KEY", output)
+        self.context.assert_not_called()
+        self.config["CONTEXT_DEV_API_KEY"] = "fake-context"
+        for service, response in (
+            ("context", {"url": "http://127.0.0.1/", "content": "private page"}),
+            ("context-scrape", {"url": "https://example.org/", "content": "other page"}),
+            ("context-scrape", {"url": checks.CONTEXT_PAGE, "content": "fake-context"}),
+            ("context-scrape", {"url": checks.CONTEXT_PAGE, "content": " "}),
+        ):
+            self.context_client.search.return_value = self.context_client.scrape.return_value = {
+                "results": [response]
+            }
+            code, output = self.run_check(service)
+            self.assertEqual(code, 1)
+            self.assertIn("no usable", output)
+            self.assertNotIn("fake-context", output)
+        self.tavily.assert_not_called()
+
+    def test_context_errors_are_sanitized_and_do_not_fall_back(self):
+        self.config["CONTEXT_DEV_API_KEY"] = "fake-context"
+        for status, hint in (
+            (401, "CONTEXT_DEV_API_KEY"),
+            (402, "credits"),
+            (403, "permissions"),
+            (429, "rate limit"),
+            (500, "500"),
+        ):
+            with self.subTest(status=status):
+                self.context_client.scrape.side_effect = httpx.HTTPStatusError(
+                    "private fake-context",
+                    request=httpx.Request("POST", "https://example.org"),
+                    response=httpx.Response(status, text="private"),
+                )
+                code, output = self.run_check("context-scrape")
+                self.assertEqual(code, 1)
+                self.assertIn("[FAIL] Context.dev", output)
+                self.assertIn(hint, output)
+                for detail in ("private", "fake-context", "OpenRouter"):
+                    self.assertNotIn(detail, output)
+        self.context_client.search.assert_not_called()
+        self.exa.assert_not_called()
         self.tavily.assert_not_called()
 
     def test_config_and_default_use_selected_search_provider(self):

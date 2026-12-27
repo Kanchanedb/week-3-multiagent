@@ -1,0 +1,274 @@
+{
+  "scope": "Synthetic developer labels, both input orders. No provider calls.",
+  "cases": 8,
+  "orders": 16,
+  "hits": 16,
+  "precision_at_1": 1.0,
+  "passed": true,
+  "results": [
+    {
+      "field": "capability",
+      "input": [
+        "mention",
+        "chart"
+      ],
+      "expected": "chart",
+      "ranked": [
+        "chart",
+        "mention"
+      ],
+      "scores": {
+        "mention": 55,
+        "chart": 90
+      },
+      "pass": true
+    },
+    {
+      "field": "capability",
+      "input": [
+        "chart",
+        "mention"
+      ],
+      "expected": "chart",
+      "ranked": [
+        "chart",
+        "mention"
+      ],
+      "scores": {
+        "chart": 90,
+        "mention": 55
+      },
+      "pass": true
+    },
+    {
+      "field": "capability",
+      "input": [
+        "mention",
+        "denial"
+      ],
+      "expected": "denial",
+      "ranked": [
+        "denial",
+        "mention"
+      ],
+      "scores": {
+        "mention": 55,
+        "denial": 80
+      },
+      "pass": true
+    },
+    {
+      "field": "capability",
+      "input": [
+        "denial",
+        "mention"
+      ],
+      "expected": "denial",
+      "ranked": [
+        "denial",
+        "mention"
+      ],
+      "scores": {
+        "denial": 80,
+        "mention": 55
+      },
+      "pass": true
+    },
+    {
+      "field": "positioning",
+      "input": [
+        "tasks",
+        "buyer"
+      ],
+      "expected": "buyer",
+      "ranked": [
+        "buyer",
+        "tasks"
+      ],
+      "scores": {
+        "tasks": 55,
+        "buyer": 85
+      },
+      "pass": true
+    },
+    {
+      "field": "positioning",
+      "input": [
+        "buyer",
+        "tasks"
+      ],
+      "expected": "buyer",
+      "ranked": [
+        "buyer",
+        "tasks"
+      ],
+      "scores": {
+        "buyer": 85,
+        "tasks": 55
+      },
+      "pass": true
+    },
+    {
+      "field": "features",
+      "input": [
+        "signup",
+        "action"
+      ],
+      "expected": "action",
+      "ranked": [
+        "action",
+        "signup"
+      ],
+      "scores": {
+        "signup": 40,
+        "action": 80
+      },
+      "pass": true
+    },
+    {
+      "field": "features",
+      "input": [
+        "action",
+        "signup"
+      ],
+      "expected": "action",
+      "ranked": [
+        "action",
+        "signup"
+      ],
+      "scores": {
+        "action": 80,
+        "signup": 40
+      },
+      "pass": true
+    },
+    {
+      "field": "price",
+      "input": [
+        "contact",
+        "rate"
+      ],
+      "expected": "rate",
+      "ranked": [
+        "rate",
+        "contact"
+      ],
+      "scores": {
+        "contact": 55,
+        "rate": 85
+      },
+      "pass": true
+    },
+    {
+      "field": "price",
+      "input": [
+        "rate",
+        "contact"
+      ],
+      "expected": "rate",
+      "ranked": [
+        "rate",
+        "contact"
+      ],
+      "scores": {
+        "rate": 85,
+        "contact": 55
+      },
+      "pass": true
+    },
+    {
+      "field": "price",
+      "input": [
+        "thirdparty",
+        "official"
+      ],
+      "expected": "official",
+      "ranked": [
+        "official"
+      ],
+      "scores": {
+        "official": 85
+      },
+      "pass": true
+    },
+    {
+      "field": "price",
+      "input": [
+        "official",
+        "thirdparty"
+      ],
+      "expected": "official",
+      "ranked": [
+        "official"
+      ],
+      "scores": {
+        "official": 85
+      },
+      "pass": true
+    },
+    {
+      "field": "news",
+      "input": [
+        "old",
+        "fresh"
+      ],
+      "expected": "fresh",
+      "ranked": [
+        "fresh",
+        "old"
+      ],
+      "scores": {
+        "old": 82,
+        "fresh": 90
+      },
+      "pass": true
+    },
+    {
+      "field": "news",
+      "input": [
+        "fresh",
+        "old"
+      ],
+      "expected": "fresh",
+      "ranked": [
+        "fresh",
+        "old"
+      ],
+      "scores": {
+        "fresh": 90,
+        "old": 82
+      },
+      "pass": true
+    },
+    {
+      "field": "news",
+      "input": [
+        "future",
+        "today"
+      ],
+      "expected": "today",
+      "ranked": [
+        "today"
+      ],
+      "scores": {
+        "today": 90
+      },
+      "pass": true
+    },
+    {
+      "field": "news",
+      "input": [
+        "today",
+        "future"
+      ],
+      "expected": "today",
+      "ranked": [
+        "today"
+      ],
+      "scores": {
+        "today": 90
+      },
+      "pass": true
+    }
+  ]
+}

@@ -16,8 +16,8 @@ from .search import (
     _Match,
     _product_key,
     _publisher,
-    company_label,
     domain_for,
+    valid_rival_name,
 )
 from .vocabulary import task_phrase
 
@@ -38,11 +38,17 @@ _REJECT = re.compile(
 
 
 def market_peers(
-    req: ResearchRequest, target: Candidate, pages: list[Source], ranked: list[Candidate]
+    req: ResearchRequest,
+    target: Candidate,
+    pages: list[Source],
+    ranked: list[Candidate],
+    *,
+    reviewed: tuple[str, ...] = (),
 ) -> list[Candidate]:
     """Require two outside publishers even when a single list contains many plausible names."""
     names = target_keys(target.name, pages)
     names.update(entity_key(c.name) for c in ranked)
+    names.update(entity_key(name) for name in reviewed)
     vendors = set(_VENDOR_SITES)
     if target.domain:
         vendors.add(_publisher("https://" + target.domain))
@@ -60,7 +66,7 @@ def market_peers(
             if (
                 key in names
                 or len(key) < 2
-                or not company_label(name)
+                or not valid_rival_name(name, target.name)
                 or _STOP.search(name)
                 or _NON_PRODUCT.fullmatch(name)
                 or not any(c.isupper() or c.isdigit() for c in name)

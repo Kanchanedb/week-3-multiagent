@@ -138,8 +138,9 @@ def usable_topic(topic: str, *, allow_single: bool = False) -> bool:
         and bool(_anchors(topic))
         and not _NEGATIVE.search(topic)
         and not re.search(
-            r"^(?:to|for|in|on|at|from|with|we|our|your|how|why|what|discover|welcome|"
-            r"transform|build|create|get|start|learn|explore|meet|try|find|see|join)\b|"
+            r"^(?:about|to|for|in|on|at|from|with|we|our|your|how|why|what|discover|welcome|"
+            r"transform|replace|build|create|get|start|learn|explore|meet|try|find|see|join)\b|"
+            r"^(?:the )?(?:technology and expertise|(?:fast[- ]growing|global|leading) company)$|"
             r"\b(?:homepage|official website|contact us|about us|future|world|mission|leaders?|"
             r"better|together|innovation|read more|leading|reviews?|competitors?|alternatives?)\b",
             topic,
@@ -155,7 +156,9 @@ def _branded_heading(name: str, title: str) -> str:
     if len(fields) != 2:
         return ""
     for brand, topic in (fields, fields[::-1]):
-        if brand_name(brand).casefold() == brand_name(name).casefold():
+        if brand_name(brand).casefold() == brand_name(name).casefold() and (
+            ":" in topic or not re.search(rf"(?<!\w){re.escape(brand_name(name))}(?!\w)", topic, re.I)
+        ):
             return topic
     return ""
 
@@ -185,6 +188,20 @@ def segment_label(passage: str) -> str:
         passage,
     )
     return match[1] if match else ""
+
+
+def branded_predicate(name: str, passage: str) -> str:
+    """Locate the seller's verb after a named product, even in a formatted highlight."""
+    subject = re.match(
+        rf"(?i:(?:the )?{re.escape(brand_name(name))}(?:['’]s)?) +"
+        r"(?:[A-Z0-9][\w’'™®-]* +){0,6}"
+        r"(?i:platform|service|solution|product|suite|system|software|network|appliance|tool) +",
+        passage,
+    )
+    if not subject:
+        return ""
+    predicate = passage[subject.end() :]
+    return predicate if re.match(rf"(?:{OFFERING_VERBS}) +", predicate, re.I) else ""
 
 
 def offering_options(name: str, passage: str, *, title: bool) -> list[str]:
@@ -221,7 +238,8 @@ def offering_options(name: str, passage: str, *, title: bool) -> list[str]:
         subject = re.match(
             rf"(?:{re.escape(brand_name(name))}(?:{_LEGAL})?(?:['’]s?)?|we|our) +", passage, re.I
         )
-        rest = passage[subject.end() :] if subject else passage
+        predicate = branded_predicate(name, passage)
+        rest = predicate or (passage[subject.end() :] if subject else passage)
         # Publisher profiles often give the broad industry before the
         # company's own segment list. Stay within this subject's clause.
         if subject and (
@@ -235,8 +253,8 @@ def offering_options(name: str, passage: str, *, title: bool) -> list[str]:
         if label := _LABEL.match(rest):
             items = rest[label.end() :]
             first = ""
-        elif subject:
-            first = infer_category(name, passage)
+        elif subject or predicate:
+            first = offering_category(rest) if predicate else infer_category(name, passage)
             seller = re.match(
                 rf"(?:{OFFERING_VERBS}|(?:is|are) (?:an? )?(?:leading )?provider of|"
                 r"(?:helps?|enables?|empowers?) [\w -]{3,90}? (?:through|with our|using(?: our)?)) +",

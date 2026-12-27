@@ -7,6 +7,7 @@ import weakref
 from abc import ABC, abstractmethod
 from concurrent.futures import Future, ThreadPoolExecutor
 from contextlib import ExitStack
+from contextvars import copy_context
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from email.utils import parsedate_to_datetime
@@ -19,11 +20,20 @@ from tavily import TavilyClient
 from tavily.errors import ForbiddenError, InvalidAPIKeyError, MissingAPIKeyError, UsageLimitExceededError
 
 from .capabilities import assertions
+from .context_dev import ContextClient, page_passage, safe_scrape_url
 from .discovery import DiscoveryPlan, Proposal, validate_plan
 from .entities import entity_key, issuer_aliases, possible_symbol, target_keys, without_listings
 from .exa import ExaClient
-from .identity import brand_host, company_identities
-from .models import Candidate, Confidence, Relationship, ResearchRequest, Source, SourceKind
+from .identity import brand_host, company_identities, overview_domain, overview_offerings, possible_offering
+from .models import (
+    CONTEXT_SCRAPE_LIMIT,
+    Candidate,
+    Confidence,
+    Relationship,
+    ResearchRequest,
+    Source,
+    SourceKind,
+)
 from .products import (
     _LEGAL,
     ALIAS_TARGETS,
@@ -33,8 +43,11 @@ from .products import (
     canonical_product,
     product_pattern,
 )
-from .providers import SEARCH_LABELS, SearchProvider
+from .providers import SEARCH_KEYS, SEARCH_LABELS, SearchProvider
+from .retrieval import capture
+from .retrieval_plan import Need, gap_scope, redundant, topic_words
 from .runtime import RunControl
+from .trajectory import active_details, current_subject, span
 from .vocabulary import matches_task
 
 # Domain hints are used only after a name appears in a comparison. Unknown
@@ -171,6 +184,23 @@ def domain_for(name: str) -> str:
     """Return a known vendor domain, never infer a website from a display name."""
     key = _product_key(canonical_product(name.strip()))
     return _DOMAINS.get(_KNOWN_NAMES.get(key, ""), "")
+
+
+def valid_rival_name(name: str, target: str = "") -> bool:
+    """Reject headings, the target's aliases and its own branded extensions."""
+    name = canonical_product(name)
+    if not company_label(name):
+        return False
+    if target and entity_key(name) == entity_key(target):
+        return False
+    # Explicitly registered products can share a brand, e.g. Jira and
+    # Jira Service Management. Matching a brand alone is not such evidence.
+    known = _product_key(name) in _KNOWN_NAMES
+    if target and not (known and domain_for(target)):
+        brand = brand_name(target)
+        if product_pattern(brand).match(name) or product_pattern(name).match(brand):
+            return False
+    return known or not (_NON_PRODUCT.fullmatch(name) or _STOP.search(name.removesuffix(" AI")))
 
 
 def _names(target: str, pages: list[Source]) -> list[str]:
@@ -434,8 +464,71 @@ def _direct_alternative(sentence: str, candidate: re.Match[str], target: str, ta
     )
 
 
+_DENIES_RIVALRY = re.compile(
+    r"\b(?:(?:not|isn['’]t|aren['’]t|never|neither|no longer) (?!only\b)(?:[\w-]+ ){0,4}"
+    r"(?:alternatives?|competitors?|substitutes?|rivals?)|"
+    r"(?:do(?:es)? not|do(?:es)?n['’]t|never|no longer) (?:directly )?compete|"
+    r"non[- ]?(?:competitors?|rivals?)|partners? (?:rather than|instead of) (?:competitors?|rivals?))\b",
+    re.I,
+)
+_NON_SUPPLIER = re.compile(
+    r"^(?:(?:is|are|was|were|acts? as) (?:an? |the )?(?:(?:existing|current|former|integration|technology|"
+    r"business|strategic|channel|implementation) )?(?:customers?|clients?|users?|buyers?|purchasers?|"
+    r"partners?|integrations?|add-ons?|plugins?)"
+    r"(?= (?:of|for|with|in|to|on)\b|[.,;:]|$)|"
+    r"(?:is not|isn['’]t|is no longer|are not|aren['’]t) (?:an? )?(?:providers?|suppliers?|makers?|"
+    r"manufacturers?|sellers?) of|"
+    r"(?:do(?:es)? not|do(?:es)?n['’]t|can(?:not|['’]t)|never|no longer|fails? to) (?:currently |directly )?"
+    r"(?:provide|offer|support|supply|sell|make|manufacture|deliver|compete|have)\w*|"
+    r"lacks?|(?:has|have|offers?|provides?) no|(?:is|are) (?:without|unsupported|not supported|unavailable)|"
+    r"partners? (?:with|on)|partnered with|"
+    r"(?:buys?|purchases?|adopts?)|uses? .{1,70}? (?:for|as)|"
+    r"[\w -]{2,60} (?:is|are) (?:unsupported|not (?:supported|provided|offered)))\b",
+    re.I,
+)
+_INTEGRATION = re.compile(
+    r"^(?:integrat(?:es?|ions?) with|connects? to|works? with|(?:is |are )?(?:powered by|add-ons? for))\b",
+    re.I,
+)
+
+
+def disqualified_context(name: str, text: str, *, paired: bool = True) -> bool:
+    """Check a candidate's clause, including either position in a joint subject."""
+    text = without_listings(text)
+    match = product_pattern(name).search(text)
+    if not match:
+        # A head-to-head title may introduce an unnamed joint claim.
+        return bool(
+            re.match(r"^neither\b", text, re.I)
+            or _DENIES_RIVALRY.search(text)
+            or _NON_SUPPLIER.match(re.sub(r"^(?:both|they) (?:products |companies )?", "", text, flags=re.I))
+        )
+    prefix = text[max(0, match.start() - 75) : match.start()]
+    if _DENIES_RIVALRY.search(text) or re.search(
+        r"integrat(?:es?|ions?) with|connects? to|powered by|add-ons? for|works? with|via\s*$|"
+        r"\b(?:customers? (?:include|like)|sold to|supplies|clients? include|partners? with|"
+        r"(?:customer|buyer|partner|client|user) of|"
+        r"neither|nor)\s*$",
+        prefix,
+        re.I,
+    ):
+        return True
+    tail = text[match.end() : match.end() + 180].lstrip(" \t:,*–—-")
+    # Only skip a capitalized second name, not a separate predicate.
+    tail = re.sub(rf"^(?:(?i:and|or|nor) {_NAME} )?(?i:both |currently )?", "", tail)
+    # In a list, a vendor can integrate a third-party tool. The integration
+    # itself is not evidence of competition between those two products.
+    return bool(_NON_SUPPLIER.match(tail) or (paired and _INTEGRATION.match(tail)))
+
+
 def _match(
-    req: ResearchRequest, name: str, page: Source, sector: str, proposal: Proposal | None = None
+    req: ResearchRequest,
+    name: str,
+    page: Source,
+    sector: str,
+    proposal: Proposal | None = None,
+    *,
+    alternate_task: str = "",
 ) -> _Match | None:
     # Evaluate the candidate's own clauses, not every word on a multi-product page.
     title, body = without_listings(page.title), without_listings(page.excerpt)
@@ -445,6 +538,8 @@ def _match(
     )
     target_in_title = product_pattern(req.company).search(title) is not None
     title_comparison = named and target_in_title and bool(re.search(rf"\b(?:{_HEAD_TO_HEAD})\b", title, re.I))
+    if title_comparison and disqualified_context(name, title):
+        return None
     direct = title_comparison
     pieces = re.split(
         r"\n+|(?<=[.!?;])\s+|(?=\s[*#]+\s+)|\s+(?i:whereas|while|but)\s+"
@@ -452,27 +547,23 @@ def _match(
         body,
     )
     context = []
+    disqualified = False
     for i, sentence in enumerate(pieces):
         match = product_pattern(name).search(sentence)
         if not match:
             continue
-        prefix = sentence[max(0, match.start() - 70) : match.start()]
         suffix = sentence[match.end() : match.end() + 145]
-        if re.search(
-            r"^\W*(?:(?:is|was|acts as) (?:a |an )?(?:customer|client|user|buyer|purchaser) of|"
-            r"(?:is not|isn['’]t|is no longer) (?:a |an )?(?:provider|supplier|maker|manufacturer|seller) of|"
-            r"(?:does not|doesn['’]t|cannot|never|no longer) "
-            r"(?:provide|offer|support|supply|sell|make|manufacture|deliver|compete)\w*)\b",
-            suffix,
-            re.I,
-        ):
+        if _DENIES_RIVALRY.search(sentence):
             return None
-        if re.search(
-            r"integrat(?:es?|ions?) with|connects? to|powered by|add-ons? for|works? with|via\s*$|"
-            r"\b(?:customers? (?:include|like)|sold to|supplies|clients? include)\s*$",
-            prefix,
+        paired = title_comparison or bool(product_pattern(req.company).search(sentence))
+        target_pattern = product_pattern(req.company).pattern
+        buyer = re.search(
+            rf"{target_pattern} (?:uses?|buys?|purchases?|adopts?)\s*$",
+            sentence[: match.start()],
             re.I,
-        ):
+        ) or re.match(rf" +uses? +{target_pattern}", suffix, re.I)
+        if buyer or disqualified_context(name, sentence, paired=paired):
+            disqualified = True
             continue
         if sector == "coding" and re.match(
             r"^\W*(?:receives?|sends?) (?:alerts?|notifications?) (?:for|about|from)\b", suffix, re.I
@@ -491,28 +582,37 @@ def _match(
             re.I,
         ):
             context.append(pieces[i + 1][:80])
-    if not direct and not context:
+    if not context and (not direct or disqualified):
         return None
     if title_comparison:
-        context.append(title)
         # A description of the target alone is not evidence about the other product.
-        if not product_pattern(req.company).search(pieces[0]) and not product_pattern(name).search(pieces[0]):
+        unnamed = not product_pattern(req.company).search(pieces[0]) and not product_pattern(name).search(
+            pieces[0]
+        )
+        denied = unnamed and disqualified_context(name, pieces[0])
+        if denied and not context:
+            return None
+        context.append(title)
+        if unnamed and not denied:
             context.append(pieces[0])
     local = " ".join(context)
     if re.search(
-        r"\b(?:(?:not|isn['’]t|never) (?:a |an )?(?:[\w-]+ ){0,4}(?:alternative|competitor|substitute|rival)|"
-        r"not available in|unavailable in|no longer available)\b",
+        r"\b(?:not available in|unavailable in|no longer available)\b",
         local,
         re.I,
     ):
         return None
     # The task must appear outside the names, even for descriptive
     # company names like "Blue Ridge Oilfield Services".
-    task_lines = [
-        product_pattern(name).sub(" ", product_pattern(req.company).sub(" ", line)) for line in context
-    ]
+    task_lines = []
+    for line in context:
+        # "Offers X without Y" supports X alone. Keep the original clause
+        # for the separate capability and market checks below.
+        line = re.split(r"\b(?:without|lacks?|does not support)\b", line, maxsplit=1, flags=re.I)[0]
+        task_lines.append(product_pattern(name).sub(" ", product_pattern(req.company).sub(" ", line)))
     task_text = "\n".join(task_lines)
-    task = re.search(rf"\b(?:{_task_pattern(req, sector)})\b", task_text, re.I)
+    pattern = re.escape(alternate_task) if alternate_task else _task_pattern(req, sector)
+    task = re.search(rf"\b(?:{pattern})\b", task_text, re.I)
     # A model may identify a different term for a buying task. Require a
     # literal phrase near this candidate and a link to the submitted scope.
     if not task and proposal and page.id in proposal.source_ids:
@@ -523,7 +623,7 @@ def _match(
             if task:
                 break
     matched = task[0] if task else ""
-    if not matched and sector == "other" and req.industry:
+    if not matched and not alternate_task and sector == "other" and req.industry:
         matched = next((term for line in task_lines if (term := matches_task(req.industry, line))), "")
     if not matched:
         return None
@@ -727,6 +827,65 @@ def discovery_gap(req: ResearchRequest, sources: list[Source]) -> str:
     )
 
 
+def _short_forms(req: ResearchRequest, pages: list[Source], excluded: set[str]) -> dict[str, tuple[str, str]]:
+    """Learn a task's short name only from a screened, explicitly labelled offering."""
+    result: dict[str, tuple[str, str]] = {}
+    conflicts: set[str] = set()
+    scope = req.industry.casefold()
+    for page in pages:
+        if page.kind != "discovery" or not re.search(r"\([A-Z]{3,6}\)", page.title):
+            continue
+        host = overview_domain(req.company, domain_for(req.company), page)
+        if not host:
+            continue
+        for passage, task in overview_offerings(req.company, host, page):
+            if passage != page.title:
+                continue
+            short = "".join(w[0] for w in task.split()).upper()
+            if not re.fullmatch("[A-Z]{3,6}", short) or entity_key(short) in excluded:
+                continue
+            if f"{task} ({short})" not in passage:
+                continue
+            if task.casefold() != scope:
+                # For a broad buyer category require *both* the exact subject
+                # in the expansion and an explicit product type on this page.
+                parts = re.fullmatch(r"(.+) (platform|software|tool|system|service|solution)", scope)
+                if (
+                    not parts
+                    or not re.search(rf"\b{re.escape(parts[1])}\b", task, re.I)
+                    or not any(
+                        re.search(rf"\b{short} {parts[2]}\b", line) and possible_offering(line)
+                        for line in page.excerpt.splitlines()
+                    )
+                ):
+                    continue
+            if short in result and result[short][0].casefold() != task.casefold():
+                conflicts.add(short)
+            result[short] = task, page.id
+    return {key: item for key, item in result.items() if key not in conflicts}
+
+
+def _short_form_match(
+    req: ResearchRequest, name: str, page: Source, sector: str, short: str
+) -> _Match | None:
+    """A neighboring product in a list cannot lend the supplier its task."""
+    for line in re.split(
+        r"\n+|(?<=[.!?;])\s+|(?:,\s+(?:and )?|\s+and\s+)(?=[A-Z])|[|]",
+        without_listings(page.excerpt),
+    ):
+        subject = product_pattern(name).search(line)
+        if not subject or not possible_offering(line) or disqualified_context(name, line):
+            continue
+        tail = line[subject.end() : subject.end() + 140]
+        if (
+            re.search(rf"\b{short}\b", tail)
+            and not product_pattern(req.company).search(tail)
+            and not re.search(r"\b(?:reports?|says?|mentions?|according to)\b", tail, re.I)
+        ):
+            return _match(req, name, page, sector, alternate_task=short)
+    return None
+
+
 def _rank(
     req: ResearchRequest,
     sources: list[Source],
@@ -745,22 +904,24 @@ def _rank(
     position = {page.id: i for i, page in enumerate(comparisons)}
     sector = _sector(req)
     excluded = target_keys(req.company, sources)
+    short_forms = _short_forms(req, sources, excluded)
     names = {_product_key(name): name for name in _names(req.company, comparisons)}
     proposals: dict[str, Proposal] = {}
     if plan:
         for proposed in validate_plan(plan, req, sources).proposals:
             name = canonical_product(proposed.name)
             key = _product_key(name)
-            if not company_label(name) or key == _product_key(canonical_product(req.company)):
-                continue
-            if _NON_PRODUCT.fullmatch(name) or _STOP.search(name.removesuffix(" AI")):
-                continue
             names.setdefault(key, name)
             proposals[key] = proposed
     vendor_sites = _VENDOR_SITES.union(_publisher("https://" + domain) for domain in vendor_domains)
     ranked = []
+    forms_used: dict[str, dict[str, tuple[str, str]]] = {}
     for key, name in names.items():
-        if entity_key(name) in excluded:
+        if (
+            entity_key(name) in excluded
+            or name.upper() in short_forms
+            or not valid_rival_name(name, req.company)
+        ):
             continue
         proposal = proposals.get(key)
         matches: list[_Match] = []
@@ -771,6 +932,11 @@ def _rank(
             ):
                 continue
             match = _match(req, name, page, sector, proposal)
+            if not match:
+                for short, proof in short_forms.items():
+                    if short in page.excerpt and (match := _short_form_match(req, name, page, sector, short)):
+                        forms_used.setdefault(name, {})[page.id] = proof
+                        break
             if not match:
                 continue
             matches.append(match)
@@ -829,7 +995,8 @@ def _rank(
             # appearing together in a list retain the alphabetical tie-break.
             -min((position[h.page.id] for h in hits if h.direct), default=len(comparisons)),
         )
-        specifics = [f"“{(hits or vendors)[0].task}”"]
+        task = (hits or vendors)[0].task
+        specifics = [f"“{task.upper() if task.upper() in short_forms else task}”"]
         gaps: list[str] = []
         for value, present in [(req.audience, audience), (req.region, region), (req.capability, capability)]:
             if value:
@@ -900,6 +1067,12 @@ def _rank(
             for c in picks
         ):
             continue
+        proofs = forms_used.get(candidate.name, {})
+        for task, ref in dict.fromkeys(proofs[i] for i in candidate.source_ids if i in proofs):
+            short = "".join(w[0] for w in task.split()).upper()
+            candidate.reason += f" The target identifies {task} as {short}."
+            if ref not in candidate.source_ids:
+                candidate.source_ids.append(ref)
         picks.append(candidate)
         if len(picks) == 3:
             break
@@ -911,6 +1084,7 @@ _PRICE_PATHS = {
     "asana.com": "/pricing",
     "clickup.com": "/pricing",
     "monday.com": "/pricing",
+    "wrike.com": "/price",
     "trello.com": "/en/pricing",
     "shopify.com": "/pricing",
     "airbnb.com": "/help/article/1857",
@@ -951,13 +1125,18 @@ _OPERATOR = re.compile(
 )
 
 
-def _terms(value: str, credential: str, *, model: bool = False, brand: bool = False) -> str:
+def _public_phrase(value: str, credential: str) -> str:
     """Reject unsafe text before reserving a search. Error messages never echo it."""
     if not isinstance(value, str) or len(value) > 120 or not value.isprintable():
         raise ValueError("Expected a short, single-line search phrase.")
     text = " ".join(unicodedata.normalize("NFKC", value).split())
     if not text or _SENSITIVE.search(text) or (len(credential) >= 8 and credential in text):
         raise ValueError("Search input must be public research terms.")
+    return text
+
+
+def _terms(value: str, credential: str, *, model: bool = False, brand: bool = False) -> str:
+    text = _public_phrase(value, credential)
     if model:
         # Only word separators are allowed, no operators, URLs or quoted expressions.
         if (
@@ -983,6 +1162,29 @@ def _terms(value: str, credential: str, *, model: bool = False, brand: bool = Fa
         if brand and not any(c.isalnum() for c in plain):
             raise ValueError("Expected a company name.")
     return text
+
+
+def _model_terms(
+    query: str, credential: str, req: ResearchRequest, candidate: Candidate | None, kind: str
+) -> str:
+    """Remove exact repeats of graph-owned scope, then require ordinary topic words."""
+    if candidate is not None and not isinstance(candidate, Candidate):
+        raise ValueError("Expected a research subject.")
+    text = _public_phrase(query, credential)
+    if len(text) > 120 or len(text.split()) > 16:
+        raise ValueError("Expected a short search phrase.")
+    # Never allow an arbitrary host, a URL or even a known product from a different assignment.
+    brand = (candidate.name if candidate else req.company).casefold()
+    if brand in _DOTTED_BRANDS:
+        text = " ".join(word for word in text.split() if word.casefold() != brand)
+    if kind == "news":
+        text = re.sub(
+            rf"(?<!\S)(?:(?:in|over|for|during|within) )?(?:the )?(?:last|past) {req.news_days} days?(?!\S)",
+            "",
+            text,
+            flags=re.I,
+        )
+    return _terms(text, credential, model=True)
 
 
 def company_label(name: str) -> str:
@@ -1032,6 +1234,8 @@ class _Query:
     kind: SourceKind
     limit: int
     options: dict[str, object] = field(default_factory=dict)
+    subject: str = ""
+    intent: str = ""
 
     def key(self) -> str:
         # Date, topic and domain filters are part of the identity. Do not
@@ -1049,12 +1253,12 @@ class WebResearch(ABC):
     def __init__(self, api_key: str, *, follow_up: bool = False, keyless: bool = False):
         self.label = SEARCH_LABELS[self.provider]
         if keyless and self.provider != "tavily":
-            raise ValueError("Exa requires an API key.")
+            raise ValueError(f"{self.label} requires an API key.")
         if keyless and api_key != "":
             raise ValueError("Public search cannot use an account key.")
         self.keyless = keyless
         if not keyless and (not api_key or not api_key.strip()):
-            raise ValueError(f"Set {self.provider.upper()}_API_KEY before running live research.")
+            raise ValueError(f"Set {SEARCH_KEYS[self.provider]} before running live research.")
         self.control: RunControl | None = None
         self._prefix = ""
         self._key = api_key.strip()
@@ -1069,6 +1273,8 @@ class WebResearch(ABC):
         self._warnings: set[str] = set()
         self._pool = ThreadPoolExecutor(max_workers=4, thread_name_prefix="marketlens-search")
         self._results: dict[str, Future[list[Source]]] = {}
+        self._history: dict[tuple[str, str], list[str]] = {}
+        self._skipped: set[str] = set()
         self._worker = local()
         self._sessions = ExitStack()
         # The workflow explicitly closes each owned adapter. Independently
@@ -1120,7 +1326,7 @@ class WebResearch(ABC):
         with self._lock:
             return bool(self._stop or (self.control and self.control.stopped))
 
-    def _reserve_search(self) -> None:
+    def _reserve_search(self, *, scrape: bool = False) -> None:
         # Check again on the worker, so requests queued before a terminal
         # provider error cannot dispatch after it becomes known.
         with self._lock:
@@ -1129,7 +1335,7 @@ class WebResearch(ABC):
             if self.attempts >= self.limit:
                 raise RuntimeError(f"{self.label} search budget reached.")
             if self.control:
-                self.control.search(keyless=self.keyless)
+                self.control.search(keyless=self.keyless, scrape=scrape)
             self.attempts += 1
 
     @abstractmethod
@@ -1159,9 +1365,13 @@ class WebResearch(ABC):
             self._warnings.add(message)
         return RuntimeError(message)
 
-    def _query(self, query: str, kind: SourceKind, limit: int, **options) -> list[Source]:
+    def _query(
+        self, query: str, kind: SourceKind, limit: int, *, audit: dict | None = None, **options
+    ) -> list[Source]:
         """One provider attempt. All public methods schedule this through _batch."""
         self._reserve_search()
+        if audit is not None:
+            audit["attempted"] = True
         topic = options.pop("topic", "news" if kind == "news" else "general")
         try:
             timeout = min(18, max(0.01, self.control.remaining)) if self.control else 18
@@ -1173,6 +1383,8 @@ class WebResearch(ABC):
         except Exception as exc:
             raise self._failure(kind, exc) from None
 
+        if audit is not None:
+            audit["provider_rows"] = len(reply["results"])
         results: dict[str, Source] = {}
         for row in reply["results"]:
             if source := screened_source(row, kind, self._key):
@@ -1182,6 +1394,32 @@ class WebResearch(ABC):
         return list(results.values())
 
     def _resolve(self, request: _Query) -> list[Source]:
+        subject = request.subject or current_subject()
+        query = request.text
+        if _SENSITIVE.search(query) or (len(self._key) >= 8 and self._key in query):
+            query = "[redacted]"
+        with span(
+            "retrieval",
+            request.kind,
+            subject=subject,
+            query=query,
+            intent=request.intent or request.kind,
+            provider=self.provider,
+            limit=request.limit,
+            page_read=False,
+            cached=False,
+            attempted=False,
+        ) as data:
+            try:
+                results = self._lookup(request, data)
+            except RuntimeError:
+                if not data.get("attempted"):
+                    data["status"] = "blocked"
+                raise
+            capture(data, subject, results)
+            return results
+
+    def _lookup(self, request: _Query, data: dict) -> list[Source]:
         control = self.control
         if control:
             control.check()
@@ -1196,8 +1434,9 @@ class WebResearch(ABC):
                 # Validate against the current schema before using or citing earlier results.
                 pages = [Source.model_validate(page.model_dump()) for page in pages]
                 control.hit(age, request.kind)
+                data.update(cached=True, age_seconds=age, status="cached")
                 return pages
-        results = self._query(request.text, request.kind, request.limit, **request.options)
+        results = self._query(request.text, request.kind, request.limit, audit=data, **request.options)
         if cache and control and not control.stopped:
             control.stage(key, results)
         return results
@@ -1210,7 +1449,8 @@ class WebResearch(ABC):
         with self._lock:
             future = self._results.get(key)
             if future is None or (future.done() and future.exception() is not None):
-                future = self._pool.submit(self._resolve, request)
+                self._history.setdefault((request.subject, request.kind), []).append(request.text)
+                future = self._pool.submit(copy_context().run, self._resolve, request)
                 self._results[key] = future
             return future
 
@@ -1239,7 +1479,16 @@ class WebResearch(ABC):
                 _terms(value, self._key)
 
     def scoped_search(
-        self, req: ResearchRequest, candidate: Candidate | None, kind: str, query: str
+        self,
+        req: ResearchRequest,
+        candidate: Candidate | None,
+        kind: str,
+        query: str,
+        *,
+        discovery_slot: int = 0,
+        earlier: tuple[str, ...] = (),
+        need: Need | None = None,
+        prior: list[Source] | None = None,
     ) -> list[Source]:
         """Only the short topic comes from the model. The graph owns company and scope."""
         self.validate_scope(req)
@@ -1247,16 +1496,42 @@ class WebResearch(ABC):
             raise ValueError("Invalid research category.")
         if (kind == "discovery") != (candidate is None):
             raise ValueError("Discovery takes no subject. Product research requires a subject.")
-        phrase = _terms(query, self._key, model=True)
+        phrase = _model_terms(query, self._key, req, candidate, kind)
+        if need and (not req.follow_up or kind != need.kind or candidate is None):
+            raise ValueError("Invalid follow-up scope.")
+        subject = candidate.name if candidate else req.company
+        phrase = topic_words(req, subject, phrase, news=kind == "news")
         if candidate is None:
             comparison = _comparison_terms(req)
             task = req.industry if comparison == req.industry else f"{req.industry} {comparison}"
-            scope = (
-                f'"{req.company}" alternatives and competitor comparisons '
-                f"{task}{_buyer_scope(req)} {req.capability}"
-            )
-            return self._batch([_Query(_scoped_query(scope, phrase), "discovery", 10)])[0][1]
-        return self._evidence(req, candidate, (cast(SourceKind, kind),), retry=False, phrase=phrase)
+            scope = f'"{subject}" alternatives and competitor comparisons {task}{_buyer_scope(req)} {req.capability}'
+            intent = "substitutes"
+            if earlier and redundant(phrase, [topic_words(req, subject, q) for q in earlier]):
+                active_details()["rewritten"] = True
+                phrase = ""
+            if discovery_slot == 1:
+                scope = f'"{subject}" {task}{_buyer_scope(req)} {req.capability} competitor comparisons'
+                if not phrase:
+                    phrase = "direct alternatives"
+            elif discovery_slot == 2:
+                # The reserved second slot tests the shortlist against independent trade-offs.
+                scope = f'"{subject}" vs alternatives {task} {req.capability} competitor comparisons pros cons migration{_buyer_scope(req)}'
+                intent = "tradeoffs"
+                if redundant(phrase, [scope, "direct alternatives best tools software"]):
+                    phrase = ""
+                    active_details()["rewritten"] = True
+            request = _Query(_scoped_query(scope, phrase), "discovery", 10, subject=subject, intent=intent)
+            return self._batch([request])[0][1]
+        return self._evidence(
+            req,
+            candidate,
+            (cast(SourceKind, kind),),
+            retry=bool(need),
+            phrase=phrase,
+            need=need,
+            prior=prior,
+            delegated=True,
+        )
 
     def discover(self, req: ResearchRequest) -> tuple[list[Candidate], list[Source]]:
         self.validate_scope(req)
@@ -1275,7 +1550,9 @@ class WebResearch(ABC):
                 f'best alternatives to "{req.company}" competitors{_buyer_scope(req)} {req.capability}',
             )
         pages: dict[str, Source] = {}
-        for _, results in self._batch([_Query(q.strip()[:400], "discovery", 10) for q in queries]):
+        for _, results in self._batch(
+            [_Query(q.strip()[:400], "discovery", 10, subject=req.company) for q in queries]
+        ):
             for src in results:
                 keep_discovery(pages, src, req)
         evidence = list(pages.values())
@@ -1294,7 +1571,7 @@ class WebResearch(ABC):
         else:
             detail = "product company about pricing"
         query = _scoped_query(f'"{subject}" {req.industry} official website {detail}', req.region)
-        return self._batch([_Query(query, "discovery", 6)])[0][1]
+        return self._batch([_Query(query, "discovery", 6, subject=subject)])[0][1]
 
     def explore_market(self, req: ResearchRequest) -> list[Source]:
         """Find category suppliers even when coverage of the target is thin."""
@@ -1304,7 +1581,7 @@ class WebResearch(ABC):
         query = _scoped_query(
             f"{req.industry} companies providers comparison{_buyer_scope(req)}", req.capability
         )
-        return self._batch([_Query(query, "discovery", 10)])[0][1]
+        return self._batch([_Query(query, "discovery", 10, subject=req.company)])[0][1]
 
     def corroborate(self, req: ResearchRequest, topic: str = "", rival: str = "") -> list[Source]:
         """Only the graph selects the target, buyer, market and optional observed rival."""
@@ -1316,7 +1593,7 @@ class WebResearch(ABC):
         phrase = f"{req.industry} {_terms(topic, self._key, model=True)}" if topic else fallback
         scope = f"{subject} competitors {phrase} {req.region} {req.audience} alternative comparison"
         query = _scoped_query(scope, req.capability)
-        return self._batch([_Query(query, "discovery", 10)])[0][1]
+        return self._batch([_Query(query, "discovery", 10, subject=req.company)])[0][1]
 
     def confirm_company(self, candidate: Candidate, pages: list[Source]) -> Candidate:
         """Only registry entries and independently screened search results can set the host."""
@@ -1363,6 +1640,10 @@ class WebResearch(ABC):
     def assigned(self, candidate: Candidate) -> tuple[SourceKind, ...]:
         return self._assignments.get(candidate.name, ("pricing", "features", "news"))
 
+    def skipped_follow_up(self, subject: str) -> bool:
+        with self._lock:
+            return subject in self._skipped
+
     def reserve_follow_up(self) -> bool:
         with self._lock:
             if not self._extra_slots:
@@ -1374,14 +1655,24 @@ class WebResearch(ABC):
         self.validate_scope(req)
         return self._evidence(req, candidate, self.assigned(candidate), retry=False)
 
-    def follow_up(self, req: ResearchRequest, candidate: Candidate, kind: str) -> list[Source]:
+    def follow_up(
+        self,
+        req: ResearchRequest,
+        candidate: Candidate,
+        kind: str,
+        *,
+        need: Need | None = None,
+        prior: list[Source] | None = None,
+    ) -> list[Source]:
         """One targeted query. The orchestrator decides if a retry is warranted."""
         self.validate_scope(req)
         if kind in ("positioning", "capability", "limitation", "advantage"):
             kind = "features"
         if kind not in ("pricing", "features", "news"):
             raise ValueError("Unknown research category.")
-        return self._evidence(req, candidate, (cast(SourceKind, kind),), retry=True)
+        if need and (not req.follow_up or need.kind != kind):
+            raise ValueError("Invalid follow-up scope.")
+        return self._evidence(req, candidate, (cast(SourceKind, kind),), retry=True, need=need, prior=prior)
 
     def _evidence(
         self,
@@ -1390,6 +1681,10 @@ class WebResearch(ABC):
         kinds: tuple[SourceKind, ...],
         retry: bool,
         phrase: str = "",
+        *,
+        need: Need | None = None,
+        prior: list[Source] | None = None,
+        delegated: bool = False,
     ) -> list[Source]:
         if not isinstance(candidate, Candidate) or candidate.domain != (
             self._verified_domains.get(candidate.name, domain_for(candidate.name))
@@ -1403,7 +1698,32 @@ class WebResearch(ABC):
                 self._warnings.add(f"{candidate.name} — pricing search skipped. Official domain unverified.")
         today = date.today()
         start = today - timedelta(days=req.news_days - 1)
-        queries = [self._plan(req, candidate, kind, start, retry, phrase) for kind in kinds]
+        queries = []
+        for kind in kinds:
+            plan = self._plan(req, candidate, kind, start, retry, "" if need else phrase, delegated=delegated)
+            if need:
+                pages = [p for p in prior or [] if p.kind == kind]
+                scope = gap_scope(req, candidate.name, need, pages, plan.text)
+                with self._lock:
+                    previous = list(self._history.get((candidate.name, kind), []))
+                # A proposed phrase cannot turn a redundant graph plan into a paid search.
+                if redundant(scope, previous):
+                    with self._lock:
+                        self._skipped.add(candidate.name)
+                    active_details().update(skipped="redundant intent", field=need.field)
+                    return []
+                extra = (
+                    ""
+                    if need.field in ("positioning", "capability") or redundant(phrase, previous)
+                    else phrase
+                )
+                plan = _Query(
+                    _scoped_query(scope, extra), kind, plan.limit, plan.options, candidate.name, need.field
+                )
+                active_details().update(
+                    field=need.field, prior_queries=len(previous), prior_urls=len({p.url for p in pages})
+                )
+            queries.append(plan)
         found = []
         for kind, pages in self._batch(queries):
             found.extend(self._filter(candidate, kind, pages, start, today, retry))
@@ -1411,7 +1731,14 @@ class WebResearch(ABC):
 
     @staticmethod
     def _plan(
-        req: ResearchRequest, candidate: Candidate, kind: SourceKind, start: date, retry: bool, phrase: str
+        req: ResearchRequest,
+        candidate: Candidate,
+        kind: SourceKind,
+        start: date,
+        retry: bool,
+        phrase: str,
+        *,
+        delegated: bool = False,
     ) -> _Query:
         name = candidate.name
         domain = candidate.domain.lower()
@@ -1480,7 +1807,7 @@ class WebResearch(ABC):
                 options.clear()
             options.update(
                 start_date=start.isoformat(),
-                topic="general" if retry else "news",
+                topic="general" if retry and not delegated else "news",
             )
             subject = {
                 "coding": "AI software development",
@@ -1493,11 +1820,13 @@ class WebResearch(ABC):
             }.get(sector, req.industry)
             angle = "newsroom releases changelog" if retry else "launch product updates announcement"
             query = f'"{name}" {subject} {angle}'
-        if phrase:
-            if kind == "news":
+        if phrase or delegated:
+            if kind == "news" and not retry:
                 query += f" {req.region}"
+            if kind == "pricing" and not retry and req.seats and "per user" in terms:
+                query += f" {req.seats} seats"
             query = _scoped_query(query, phrase)
-        return _Query(" ".join(query.split())[:400], kind, 5, options)
+        return _Query(" ".join(query.split())[:400], kind, 5, options, name)
 
     @staticmethod
     def _filter(
@@ -1590,3 +1919,115 @@ class ExaResearch(WebResearch):
         return self._worker.client.search(
             query=query, topic=topic, max_results=limit, timeout=timeout, **options
         )
+
+
+class ContextResearch(WebResearch):
+    """Context.dev search plus optional reads of pages found by these searches."""
+
+    provider: SearchProvider = "context"
+
+    def __init__(self, api_key: str, *, follow_up: bool = False, keyless: bool = False):
+        super().__init__(api_key, follow_up=follow_up, keyless=keyless)
+        self._observed: set[tuple[SourceKind, str]] = set()
+        self._reads: set[str] = set()
+
+    def _receipt(self, usage: dict[str, int], scrape: bool) -> None:
+        if self.control:
+            self.control.search_receipt(usage, scrape=scrape)
+
+    def _client(self) -> ContextClient:
+        if not hasattr(self._worker, "client"):
+            with self._lock:
+                self._worker.client = self._sessions.enter_context(
+                    ContextClient(api_key=self._key, on_receipt=self._receipt)
+                )
+        return self._worker.client
+
+    def _search(self, query: str, topic: str, limit: int, timeout: float, **options) -> dict:
+        return self._client().search(query=query, topic=topic, max_results=limit, timeout=timeout, **options)
+
+    def _resolve(self, request: _Query) -> list[Source]:
+        pages = super()._resolve(request)
+        if self.control and self.control.policy.context_scrape and request.kind != "news":
+            with self._lock:
+                self._observed.update((s.kind, s.url) for s in pages if safe_scrape_url(s.url))
+        return pages
+
+    def can_read(self, page: Source | None = None, *, reserve: int = 0) -> bool:
+        with self._lock:
+            return bool(
+                self.control
+                and self.control.policy.context_scrape
+                and not self.control.stopped
+                and not self._stop
+                and self.limit - self.attempts > reserve
+                and len(self._reads) < CONTEXT_SCRAPE_LIMIT
+                and (
+                    page is None or ((page.kind, page.url) in self._observed and page.url not in self._reads)
+                )
+            )
+
+    def _scrape(self, page: Source, control: RunControl, data: dict) -> Source | None:
+        self._reserve_search(scrape=True)
+        data["attempted"] = True
+        try:
+            reply = self._client().scrape(url=page.url, timeout=min(18, max(0.01, control.remaining)))
+            control.search_receipt(reply.get("usage"), scrape=True)
+            for row in reply["results"]:
+                # Keep the search title and date. The page is one source, never a second vote.
+                passage = page_passage(page, row["content"])
+                result = screened_source(
+                    {**row, "title": page.title, "content": passage}, page.kind, self._key
+                )
+                if result and result.url == page.url:
+                    return page.model_copy(update={"excerpt": result.excerpt, "scraped": True})
+        except Exception as exc:
+            raise self._failure("page read", exc) from None
+        with self._lock:
+            self._warnings.add("Context.dev returned no usable page text. Kept the search excerpt.")
+        return None
+
+    def read_page(self, page: Source, *, subject: str = "") -> Source | None:
+        """Called serially at graph barriers. Never follow a URL suggested by a model."""
+        control = self.control
+        if not control or not self.can_read(page):
+            return None
+        with self._lock:
+            self._reads.add(page.url)
+        subject = subject or current_subject()
+        with span(
+            "retrieval",
+            page.kind,
+            subject=subject,
+            provider=self.provider,
+            query="",
+            source_id=page.id,
+            page_read=True,
+            cached=False,
+            attempted=False,
+        ) as data:
+            try:
+                richer = self._read_page(page, control, data)
+            except RuntimeError:
+                data["status"] = "failed" if data.get("attempted") else "blocked"
+                return None
+            capture(data, subject, [richer] if richer else [])
+            return richer
+
+    def _read_page(self, page: Source, control: RunControl, data: dict) -> Source | None:
+        # Preserve case-sensitive paths. Search and page evidence have separate cache entries.
+        identity = json.dumps(("page", page.kind, page.url, page.title, page.excerpt, str(page.published)))
+        key = self._prefix + sha256(identity.encode()).hexdigest()
+        if control.cache and (cached := control.cache.get(key, page.kind, control.refresh)):
+            pages, age = cached
+            result = Source.model_validate(pages[0].model_dump())
+            if result.scraped and result.url == page.url and _public_result(result, self._key):
+                control.hit(age, page.kind)
+                data.update(cached=True, age_seconds=age, status="cached")
+                control.link_read(page, result)
+                return result.model_copy(update={"id": page.id})
+        richer = control.wait_for(self._pool.submit(copy_context().run, self._scrape, page, control, data))
+        if richer:
+            control.link_read(page, richer)
+            control.stage(key, [richer])
+        return richer

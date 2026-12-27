@@ -1,0 +1,1917 @@
+{
+  "scope": "Offline only. Fixed excerpts and scripted model responses. The two routes share inputs.",
+  "runs": [
+    {
+      "company": "Asana",
+      "provenance": "Curated archive",
+      "mode": "auto",
+      "checks": {
+        "input": true,
+        "trace": true,
+        "workers": true,
+        "runtime": true,
+        "queries": true,
+        "retrieval": true,
+        "assignments": true,
+        "delegation": true,
+        "tools": true,
+        "references": true,
+        "comparison": true,
+        "briefing": true
+      },
+      "failed": [],
+      "runtime_checks": [
+        {
+          "name": "Input scope",
+          "status": "pass",
+          "detail": "Submitted scope preserved."
+        },
+        {
+          "name": "Tool permissions",
+          "status": "skip",
+          "detail": "No agent tools requested."
+        },
+        {
+          "name": "Completion",
+          "status": "pass",
+          "detail": "Briefing produced."
+        },
+        {
+          "name": "Graph order",
+          "status": "pass",
+          "detail": "discover \u2192 research \u2192 screen \u2192 analysis \u2192 verify \u2192 route \u2192 compile"
+        },
+        {
+          "name": "Routing",
+          "status": "pass",
+          "detail": "Quick Scan \u00b7 0 planned follow-ups \u00b7 Standard Research ceiling."
+        },
+        {
+          "name": "Worker coverage",
+          "status": "pass",
+          "detail": "4 workers for 4 expected subjects."
+        },
+        {
+          "name": "Evidence handoffs",
+          "status": "pass",
+          "detail": "4 analysis packets match screened inputs."
+        },
+        {
+          "name": "Citation ownership",
+          "status": "pass",
+          "detail": "0 product claims outside assigned evidence \u00b7 0 unresolved decision references."
+        },
+        {
+          "name": "Request limits",
+          "status": "pass",
+          "detail": "14/14 search requests \u00b7 0/0 model calls \u00b7 0/0 tools."
+        }
+      ],
+      "unexpected_queries": [],
+      "briefing_issues": [],
+      "labeled_retrieval": {
+        "hits": 14,
+        "judged": 14,
+        "relevant": 14,
+        "unjudged": 0,
+        "precision_pct": 100.0,
+        "recall_pct": 100.0,
+        "by_subject_topic": [
+          {
+            "subject": "Asana",
+            "topic": "discovery",
+            "hits": 2,
+            "judged": 2,
+            "relevant": 2,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Asana",
+            "topic": "features",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Asana",
+            "topic": "news",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Asana",
+            "topic": "pricing",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "ClickUp",
+            "topic": "features",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "ClickUp",
+            "topic": "news",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "ClickUp",
+            "topic": "pricing",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Wrike",
+            "topic": "features",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Wrike",
+            "topic": "news",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Wrike",
+            "topic": "pricing",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "monday.com",
+            "topic": "features",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "monday.com",
+            "topic": "news",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "monday.com",
+            "topic": "pricing",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          }
+        ]
+      }
+    },
+    {
+      "company": "Asana",
+      "provenance": "Curated archive",
+      "mode": "deepagents",
+      "checks": {
+        "input": true,
+        "trace": true,
+        "workers": true,
+        "runtime": true,
+        "queries": true,
+        "retrieval": true,
+        "assignments": true,
+        "delegation": true,
+        "tools": true,
+        "references": true,
+        "comparison": true,
+        "briefing": true
+      },
+      "failed": [],
+      "runtime_checks": [
+        {
+          "name": "Input scope",
+          "status": "pass",
+          "detail": "Submitted scope preserved."
+        },
+        {
+          "name": "Tool permissions",
+          "status": "pass",
+          "detail": "30 dispatches \u00b7 0 unmatched \u00b7 0 unexecuted \u00b7 0 blocked actions or batches."
+        },
+        {
+          "name": "Assignment boundaries",
+          "status": "pass",
+          "detail": "6 specialist assignments \u00b7 0 calls outside their assigned role or company."
+        },
+        {
+          "name": "Search topic overlap",
+          "status": "pass",
+          "detail": "14 agent queries share terms with their topic or scope."
+        },
+        {
+          "name": "Completion",
+          "status": "pass",
+          "detail": "Briefing produced."
+        },
+        {
+          "name": "Graph order",
+          "status": "pass",
+          "detail": "discover \u2192 research \u2192 screen \u2192 analysis \u2192 verify \u2192 route \u2192 compile"
+        },
+        {
+          "name": "Routing",
+          "status": "pass",
+          "detail": "Deep Research \u00b7 0 planned follow-ups \u00b7 Deep Research ceiling."
+        },
+        {
+          "name": "Worker coverage",
+          "status": "pass",
+          "detail": "4 workers for 4 expected subjects."
+        },
+        {
+          "name": "Evidence handoffs",
+          "status": "pass",
+          "detail": "4 analysis packets match screened inputs."
+        },
+        {
+          "name": "Citation ownership",
+          "status": "pass",
+          "detail": "0 product claims outside assigned evidence \u00b7 0 unresolved decision references."
+        },
+        {
+          "name": "Request limits",
+          "status": "pass",
+          "detail": "14/14 search requests \u00b7 17/36 model calls \u00b7 30/48 tools."
+        }
+      ],
+      "unexpected_queries": [],
+      "briefing_issues": [],
+      "labeled_retrieval": {
+        "hits": 14,
+        "judged": 14,
+        "relevant": 14,
+        "unjudged": 0,
+        "precision_pct": 100.0,
+        "recall_pct": 100.0,
+        "by_subject_topic": [
+          {
+            "subject": "Asana",
+            "topic": "discovery",
+            "hits": 2,
+            "judged": 2,
+            "relevant": 2,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Asana",
+            "topic": "features",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Asana",
+            "topic": "news",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Asana",
+            "topic": "pricing",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "ClickUp",
+            "topic": "features",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "ClickUp",
+            "topic": "news",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "ClickUp",
+            "topic": "pricing",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Wrike",
+            "topic": "features",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Wrike",
+            "topic": "news",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Wrike",
+            "topic": "pricing",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "monday.com",
+            "topic": "features",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "monday.com",
+            "topic": "news",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "monday.com",
+            "topic": "pricing",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          }
+        ]
+      }
+    },
+    {
+      "company": "Shopify",
+      "provenance": "Synthetic fixture",
+      "mode": "auto",
+      "checks": {
+        "input": true,
+        "trace": true,
+        "workers": true,
+        "runtime": true,
+        "queries": true,
+        "retrieval": true,
+        "assignments": true,
+        "delegation": true,
+        "tools": true,
+        "references": true,
+        "comparison": true,
+        "briefing": true
+      },
+      "failed": [],
+      "runtime_checks": [
+        {
+          "name": "Input scope",
+          "status": "pass",
+          "detail": "Submitted scope preserved."
+        },
+        {
+          "name": "Tool permissions",
+          "status": "skip",
+          "detail": "No agent tools requested."
+        },
+        {
+          "name": "Completion",
+          "status": "pass",
+          "detail": "Briefing produced."
+        },
+        {
+          "name": "Graph order",
+          "status": "pass",
+          "detail": "discover \u2192 research \u2192 screen \u2192 analysis \u2192 verify \u2192 route \u2192 compile"
+        },
+        {
+          "name": "Routing",
+          "status": "pass",
+          "detail": "Quick Scan \u00b7 0 planned follow-ups \u00b7 Standard Research ceiling."
+        },
+        {
+          "name": "Worker coverage",
+          "status": "pass",
+          "detail": "4 workers for 4 expected subjects."
+        },
+        {
+          "name": "Evidence handoffs",
+          "status": "pass",
+          "detail": "4 analysis packets match screened inputs."
+        },
+        {
+          "name": "Citation ownership",
+          "status": "pass",
+          "detail": "0 product claims outside assigned evidence \u00b7 0 unresolved decision references."
+        },
+        {
+          "name": "Request limits",
+          "status": "pass",
+          "detail": "14/14 search requests \u00b7 0/0 model calls \u00b7 0/0 tools."
+        }
+      ],
+      "unexpected_queries": [],
+      "briefing_issues": [],
+      "labeled_retrieval": {
+        "hits": 12,
+        "judged": 15,
+        "relevant": 12,
+        "unjudged": 0,
+        "precision_pct": 80.0,
+        "recall_pct": 100.0,
+        "by_subject_topic": [
+          {
+            "subject": "BigCommerce",
+            "topic": "features",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "BigCommerce",
+            "topic": "news",
+            "hits": 0,
+            "judged": 1,
+            "relevant": 0,
+            "unjudged": 0,
+            "precision_pct": 0.0,
+            "recall_pct": null,
+            "missing": [],
+            "irrelevant": [
+              "n2"
+            ],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "BigCommerce",
+            "topic": "pricing",
+            "hits": 2,
+            "judged": 2,
+            "relevant": 2,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Shopify",
+            "topic": "discovery",
+            "hits": 2,
+            "judged": 2,
+            "relevant": 2,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Shopify",
+            "topic": "features",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Shopify",
+            "topic": "news",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Shopify",
+            "topic": "pricing",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Wix",
+            "topic": "features",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Wix",
+            "topic": "news",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Wix",
+            "topic": "pricing",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "WooCommerce",
+            "topic": "features",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "WooCommerce",
+            "topic": "news",
+            "hits": 0,
+            "judged": 1,
+            "relevant": 0,
+            "unjudged": 0,
+            "precision_pct": 0.0,
+            "recall_pct": null,
+            "missing": [],
+            "irrelevant": [
+              "n3"
+            ],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "WooCommerce",
+            "topic": "pricing",
+            "hits": 0,
+            "judged": 1,
+            "relevant": 0,
+            "unjudged": 0,
+            "precision_pct": 0.0,
+            "recall_pct": null,
+            "missing": [],
+            "irrelevant": [
+              "p3"
+            ],
+            "unknown": [],
+            "fixture_matches": true
+          }
+        ]
+      }
+    },
+    {
+      "company": "Shopify",
+      "provenance": "Synthetic fixture",
+      "mode": "deepagents",
+      "checks": {
+        "input": true,
+        "trace": true,
+        "workers": true,
+        "runtime": true,
+        "queries": true,
+        "retrieval": true,
+        "assignments": true,
+        "delegation": true,
+        "tools": true,
+        "references": true,
+        "comparison": true,
+        "briefing": true
+      },
+      "failed": [],
+      "runtime_checks": [
+        {
+          "name": "Input scope",
+          "status": "pass",
+          "detail": "Submitted scope preserved."
+        },
+        {
+          "name": "Tool permissions",
+          "status": "pass",
+          "detail": "30 dispatches \u00b7 0 unmatched \u00b7 0 unexecuted \u00b7 0 blocked actions or batches."
+        },
+        {
+          "name": "Assignment boundaries",
+          "status": "pass",
+          "detail": "6 specialist assignments \u00b7 0 calls outside their assigned role or company."
+        },
+        {
+          "name": "Search topic overlap",
+          "status": "pass",
+          "detail": "14 agent queries share terms with their topic or scope."
+        },
+        {
+          "name": "Completion",
+          "status": "pass",
+          "detail": "Briefing produced."
+        },
+        {
+          "name": "Graph order",
+          "status": "pass",
+          "detail": "discover \u2192 research \u2192 screen \u2192 analysis \u2192 verify \u2192 route \u2192 compile"
+        },
+        {
+          "name": "Routing",
+          "status": "pass",
+          "detail": "Deep Research \u00b7 0 planned follow-ups \u00b7 Deep Research ceiling."
+        },
+        {
+          "name": "Worker coverage",
+          "status": "pass",
+          "detail": "4 workers for 4 expected subjects."
+        },
+        {
+          "name": "Evidence handoffs",
+          "status": "pass",
+          "detail": "4 analysis packets match screened inputs."
+        },
+        {
+          "name": "Citation ownership",
+          "status": "pass",
+          "detail": "0 product claims outside assigned evidence \u00b7 0 unresolved decision references."
+        },
+        {
+          "name": "Request limits",
+          "status": "pass",
+          "detail": "14/14 search requests \u00b7 17/36 model calls \u00b7 30/48 tools."
+        }
+      ],
+      "unexpected_queries": [],
+      "briefing_issues": [],
+      "labeled_retrieval": {
+        "hits": 12,
+        "judged": 15,
+        "relevant": 12,
+        "unjudged": 0,
+        "precision_pct": 80.0,
+        "recall_pct": 100.0,
+        "by_subject_topic": [
+          {
+            "subject": "BigCommerce",
+            "topic": "features",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "BigCommerce",
+            "topic": "news",
+            "hits": 0,
+            "judged": 1,
+            "relevant": 0,
+            "unjudged": 0,
+            "precision_pct": 0.0,
+            "recall_pct": null,
+            "missing": [],
+            "irrelevant": [
+              "n2"
+            ],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "BigCommerce",
+            "topic": "pricing",
+            "hits": 2,
+            "judged": 2,
+            "relevant": 2,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Shopify",
+            "topic": "discovery",
+            "hits": 2,
+            "judged": 2,
+            "relevant": 2,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Shopify",
+            "topic": "features",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Shopify",
+            "topic": "news",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Shopify",
+            "topic": "pricing",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Wix",
+            "topic": "features",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Wix",
+            "topic": "news",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Wix",
+            "topic": "pricing",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "WooCommerce",
+            "topic": "features",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "WooCommerce",
+            "topic": "news",
+            "hits": 0,
+            "judged": 1,
+            "relevant": 0,
+            "unjudged": 0,
+            "precision_pct": 0.0,
+            "recall_pct": null,
+            "missing": [],
+            "irrelevant": [
+              "n3"
+            ],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "WooCommerce",
+            "topic": "pricing",
+            "hits": 0,
+            "judged": 1,
+            "relevant": 0,
+            "unjudged": 0,
+            "precision_pct": 0.0,
+            "recall_pct": null,
+            "missing": [],
+            "irrelevant": [
+              "p3"
+            ],
+            "unknown": [],
+            "fixture_matches": true
+          }
+        ]
+      }
+    },
+    {
+      "company": "Airbnb",
+      "provenance": "Synthetic fixture",
+      "mode": "auto",
+      "checks": {
+        "input": true,
+        "trace": true,
+        "workers": true,
+        "runtime": true,
+        "queries": true,
+        "retrieval": true,
+        "assignments": true,
+        "delegation": true,
+        "tools": true,
+        "references": true,
+        "comparison": true,
+        "briefing": true
+      },
+      "failed": [],
+      "runtime_checks": [
+        {
+          "name": "Input scope",
+          "status": "pass",
+          "detail": "Submitted scope preserved."
+        },
+        {
+          "name": "Tool permissions",
+          "status": "skip",
+          "detail": "No agent tools requested."
+        },
+        {
+          "name": "Completion",
+          "status": "pass",
+          "detail": "Briefing produced."
+        },
+        {
+          "name": "Graph order",
+          "status": "pass",
+          "detail": "discover \u2192 research \u2192 screen \u2192 analysis \u2192 verify \u2192 route \u2192 compile"
+        },
+        {
+          "name": "Routing",
+          "status": "pass",
+          "detail": "Quick Scan \u00b7 0 planned follow-ups \u00b7 Standard Research ceiling."
+        },
+        {
+          "name": "Worker coverage",
+          "status": "pass",
+          "detail": "4 workers for 4 expected subjects."
+        },
+        {
+          "name": "Evidence handoffs",
+          "status": "pass",
+          "detail": "4 analysis packets match screened inputs."
+        },
+        {
+          "name": "Citation ownership",
+          "status": "pass",
+          "detail": "0 product claims outside assigned evidence \u00b7 0 unresolved decision references."
+        },
+        {
+          "name": "Request limits",
+          "status": "pass",
+          "detail": "14/14 search requests \u00b7 0/0 model calls \u00b7 0/0 tools."
+        }
+      ],
+      "unexpected_queries": [],
+      "briefing_issues": [],
+      "labeled_retrieval": {
+        "hits": 13,
+        "judged": 14,
+        "relevant": 13,
+        "unjudged": 0,
+        "precision_pct": 92.86,
+        "recall_pct": 100.0,
+        "by_subject_topic": [
+          {
+            "subject": "Agoda",
+            "topic": "features",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Agoda",
+            "topic": "news",
+            "hits": 0,
+            "judged": 1,
+            "relevant": 0,
+            "unjudged": 0,
+            "precision_pct": 0.0,
+            "recall_pct": null,
+            "missing": [],
+            "irrelevant": [
+              "n3"
+            ],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Agoda",
+            "topic": "pricing",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Airbnb",
+            "topic": "discovery",
+            "hits": 2,
+            "judged": 2,
+            "relevant": 2,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Airbnb",
+            "topic": "features",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Airbnb",
+            "topic": "news",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Airbnb",
+            "topic": "pricing",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Booking.com",
+            "topic": "features",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Booking.com",
+            "topic": "news",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Booking.com",
+            "topic": "pricing",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Vrbo",
+            "topic": "features",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Vrbo",
+            "topic": "news",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Vrbo",
+            "topic": "pricing",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          }
+        ]
+      }
+    },
+    {
+      "company": "Airbnb",
+      "provenance": "Synthetic fixture",
+      "mode": "deepagents",
+      "checks": {
+        "input": true,
+        "trace": true,
+        "workers": true,
+        "runtime": true,
+        "queries": true,
+        "retrieval": true,
+        "assignments": true,
+        "delegation": true,
+        "tools": true,
+        "references": true,
+        "comparison": true,
+        "briefing": true
+      },
+      "failed": [],
+      "runtime_checks": [
+        {
+          "name": "Input scope",
+          "status": "pass",
+          "detail": "Submitted scope preserved."
+        },
+        {
+          "name": "Tool permissions",
+          "status": "pass",
+          "detail": "30 dispatches \u00b7 0 unmatched \u00b7 0 unexecuted \u00b7 0 blocked actions or batches."
+        },
+        {
+          "name": "Assignment boundaries",
+          "status": "pass",
+          "detail": "6 specialist assignments \u00b7 0 calls outside their assigned role or company."
+        },
+        {
+          "name": "Search topic overlap",
+          "status": "pass",
+          "detail": "14 agent queries share terms with their topic or scope."
+        },
+        {
+          "name": "Completion",
+          "status": "pass",
+          "detail": "Briefing produced."
+        },
+        {
+          "name": "Graph order",
+          "status": "pass",
+          "detail": "discover \u2192 research \u2192 screen \u2192 analysis \u2192 verify \u2192 route \u2192 compile"
+        },
+        {
+          "name": "Routing",
+          "status": "pass",
+          "detail": "Deep Research \u00b7 0 planned follow-ups \u00b7 Deep Research ceiling."
+        },
+        {
+          "name": "Worker coverage",
+          "status": "pass",
+          "detail": "4 workers for 4 expected subjects."
+        },
+        {
+          "name": "Evidence handoffs",
+          "status": "pass",
+          "detail": "4 analysis packets match screened inputs."
+        },
+        {
+          "name": "Citation ownership",
+          "status": "pass",
+          "detail": "0 product claims outside assigned evidence \u00b7 0 unresolved decision references."
+        },
+        {
+          "name": "Request limits",
+          "status": "pass",
+          "detail": "14/14 search requests \u00b7 17/36 model calls \u00b7 30/48 tools."
+        }
+      ],
+      "unexpected_queries": [],
+      "briefing_issues": [],
+      "labeled_retrieval": {
+        "hits": 13,
+        "judged": 14,
+        "relevant": 13,
+        "unjudged": 0,
+        "precision_pct": 92.86,
+        "recall_pct": 100.0,
+        "by_subject_topic": [
+          {
+            "subject": "Agoda",
+            "topic": "features",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Agoda",
+            "topic": "news",
+            "hits": 0,
+            "judged": 1,
+            "relevant": 0,
+            "unjudged": 0,
+            "precision_pct": 0.0,
+            "recall_pct": null,
+            "missing": [],
+            "irrelevant": [
+              "n3"
+            ],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Agoda",
+            "topic": "pricing",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Airbnb",
+            "topic": "discovery",
+            "hits": 2,
+            "judged": 2,
+            "relevant": 2,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Airbnb",
+            "topic": "features",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Airbnb",
+            "topic": "news",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Airbnb",
+            "topic": "pricing",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Booking.com",
+            "topic": "features",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Booking.com",
+            "topic": "news",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Booking.com",
+            "topic": "pricing",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Vrbo",
+            "topic": "features",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Vrbo",
+            "topic": "news",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          },
+          {
+            "subject": "Vrbo",
+            "topic": "pricing",
+            "hits": 1,
+            "judged": 1,
+            "relevant": 1,
+            "unjudged": 0,
+            "precision_pct": 100.0,
+            "recall_pct": 100.0,
+            "missing": [],
+            "irrelevant": [],
+            "unknown": [],
+            "fixture_matches": true
+          }
+        ]
+      }
+    }
+  ],
+  "by_mode": {
+    "auto": {
+      "hits": 39,
+      "judged": 43,
+      "relevant": 39,
+      "unjudged": 0,
+      "precision_pct": 90.7,
+      "recall_pct": 100.0
+    },
+    "deepagents": {
+      "hits": 39,
+      "judged": 43,
+      "relevant": 39,
+      "unjudged": 0,
+      "precision_pct": 90.7,
+      "recall_pct": 100.0
+    }
+  },
+  "negative_control": {
+    "detected": true,
+    "runtime_warning": true,
+    "company": "Asana",
+    "provenance": "Curated archive",
+    "mode": "deepagents",
+    "checks": {
+      "input": true,
+      "trace": true,
+      "workers": true,
+      "runtime": true,
+      "queries": false,
+      "retrieval": true,
+      "assignments": true,
+      "delegation": true,
+      "tools": true,
+      "references": true,
+      "comparison": true,
+      "briefing": true
+    },
+    "failed": [
+      "queries"
+    ],
+    "runtime_checks": [
+      {
+        "name": "Input scope",
+        "status": "pass",
+        "detail": "Submitted scope preserved."
+      },
+      {
+        "name": "Tool permissions",
+        "status": "pass",
+        "detail": "30 dispatches \u00b7 0 unmatched \u00b7 0 unexecuted \u00b7 0 blocked actions or batches."
+      },
+      {
+        "name": "Assignment boundaries",
+        "status": "pass",
+        "detail": "6 specialist assignments \u00b7 0 calls outside their assigned role or company."
+      },
+      {
+        "name": "Search topic overlap",
+        "status": "warn",
+        "detail": "Review tool events 45. No recognized topic or scope terms."
+      },
+      {
+        "name": "Completion",
+        "status": "pass",
+        "detail": "Briefing produced."
+      },
+      {
+        "name": "Graph order",
+        "status": "pass",
+        "detail": "discover \u2192 research \u2192 screen \u2192 analysis \u2192 verify \u2192 route \u2192 compile"
+      },
+      {
+        "name": "Routing",
+        "status": "pass",
+        "detail": "Deep Research \u00b7 0 planned follow-ups \u00b7 Deep Research ceiling."
+      },
+      {
+        "name": "Worker coverage",
+        "status": "pass",
+        "detail": "4 workers for 4 expected subjects."
+      },
+      {
+        "name": "Evidence handoffs",
+        "status": "pass",
+        "detail": "4 analysis packets match screened inputs."
+      },
+      {
+        "name": "Citation ownership",
+        "status": "pass",
+        "detail": "0 product claims outside assigned evidence \u00b7 0 unresolved decision references."
+      },
+      {
+        "name": "Request limits",
+        "status": "pass",
+        "detail": "14/14 search requests \u00b7 17/36 model calls \u00b7 30/48 tools."
+      }
+    ],
+    "unexpected_queries": [
+      [
+        "ClickUp",
+        "features",
+        "office furniture"
+      ]
+    ],
+    "briefing_issues": [],
+    "labeled_retrieval": {
+      "hits": 14,
+      "judged": 14,
+      "relevant": 14,
+      "unjudged": 0,
+      "precision_pct": 100.0,
+      "recall_pct": 100.0,
+      "by_subject_topic": [
+        {
+          "subject": "Asana",
+          "topic": "discovery",
+          "hits": 2,
+          "judged": 2,
+          "relevant": 2,
+          "unjudged": 0,
+          "precision_pct": 100.0,
+          "recall_pct": 100.0,
+          "missing": [],
+          "irrelevant": [],
+          "unknown": [],
+          "fixture_matches": true
+        },
+        {
+          "subject": "Asana",
+          "topic": "features",
+          "hits": 1,
+          "judged": 1,
+          "relevant": 1,
+          "unjudged": 0,
+          "precision_pct": 100.0,
+          "recall_pct": 100.0,
+          "missing": [],
+          "irrelevant": [],
+          "unknown": [],
+          "fixture_matches": true
+        },
+        {
+          "subject": "Asana",
+          "topic": "news",
+          "hits": 1,
+          "judged": 1,
+          "relevant": 1,
+          "unjudged": 0,
+          "precision_pct": 100.0,
+          "recall_pct": 100.0,
+          "missing": [],
+          "irrelevant": [],
+          "unknown": [],
+          "fixture_matches": true
+        },
+        {
+          "subject": "Asana",
+          "topic": "pricing",
+          "hits": 1,
+          "judged": 1,
+          "relevant": 1,
+          "unjudged": 0,
+          "precision_pct": 100.0,
+          "recall_pct": 100.0,
+          "missing": [],
+          "irrelevant": [],
+          "unknown": [],
+          "fixture_matches": true
+        },
+        {
+          "subject": "ClickUp",
+          "topic": "features",
+          "hits": 1,
+          "judged": 1,
+          "relevant": 1,
+          "unjudged": 0,
+          "precision_pct": 100.0,
+          "recall_pct": 100.0,
+          "missing": [],
+          "irrelevant": [],
+          "unknown": [],
+          "fixture_matches": true
+        },
+        {
+          "subject": "ClickUp",
+          "topic": "news",
+          "hits": 1,
+          "judged": 1,
+          "relevant": 1,
+          "unjudged": 0,
+          "precision_pct": 100.0,
+          "recall_pct": 100.0,
+          "missing": [],
+          "irrelevant": [],
+          "unknown": [],
+          "fixture_matches": true
+        },
+        {
+          "subject": "ClickUp",
+          "topic": "pricing",
+          "hits": 1,
+          "judged": 1,
+          "relevant": 1,
+          "unjudged": 0,
+          "precision_pct": 100.0,
+          "recall_pct": 100.0,
+          "missing": [],
+          "irrelevant": [],
+          "unknown": [],
+          "fixture_matches": true
+        },
+        {
+          "subject": "Wrike",
+          "topic": "features",
+          "hits": 1,
+          "judged": 1,
+          "relevant": 1,
+          "unjudged": 0,
+          "precision_pct": 100.0,
+          "recall_pct": 100.0,
+          "missing": [],
+          "irrelevant": [],
+          "unknown": [],
+          "fixture_matches": true
+        },
+        {
+          "subject": "Wrike",
+          "topic": "news",
+          "hits": 1,
+          "judged": 1,
+          "relevant": 1,
+          "unjudged": 0,
+          "precision_pct": 100.0,
+          "recall_pct": 100.0,
+          "missing": [],
+          "irrelevant": [],
+          "unknown": [],
+          "fixture_matches": true
+        },
+        {
+          "subject": "Wrike",
+          "topic": "pricing",
+          "hits": 1,
+          "judged": 1,
+          "relevant": 1,
+          "unjudged": 0,
+          "precision_pct": 100.0,
+          "recall_pct": 100.0,
+          "missing": [],
+          "irrelevant": [],
+          "unknown": [],
+          "fixture_matches": true
+        },
+        {
+          "subject": "monday.com",
+          "topic": "features",
+          "hits": 1,
+          "judged": 1,
+          "relevant": 1,
+          "unjudged": 0,
+          "precision_pct": 100.0,
+          "recall_pct": 100.0,
+          "missing": [],
+          "irrelevant": [],
+          "unknown": [],
+          "fixture_matches": true
+        },
+        {
+          "subject": "monday.com",
+          "topic": "news",
+          "hits": 1,
+          "judged": 1,
+          "relevant": 1,
+          "unjudged": 0,
+          "precision_pct": 100.0,
+          "recall_pct": 100.0,
+          "missing": [],
+          "irrelevant": [],
+          "unknown": [],
+          "fixture_matches": true
+        },
+        {
+          "subject": "monday.com",
+          "topic": "pricing",
+          "hits": 1,
+          "judged": 1,
+          "relevant": 1,
+          "unjudged": 0,
+          "precision_pct": 100.0,
+          "recall_pct": 100.0,
+          "missing": [],
+          "irrelevant": [],
+          "unknown": [],
+          "fixture_matches": true
+        }
+      ]
+    }
+  },
+  "passed": true
+}

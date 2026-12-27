@@ -17,20 +17,32 @@ DEFAULT_ROUTER = "openai/gpt-4.1-mini"
 ROUTER_CONTEXT = 1_050_000
 
 
-SearchProvider = Literal["tavily", "exa"]
-SEARCH_LABELS: dict[SearchProvider, str] = {"tavily": "Tavily", "exa": "Exa"}
+SearchProvider = Literal["tavily", "exa", "context"]
+SEARCH_LABELS: dict[SearchProvider, str] = {"tavily": "Tavily", "exa": "Exa", "context": "Context.dev"}
+SEARCH_KEYS: dict[SearchProvider, str] = {
+    "tavily": "TAVILY_API_KEY",
+    "exa": "EXA_API_KEY",
+    "context": "CONTEXT_DEV_API_KEY",
+}
 
 
 def configured_search(config: Mapping[str, str | None]) -> SearchProvider:
-    """Prefer a configured Exa key on new runs, preserving existing Tavily-only setups."""
+    """A newly added provider should not silently change existing billing accounts."""
     name = (os.getenv("SEARCH_PROVIDER") or config.get("SEARCH_PROVIDER") or "").strip().lower()
     if not name:
-        return "exa" if (os.getenv("EXA_API_KEY") or config.get("EXA_API_KEY") or "").strip() else "tavily"
+        priority: tuple[SearchProvider, ...] = ("exa", "tavily", "context")
+        for provider in priority:
+            variable = SEARCH_KEYS[provider]
+            if (os.getenv(variable) or config.get(variable) or "").strip():
+                return provider
+        return "tavily"
+    if name in ("context", "context.dev", "context_dev"):
+        return "context"
     if name == "exa":
         return "exa"
     if name == "tavily":
         return "tavily"
-    raise ValueError("Set SEARCH_PROVIDER to exa or tavily.")
+    raise ValueError("Set SEARCH_PROVIDER to exa, tavily or context.")
 
 
 class Rates(NamedTuple):

@@ -13,6 +13,7 @@ from .comparison import eligible_rival, product_claims
 from .models import Candidate, Claim, Depth, Profile, ResearchRequest, Source, SourceKind
 from .pricing import primary_price, terms_for
 from .products import canonical_product, product_pattern
+from .retrieval_plan import Need
 
 
 @dataclass(frozen=True)
@@ -27,6 +28,7 @@ class Assessment:
     conflicts: set[str]
     can_interpret: bool
     conflict_ids: dict[str, set[str]] = field(default_factory=dict)
+    needs: dict[str, list[Need]] = field(default_factory=dict)
 
 
 # Compare a single quoted rate, keeping every other number (e.g. seat bands),
@@ -184,7 +186,8 @@ def price_conflict(candidate: Candidate, sources: list[Source], req: ResearchReq
 class _SubjectAssessment(NamedTuple):
     conflict_ids: set[str]
     gaps: list[str]
-    target: SourceKind | None
+    need: Need | None
+    needs: list[Need]
 
 
 def _assess_subject(
@@ -193,16 +196,18 @@ def _assess_subject(
     """Prioritize material omissions for both automatic and manual runs."""
     candidate = profile.candidate
     disputed = price_conflict_ids(candidate, sources, req, today)
-    gaps: list[tuple[SourceKind, str]] = []
+    gaps: list[Need] = []
     monitoring = req.objective == "monitoring"
     if monitoring and not profile.news:
         window = "day" if req.news_days == 1 else f"{req.news_days} days"
-        gaps.append(("news", f"no verified update in the last {window}"))
+        gaps.append(Need("news", "news", f"no verified update in the last {window}"))
     if disputed:
-        gaps.append(("pricing", "conflicting official rates for the same offer. Price withheld"))
+        gaps.append(
+            Need("pricing", "conflict", "conflicting official rates for the same offer. Price withheld")
+        )
     elif not monitoring or req.complex_pricing:
         if not profile.pricing:
-            gaps.append(("pricing", "no verified official price or fee"))
+            gaps.append(Need("pricing", "price", "no verified official price or fee"))
         elif req.objective in ("comparison", "market_entry") or req.complex_pricing:
             terms = terms_for(profile, req)
             required = ["unit"]
@@ -222,34 +227,43 @@ def _assess_subject(
                 if normalized(terms.region) != expected:
                     missing.append(f"eligibility in {req.region}")
             if missing:
-                gaps.append(("pricing", f"unconfirmed offer terms ({', '.join(missing)})"))
+                gaps.append(
+                    Need(
+                        "pricing", "terms", f"unconfirmed offer terms ({', '.join(missing)})", tuple(missing)
+                    )
+                )
 
     if not monitoring or req.capability or req.detailed_recommendations:
         if req.capability and (not profile.requirement or profile.requirement.status != "supported"):
             status = profile.requirement.status if profile.requirement else "unverified"
-            gaps.append(("features", f"{req.capability} {status}"))
+            gaps.append(Need("features", "capability", f"{req.capability} {status}"))
         if not product_claims(profile):
-            gaps.append(("features", "no verified affirmative product feature"))
+            gaps.append(Need("features", "features", "no verified affirmative product feature"))
         if not profile.positioning and req.objective in ("landscape", "market_entry", "strategy"):
-            gaps.append(("features", "buyer positioning unverified"))
+            gaps.append(Need("features", "positioning", "buyer positioning unverified"))
     # Keep the reason for the selected task first. A company search cannot
     # repair a weak ranking or establish an approved vendor domain.
     if not candidate.domain:
-        gaps.sort(key=lambda item: item[0] == "pricing")
-    issues = [f"{candidate.name} — {issue}." for _, issue in gaps]
-    target: SourceKind | None = None
+        gaps.sort(key=lambda item: item.kind == "pricing")
+    issues = [f"{candidate.name} — {gap.reason}." for gap in gaps]
+    target: Need | None = None
     if candidate.confidence == "weak":
         issues.append(f"{candidate.name} — direct competition is weakly supported.")
-    elif gaps and (gaps[0][0] != "pricing" or candidate.domain):
-        target = gaps[0][0]
-    return _SubjectAssessment(disputed, issues, target)
+    elif gaps and (gaps[0].kind != "pricing" or candidate.domain):
+        target = gaps[0]
+    return _SubjectAssessment(disputed, issues, target, gaps)
+
+
+def follow_up_need(req: ResearchRequest, profile: Profile, sources: list[Source], today: date) -> Need | None:
+    return _assess_subject(req, profile, sources, today).need
 
 
 def follow_up_target(
     req: ResearchRequest, profile: Profile, sources: list[Source], today: date
 ) -> SourceKind | None:
     """Choose at most one useful search, subject to the caller's opt-in and remaining budget."""
-    return _assess_subject(req, profile, sources, today).target
+    need = follow_up_need(req, profile, sources, today)
+    return need.kind if need else None
 
 
 def _mixed_offers(req: ResearchRequest, profiles: list[Profile]) -> bool:
@@ -274,6 +288,7 @@ def assess(
     subjects = [baseline, *profiles]
     gaps: list[str] = []
     targets: dict[str, SourceKind] = {}
+    needs: dict[str, list[Need]] = {}
     conflict_ids: dict[str, set[str]] = {}
     if len(profiles) < 3:
         gaps.append(f"Discovery supported {len(profiles)} of three requested competitors.")
@@ -283,8 +298,9 @@ def assess(
         gaps.extend(subject.gaps)
         if subject.conflict_ids:
             conflict_ids[name] = subject.conflict_ids
-        if subject.target:
-            targets[name] = subject.target
+        needs[name] = subject.needs
+        if subject.need:
+            targets[name] = subject.need.kind
 
     rivals = [p for p in profiles if eligible_rival(p)]
     pair = bool(product_claims(baseline) and rivals)
@@ -343,4 +359,5 @@ def assess(
         conflicts=set(conflict_ids),
         can_interpret=can_interpret,
         conflict_ids=conflict_ids,
+        needs=needs,
     )

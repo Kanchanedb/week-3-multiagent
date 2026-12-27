@@ -10,8 +10,8 @@ from html import escape
 from urllib.parse import urlsplit
 
 from .icons import MINT, TEAL, WARNING, icon, logo
-from .models import Claim, Source
-from .report import BriefView, candidate_reason
+from .models import Candidate, Claim, Source
+from .report import BriefView, cited_reason
 from .workspace_data import Advice, Cell, Row, Workspace, workspace
 
 
@@ -54,7 +54,8 @@ def _register(view: BriefView) -> str:
     for n, source in enumerate(view.brief.sources, 1):
         host = urlsplit(source.url).hostname or ""
         date = f" · {source.published}" if source.published else ""
-        meta = f"<small>{escape(host)} · {escape(source.kind)}{date}</small>"
+        origin = " · Context.dev page" if getattr(source, "scraped", False) else ""
+        meta = f"<small>{escape(host)} · {escape(source.kind)}{date}{origin}</small>"
         entries.append(f"<li>{_source_link(source, source.title)}{meta}</li>")
         detail = f"<h3>{escape(source.title)}</h3>{meta}"
         if source.excerpt:
@@ -129,7 +130,14 @@ class Reader:
         w, alt = self.edition, self.other
         summaries = [f'<div class="overall">{_scenario(self._summary(w), self._summary(alt))}</div>']
         for i, (a, b) in enumerate(zip(w.advice, alt.advice, strict=True), 1):
-            summaries.append(f'<div class="focus-{i}">{_scenario(self._summary(a), self._summary(b))}</div>')
+            candidate = self.view.brief.profiles[i - 1].candidate
+            if candidate.semantic_evidence:
+                summary = (
+                    f'<strong class="finding-title">{escape(a.headline)}</strong>{self._reason(candidate)}'
+                )
+            else:
+                summary = _scenario(self._summary(a), self._summary(b))
+            summaries.append(f'<div class="focus-{i}">{summary}</div>')
         switch = ""
         if w.curated:
             switch = f"""<div class="rates"><small>ClickUp · monthly rate</small>
@@ -181,6 +189,11 @@ class Reader:
           <div class="matrix-foot"><span>{note}</span>
           <span class="on-filter">Only verified matches are hidden. Evidence gaps stay visible.</span></div>"""
 
+    def _reason(self, candidate: Candidate) -> str:
+        return cited_reason(
+            candidate, self.view.brief.request.company, lambda text, ids: escape(text) + self.refs(ids)
+        )
+
     def _profile(self, i: int, name: str) -> str:
         def cited(claim: Claim | None) -> str:
             if not claim or set(claim.source_ids).difference(self.view.sources):
@@ -195,7 +208,7 @@ class Reader:
         if i and profile:
             c = profile.candidate
             heading = self.view.relationships.get(name, "Why it made the shortlist")
-            parts.append(f"<h3>{escape(heading)}</h3>{escape(candidate_reason(c))}{self.refs(c.source_ids)}")
+            parts.append(f"<h3>{escape(heading)}</h3>{self._reason(c)}")
         price = next(r for r in self.edition.rows if r.key in ("pricing", "rate")).cells[i]
         label = self.edition.plans[i] or "Pricing"
         parts.append(f"<h3>{escape(label)}</h3>")
@@ -249,7 +262,7 @@ class Reader:
                     <div class="decision">
                     <div class="overline">{icon("flag", MINT)}{escape(self.view.relationships[name])}</div>
                     <h3>Check where buyers consider {escape(name)}.</h3></div>
-                    <div class="trial">{escape(candidate_reason(candidate))}{self.refs(candidate.source_ids)}
+                    <div class="trial">{self._reason(candidate)}
                     <h4>What to verify</h4>Ask buyers which tasks overlap and whether one product
                     could cover the full workflow on its own.</div></article>""")
                 continue
@@ -284,6 +297,8 @@ class Reader:
             items = "".join(f"<li>{escape(note)}</li>" for note in view.brief.discovery_notes)
             if view.brief.category_refs:
                 items += f"<li>Category evidence {self.refs(view.brief.category_refs)}</li>"
+            if view.brief.offering_refs:
+                items += f"<li>Target offering evidence {self.refs(view.brief.offering_refs)}</li>"
             if view.brief.alias_refs:
                 items += f"<li>Company alias evidence {self.refs(view.brief.alias_refs)}</li>"
             notes = _popup("discovery", "Discovery notes", f"<ul>{items}</ul>")

@@ -1,6 +1,6 @@
 # MarketLens decision history
 
-**25 December 2026 · Foundation through V1.8.0**
+**26 December 2026 · Foundation through V1.13.0**
 
 MarketLens started with a request to find three competitors. The harder question was whether a buyer had a good reason to switch. We used concrete failures to guide each change, then replayed the same cases to see what improved.
 
@@ -26,8 +26,29 @@ MarketLens started with a request to find three competitors. The harder question
 | [V1.7.3](#release-173) | Use corroborated market headings and flag empty shortlists. | CrowdStrike returned only news even though multiple comparisons named the market. |
 | [V1.7.4](#release-174) | Check competing business lines and reserve room for a targeted comparison. | A company-only search can identify a common market even when the vendor site remains unverified. |
 | [V1.8.0](#release-180) | Choose Exa or Tavily independently of the model. | Every agent uses the selected account and the briefing identifies its search costs. |
+| [V1.9.0](#release-190) | Review differently worded offers against the same buyer need. | The shortlist can include a cited substitute when local vocabulary misses it. |
+| [V1.9.1](#release-191) | Check labelled abbreviations and scoped company descriptions before dismissing a comparison. | A product heading can explain how publishers describe the same buyer task. |
+| [V1.10.0](#release-1100) | Add Context.dev search and optional page reads within a single request limit. | A missing product description can be checked without treating the same URL as independent evidence. |
+| [V1.11.0](#release-1110) | Rate the completed briefing and request a separate model judgment. | Buyers can report whether a decision got easier. A model can flag evidence gaps without rewriting the comparison. |
+| [V1.12.0](#release-1120) | Trace the research path and score retrieval separately from the final answer. | A bad query can produce the expected report on a closed archive. |
+| [V1.12.1](#release-1121) | Protect company assignments, verify comparison references and test real extraction misses. | A completed handoff can contain no evidence, and a cited value can describe a feature instead of a price. |
+| [V1.13.0](#release-1130) | Separate search intents and rank eligible passages before analysis. | The previous run used no evidence from its second discovery query or either follow-up. |
 
 ### Where we stand
+
+**V1.13.0 separates retrieval from field coverage.** The [new live comparison](../../reports/asana-exa-retrieval-2026-12-26.md) retained two fewer passages while covering one additional field. The same four products were assessed. The new follow-up found Wrike positioning. Smartsheet pricing remains unverified.
+
+**V1.12.1 closes the Asana run failures.** The [live comparison](../../reports/asana-exa-rerun-2026-12-26.md) shows all four company workers supplying evidence and an accepted comparison. The 30 incident regressions include the two additional failures observed during verification. The live result still lacks Smartsheet pricing and monday.com positioning.
+
+**V1.12.0 adds per-run trajectory checks.** The [new benchmark](../../reports/trajectory-1.12.0.json) caught an off-topic tool argument that the briefing checks missed. Live tracing exposes search activity and passage retention. The precision and recall figures below use only the fixed development evidence. A [subsequent live Exa run](../../reports/asana-exa-deep-2026-12-26.md) revealed a missing worker result and two extraction errors. The [evaluation pipeline](../evaluation-pipeline.md) explains how to inspect them.
+
+**V1.11.0 adds two review methods.** The [evaluation guide](../briefing-evaluations.md) explains local user feedback, paid model reviews and the separate score summaries. Tests used simulated replies and temporary feedback. Independent human review and live judge calibration remain open.
+
+**V1.10.0 adds Context.dev.** The [two approved Zscaler requests](../../reports/context-dev-1.10.0.md) returned eight screened results and one separately requested product page for three reported credits. A local replay identified the offering but could not verify a rival from those excerpts alone.
+
+**V1.9.1 recovered Netskope in an offline replay.** The [Zscaler check](../../reports/zscaler-2026-12-25.md) separates the reported failure, the one authorized company-only run and the corrected results. Enterprise fit remains unverified.
+
+**V1.9.0 adds semantic competitor verification.** The [offline tests](../../tests/test_semantic.py) show how a proposed rival can qualify when the companies describe their work differently. The buyer sees both phrases with separate citations. The tests used simulated model replies. Live accuracy remains unmeasured.
 
 **V1.8.0 adds Exa search.** One authorized Exa request returned a usable source. The [verification notes](../../reports/exa-search-1.8.0.md) separate this connection check from the simulated multi-agent runs.
 
@@ -55,7 +76,7 @@ MarketLens started with a request to find three competitors. The harder question
 
 **Public web scans are complete.** The [second pass](../../reports/public-web.md) filled seven of nine rival slots across three markets. The separately funded Asana pilot remains on hold. Its proposed $0.42 cap is an estimate only.
 
-> **How to use this record.** Each decision has an ID from D01 to D39. The two architecture records, dated 24 December 2026, describe the original plans. Where the shipped behavior differs, this history follows the implementation. Test counts come from separate reviews.
+> **How to use this record.** Each decision has an ID from D01 to D55. The two architecture records, dated 24 December 2026, describe the original plans. Where the shipped behavior differs, this history follows the implementation. Test counts come from separate reviews.
 
 **Evidence** · [Project overview](../../README.md) · [Architecture decisions](../ADR-001-deep-agents-and-langgraph.md) · [Quality review](../review.md) · [Offline results](../../reports/evaluation.md)
 
@@ -468,3 +489,121 @@ A separate interrupted run in the browser showed eight search attempts and one m
 **Still open.** No complete live Exa briefing or account charge comparison was performed. Revisit the default or search options if a controlled comparison shows lower source coverage or unexpected costs.
 
 **Evidence** · [Live check and offline verification](../../reports/exa-search-1.8.0.md) · [Setup](../setup.md) · [Search transport](../../marketlens/exa.py) · [Provider selection](../../marketlens/workflow.py) · [Search controls](../../marketlens/controls.py) · [Usage ledger](../../marketlens/runtime.py) · [Integration tests](../../tests/test_exa.py) · [Connection checks](../../tests/test_connections.py)
+
+---
+
+## Release 1.9.0
+
+### Recognize the same buyer task across different descriptions
+
+**D40. Compare the offerings after local ranking.** This extends the discovery checks from V1.6 and the company research from V1.7. The user asked for adaptive verification across companies. Requiring shared vocabulary can miss substitutes, while accepting a proposed name alone can admit a ticker, a customer or an integration. When shortlist places remain, the verifier receives a cited target offering and screened comparison excerpts for unresolved proposals. It can infer a shared task or a different approach to that task. Local checks then require the exact phrases and source IDs, one independent head-to-head comparison or two independent publishers, and a distinct company. A single comparison stays weak. Conflicting choices across unresolved divisions leave the market undecided. Prices, capabilities and switching recommendations keep their own evidence requirements.
+
+**D41. Share the existing model allowance.** One optional batch follows the planner and reuses the selected model and available sources. Quick Scan makes no model requests. The default Auto ceiling allows two requests in total, so using both for discovery and verification leaves the final comparison to local rules. A failed review preserves the existing findings and stops further model calls. The briefing shows what the review added and links each quoted task to its source. JSON preserves those references for later review.
+
+**Verified.** On 25 December 2026 all 490 offline tests passed. In a synthetic case the local comparison did not match “endpoint protection” to “endpoint security”. Simulated OpenAI and OpenRouter responses recovered the cited rival using two requests for both company-only and scoped runs. Other tests covered false matches, borrowed claims, conflicting citations, quota failures, timeouts and Deep delegation limits. Streamlit AppTest checked the ranking, citations, both download controls and migration of older briefings. Six archived or synthetic benchmark runs retained their expected results. Lint, formatting, type checks and offline lockfile validation passed. The local homepage and health endpoint returned HTTP 200.
+
+**Still open.** No paid provider request was made for this release. The browser connection was unavailable for visual inspection. The controlled replies test the workflow and its safeguards. They cannot measure how often a live model distinguishes substitutes from complementary products. Revisit the evidence threshold and model allocation after a labeled live evaluation across markets.
+
+**Evidence** · [Verification rules](../plan.md#semantic-competitor-verification) · [Verifier](../../marketlens/semantic.py) · [Discovery](../../marketlens/intelligence.py) · [Role checks](../../marketlens/search.py) · [Model budget](../../marketlens/workflow.py) · [Briefing validation](../../marketlens/models.py) · [Cited explanations](../../marketlens/report.py) · [Synthetic verification and Streamlit tests](../../tests/test_semantic.py) · [Role and identity tests](../../tests/test_competition_context.py) · [Budget tests](../../tests/test_semantic_budget.py) · [Controls and reload tests](../../tests/test_controls.py)
+
+---
+
+## Release 1.9.1
+
+### Keep a buyer’s scope when sources use shorter product names
+
+**D42. Derive short names from attributed offerings.** This refines D40. The reported Zscaler search grounded five candidates but skipped semantic review. An authorized company-only run then exposed a second problem. Both discovery and the model accepted “About Zscaler” as a task. MarketLens now filters navigation headings and generic company descriptions, screens formatted seller statements and checks abbreviations against the initials of a branded offering. When the buyer gives a broader product category, the same page must support the subject and product type. Each comparison must tie the short form to the rival. The target page explains the terminology and contributes no independent comparison vote. No company-specific competitor list was introduced.
+
+**D43. Preserve useful evidence and say why review stopped.** Two independent publishers’ descriptions of the target’s offering can support a category supplied by the buyer. The graph keeps the entered category and audience, shows the target citations and withholds pricing while the website remains unverified. A missing target offering, identity conflict, missing rival task, scope mismatch or insufficient independent evidence now produces a more specific review explanation. Short, uppercase task descriptions can reach the model when they appear in the rival’s evidence and clear the issuer checks.
+
+**Verified.** On 25 December 2026 the user authorized one company-only search with up to eight Exa searches and two OpenRouter requests. It used all ten requests. The invalid Cato Networks verdict from that intermediate build was excluded. Offline replays of those discovery responses and model decisions recovered Netskope with moderate confidence for the name alone and for the supplied security platform and enterprise filters. Streamlit AppTest displayed both results and both downloads. All 505 offline tests and six archived or synthetic benchmark runs passed. Lint, formatting, type checks and offline lockfile validation passed.
+
+**Still open.** The original scoped excerpts were unavailable. The corrected scoped result reuses company-only evidence. No second paid run was made. Enterprise suitability and pricing remain unverified. Revisit the matching rules if a fresh scoped run misses a well-supported alternative or conflates a neighboring product with the one being compared.
+
+**Evidence** · [Zscaler evidence and costs](../../reports/zscaler-2026-12-25.md) · [Category and scope rules](../plan.md#company-and-market-evidence) · [Company descriptions](../../marketlens/identity.py) · [Task language](../../marketlens/vocabulary.py) · [Scope checks](../../marketlens/target.py) · [Comparison checks](../../marketlens/search.py) · [Review screening](../../marketlens/semantic.py) · [Abbreviation and replay tests](../../tests/test_abbreviated_offerings.py) · [Formatted descriptions](../../tests/test_formatted_overview.py) · [Publisher tests](../../tests/test_scoped_offering.py)
+
+---
+
+## Release 1.10.0
+
+### Read public pages when search excerpts leave gaps
+
+**D44. Keep the search account separate from the model and require a choice for scraping.** This extends the provider selection introduced in V1.8.0. The user added a Context.dev key for search and scraping. MarketLens now offers Context.dev alongside Exa and Tavily and keeps the existing account priority. All agents use the selected search account. Optional page reads share the same request limit as searches. The ledger records attempts and reported credits separately, including receipts for unusable responses.
+
+**D45. Use a page to improve one citation.** Search excerpts can omit the product description that explains a comparison. The graph can select one qualifying result after company lookup and check eligible vendor pages after product workers finish. Both stages share up to two reads. The model cannot supply a destination. A continuous passage can replace the excerpt under its original source ID. The checks preserve the target offering, ticker evidence and existing rivals. A cited page retains its originating search for reuse. Page reads can leave less room for other searches.
+
+**Verified.** On 25 December 2026 the user authorized one Zscaler search and one public Zscaler page read. Both returned HTTP 200 and together reported three Context.dev credits. No other search provider or model was called. A separate offline replay of these responses identified the offering but found no verified rival. Synthetic tests exercised recovery of a missing product description, issuer aliases, rejected pages, capped spending and cache reuse. All 539 offline tests and six existing benchmark runs passed. A fresh local Streamlit session displayed Context.dev and the unchecked scraping option.
+
+**Still open.** The live check used a separately specified product URL and did not run a full adaptive comparison. Testing whether the optional reads improve verified rival discovery across markets would require matched searches and independent review. Pricing freshness still depends on the retrieved evidence.
+
+**Evidence** · [Live measurements and replay](../../reports/context-dev-1.10.0.md) · [Setup](../setup.md#contextdev-search-and-page-reads) · [Search workflow](../plan.md#search-provider) · [Provider client](../../marketlens/context_dev.py) · [Page selection](../../marketlens/context_pages.py) · [Workflow tests](../../tests/test_context_research.py) · [Credit checks](../../tests/test_context_budget.py) · [UI checks](../../tests/test_context_controls.py)
+
+---
+
+## Release 1.11.0
+
+### Did the evidence support the report, and did the report help the buyer?
+
+**D46. Request a separate model judgment after research.** The earlier semantic check assesses candidate fit during discovery. The new judge reviews the completed briefing against saved excerpts using the seven criteria in the human review guide. Code validates scores and reference IDs and computes the weighted result. Critical findings stay visible regardless of the total. One explicit action authorizes a separate model request outside the research budget. Reusing a saved judgment for the same report, account provider, model and rubric limits repeat charges. Reports without excerpts remain eligible for user feedback.
+
+**D47. Record user decisions separately from model scores.** Buyers rate usefulness and decision support and can flag issues or suggest a correction. Local SQLite storage keeps one editable response per session and briefing. The fingerprint ties both reviews to the original comparison while preserving its exports. A new session can represent a returning user. The offline summary counts responses and separates samples, archives, replays and live results by search provider and completion status. The model never sees feedback.
+
+**Verified.** On 26 December 2026 all 562 offline tests passed. Simulated HTTP replies exercised the OpenAI and OpenRouter adapters, including rejected citations and invalid ratings. Streamlit tests checked separate sessions, edits, explicit requests, saved results, local write failures and unchanged report exports. All six archived or synthetic benchmark runs matched their saved results. Lint, formatting, type checks and offline lockfile validation passed. No live provider request or real user feedback was used to verify this release.
+
+**Still open.** Compare model ratings with independent reviewers on unseen evidence before using thresholds for release decisions. Check whether low usefulness and recurring issue tags predict buyer problems on real briefings. A valid citation ID alone cannot establish that the passage supports the claim.
+
+**Evidence** · [Guide](../briefing-evaluations.md) · [Human rubric](../../reports/human-evaluation.md#scoring-guide) · [Judge](../../marketlens/judge.py) · [Judge tests](../../tests/test_judge.py) · [Workspace checks](../../tests/test_eval_panel.py) · [Local storage](../../marketlens/eval_store.py) · [Storage checks](../../tests/test_eval_store.py) · [Summary tests](../../tests/test_feedback_summary.py)
+
+---
+
+## Release 1.12.0
+
+### Did the agents take appropriate steps to reach the result?
+
+**D48. Observe the path from input through comparison.** D46 and D47 evaluate a completed briefing. The new recorder checks each research run as well. The actual graph, model calls, scoped tool dispatches and retrieval workers emit local events. The recorder pairs a dispatch with the assigned specialist and model turn. It checks worker coverage, screening handoffs, citation ownership and request limits. Timeouts freeze unfinished work. An optional private archive stores traces separately from the report. This preserves the briefing fingerprint and avoids sending query history to a tracing provider.
+
+**D49. Score retrieval against known evidence where labels exist.** Live search has no list of every relevant result. The reader shows subject mentions and exact passage retention by query, subject and agent. The offline benchmark uses labeled source IDs for precision and recall. Requiring both disputed offers rewards finding the conflict even though the final price should be withheld. A separate performance benchmark now tests the eight-search Quick Scan budget against the expected four feature fields, four positioning fields and two prices. Its old requirement for every price exceeded the intended scope.
+
+**Verified.** On 26 December 2026 all 588 offline tests, six existing golden runs, six trajectory runs and six simulated performance scenarios passed. Each trajectory route retrieved 39 relevant sources among 43 judged results and all 39 labeled positives. The injected ClickUp search for “office furniture” triggered a runtime warning and a query mismatch while the briefing checks still passed. Streamlit tests exercised replay, a mocked Exa run, local archiving, reuse, failed input and restoration. Tests also exercised simulated Tavily and Context.dev retrieval, including page reads. Formatting, lint, type and offline lock checks passed. No paid or live provider request was used to validate this release.
+
+**Follow-up measurement on 26 December 2026.** After release verification, one live Asana Deep Research request used Exa and OpenRouter. All 11 Exa requests succeeded. The [run report](../../reports/asana-exa-deep-2026-12-26.md) and [event record](../../reports/asana-exa-deep-2026-12-26.json) show 64/65 subject matches and 23/65 retained passages. Nine trajectory checks passed and three warned. Rejected tool inputs left monday.com without product research. The tool budget ended the comparison and local rules produced a partial briefing. Inspecting the saved evidence revealed a ClickUp automation value labeled as pricing and overlooked Gantt support on Wrike Team. These findings illustrate why passing citation ownership and handoff checks still requires claim review.
+
+**Still open.** Collect independent relevance labels on new markets before comparing live providers. A company mention cannot establish buying relevance, and a correctly discarded passage can reduce retention. The topic vocabulary can miss paraphrases. Review these signals against human findings before making them acceptance thresholds.
+
+**Evidence** · [Trajectory guide](../trajectory-evaluations.md) · [Recorded offline scores](../../reports/trajectory-1.12.0.json) · [Workflow checks](../../marketlens/trajectory_checks.py) · [Tool checks](../../tests/test_trajectory_tools.py) · [Retrieval checks](../../tests/test_trajectory_retrieval.py) · [Trace and workspace tests](../../tests/test_trajectory.py) · [Negative control](../../tests/test_trajectory_benchmark.py) · [Quick Scan benchmark](../../tests/test_quick_benchmark.py) · [Archive tests](../../tests/test_trace_store.py)
+
+---
+
+## Release 1.12.1
+
+### How can every worker contribute without exhausting the comparison budget?
+
+**D50. Protect one assignment per subject.** Give each company worker a single subject and a seven-tool allowance within the existing 48-tool limit. Strip exact repeats of the assigned dotted brand and news window before validating topic words. Check the entire proposed batch before combining redundant same-role delegations or searches for the same company topic. Preserve the two discovery angles. The comparison specialist chooses from eligible product references and the host validates its choice. This reduces redundant work while retaining rejected calls in the trace.
+
+**D51. Review the meaning of a quoted price or capability.** Exclude quota values from prices. Preserve tier headings, stated regular rates and supported seat bands. Keep capability sentences through 300 characters and recognize product-owned plan lists and usage instructions. Continue withholding uncertain, conflicting or misattributed evidence. A product feature does not establish the terms of a specific price.
+
+**D52. Measure empty handoffs and accepted comparisons separately.** Preserve worker counts and source ownership checks. Add separate checks for empty screened packets and delegated comparison evidence. Display workers without retrieval denominators and group direct graph searches separately. Reapply the checks to saved runs without changing their original scores.
+
+**Verified.** On 26 December 2026 the same incident tests improved from 8/30 against V1.12.0 to 30/30. All 618 tests, six golden runs, six trajectory replays, the off-topic control, six simulated scenarios, lint, formatting, type and offline lock checks passed. With identical settings two intermediate live briefings were partial, and one additional model start failed before reaching Exa. The final live run passed 13 applicable checks, used 16 Exa requests, 17 model calls and 22 tools, and retained 25/90 passages. All four companies had Gantt evidence. The original run retained 23/65. Rechecking the original saved excerpts independently of live search recovered the ClickUp Core offer and Wrike Team capability.
+
+**Still open.** Discovery changed the shortlist. The final run kept no passages from its second discovery query or its two gap searches. Use independently labeled cases before changing those budgets. Smartsheet’s rate, monday.com positioning and plan-specific comparability remain open.
+
+**Evidence** · [Run comparison](../../reports/asana-exa-rerun-2026-12-26.md) · [Event and score record](../../reports/asana-exa-rerun-2026-12-26.json) · [Evaluation pipeline](../evaluation-pipeline.md#asana-regressions) · [Search controls](../../tests/test_search_phrase_regressions.py) · [Delegation controls](../../tests/test_deep_regressions.py) · [Pricing controls](../../tests/test_price_regressions.py) · [Capability controls](../../tests/test_capability_regressions.py)
+
+---
+
+## Release 1.13.0
+
+### Which searches actually add useful evidence?
+
+**D53. Give each paid query a distinct purpose.** Keep D50’s assignment and validation boundaries. Separate substitutes from trade-offs during delegated discovery. Select follow-ups from structured evidence gaps, including positioning and capability within product features. Check the proposed angle against prior queries before dispatch. A small synonym vocabulary keeps the decision inspectable but can miss paraphrases.
+
+**D54. Share passage identity while preserving assignment ownership.** The graph indexes canonical URLs, excerpt fingerprints and dates in stable subject order. Each worker must independently qualify for the evidence. Rank eligible passages by subject, topic, direct support, authority, buyer scope, freshness and novelty. Keep all distinct evidence for verification, including conflicting prices. This leaves room for gaps when a high-ranked passage fails a claim check.
+
+**D55. Report retention, field coverage and labeled ranking separately.** Keep D52’s worker denominators and direct graph follow-ups. Report checks on synthetic pairs separately from live observations. Fewer unique citations can coexist with more complete coverage. Neither outcome proves relevance without independent labels.
+
+**Verified.** On 26 December 2026 all 629 tests passed, including 41 incident regressions. Six golden runs, six trajectory replays, the negative control, six simulated scenarios, lint, formatting, typing and the offline lock check passed. The synthetic ranking fixture chose the labeled passage in both orders for eight pairs. The requested live Exa run and the prior completed run each passed 13 checks with 16 searches, 17 model calls and 22 tools. Discovery URL overlap fell from six to one. Retention fell from 25/90 to 23/90. Field coverage rose from 18/20 to 19/20.
+
+**Still open.** One live pair cannot separate query effects from provider variation. The second discovery query contributed no retained passages, and the Smartsheet pricing gap remained unresolved. Test independently labeled excerpts across markets before changing request budgets or ranking weights.
+
+**Evidence** · [Live study](../../reports/asana-exa-retrieval-2026-12-26.md) · [Run scores](../../reports/asana-exa-retrieval-2026-12-26.json) · [Retrieval checks](../evaluation-pipeline.md#retrieval-regressions) · [Regression suite](../../tests/test_retrieval_regressions.py) · [Offline ranking results](../../reports/retrieval-1.13.0.json) · [Planning](../../marketlens/retrieval_plan.py) · [Evidence ranking](../../marketlens/evidence.py)

@@ -70,14 +70,27 @@ def amount_supported(text: str) -> bool:
     """A discount, savings claim or trial is not a standalone plan rate."""
     if not MONEY.search(text) or not PERIOD.search(text):
         return False
+    # A feature allowance can supply both a period and a dollar value even
+    # when the page contains no subscription rate. An isolated regular price
+    # can also omit the promotional rate and tier printed above it.
     if re.search(
-        r"^(?:upgrade to |try it |only |(?:(?:US|CA|AU)?[$£€₹]|USD|CAD|EUR|GBP|AUD|INR)\s*\d[\d,.]*\s*(?:per\b|/|[–—-]))|"
+        r"^regular price\b|\b(?:worth|valued at|value of)\b|"
+        r"(?:\d|USD|CAD|EUR|GBP|AUD|INR)\s*(?:in )?value\b|"
+        r"^\d[\d,.]*[kmb]?\s+.*(?:/|\bper )\s*(?:mo|month|year)\s*[$£€₹]",
+        text,
+        re.I,
+    ):
+        return False
+    if re.search(
+        r"^(?:upgrade to |try it |only |(?:(?:US|CA|AU)?[$£€₹]|USD|CAD|EUR|GBP|AUD|INR)\s*\d[\d,.]*\s*(?:per\b|/|[–—-]|(?:seat|member|user)\s*/))|"
         r"\b(?:per extension|per add-on|for most stores\b.*\bscales with)\b",
         text,
         re.I,
     ):
         return False
     # A flattened billing toggle can put two unlabeled alternatives side by side.
+    if re.search(r"[$£€₹]\s*[\d,.]+\s*[$£€₹]\s*\d", text):
+        return False
     if re.match(r"^(?:from|starting at|as low as)\s+(?:[$£€₹]|USD|CAD|GBP|EUR)", text, re.I):
         return False
     if re.search(
@@ -122,7 +135,10 @@ def terms_for(profile: Profile, req: ResearchRequest) -> Terms:
         re.sub(r"\s*(?:[:·–]|\s-\s)\s*", " ", text),
         re.I,
     )
-    if plan:
+    if "\n" in text:
+        # Only the original card heading precedes this retained line break.
+        t.plan = text.split("\n", 1)[0]
+    elif plan:
         t.plan = plan[1].strip()
     elif re.match(r"^([A-Z][a-z]+) For ", text):
         t.plan = text.split()[0]

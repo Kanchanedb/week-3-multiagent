@@ -4,16 +4,19 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from functools import partial
 
+from .context_pages import enrich_discovery
 from .discovery import DiscoveryPlan, validate_plan
 from .entities import entity_key, issuer_aliases, possible_symbol, target_keys
 from .models import Candidate, Depth, ResearchRequest, Source
 from .peers import market_peers
 from .products import brand_name, product_pattern
-from .search import WebResearch, _rank, _sector, keep_discovery
+from .search import ContextResearch, WebResearch, _rank, _sector, keep_discovery
+from .semantic import ReviewRequest, ReviewScreen, SemanticReview, accepted_matches, prepare_review
 from .target import resolve_target
 from .vocabulary import literal_topic, task_phrase, usable_topic
 
 Planner = Callable[[ResearchRequest, list[Source]], DiscoveryPlan | None]
+Verifier = Callable[[ReviewRequest], SemanticReview | None]
 
 
 def _market_hints(plan: DiscoveryPlan, req: ResearchRequest, pages: list[Source]) -> tuple[str, ...]:
@@ -58,6 +61,8 @@ def improve_discovery(
     ceiling: Depth,
     planner: Planner | None,
     halted: Callable[[], bool] = lambda: False,
+    *,
+    verifier: Verifier | None = None,
 ) -> DiscoveryResult:
     """Bound the exploration pass and keep one product search for each possible subject."""
     pages = {s.id: s for s in evidence}
@@ -122,6 +127,27 @@ def improve_discovery(
     ):
         collect(lambda: provider.investigate_company(req, target.name))
         profile = resolve()
+    if isinstance(provider, ContextResearch) and not halted() and provider.can_read(reserve=4):
+        previous = pages
+        ranked, enriched = enrich_discovery(provider, req, rivals, list(pages.values()))
+        limit = min(limit, explored + provider.limit - provider.attempts - 4)
+        pages = {s.id: s for s in enriched}
+        if pages != previous:
+            updated = resolve()
+            # A different passage can describe another line of business.
+            if (
+                (profile.category and profile.category.casefold() != updated.category.casefold())
+                or (profile.description and not updated.description)
+                or (
+                    profile.company.source_ids
+                    and not updated.company.source_ids
+                    and not updated.company.domain
+                )
+            ):
+                pages = previous
+                profile = resolve()
+            else:
+                rivals, profile = ranked, updated
     target = profile.company
     req = scoped(profile.category)
     if req != submitted:
@@ -293,11 +319,60 @@ def improve_discovery(
     profile = resolve()
     target = profile.company
     req = scoped(profile.category)
+    looked_up = [provider.confirm_company(c, final_pages) for c in rivals]
+    sites = tuple(c.domain for c in [target, *looked_up] if c.domain)
+    rivals = _rank(req, final_pages, plan, sites)
+    reviewed: tuple[str, ...] = ()
+    screen = ReviewScreen()
+    if (
+        ceiling != "tavily"
+        and verifier
+        and plan
+        and plan.proposals
+        and len(rivals) < 3
+        and not provider.blocked
+        and not halted()
+        and (review := prepare_review(req, profile, rivals, final_pages, plan, sites, screen=screen))
+    ):
+        review_note = ""
+        try:
+            answer = verifier(review)
+            if answer is not None:
+                additions, anchor = accepted_matches(review, answer)
+                reviewed = tuple(dict.fromkeys(option.name for option in review.options))
+                if anchor and not req.industry:
+                    req = scoped(anchor.task)
+                    target = target.model_copy(update={"source_ids": list(anchor.corroboration)})
+                    profile.description = ""
+                elif anchor and submitted.industry:
+                    refs = list(dict.fromkeys([*target.source_ids, *anchor.corroboration]))
+                    target = target.model_copy(update={"source_ids": refs})
+                added = additions[: 3 - len(rivals)]
+                rivals.extend(added)
+                count = len(reviewed)
+                review_note = (
+                    f"Semantic verification checked {count} proposed {'rival' if count == 1 else 'rivals'} "
+                    f"for a shared buyer need. Added {len(added)} to the shortlist."
+                )
+                if not added:
+                    review_note += " No proposed substitute passed both the buyer fit and citation checks."
+        except Exception:
+            planner_failed = True
+            review_note = "Semantic verification was unavailable. Local evidence checks continued."
+        if review_note:
+            notes.append(review_note)
+            planner_note = f"{planner_note} {review_note}".strip()
+    elif verifier and plan and plan.proposals and not rivals and not provider.blocked and not halted():
+        note = "Semantic verification skipped. " + screen.explanation()
+        notes.append(note)
+        planner_note = f"{planner_note} {note}".strip()
     if not target.domain:
         notes.append("The target website could not be corroborated. Pricing remains unverified.")
     if profile.description:
         attribution = f"From {target.domain}" if target.domain else "Unconfirmed company overview"
         notes.append(f"{attribution} — {profile.description}")
+    elif submitted.industry and profile.category and len(profile.company.source_ids) >= 2:
+        notes.append(f"Two independent publishers describe the target offering “{profile.category}”.")
     if not submitted.industry:
         if req.industry:
             basis = "a company overview" if profile.description else "two independent sources"
@@ -309,11 +384,8 @@ def improve_discovery(
                     "a shared product or service for the requested company."
                 )
             notes.append("The business category is unclear. Add a product or service in New research.")
-    looked_up = [provider.confirm_company(c, final_pages) for c in rivals]
-    sites = tuple(c.domain for c in [target, *looked_up] if c.domain)
-    rivals = _rank(req, final_pages, plan, sites)
     if explored_market and len(rivals) < 3 and can_search_market():
-        options = market_peers(req, target, final_pages, rivals)
+        options = market_peers(req, target, final_pages, rivals, reviewed=reviewed)
         if options:
             rivals.extend(options)
             notes.append(

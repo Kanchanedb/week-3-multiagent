@@ -322,7 +322,9 @@ class RuntimeGraphTests(TestCase):
     def test_cached_sources_from_before_a_module_reload_survive_standard_comparison(self):
         first = self.execute()
         self.search.reset_mock()
-        earlier_source = create_model("Source", **Source.__annotations__)
+        earlier_source = create_model(
+            "Source", **{k: v for k, v in Source.__annotations__.items() if k != "scraped"}
+        )
         get = self.cache.get
 
         def before_reload(*args):

@@ -1,5 +1,7 @@
 # MarketLens V1.4.1 · Offline evaluation
 
+The [evaluation pipeline](evaluation-pipeline.md) connects these offline answer checks with [trajectory and retrieval scoring](trajectory-evaluations.md), [user feedback and LLM judging](briefing-evaluations.md) and independent review. The [live Asana study](../reports/asana-exa-deep-2026-12-26.md) uses fresh Exa evidence outside this benchmark.
+
 Open the [scorecard](../reports/index.html) locally or read the [results table](../reports/evaluation.md). Each case links to an Auto briefing. The [JSON ledger](../reports/evaluation.json) contains the input passages, per-product output, source IDs, decisions, expected fields and any failures for both routes.
 
 ## Release decision

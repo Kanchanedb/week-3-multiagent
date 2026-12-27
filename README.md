@@ -1,4 +1,4 @@
-# MarketLens V1.8.0
+# MarketLens V1.13.0
 
 [Read the decision history](docs/history/MarketLens-decisions.md) · [Record a new release](docs/history/README.md)
 
@@ -8,9 +8,51 @@ MarketLens compares one target with up to three competitors. The Competitive Wor
 2. **Why would customers choose them over us?** Compare the target and rivals on product capabilities, pricing terms and positioning. Each competitor has a potential advantage and a limitation to test.
 3. **What is changing, and what should we do about it?** Read dated developments, a counterargument, a specific action and the evidence that would change that decision.
 
+## Evaluation pipeline
+
+Start with the [pipeline diagram and evaluation guide](docs/evaluation-pipeline.md). It connects the input, agent assignments, tools, retrieval, claim verification and final answer to the offline benchmarks, user feedback, optional LLM judge and independent review.
+
+The [live Asana study using Exa](reports/asana-exa-deep-2026-12-26.md) follows one partial run through all 111 events. All 11 Exa requests succeeded, yet one worker reached no sources and the comparison needed a fallback. The report includes every check, per-agent scores and two extraction errors found by inspecting the evidence.
+
+## V1.13.0 · Evaluate what each search adds
+
+The [Asana retrieval study](reports/asana-exa-retrieval-2026-12-26.md) compares every worker with the previous complete run. Retention fell from 25/90 to 23/90 while field coverage rose from 18/20 to 19/20. The [retrieval controls](docs/evaluation-pipeline.md#retrieval-regressions) cover distinct discovery intents, targeted follow-ups, shared evidence and passage ranking. Run `.venv/bin/python -m benchmarks.retrieval` for the offline ranking checks.
+
+## V1.12.1 · Check each worker’s evidence
+
+The [Asana before and after report](reports/asana-exa-rerun-2026-12-26.md) compares the baseline and three live briefings under the same scope and limits, plus a failed start. The [incident regressions](docs/evaluation-pipeline.md#asana-regressions) cover scoped Exa queries, duplicate requests, missing evidence, claim extraction and comparison validation. Run them offline with `.venv/bin/python -m unittest discover -s tests -p 'test_*regressions.py'`.
+
+## V1.12.0 · Inspect every research run
+
+Choose **Examples → Replay Deep Agents** for a free walkthrough. Open **Evaluate this briefing → Agent trajectory** to review the input, delegation, tool arguments, retrieval results, handoffs and final checks. The same local recorder runs during live research. **New research → Save new traces on this computer** optionally archives future submissions.
+
+Run `.venv/bin/python -m benchmarks.trajectory` to exercise the six fixed runs and a deliberately off-topic search. The [trajectory guide](docs/trajectory-evaluations.md) explains the live measurements and [offline results](reports/trajectory-1.12.0.json).
+
+## V1.11.0 · Evaluate completed briefings
+
+Open **Evaluate this briefing** below the comparison. **Rate this briefing** collects usefulness, decision support, issue tags and an optional comment locally. **LLM judge** uses the seven existing review criteria and explains its ratings against the saved sources. Only **Run LLM judge** can start a separate paid review. A saved judgment for the same report, provider, model and rubric is reused.
+
+Run `.venv/bin/python -m benchmarks.feedback` to summarize local evaluations. The [evaluation guide](docs/briefing-evaluations.md) covers the scoring method, privacy, billing, exports and per-briefing results.
+
+## V1.10.0 · Search and read pages with Context.dev
+
+Set `CONTEXT_DEV_API_KEY` in the local `.env`. In **New research → Search provider**, choose **Context.dev**. Set `SEARCH_PROVIDER=context` to make that choice the default. With no preference, MarketLens checks for Exa, Tavily and Context.dev keys in that order. It uses a single search account throughout a run.
+
+**Scrape up to 2 relevant public pages** is optional and starts off. MarketLens can read a company overview or comparison before ranking, then use spare requests to check eligible vendor pages for missing facts. Each read uses a slot in the selected request limit. A page and its search excerpt cannot provide two independent votes. See the [setup and cost guide](docs/setup.md#contextdev-search-and-page-reads) and the [live Zscaler connection check](reports/context-dev-1.10.0.md).
+
+## V1.9.1 · Match product abbreviations in comparison sources
+
+MarketLens can learn an abbreviation from a branded offering and match it to a specific rival’s description. With a broad category, it also checks the product type on the same target page. A navigation heading cannot establish a buyer task. A stopped search now explains which review requirement was missing. See the [Zscaler check](reports/zscaler-2026-12-25.md) for the live failure and the corrected offline results.
+
+## V1.9.0 · Semantic competitor verification
+
+When sources use different words for the same work, MarketLens can ask the selected model whether a buyer could choose one offering in place of the other. For example, the [synthetic tests](tests/test_semantic.py) compare “endpoint protection” with “endpoint security”. Open **Discovery notes** to see whether the review ran. The shortlist cites each description separately. A single independent head-to-head comparison earns weak confidence and cannot support a switching recommendation on its own.
+
+This check runs automatically on eligible proposals in model-enabled modes. It uses existing search results and at most one request from the current model allowance. With **Auto → Standard Research**, planning and review can use both requests. Local rules then produce the final comparison. **Quick Scan** stays model-free. See the [verification rules](docs/plan.md#semantic-competitor-verification).
+
 ## V1.8.0 · Search with Exa
 
-Add `EXA_API_KEY` to the local `.env` file. Open **New research → Search provider** and select **Exa**. With no explicit `SEARCH_PROVIDER`, MarketLens selects Exa when its key is present and Tavily otherwise. Set `SEARCH_PROVIDER=exa` to require Exa even if its key is missing. A run uses one search account throughout, including delegated searches and follow-ups. Your model account stays independent.
+Add `EXA_API_KEY` to the local `.env` file. Open **New research → Search provider** and select **Exa**. With no explicit `SEARCH_PROVIDER`, MarketLens selects Exa when its key is present. Set `SEARCH_PROVIDER=exa` to require Exa even if its key is missing. A run uses one search account throughout, including delegated searches and follow-ups. Your model account stays independent.
 
 Use `.venv/bin/python check_connections.py config` for an offline configuration check. The optional `.venv/bin/python check_connections.py exa` makes one potentially billable search. See [Exa setup and spending controls](docs/setup.md#exa-search) and [verification results](reports/exa-search-1.8.0.md).
 
@@ -160,20 +202,20 @@ The curated and Tavily examples use different scopes and evidence. The saved Tav
 
 ## Run new research
 
-1. Follow the [connection guide](docs/setup.md), then open **New research**. Choose **Exa** or **Tavily** under **Search provider**. With **Auto** selected, set **Maximum depth** to **Quick Scan** to block all model calls. The default **Standard Research** ceiling permits one discovery request and one comparison from the selected model. A **Deep Research** ceiling requires an explicit selection.
+1. Follow the [connection guide](docs/setup.md), then open **New research**. Choose **Context.dev**, **Exa** or **Tavily** under **Search provider**. With **Auto** selected, set **Maximum depth** to **Quick Scan** to block all model calls. The default **Standard Research** ceiling permits two model requests across planning, semantic verification and final comparison. A **Deep Research** ceiling requires an explicit selection.
 2. Enter the company. Add a product category, audience or market when you want to narrow the results. **Use this scope** replaces the draft with the displayed briefing’s scope. It keeps the chosen mode and maximum depth and turns follow-up searches off. Choose a landscape scan, product and pricing comparison, market entry, strategic decision or market monitoring. Monitoring checks the selected news window once per run.
 3. In **Comparison settings**, add a capability, seats and any known complexity factors. Leave seats at zero for products billed by other units. **Search once more for gaps** is off by default. It allows at most one extra search per affected company.
-4. Check the provider notice before clicking **Run live research**. Use public terms only. The selected search provider receives search queries. Model-assisted paths share the research scope and selected public evidence with the selected provider. OpenRouter forwards this input to an upstream model provider.
+4. Check the provider notice before clicking **Run live research**. Use public terms only. The selected search provider receives search queries. If page reads are enabled, Context.dev also receives selected public result URLs. Model-assisted paths share the research scope and selected public evidence with the selected provider. OpenRouter forwards this input to an upstream model provider.
 5. Inspect the decision, activity, missing evidence and source register. Download Markdown or JSON before refreshing the browser.
 
-| Research mode | Maximum searches | Maximum model requests | How the mode spends |
+| Research mode | Maximum search and page requests | Maximum model requests | How the mode spends |
 |---|---:|---:|---|
 | Offline examples | 0 | 0 | Saved evidence, no network fallback |
 | Auto · Quick Scan ceiling | 8 | 0 | Expand queries and check evidence locally |
-| Auto · Standard ceiling, default | 15 | 2 | Optional discovery assistance and one comparison if warranted |
+| Auto · Standard ceiling, default | 15 | 2 | Optional planning, then semantic verification or final comparison within the cap |
 | Auto · Deep ceiling | 25 | 36 | Discovery assistance and optional delegation for permitted follow-up |
 | Quick Scan | 8 | 0 | Local discovery and verification |
-| Standard Research | 15 | 6 | Optional discovery, up to four profile selections and one comparison |
+| Standard Research | 15 | 6 | Planning, verification, up to four profile selections and a comparison if budget remains |
 | Deep Research | 25 | 36 | Delegated discovery, company research and comparison with one shared allowance |
 
 Set the search limit from **3** to the selected maximum. Opting into follow-up keeps that limit in place. When space is tight, MarketLens prioritizes product features. **Update news** puts dated coverage first. Archived examples retain their recorded budgets. Deep Agents permits at most six turns per agent loop and 48 tool calls per run. Failed requests count. These limits measure requests. Charges depend on provider usage and model tokens.
@@ -184,13 +226,13 @@ LangGraph checks the first comparisons and can request model assistance before f
 
 An unavailable model or failed validation leaves checked findings in place and records the fallback. Explicit manual modes stay pinned. A missing key in a pinned model mode stops before paid searches. If no evidence is usable, the app explains why the run stopped and keeps the previous briefing available for explicit restoration.
 
-The Python entry point accepts `marketlens.workflow.run_research(ResearchRequest(company="Your company"))`. The zero-argument `ResearchRequest()` retains the original Asana example. The default mode is `"auto"`. Use `ResearchRequest(max_depth="tavily")` to disable model use in Auto. Passing `mode="tavily"`, `"openai"` or `"deepagents"` pins the corresponding V1 path. The `max_depth` option applies only to Auto. The historical `tavily` depth ID means Quick Scan with whichever search provider you select. Set `SEARCH_PROVIDER=exa` in the environment or pass `control=RunControl(RunPolicy(search_provider="exa"))` for one run. The JSON export records the choice in `usage.metrics.policy.search_provider`.
+The Python entry point accepts `marketlens.workflow.run_research(ResearchRequest(company="Your company"))`. The zero-argument `ResearchRequest()` retains the original Asana example. The default mode is `"auto"`. Use `ResearchRequest(max_depth="tavily")` to disable model use in Auto. Passing `mode="tavily"`, `"openai"` or `"deepagents"` pins the corresponding V1 path. The `max_depth` option applies only to Auto. The historical `tavily` depth ID means Quick Scan with whichever search provider you select. Set `SEARCH_PROVIDER=exa` in the environment or pass `control=RunControl(RunPolicy(search_provider="exa"))` for one run. To opt in to Context.dev page reads, pass `control=RunControl(RunPolicy(search_provider="context", context_scrape=True))`. The JSON export records the provider in `usage.metrics.policy.search_provider`.
 
 ### Time and spending limits
 
 Open **New research → Time and spending limits**. Each live run starts with a 120-second deadline, adjustable from 1 to 900 seconds. **Stop research** closes admission for new provider requests and stops waiting for outstanding responses. Local verification and report assembly can finish after the deadline. A request already sent can still incur charges. If the search returned useful evidence, the briefing marks the result partial. Otherwise the workspace shows the reason and request counts.
 
-The USD limit is optional. With a positive limit, enter your highest applicable [Exa rate](https://exa.ai/docs/admin/pricing) for an auto search with highlights and up to ten results in **USD per Exa search**. For Tavily, enter the [Tavily rate](https://www.tavily.com/pricing) in **USD per basic search**. Each [basic search](https://help.tavily.com/articles/6938147944-basic-vs-advanced-search-what-s-the-difference) uses one credit. For direct OpenAI enter the full context size and upper input and output rates per million tokens. OpenRouter applies the [preset ceilings](docs/setup.md#openrouter-spending-controls) automatically. Entering zero for the spending limit permits only cached results. Without a USD limit, the request ceilings still apply. Without prices, the app reports activity and marks unavailable estimates explicitly.
+The USD limit is optional. For Context.dev enter the highest applicable USD price per [credit](https://docs.context.dev/account/credits), allowing for Burst Mode. With a positive limit, enter your highest applicable [Exa rate](https://exa.ai/docs/admin/pricing) for an auto search with highlights and up to ten results in **USD per Exa search**. For Tavily, enter the [Tavily rate](https://www.tavily.com/pricing) in **USD per basic search**. Each [basic search](https://help.tavily.com/articles/6938147944-basic-vs-advanced-search-what-s-the-difference) uses one credit. For direct OpenAI enter the full context size and upper input and output rates per million tokens. OpenRouter applies the [preset ceilings](docs/setup.md#openrouter-spending-controls) automatically. Entering zero for the spending limit permits only cached results. Without a USD limit, the request ceilings still apply. Without prices, the app reports activity and marks unavailable estimates explicitly.
 
 A capped run reserves each search and, before each model request, the full declared context plus the output ceiling of 1,200 tokens for Standard or 1,600 for Deep. Reservation is atomic across workers. A missing rate or bound blocks the affected paid path. This conservative check may decline a call whose final cost would have fit. Reported usage releases unused funds. Missing usage keeps its reservation. The estimate depends on the submitted contract rates and model limits. Use provider-side billing controls for account-wide protection. Incorrect rates, smaller declared contexts and plan-specific billing can make the invoice differ. JSON exports include the entered rates.
 
@@ -204,7 +246,7 @@ A capped run reserves each search and, before each model request, the full decla
 | Update news | Invalidate the target’s news results. Recheck the other categories and request missing results. |
 | Refresh | Invalidate the target’s saved searches before discovery. Run again within the selected limits. |
 
-The last two actions may use model calls. Search reuse requires the same session, provider account, target, query, date and filters. The in-memory cache retains up to 96 search responses that contributed at least one citation. News expires after 10 minutes, prices and discovery after 30 minutes, and product features after two hours. Expiry never extends on a hit. Reused excerpts pass through the ordinary evidence checks. Failed and empty searches can be retried.
+The last two actions may use model calls. Search reuse requires the same session, provider account, target, query, date and filters. The in-memory cache retains up to 96 contributing search and page responses. A cited page retains its originating search and can be read from the cache only when scraping is enabled. News expires after 10 minutes, prices and discovery after 30 minutes, and product features after two hours. Expiry never extends on a hit. Reused excerpts pass through the ordinary evidence checks. Failed and empty searches can be retried.
 
 Open **Run activity** for request counts, provider-reported tokens, the USD estimate, time by stage, reused searches and the change in verified fields after initial verification. Markdown and JSON carry the same measurements. Field coverage counts one category per product. It cannot assess whether an interpretation was useful. The counts belong to the original run. No additional provider calls are needed to render or export it. The activity limit describes the active provider path. The research decision also records the original ceiling, the suggested level and the depth that delivered the result.
 
@@ -228,4 +270,4 @@ uv run --locked --group quality mypy
 uv run --locked python -m benchmarks.offline
 ~~~
 
-Never include local credentials, virtual environments, browsing profiles or raw provider responses in a shared ZIP.
+Never include the local `.marketlens/` evaluation directory, credentials, virtual environments, browsing profiles or raw provider responses in a shared ZIP.

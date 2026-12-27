@@ -46,9 +46,7 @@ def plan(
             subjects = ", ".join(f"{company} ({topic})" for company, topic in targets.items())
             reasons.append(f"{name} only the selected gaps in one follow-up pass — {subjects}.")
         if depth == "openai":
-            reasons.append(
-                "Use one comparison of verified evidence. Skip model extraction and repeat searches."
-            )
+            reasons.append("A model comparison of verified evidence could help if the budget allows it.")
 
     return RouteInfo(
         requested=requested,

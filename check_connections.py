@@ -10,10 +10,12 @@ import openai
 from dotenv import dotenv_values
 from tavily import TavilyClient, errors
 
+from marketlens.context_dev import ContextClient
 from marketlens.exa import ExaClient
 from marketlens.providers import (
     DEFAULT_DIRECT,
     ROUTER,
+    SEARCH_KEYS,
     SEARCH_LABELS,
     ModelRoute,
     configured,
@@ -24,7 +26,9 @@ from marketlens.search import screened_source
 ENV_FILE = Path(__file__).resolve().with_name(".env")
 DEFAULT_MODEL = DEFAULT_DIRECT
 LABELS: dict[str, str] = dict(SEARCH_LABELS.items(), openai="OpenAI", openrouter="OpenRouter")
+KEYS: dict[str, str] = dict(SEARCH_KEYS.items(), openai="OPENAI_API_KEY", openrouter="OPENROUTER_API_KEY")
 QUERY = "Asana project management software alternatives for small teams"
+CONTEXT_PAGE = "https://asana.com/pricing"
 
 
 class UnexpectedReply(Exception):
@@ -102,6 +106,21 @@ def check_exa(key: str) -> str:
     return "Asana search returned a usable link with an excerpt."
 
 
+def check_context(key: str, *, scrape: bool = False) -> str:
+    """Each explicit probe makes one call. A search never follows a result link."""
+    with ContextClient(api_key=key) as client:
+        if scrape:
+            response = client.scrape(url=CONTEXT_PAGE, timeout=20)
+            rows = response.get("results") or []
+            page = screened_source(rows[0], "pricing", key) if len(rows) == 1 else None
+            if not page or page.url != CONTEXT_PAGE:
+                raise UnexpectedReply("The scrape returned no usable text for the requested page.")
+            return "Asana pricing page returned usable text."
+        response = client.search(query=QUERY, max_results=1, topic="general", timeout=10)
+    _search_hosts(response, key)
+    return "Asana search returned a usable link with an excerpt."
+
+
 def check_tavily(key: str) -> str:
     # Passing an empty string explicitly selects the SDK's keyless mode.
     with TavilyClient(api_key=key) as client:
@@ -117,13 +136,14 @@ def explain_error(exc: Exception, provider: str = "") -> str:
     # Provider errors can contain part of a submitted key. Never echo their text.
     if isinstance(exc, httpx.HTTPStatusError):
         status = exc.response.status_code
-        if provider == "exa":
+        if provider in ("context", "exa"):
+            label = LABELS[provider]
             return {
-                401: "Exa rejected the key. Check EXA_API_KEY.",
-                402: "Check Exa credits and spending limits.",
-                403: "Check Exa key permissions.",
-                429: "Exa rate limit reached. Try later.",
-            }.get(status, f"Exa returned HTTP {status}. Check the search service and account settings.")
+                401: f"{label} rejected the key. Check {KEYS[provider]}.",
+                402: f"Check {label} credits and spending limits.",
+                403: f"Check {label} key permissions.",
+                429: f"{label} rate limit reached. Try later.",
+            }.get(status, f"{label} returned HTTP {status}. Check the service and account settings.")
         return {
             401: "OpenRouter rejected the key. Check OPENROUTER_API_KEY.",
             402: "Check OpenRouter credits and the key spending limit.",
@@ -174,12 +194,15 @@ def main(argv=None) -> int:
             "openrouter-auth",
             "openai",
             "openai-auth",
+            "context",
+            "context-scrape",
             "exa",
             "tavily",
             "tavily-keyless",
         ),
         help="config checks local settings offline. Default generates text and runs a keyed search "
-        "with the configured providers. exa runs one search that may incur charges. "
+        "with the configured providers. context and exa each run one search. "
+        "Only context-scrape reads the Asana pricing page. These requests may incur charges. "
         "openrouter-auth checks the key only. openai-auth only looks up "
         "a model. tavily-keyless only tests public search.",
     )
@@ -199,14 +222,14 @@ def main(argv=None) -> int:
         try:
             search = configured_search(config)
         except ValueError:
-            print("[FAIL] Set SEARCH_PROVIDER to exa or tavily.")
+            print("[FAIL] Set SEARCH_PROVIDER to exa, tavily or context.")
             return 1
         if service == "config":
             print(
                 f"Selected {route.label} · {route.model} · {SEARCH_LABELS[search]} · "
                 "local configuration only, no requests."
             )
-            for variable in (route.key_name, f"{search.upper()}_API_KEY"):
+            for variable in (route.key_name, SEARCH_KEYS[search]):
                 present = bool(setting(variable))
                 print(f"{variable} is {'set' if present else 'missing'}.")
                 success &= present
@@ -218,7 +241,7 @@ def main(argv=None) -> int:
         label = LABELS[provider]
         if keyless:
             label += " (keyless)"
-        variable = f"{provider.upper()}_API_KEY"
+        variable = KEYS[provider]
         key = "" if keyless else setting(variable)
         if not keyless and not key:
             print(f"[MISSING] {label} — set {variable} in .env.")
@@ -230,6 +253,11 @@ def main(argv=None) -> int:
             elif provider == "openai":
                 model = setting("OPENAI_MODEL") or DEFAULT_MODEL
                 summary = check_openai(key, model, auth_only=name == "openai-auth")
+            elif provider == "context":
+                scrape = name == "context-scrape"
+                action = f"scrape of {CONTEXT_PAGE}" if scrape else "search for Asana alternatives"
+                print(f"Running one {label} {action}. This request may incur charges.", flush=True)
+                summary = check_context(key, scrape=scrape)
             elif provider == "exa":
                 print(
                     "Running one Exa search for Asana alternatives. This request may incur charges.",

@@ -14,8 +14,9 @@ from typing import Literal, TypeVar
 
 import httpx
 
-from .models import RunMetrics, RunPolicy, Source, SourceKind
+from .models import CONTEXT_SCRAPE_LIMIT, RunMetrics, RunPolicy, Source, SourceKind
 from .providers import SEARCH_LABELS, SearchProvider
+from .trajectory import Trajectory
 
 T = TypeVar("T")
 Refresh = Literal["expired", "news", "all"]
@@ -28,12 +29,22 @@ MISSING_SEARCH_RATE = (
 
 
 def missing_search_rate(provider: SearchProvider) -> str:
+    if provider == "context":
+        return (
+            "Your spending limit requires a Context.dev rate. In New research → Time and spending limits, "
+            "enter your highest applicable rate in “USD per Context.dev credit”, including any burst premium."
+        )
     if provider == "exa":
         return (
             "Your spending limit requires an Exa rate. In New research → Time and spending limits, "
             "enter your account rate in “USD per Exa search”."
         )
     return MISSING_SEARCH_RATE
+
+
+def _context_credits(scrape: bool) -> int:
+    """One page read, or a web search plus highlights."""
+    return 1 if scrape else 2
 
 
 class InterruptedRun(RuntimeError):
@@ -98,6 +109,7 @@ class RunControl:
         refresh: Refresh = "expired",
         clock: Callable[[], float] = monotonic,
     ):
+        self.trajectory = Trajectory()
         self.policy = policy or RunPolicy()
         self.cache = cache
         self.refresh = refresh
@@ -116,6 +128,8 @@ class RunControl:
         self._router_receipts = 0
         self._priced = True
         self._searches = 0
+        self._context_scrapes = 0
+        self._context_pending = {False: 0, True: 0}
         self._keyless = self._credits = self._receipts = 0
         self._hits = self._oldest = 0
         self._reuse_until = self.started + min(TTL.values())
@@ -125,6 +139,7 @@ class RunControl:
         self._before: set[tuple[str, str]] = set()
         self._base_searches = self._base_models = 0
         self._pending: dict[str, Entry] = {}
+        self._origins: list[tuple[Source, Source]] = []
 
     def cancel(self) -> None:
         self._cancel.set()
@@ -175,16 +190,24 @@ class RunControl:
             if pages and self.cache and not self.stopped:
                 self._pending[key] = self.cache.entry(pages)
 
+    def link_read(self, snippet: Source, page: Source) -> None:
+        """A cited page also needs its originating search to be independently reusable."""
+        if self.cache:
+            with self._lock:
+                self._origins.append((snippet, page))
+
     def publish(self, cited: list[Source]) -> None:
         """Retain only searches that contributed evidence. Preserve context for re-verification."""
         if not self.cache:
             return
 
         def identity(page: Source):
-            return (page.kind, page.url, page.title, page.excerpt, page.published)
+            return (page.kind, page.url, page.title, page.excerpt, page.published, page.scraped)
 
         used = {identity(page) for page in cited}
         with self._lock:
+            used.update(identity(snippet) for snippet, page in self._origins if identity(page) in used)
+            self._origins.clear()
             for key, entry in self._pending.items():
                 if any(identity(page) in used for page in entry.sources):
                     self.cache.put(key, entry)
@@ -204,16 +227,28 @@ class RunControl:
         if amount is None:
             self._priced = False
 
-    def search(self, *, keyless: bool = False) -> None:
+    def search(self, *, keyless: bool = False, scrape: bool = False) -> None:
         with self._lock:
+            self.check()
             provider = self.policy.search_provider or "tavily"
             label = SEARCH_LABELS[provider]
+            if type(scrape) is not bool:
+                raise InterruptedRun("Invalid page read request.")
             if keyless and provider != "tavily":
-                raise InterruptedRun("Exa requires an API key.")
+                raise InterruptedRun(f"{label} requires an API key.")
+            if self.policy.context_scrape and provider != "context":
+                raise InterruptedRun("Page reads require Context.dev as the selected search provider.")
+            if scrape and not self.policy.context_scrape:
+                raise InterruptedRun("Context.dev page reads were not enabled for this run.")
+            if scrape and self._context_scrapes >= CONTEXT_SCRAPE_LIMIT:
+                raise InterruptedRun("Context.dev page read limit reached.")
             if self.policy.search_limit is not None and self._searches >= self.policy.search_limit:
-                self._reason = f"{label} search limit reached."
+                unit = "request" if provider == "context" else "search"
+                self._reason = f"{label} {unit} limit reached."
                 raise InterruptedRun(self._reason)
             amount = ZERO if keyless else self.policy.search_usd
+            if provider == "context" and amount is not None:
+                amount *= _context_credits(scrape)
             # Without a cap Exa can supply the estimate after the call.
             if provider == "exa" and self.policy.limit_usd is None and amount is None:
                 amount = ZERO
@@ -222,10 +257,17 @@ class RunControl:
             self._spent += amount or ZERO
             self._searches += 1
             self._keyless += int(keyless)
+            if provider == "context":
+                self._context_scrapes += int(scrape)
+                self._context_pending[scrape] += 1
 
-    def search_receipt(self, usage: object) -> None:
+    def search_receipt(self, usage: object, *, scrape: bool = False) -> None:
         """Track reported search units separately from conservative spend estimates."""
-        if not isinstance(usage, dict):
+        if (
+            not isinstance(usage, dict)
+            or type(scrape) is not bool
+            or (scrape and self.policy.search_provider != "context")
+        ):
             return
         if self.policy.search_provider == "exa":
             total = usage.get("total")
@@ -243,16 +285,34 @@ class RunControl:
         credits = usage.get("credits")
         if type(credits) is int and credits >= 0:
             with self._lock:
+                if self.policy.search_provider == "context":
+                    # A missing or invalid receipt keeps the original reservation.
+                    # A page receipt can never settle a web search or vice versa.
+                    if not self._context_pending[scrape]:
+                        return
+                    self._context_pending[scrape] -= 1
+                    delta = credits - _context_credits(scrape)
+                    self._spent += delta * (self.policy.search_usd or ZERO)
+                    if self.policy.limit_usd is not None and delta > 0:
+                        self._overrun = True
+                        self._reason = (
+                            "Context.dev reported more credits than reserved. Further calls stopped."
+                        )
                 self._credits += credits
                 self._receipts += 1
 
     def attempted(self) -> str:
         """Show attempts even when no evidence survived to create a report."""
         with self._lock:
-            details = [
-                f"{self._searches} search attempt{'s' if self._searches != 1 else ''}",
-                f"{self.http_calls} model request{'s' if self.http_calls != 1 else ''}",
-            ]
+            provider = self.policy.search_provider or "tavily"
+            label = SEARCH_LABELS[provider]
+            searches = self._searches - self._context_scrapes
+            details = [f"{searches} search attempt{'s' if searches != 1 else ''}"]
+            if provider == "context":
+                details.append(
+                    f"{self._context_scrapes} page read attempt{'s' if self._context_scrapes != 1 else ''}"
+                )
+            details.append(f"{self.http_calls} model request{'s' if self.http_calls != 1 else ''}")
             if self._searches:
                 if self.policy.search_provider == "exa":
                     details.append(
@@ -263,10 +323,10 @@ class RunControl:
                 elif self._receipts:
                     unit = "credit" if self._credits == 1 else "credits"
                     details.append(
-                        f"Tavily reported {self._credits} {unit} ({self._receipts}/{self._searches} receipts)"
+                        f"{label} reported {self._credits} {unit} ({self._receipts}/{self._searches} receipts)"
                     )
                 else:
-                    details.append("Tavily credit usage unavailable")
+                    details.append(f"{label} credit usage unavailable")
             if self.http_calls:
                 details.append(f"Model usage reports received ({self._reported}/{self.http_calls})")
             summary = " · ".join(details)
@@ -427,6 +487,7 @@ class RunControl:
                 router_cost_usd=self._router_total if models and self._router_receipts == models else None,
                 exa_cost_usd=self._exa_total if exa and self._receipts else None,
                 keyless_searches=self._keyless,
+                context_scrapes=self._context_scrapes,
                 search_receipts=self._receipts,
                 search_credits=self._credits,
                 estimated_usd=self._spent if known else None,

@@ -2,6 +2,7 @@
 
 import html
 import re
+from collections.abc import Callable
 from urllib.parse import quote
 
 from .comparison import product_claims
@@ -36,6 +37,16 @@ def candidate_reason(candidate: Candidate) -> str:
     if reason and reason != candidate.reason:
         return f"{candidate.reason} · {reason}"
     return candidate.reason
+
+
+def cited_reason(candidate: Candidate, target: str, cite: Callable[[str, list[str]], str]) -> str:
+    """Place each cited phrase beside the evidence for that specific company."""
+    if not (proof := candidate.semantic_evidence):
+        return cite(candidate_reason(candidate), candidate.source_ids)
+    parts = proof.explanation(candidate.name, target, candidate.relationship)
+    if candidate.relationship_reason:
+        parts.append(("· " + candidate.relationship_reason, []))
+    return " ".join(cite(text, ids) for text, ids in parts)
 
 
 def price_terms(profile: Profile | None) -> list[tuple[str, str]]:
@@ -214,7 +225,10 @@ class BriefView:
         usage = self.brief.usage
         if not usage:
             return []
-        rows = [(f"{self.search_label} searches", usage.searches, usage.search_limit)]
+        unit = (
+            "requests" if usage.metrics and usage.metrics.policy.search_provider == "context" else "searches"
+        )
+        rows = [(f"{self.search_label} {unit}", usage.searches, usage.search_limit)]
         if usage.model_limit or self.auto:
             rows.append((f"{self.provider_label} model calls", usage.model_calls, usage.model_limit))
         if usage.tool_limit:
@@ -248,7 +262,9 @@ class BriefView:
         )
         if usage.model_calls and not m.reported_calls:
             tokens = f"Usage unavailable for {usage.model_calls} model calls"
-        cache = f"{m.cache_hits} searches reused"
+        context = m.policy.search_provider == "context"
+        unit = "requests" if context else "searches"
+        cache = f"{m.cache_hits} {unit} reused"
         if m.cache_hits:
             cache += f" · Oldest result {m.oldest_hit_seconds} seconds old"
         stages = " · ".join(f"{name} {ms / 1000:.2f}s" for name, ms in m.stage_ms.items())
@@ -261,7 +277,7 @@ class BriefView:
             (
                 "Evidence after initial verification",
                 f"{m.before_fields} → {m.after_fields} covered fields · {m.added_fields} added · {m.lost_fields} withdrawn · "
-                f"{m.extra_searches} further searches · {m.extra_model_calls} further model calls",
+                f"{m.extra_searches} further {unit} · {m.extra_model_calls} further model calls",
             ),
         ]
         if route := m.policy.model_route:
@@ -269,13 +285,20 @@ class BriefView:
         if m.router_cost_usd is not None:
             rows.append(("OpenRouter reported cost", f"USD {m.router_cost_usd:f} · model calls only"))
         if usage.searches:
-            if self.search_label == "Exa":
+            if m.policy.search_provider == "exa":
                 cost = f"USD {m.exa_cost_usd:f}" if m.exa_cost_usd is not None else "unavailable"
                 details = f"Exa estimate {cost}"
             else:
-                label = "Public keyless" if m.keyless_searches == usage.searches else "Account"
+                if context:
+                    web = usage.searches - m.context_scrapes
+                    label = (
+                        f"{web} web search attempt{'s' if web != 1 else ''} · "
+                        f"{m.context_scrapes} page read attempt{'s' if m.context_scrapes != 1 else ''}"
+                    )
+                else:
+                    label = "Public keyless" if m.keyless_searches == usage.searches else "Account"
                 credits = (
-                    f"{m.search_credits} credits reported"
+                    f"{m.search_credits} credit{'s' if m.search_credits != 1 else ''} reported"
                     if m.search_receipts
                     else "Credit usage unavailable"
                 )
@@ -396,12 +419,14 @@ def render_markdown(report: Briefing) -> str:
         relationship = f" {view.relationships.get(c.name, 'Unclassified')} |" if view.relationships else ""
         rows.append(
             f"| {rank} | {_text(c.name)} |{relationship} {c.confidence.title()} | "
-            f"{cited(candidate_reason(c), c.source_ids)} |"
+            f"{cited_reason(c, req.company, cited)} |"
         )
     if report.discovery_notes:
         rows += ["", "### Discovery notes", ""] + ["- " + _text(note) for note in report.discovery_notes]
         if report.category_refs:
             rows.append("- " + cited("Category evidence", report.category_refs))
+        if report.offering_refs:
+            rows.append("- " + cited("Target offering evidence", report.offering_refs))
         if report.alias_refs:
             rows.append("- " + cited("Company alias evidence", report.alias_refs))
     if view.official_sites:
@@ -513,5 +538,6 @@ def render_markdown(report: Briefing) -> str:
         rows.append("No sources were verified.")
     for s in report.sources:
         date_label = f" · {s.published}" if s.published else ""
-        rows.append(f"{view.index[s.id]}. [{_text(s.title)}]({url(s.id)}) · {s.kind}{date_label}")
+        origin = " · Context.dev page" if getattr(s, "scraped", False) else ""
+        rows.append(f"{view.index[s.id]}. [{_text(s.title)}]({url(s.id)}) · {s.kind}{date_label}{origin}")
     return "\n".join(rows) + "\n"

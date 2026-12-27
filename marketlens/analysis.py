@@ -25,6 +25,7 @@ from .models import (
 from .pricing import MONEY, PERIOD, amount_supported, fee_matches_buyer, official, primary_price
 from .products import attributed, product_pattern
 from .providers import ModelRoute, chat_model
+from .semantic import ReviewRequest, SemanticReview, review_competitors
 from .vocabulary import task_phrase
 
 
@@ -171,7 +172,7 @@ def _announcement(source: Source, candidate: Candidate) -> str | None:
     return None
 
 
-def passages(source: Source) -> Iterator[str]:
+def passages(source: Source, *, max_length: int = 200) -> Iterator[str]:
     data = source.excerpt
     if source.kind == "pricing":
         # Some pricing cards put the plan, price and unit on separate lines.
@@ -181,18 +182,28 @@ def passages(source: Source) -> Iterator[str]:
             r"\1 \2 \3",
             data,
         )
-        # Keep the adjacent lines intact for verification against the raw page.
+        # Preserve the labeled regular price alongside the offer and billing unit.
+        # Never bridge an intervening tier heading or an unlabeled second price.
+        amount = r"[$£€₹][ \t]*\d+(?:\.\d+)?(?:USD)?"
         for match in re.finditer(
-            r"(?im)^(?:#+\s*)?[A-Z][\w +.-]{1,24}\n(?:\s*\n[^#$\n]{10,110}\n)?\s*"
-            r"[$£€₹]\s*\d+(?:\.\d+)?(?:USD)?\s*\n\s*(?:per |seat\s*/)"
-            r"\s*[^\n]{2,64}(?:\s*\n\s*Total[^\n]*\s*\n\s*Billed annually)?",
+            r"(?im)^(?:#+[ \t]*)?(?P<plan>[A-Z][\w +.-]{1,24})[ \t]*\n\s*"
+            r"(?P<description>[^#$£€₹\n]{10,110}\n\s*)?"
+            rf"{amount}(?:[ \t]*\n\s*regular price[ \t]+{amount})?\s+"
+            r"(?:per |(?:user|member|seat)[ \t]*/)"
+            r"[ \t]*[^\n]{2,64}(?:\s*\n\s*Total[^\n]*\s*\n\s*Billed annually)?"
+            r"(?:\s*\n\s*(?:All of [\w +.-]+, plus:\s+)?(?:- )?"
+            r"\d{1,6}\s*(?:-|to)\s*\d{1,6} (?:users|seats|members)[ \t]*$)?",
             source.excerpt,
         ):
-            yield clean(match[0])
+            # A description between the heading and price is evidence, not part of the tier name.
+            if match["description"]:
+                yield clean(match["plan"]) + "\n" + clean(match[0][match.end("plan") - match.start() :])
+            else:
+                yield clean(match[0])
     for sentence in re.split(r"[\r\n]+|\[\.\.\.\]|(?<=[.!?])\s+(?=[A-Z])", data):
         line = clean(sentence.replace("[...]", ""))
         if (
-            12 <= len(line) <= 200
+            12 <= len(line) <= max_length
             and not NOISE.search(line)
             and not re.search(r"[|\[\]<>]|\.\.\.|illustration showing|screenshot|^free forever", line, re.I)
         ):
@@ -322,6 +333,9 @@ def extract(candidate: Candidate, sources: list[Source], req: ResearchRequest, t
                 weight += int(bool(re.search(r"\bbilled\b|annual billing", line, re.I)))
                 weight += int(bool(re.search(r"\b(?:user|seat|member)\b", line, re.I)))
                 weight += int(any(t in src.title.lower() for t in req.industry.lower().split() if len(t) > 5))
+                band = re.search(r"\b(\d{1,6})\s*(?:-|to)\s*(\d{1,6}) (?:users|seats|members)\b", line, re.I)
+                if req.seats and band:
+                    weight += 3 if int(band[1]) <= req.seats <= int(band[2]) else -3
                 prices.append((weight, claim))
                 continue
             # A complete audience statement can be longer than a feature bullet.
@@ -432,8 +446,10 @@ def check_requirement(
         ):
             continue
         vendor = official(candidate, source)
-        for line in passages(source):
-            statements = list(assertions(line, req.capability))
+        # Keep whole plan descriptions, including qualifiers at the end.
+        # Leave the shorter limit for feature selection and model excerpts.
+        for line in passages(source, max_length=300):
+            statements = list(assertions(line, req.capability, product=candidate.name))
             if not statements or not attributed(candidate, source, line):
                 continue
             # A review may discuss several products in one sentence. Require
@@ -542,6 +558,9 @@ class ModelAnalyst:
     def discover(self, req: ResearchRequest, pages: list[Source]) -> DiscoveryPlan:
         return plan_discovery(self._client, req, pages)
 
+    def verify_competitors(self, review: ReviewRequest) -> SemanticReview:
+        return review_competitors(self._client, review)
+
     def analyze(self, candidate: Candidate, sources: list[Source], req: ResearchRequest) -> Profile:
         evidence = []
         for source in sources:
@@ -550,7 +569,7 @@ class ModelAnalyst:
             if source.kind != "news":
                 for line in dict.fromkeys(_supported_lines(source, candidate, req)):
                     if size + len(line) + 1 <= 1600:
-                        lines.append(line)
+                        lines.append(line.replace("\n", " "))
                         size += len(line) + 1
                 if not lines:
                     continue
