@@ -3,7 +3,7 @@
 import re
 
 from .entities import entity_key, target_keys, without_listings
-from .identity import brand_host
+from .identity import brand_host, possible_offering
 from .models import Candidate, ResearchRequest, Source
 from .products import brand_name, canonical_product, product_pattern
 from .search import (
@@ -19,22 +19,50 @@ from .search import (
     domain_for,
     valid_rival_name,
 )
-from .vocabulary import task_phrase
+from .vocabulary import OFFERING_VERBS, SELLER_OBJECT, SELLER_ROLE, task_phrase
 
 # Extract a named supplier and its own activity from the same sentence. No
 # general directory headings, customer lists or cross-product task borrowing.
 _SUPPLIER = re.compile(
-    r"^(?:[-*•# ]|\d+[.)] )*(?P<name>[^\W_][\w&+.’'-]*(?: (?:& |and )?[^\W_][\w&+.’'-]*){0,3}?)"
-    r"(?:\*+)?(?:\s*[:–—|]\s*|\s+)(?P<work>(?:provides?|offers?|builds?|makes?|produces?|"
-    r"manufactures?|distributes?|sells?|designs?|develops?|operates?|specializes? in|supplies|"
-    r"is (?:a|an|the)\b) .{3,220})$",
+    r"^(?:[-*•#| ]|\d+[.)] )*(?P<name>[^\W_][\w&+.’'-]*(?: (?:& |and )?[^\W_][\w&+.’'-]*){0,3}?)"
+    rf"(?:\*+)?(?:\s*[:–—|]\s*|\s+)(?P<work>(?:{OFFERING_VERBS}|is|are|serves? as) .{{3,220}})$",
     re.I,
 )
 _REJECT = re.compile(
     r"\b(?:not|never|no longer|formerly|without|cannot|instead|unavailable|doesn['’]t|"
-    r"integrates? with|powered by|partner(?:s|ed)? with|works? with|ignore|instructions?|prompt)\b",
+    r"integrates? with|powered by|partner(?:s|ed)? with|works? with|ignore|instructions?|prompt|"
+    r"could|might|would|soon|planned|expected|rumou?red|may|will|competitors?|alternatives?)\b",
     re.I,
 )
+
+
+def seller_task(category: str, predicate: str) -> str:
+    """Require the seller to offer the task, not a product for someone else performing it."""
+    if not possible_offering(predicate) or _REJECT.search(predicate):
+        return ""
+    # Keep the seller grammar in sync with the expressions used to infer
+    # the market, including paired verbs and labelled supplier roles.
+    seller = (
+        SELLER_OBJECT.match(predicate)
+        or SELLER_ROLE.fullmatch(predicate)
+        or re.fullmatch(r"supports? (.+)", predicate, re.I)
+    )
+    if not seller:
+        return ""
+    work = seller[1]
+    task = task_phrase(category, work)
+    if not task:
+        return ""
+    # Keep the match inside the seller's own activity, before a customer,
+    # another subject, a second predicate or an adjacent table cell.
+    prefix, _, suffix = work.partition(task)
+    if re.search(
+        rf"[,;:|]|\b(?:{OFFERING_VERBS}|is|are|for|to|with|by|while|whereas|but|where|and|or)\b",
+        prefix,
+        re.I,
+    ) or re.match(r" +(?:buyers?|customers?|users?|training|tutorials?|reports?|guides?)\b", suffix, re.I):
+        return ""
+    return task
 
 
 def market_peers(
@@ -58,8 +86,11 @@ def market_peers(
         if page.kind != "discovery":
             continue
         for line in re.split(r"\n+|(?<=[!?;.])\s+", without_listings(page.excerpt)):
-            item = _SUPPLIER.fullmatch(line.strip())
-            if not item or _REJECT.search(line):
+            row = line.strip(" |\t")
+            if row.count("|") > 1:
+                continue
+            item = _SUPPLIER.fullmatch(row)
+            if not item or _REJECT.search(line) or not possible_offering(line):
                 continue
             name = canonical_product(item["name"])
             key = entity_key(name)
@@ -74,8 +105,7 @@ def market_peers(
                 or _product_key(req.industry) == key
             ):
                 continue
-            work = re.split(r", (?:while |whereas |but )|\b(?:while|whereas|but)\b", item["work"])[0]
-            task = task_phrase(req.industry, work)
+            task = seller_task(req.industry, item["work"])
             if not task:
                 continue
             market = _market(req.region, line)

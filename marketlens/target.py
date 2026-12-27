@@ -14,15 +14,15 @@ from .identity import (
     company_overviews,
     compatible_domains,
     overview_domain,
-    overview_offerings,
     overview_passages,
     possible_offering,
 )
 from .models import Candidate, ResearchRequest, Source
-from .products import brand_name, product_pattern
+from .products import _LEGAL, brand_name, product_pattern
 from .search import (
     _VENDOR_SITES,
     WebResearch,
+    _audience,
     _independent,
     _market,
     _Match,
@@ -32,7 +32,10 @@ from .search import (
     _short_forms,
 )
 from .vocabulary import (
+    ASSORTMENT,
     OFFERING_VERBS,
+    SELLER_OBJECT,
+    SELLER_ROLE,
     literal_topic,
     offering_category,
     offering_options,
@@ -51,6 +54,115 @@ class TargetEvidence:
     description: str = ""
     category: str = ""
     unresolved_offerings: tuple[str, ...] = ()
+
+
+_ANOTHER_SUBJECT = re.compile(
+    rf"\s+(?:(?i:while|whereas|but)\b|(?i:and) [A-Z][\w.-]*(?: [A-Z][\w.-]*){{0,3}} "
+    rf"(?i:{OFFERING_VERBS})\b)"
+)
+_PROFILE_PREFIX = re.compile(
+    r"(?:(?:about(?: the company)?|(?:(?:company|business|vendor|supplier) )?"
+    r"(?:profile|overview|description)) *[:–—-] *|"
+    r"(?:based in|headquartered in|in) [\w -]{2,55}, +)",
+    re.I,
+)
+_NON_OFFERING = re.compile(
+    r"^(?:and |privately (?:held|owned)|publicly (?:traded|listed)|family[- ]owned|"
+    r"(?:featured|popular|latest|related) (?:products|services|solutions)|"
+    rf"(?:buyers?|customers?|users?|consumers?) of |{ASSORTMENT})"
+    r"|\b(?:business profile|stock price|market cap|investor relations|terms of service|"
+    r"headquarters|press releases?|annual reports?|read more|contact sales)\b",
+    re.I,
+)
+_PUBLISHER_BREAK = re.compile(r"\n+|(?<!\bInc\.)(?<!\bCo\.)(?<!\bCorp\.)(?<!\bLtd\.)(?<=[.!?;])\s+", re.I)
+
+
+def _offering_context(clause: str, topic: str) -> bool:
+    """A customer market after 'for' cannot establish the seller's own activity."""
+    before = clause.partition(topic)[0]
+    return not (
+        _NON_OFFERING.search(topic)
+        or (
+            re.search(r"\b(?:for|sold to|serving) (?:[\w-]+ ){0,3}$", before, re.I)
+            and not re.match(r"\w+ing ", topic, re.I)
+        )
+    )
+
+
+def _seller_topics(name: str, passage: str, *, title: bool) -> list[str]:
+    """Read the concrete product in a seller's statement, retaining only exact quotes."""
+    clause = _ANOTHER_SUBJECT.split(passage, maxsplit=1)[0].rstrip(",")
+    text = without_listings(clause)
+    topics = offering_options(name, text, title=title)
+    if not title and possible_offering(text):
+        subject = re.match(rf"(?:{re.escape(brand_name(name))}(?:{_LEGAL})?|we) +", text, re.I)
+        if subject:
+            predicate = text[subject.end() :]
+            # "Designs and builds X", "a manufacturer and distributor of X",
+            # and "a supplier of a range of X" all describe the same object.
+            if match := SELLER_OBJECT.match(predicate):
+                product = match[1]
+                if topic := offering_category(product):
+                    topics.insert(0, topic)
+                # A single word still needs corroboration before it can be used.
+                elif (
+                    single := re.fullmatch(r"([^\W\d_]+)(?: (?:for|in|to) .+)?[.!]?", product)
+                ) and usable_topic(single[1], allow_single=True):
+                    topics.append(single[1])
+            elif (role := SELLER_ROLE.fullmatch(predicate)) and (topic := offering_category(role[1])):
+                topics.insert(0, topic)
+    return list(
+        dict.fromkeys(
+            t
+            for t in topics
+            if t in clause and entity_key(t) != entity_key(name) and _offering_context(clause, t)
+        )
+    )
+
+
+def _publisher_claim(sentence: str, subject: re.Match[str]) -> str:
+    """Accept a short profile label or location, never another party's predicate."""
+    prefix = sentence[: subject.start()]
+    if prefix and not _PROFILE_PREFIX.fullmatch(prefix):
+        return ""
+    if not possible_offering(sentence) or re.search(
+        r"\b(?:competitors?|versus|vs|compared|alternatives?|plans? to|may|might|could|"
+        r"will|would|if|rumou?red|invests? in|formerly|no longer)\b|\?",
+        sentence,
+        re.I,
+    ):
+        return ""
+    return _ANOTHER_SUBJECT.split(sentence[subject.start() :], maxsplit=1)[0].rstrip(",")
+
+
+def offering_hint(name: str, pages: list[Source]) -> str:
+    """One publisher's seller statement can guide a lookup, never confirm the market."""
+    brand = product_pattern(brand_name(name))
+    excluded = target_keys(name, pages)
+    for page in pages:
+        site = _publisher(page.url)
+        if page.kind != "discovery" or site in _VENDOR_SITES or brand_host(name, site):
+            continue
+        for raw in [page.title, *_PUBLISHER_BREAK.split(page.excerpt)]:
+            sentence = without_listings(raw).strip(" \t#*•")
+            if len(sentence) > 500 or not (subject := brand.search(sentence)):
+                continue
+            claim = _publisher_claim(sentence, subject)
+            seller = re.match(rf"{brand.pattern}(?:{_LEGAL})? +", claim, re.I)
+            if not seller:
+                continue
+            predicate = claim[seller.end() :]
+            if not (SELLER_OBJECT.match(predicate) or SELLER_ROLE.fullmatch(predicate)):
+                continue
+            for phrase in _seller_topics(name, claim, title=False):
+                if phrase in raw and entity_key(phrase) not in excluded and usable_topic(phrase):
+                    return phrase
+    return ""
+
+
+def _scope_fit(req: ResearchRequest, text: str) -> int:
+    """Use the buyer's own context only to break ties between supported offerings."""
+    return int(_market(req.region, text)) + int(_audience(req.audience, text))
 
 
 def _narrow(req: ResearchRequest, choices: list[Identity], pages: list[Source]) -> list[Identity]:
@@ -179,10 +291,10 @@ def _outside_descriptions(
             # Keep the mention in the deduplicator so a syndicated copy of
             # the same statement cannot count as independent evidence.
             vendors.add(site)
-        for raw in [page.title, *re.split(r"\n+|(?<=[.!?;])\s+", page.excerpt)]:
+        for raw in [page.title, *_PUBLISHER_BREAK.split(page.excerpt)]:
             sentence = without_listings(raw).strip(" \t#*•")
             subject = brand.search(sentence)
-            if len(sentence) > 500 or not subject or (required and not possible_offering(sentence)):
+            if len(sentence) > 500 or not subject or not possible_offering(sentence):
                 continue
             shared = _shared_offering(sentence, brand, pairs)
             phrases: list[str] = []
@@ -194,28 +306,27 @@ def _outside_descriptions(
                 # both subjects. Extract its literal offering in Quick Scan too.
                 phrases.append(offering_category(shared))
                 phrases.extend(literal_topic(t, shared) for t in topics)
-            elif not re.search(
-                r"\b(?:vs|versus|compared|alternatives?|competitors?|integrates?|customers? of|"
-                r"uses?|adopts?|buys?|purchases?|instead|unlike|while|whereas|but|"
-                r"not|never|formerly|without|partners? with|invests? in|relies on)\b",
-                sentence,
-                re.I,
-            ) and not any(peer.search(sentence) for peer in peers):
-                # Keep only the company's own predicate, even when the
-                # publisher leads with a location or a profile label.
-                claim = sentence if raw == page.title else sentence[subject.start() :]
-                phrases.extend(offering_options(target.name, claim, title=raw == page.title))
-                if re.match(
+            elif not any(peer.search(sentence) for peer in peers):
+                if raw == page.title:
+                    phrases.extend(_seller_topics(target.name, sentence, title=True))
+                claim = _publisher_claim(sentence, subject)
+                if claim:
+                    phrases.extend(_seller_topics(target.name, claim, title=False))
+                if claim and re.match(
                     rf"^(?:,? (?:Company|Inc\.?|Ltd\.?|Corp\.?))? (?:is|are|{OFFERING_VERBS}|"
                     r"helps?|enables?|operates? through|speciali[sz]es? in|engages? in)\b",
                     sentence[subject.end() :],
                     re.I,
                 ):
-                    phrases.extend(literal_topic(t, claim) for t in topics)
+                    phrases.extend(
+                        text
+                        for t in topics
+                        if (text := literal_topic(t, claim)) and _offering_context(claim, text)
+                    )
             for phrase in dict.fromkeys(filter(None, phrases)):
                 if required:
                     phrase = _scoped_phrase(required, phrase)
-                if not phrase or phrase not in raw:
+                if not phrase or phrase not in raw or entity_key(phrase) in excluded:
                     continue
                 claims[phrase.casefold()].append(
                     _Match(page, phrase, False, False, False, False, "potential")
@@ -243,7 +354,8 @@ def resolve_target(
     """Start fresh each time. Later results can contradict a provisional match."""
     name = original.name
     confirmed = company_identities(name, pages)
-    possibilities = _narrow(req, confirmed or company_overviews(name, pages), pages)
+    identities = confirmed or company_overviews(name, pages)
+    possibilities = _narrow(req, identities, pages)
     # A directory entry and a separately confirmed namesake are distinct
     # businesses. A market or a model hint alone cannot choose between them.
     conflict = original.domain and any(not compatible_domains(original.domain, c.domain) for c in confirmed)
@@ -282,27 +394,43 @@ def resolve_target(
             ranked[topic.casefold()] = _rank(req.model_copy(update={"industry": topic}), pages, plan, domains)
         return ranked[topic.casefold()]
 
+    short_topics: set[str] = set()
+
+    def specific(topic: str) -> bool:
+        if len(topic.split()) > 1:
+            return True
+        # A page of one-word products must not cause an unbounded ranking pass.
+        if topic.casefold() not in short_topics and len(short_topics) >= 8:
+            return False
+        short_topics.add(topic.casefold())
+        return bool(comparisons(topic))
+
     usable = [
         hint
         for hint in topics
-        if usable_topic(hint, allow_single=True) and (len(hint.split()) > 1 or comparisons(hint))
+        if entity_key(hint) != entity_key(name) and usable_topic(hint, allow_single=True) and specific(hint)
     ]
     for page in pages:
         host = overview_domain(name, target.domain, page)
-        if not host:
+        if not host or (len(identities) > 1 and host not in hosts):
             continue
-        for passage, category in overview_offerings(name, host, page):
-            labelled.append((page, passage, category))
-            hosts.add(host)
+        passages = overview_passages(name, host, page)
+        for passage in passages:
+            for category in _seller_topics(name, passage, title=passage == page.title):
+                if specific(category):
+                    labelled.append((page, passage, category))
+                    hosts.add(host)
         description = company_description(name, host, [page])
         if description:
             descriptions.append((page, description, ""))
             hosts.add(host)
-        passages = overview_passages(name, host, page) if usable else []
         promotional = overview_passages(name, host, page, promotional=True) if usable else []
         for hint in usable:
             for passage in passages:
-                if match := literal_topic(hint, passage):
+                clause = _ANOTHER_SUBJECT.split(passage, maxsplit=1)[0]
+                if match := literal_topic(hint, clause):
+                    if not _offering_context(clause, match):
+                        continue
                     suggested.append((page, passage, match))
                     hosts.add(host)
                     break
@@ -319,7 +447,7 @@ def resolve_target(
                         break
     if not target.domain and len(hosts) > 1:
         raise AmbiguousCompany("Several companies share this name. Add a product category or market.")
-    choices = [*labelled, *descriptions]
+    choices = labelled + descriptions
     unresolved: tuple[str, ...] = ()
     if req.industry:
         choices.sort(key=lambda item: not bool(task_phrase(req.industry, item[1])))
@@ -327,7 +455,7 @@ def resolve_target(
         # Replay a bounded set of literal offerings against the same pages.
         # No search or model call is made for these local comparisons.
         options: dict[str, tuple[Source, str, str]] = {}
-        for choice in [*suggested, *choices]:
+        for choice in sorted([*suggested, *choices], key=lambda item: -_scope_fit(req, item[1])):
             if choice[2]:
                 options.setdefault(choice[2].casefold(), choice)
 
@@ -336,7 +464,12 @@ def resolve_target(
             return sum(c.confidence in ("moderate", "strong") for c in matches), len(matches)
 
         if options:
-            choices = sorted(list(options.values())[:8], key=lambda item: support(item[2]), reverse=True)
+            # Keep room for both descriptions and explicit product headings.
+            # A verbose homepage can otherwise exhaust all eight local checks.
+            headings = [key for key, (page, text, _) in options.items() if text == page.title]
+            selected = set(list(dict.fromkeys([*headings[:4], *options]))[:8])
+            shortlist = [item for key, item in options.items() if key in selected]
+            choices = sorted(shortlist, key=lambda item: support(item[2]), reverse=True)
         if not options or not comparisons(choices[0][2]):
             # Independent sources can agree on several lines of business.
             # Resolve these by the actual comparison evidence, retaining the

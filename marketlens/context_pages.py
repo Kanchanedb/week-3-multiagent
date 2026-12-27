@@ -11,12 +11,17 @@ from .search import ContextResearch, _comparisons, _rank, domain_for, keep_disco
 
 
 def enrich_discovery(
-    provider: ContextResearch, req: ResearchRequest, rivals: list[Candidate], pages: list[Source]
+    provider: ContextResearch,
+    req: ResearchRequest,
+    rivals: list[Candidate],
+    pages: list[Source],
+    *,
+    reserve: int = 4,
 ) -> tuple[list[Candidate], list[Source]]:
-    """Use one read before the planner, leaving at least four requests for product research."""
+    """Leave one product request for each subject still awaiting its first lookup."""
     name = req.company
     hint = domain_for(name)
-    allowed = [s for s in pages if provider.can_read(s, reserve=4)]
+    allowed = [s for s in pages if provider.can_read(s, reserve=reserve)]
     overviews = [s for s in allowed if overview_domain(name, hint, s)]
     comparisons = _comparisons(req, allowed)
     unknown = not hint and not company_identities(name, pages)

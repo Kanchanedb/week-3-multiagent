@@ -42,12 +42,24 @@ def quality(events: list[dict], brief: Briefing | None) -> dict:
     measure requires, or implies, judgments of document relevance.
     """
     register: dict[str, list[str]] = defaultdict(list)
+    lookups = [event for event in events if event["kind"] == "retrieval"]
+    indexed = {e["id"]: e for e in events}
+    # A target product lookup can now be used in two roles. Credit the
+    # original query for an exact passage used only as a category citation.
+    previews = {
+        ref
+        for event in lookups
+        if event["name"] == "features" and indexed.get(event.get("parent"), {}).get("name") == "discover"
+        for ref in event["details"].get("passage_ids", [])
+    }
     if brief:
         for page in brief.sources:
             register[_passage(page)].append(page.id)
+            if previews and page.kind == "discovery":
+                feature = _passage(page.model_copy(update={"kind": "features"}))
+                if feature in previews:
+                    register[feature].append(page.id)
     retained = set(register) if brief is not None else None
-    lookups = [event for event in events if event["kind"] == "retrieval"]
-    indexed = {e["id"]: e for e in events}
 
     def owner(event: dict) -> str:
         # A specialist may delegate this query to a tool. Local graph paths

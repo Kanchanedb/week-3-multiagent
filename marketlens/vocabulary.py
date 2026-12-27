@@ -21,6 +21,18 @@ OFFERING_VERBS = (
     r"produces?|distributes?|ships?|transports?|imports?|exports?|retails?|installs?|repairs?|"
     r"grows?|crafts?|brews?|roasts?|bakes?|markets?"
 )
+_SELLER = (
+    r"(?:manufacturer|maker|producer|designer|developer|distributor|supplier|provider|operator|retailer)"
+)
+SELLER_ROLE = re.compile(rf"(?:is|are) (?:an? |the )?(.+?) {_SELLER}(?: (?:for|in|to) .+)?[.!]?", re.I)
+ASSORTMENT = r"(?:a |our )?(?:(?:wide|broad|full) )?(?:range|portfolio|line|selection|mix|variety) of "
+SELLER_OBJECT = re.compile(
+    rf"^(?:(?:is|are|serves? as) (?:an? |the )?(?:(?:global|leading|independent) )*"
+    rf"{_SELLER}(?: and {_SELLER})? of |"
+    rf"(?:{OFFERING_VERBS})(?: and (?:{OFFERING_VERBS}))? )"
+    rf"(?:{ASSORTMENT})?(.+)",
+    re.I,
+)
 _CLAIM = re.compile(
     rf"^(?:is|are|{OFFERING_VERBS}|"
     r"(?:a|an|the|leading|global|innovative|advanced|modern|powerful|cloud-based|ai-powered|best-in-class|"

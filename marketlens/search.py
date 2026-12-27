@@ -159,13 +159,15 @@ _STOP = re.compile(
     re.I,
 )
 _NON_PRODUCT = re.compile(
-    r"(?:Postgres(?:QL)?|SQL|Fabric|RDS|Aurora|Analytics|Data (?:Platform|Warehouse|Lakehouse)|"
+    r"(?:Company|Vendor|Provider|Supplier|Positioning|Key Product Lines|"
+    r"Postgres(?:QL)?|SQL|Fabric|RDS|Aurora|Analytics|Data (?:Platform|Warehouse|Lakehouse)|"
     r"Database|Performance|Platform|Product|Name|Overview|Security|Support|Use Cases?|Learn More|"
     r"Key Differences|Summary|Verdict|Benefits|Limitations|.* (?:Providers|Vendors|Platforms)|"
     r"AWS|Azure|Google Cloud|AI|Code (?:Generation|Review|Completion)|Coding Agents?|"
     r"Key Takeaways|More|Execution Model|Pricing Details|Services?|(?:Customer|Professional|Managed) Services|[A-Z ]* (?:Tools?|Platforms?|Agents?|Assistants?))",
     re.I,
 )
+_TABLE_HEADER = re.compile(r"(?m)^[ \t]*\|[^\n]+\|[ \t]*\n(?=[ \t]*\|[ \t]*:?-{3,}:?[ \t]*\|)")
 
 
 def _mentions(name: str, text: str) -> bool:
@@ -216,7 +218,9 @@ def _names(target: str, pages: list[Source]) -> list[str]:
         return _product_key(canonical_product(name))
 
     # The directory can normalize a mention but never introduce an unseen name.
-    text = "\n".join(without_listings(p.title + "\n" + p.excerpt) for p in pages)
+    # Table headers describe the columns. Only the rows can introduce suppliers.
+    texts = [without_listings(p.title + "\n" + _TABLE_HEADER.sub("", p.excerpt)) for p in pages]
+    text = "\n".join(texts)
     names = {
         key: name
         for key, name in _KNOWN_NAMES.items()
@@ -243,8 +247,7 @@ def _names(target: str, pages: list[Source]) -> list[str]:
         rf"(?:\n|(?<=[.!?]) )\**({_NAME})\** (?:is (?:an?|the) [^.;:\n]{{0,60}}"
         rf"(?i:alternative to {target_pattern}|direct rival\b)|competes with (?i:{target_pattern}))"
     )
-    for page in pages:
-        text = without_listings(page.title + "\n" + page.excerpt)
+    for page, text in zip(pages, texts, strict=True):
         aliases = [m.span() for m in _ALIASED_NAMES.finditer(text)]
         # Only read ordinary row labels in comparisons about this target.
         # Glossaries and unrelated rankings often label technologies too.
@@ -283,6 +286,15 @@ def _published(value: str | None) -> date | None:
             return None
 
 
+def _source_id(kind: SourceKind, url: str) -> str:
+    return kind[0] + sha256(url.encode()).hexdigest()[:14]
+
+
+def discovery_view(page: Source) -> Source:
+    """Index a screened product passage by the same URL as any discovery hit."""
+    return page.model_copy(update={"kind": "discovery", "id": _source_id("discovery", page.url)})
+
+
 def _source(row: dict, kind: SourceKind) -> Source | None:
     """Drop unusable records. Deduplicate tracking URLs within each evidence type."""
     try:
@@ -300,7 +312,7 @@ def _source(row: dict, kind: SourceKind) -> Source | None:
         if not excerpt:
             return None
         return Source(
-            id=kind[0] + sha256(url.encode()).hexdigest()[:14],
+            id=_source_id(kind, url),
             url=url,
             kind=kind,
             title=(row.get("title") or "").strip()[:350] or parts.hostname,
@@ -802,10 +814,28 @@ def keep_discovery(pages: dict[str, Source], page: Source, req: ResearchRequest)
         pages[page.id] = page
     elif previous != page and previous.url == page.url:
 
-        def strength(source: Source) -> tuple[int, int, bool, int]:
+        def strength(source: Source) -> tuple[int, int, int, bool, int]:
             # A later comparison must not erase the only issuer-to-ticker link.
+            # Keep the evidence for the offering even after it has been
+            # used to scope a later search that returns the same URL.
+            host = overview_domain(req.company, domain_for(req.company), source)
+            # A title can be identical across results for this URL. Prefer
+            # a passage that also explains the product in the body.
+            offering = (
+                max(
+                    (
+                        1 if passage == source.title else 2
+                        for passage, topic in overview_offerings(req.company, host, source)
+                        if entity_key(topic) != entity_key(req.company)
+                    ),
+                    default=0,
+                )
+                if host
+                else 0
+            )
             return (
                 len(issuer_aliases(req.company, [source])),
+                offering,
                 len(_rank(req, [source])),
                 bool(_comparisons(req, [source])),
                 len(source.excerpt),
@@ -828,6 +858,28 @@ def discovery_gap(req: ResearchRequest, sources: list[Source]) -> str:
     )
 
 
+def _printed_short_form(task: str, heading: str) -> str:
+    """Verify an abbreviation printed next to a branded offering. Never invent one."""
+    label = re.search(rf"(?<!\w){re.escape(task)} \(([A-Z]{{3,6}})\)", heading)
+    if not label:
+        return ""
+    short = label[1]
+    words = task.upper().split()
+    if short == "".join(w[0] for w in words):
+        return short
+    words = [w for w in words if w not in {"AND", "&", "OF", "FOR", "THE"}]
+    initials = "".join(w[0] for w in words)
+    if short == initials:
+        return short
+    # A compound word can contribute one more letter, e.g. Windfarm → WF.
+    # All other initials must still be present in order.
+    if len(words) >= 3 and len(short) == len(initials) + 1:
+        for i, word in enumerate(words, 1):
+            if short[i] in word[1:] and short[:i] + short[i + 1 :] == initials:
+                return short
+    return ""
+
+
 def _short_forms(req: ResearchRequest, pages: list[Source], excluded: set[str]) -> dict[str, tuple[str, str]]:
     """Learn a task's short name only from a screened, explicitly labelled offering."""
     result: dict[str, tuple[str, str]] = {}
@@ -842,10 +894,8 @@ def _short_forms(req: ResearchRequest, pages: list[Source], excluded: set[str]) 
         for passage, task in overview_offerings(req.company, host, page):
             if passage != page.title:
                 continue
-            short = "".join(w[0] for w in task.split()).upper()
-            if not re.fullmatch("[A-Z]{3,6}", short) or entity_key(short) in excluded:
-                continue
-            if f"{task} ({short})" not in passage:
+            short = _printed_short_form(task, passage)
+            if not short or entity_key(short) in excluded:
                 continue
             if task.casefold() != scope:
                 # For a broad buyer category require *both* the exact subject
@@ -864,6 +914,31 @@ def _short_forms(req: ResearchRequest, pages: list[Source], excluded: set[str]) 
                 conflicts.add(short)
             result[short] = task, page.id
     return {key: item for key, item in result.items() if key not in conflicts}
+
+
+def _listed_rivals(target: str, page: Source, short: str) -> set[str]:
+    """Bind a printed category to the names in its own competitor statement only."""
+    brand = product_pattern(target).pattern
+    target_list = bool(re.search(rf"{brand}(?:['’]s)? (?:main |key )?competitors\b", page.title, re.I))
+    names: set[str] = set()
+    for line in re.split(r"\n+|(?<=[.!?;])\s+| (?i:but) ", without_listings(page.excerpt)):
+        line = line.strip(' \t#*>“”".')
+        # A quoted list under another issuer's heading is not the target's.
+        if owner := re.match(
+            rf"({_NAME})['’]s (?:latest |annual |main |key )*(?:report|filing|competitors)\b", line
+        ):
+            target_list = entity_key(owner[1]) == entity_key(target)
+        named = re.fullmatch(
+            rf"(?i:{brand} lists) ({_NAME}) (?i:as (?:a|its) (?:direct|principal|main|key)) {short} (?i:competitor)",
+            line,
+        )
+        if named:
+            names.add(named[1])
+        elif target_list and line.startswith(f"{short} competitors include "):
+            items = re.split(r", (?:and )?| and ", line.removeprefix(f"{short} competitors include "))
+            if all(re.fullmatch(_NAME, item) for item in items):
+                names.update(items)
+    return names
 
 
 def _short_form_match(
@@ -909,6 +984,15 @@ def _rank(
     excluded = target_keys(req.company, sources)
     short_forms = _short_forms(req, sources, excluded)
     names = {_product_key(name): name for name in _names(req.company, comparisons)}
+    listed = {
+        (page.id, short): _listed_rivals(req.company, page, short)
+        for short in short_forms
+        for page in comparisons
+        if short in page.excerpt
+    }
+    for group in listed.values():
+        for item in sorted(group):
+            names.setdefault(_product_key(item), canonical_product(item))
     proposals: dict[str, Proposal] = {}
     if plan:
         for proposed in validate_plan(plan, req, sources).proposals:
@@ -918,7 +1002,7 @@ def _rank(
             proposals[key] = proposed
     vendor_sites = _VENDOR_SITES.union(_publisher("https://" + domain) for domain in vendor_domains)
     ranked = []
-    forms_used: dict[str, dict[str, tuple[str, str]]] = {}
+    forms_used: dict[str, dict[str, str]] = {}
     for key, name in names.items():
         if (
             entity_key(name) in excluded
@@ -936,9 +1020,15 @@ def _rank(
                 continue
             match = _match(req, name, page, sector, proposal)
             if not match:
-                for short, proof in short_forms.items():
-                    if short in page.excerpt and (match := _short_form_match(req, name, page, sector, short)):
-                        forms_used.setdefault(name, {})[page.id] = proof
+                for short in short_forms:
+                    if short not in page.excerpt:
+                        continue
+                    if name in listed[page.id, short]:
+                        match = _match(req, name, page, sector, alternate_task=short)
+                    else:
+                        match = _short_form_match(req, name, page, sector, short)
+                    if match:
+                        forms_used.setdefault(name, {})[page.id] = short
                         break
             if not match:
                 continue
@@ -1073,8 +1163,8 @@ def _rank(
         ):
             continue
         proofs = forms_used.get(candidate.name, {})
-        for task, ref in dict.fromkeys(proofs[i] for i in candidate.source_ids if i in proofs):
-            short = "".join(w[0] for w in task.split()).upper()
+        for short in dict.fromkeys(proofs[i] for i in candidate.source_ids if i in proofs):
+            task, ref = short_forms[short]
             candidate.reason += f" The target identifies {task} as {short}."
             if ref not in candidate.source_ids:
                 candidate.source_ids.append(ref)
@@ -1603,6 +1693,17 @@ class WebResearch(ABC):
         query = _scoped_query(f'"{subject}" {req.industry} official website {detail}', req.region)
         return self._batch([_Query(query, "discovery", 6, subject=subject)])[0][1]
 
+    def check_offering(self, req: ResearchRequest, hint: str) -> list[Source]:
+        """Seek a second account of a seller's work, independently of its proposed rivals."""
+        self.validate_scope(req)
+        task = _terms(hint, self._key, model=True)
+        scope = "" if task.casefold() == req.industry.casefold() else req.industry
+        query = _scoped_query(
+            f'"{req.company}" {task} {scope} company profile customers services{_buyer_scope(req)}',
+            req.capability,
+        )
+        return self._batch([_Query(query, "discovery", 6, subject=req.company)])[0][1]
+
     def explore_market(self, req: ResearchRequest) -> list[Source]:
         """Find category suppliers even when coverage of the target is thin."""
         self.validate_scope(req)
@@ -1641,7 +1742,14 @@ class WebResearch(ABC):
             update={"domain": identity.domain, "domain_source_ids": identity.source_ids}
         )
 
-    def allocate(self, req: ResearchRequest, subjects: list[Candidate]) -> int:
+    def preview_offering(self, req: ResearchRequest, target: Candidate) -> list[Source]:
+        """Move the target's normal product lookup ahead of shortlisting."""
+        self.validate_scope(req)
+        if target.name != req.company:
+            raise ValueError("Only the requested company can supply the initial offering.")
+        return self._evidence(req, target, ("features",), retry=False)
+
+    def allocate(self, req: ResearchRequest, subjects: list[Candidate], *, previewed: bool = False) -> int:
         """Assign slots *before* fan-out. Early workers cannot drain another company's budget."""
         remaining = max(0, self.limit - self.attempts)
         jobs: dict[str, list[SourceKind]] = {c.name: [] for c in subjects}
@@ -1653,6 +1761,8 @@ class WebResearch(ABC):
         skipped = 0
         for kind in priority:
             for candidate in subjects:
+                if previewed and kind == "features" and candidate.name == req.company:
+                    continue
                 if kind == "pricing" and not candidate.domain:
                     self._warnings.add(
                         f"{candidate.name} — pricing search skipped. Official domain unverified."
@@ -1841,6 +1951,8 @@ class WebResearch(ABC):
                 "projects": "tasks workflows",
             }.get(sector, req.industry)
             angle = "help center availability limits and use cases" if retry else "product features built"
+            if not retry and not task:
+                angle = "product features and services offered"
             buyers = f" for {req.audience}" if req.audience else ""
             query = f'"{name}" {req.capability} {task} {angle}{buyers} {req.region}'
         else:

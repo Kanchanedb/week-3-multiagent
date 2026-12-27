@@ -36,7 +36,7 @@ def score(
     if page.kind == "features":
         capability = any(any(assertions(line, req.capability, product=candidate.name)) for line in lines)
         buyer = any(_positioning(line, req) for line in lines)
-        feature = any(_has_feature(line, req) for line in lines)
+        feature = any(_has_feature(line, req, candidate, page) for line in lines)
         direct = {"positioning": buyer, "capability": capability, "features": feature}.get(
             focus, capability if req.capability else feature or buyer
         )

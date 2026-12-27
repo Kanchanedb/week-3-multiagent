@@ -16,6 +16,7 @@ from .discovery import _DIRECTIVE, DiscoveryPlan, validate_plan
 from .entities import entity_key, target_keys, without_listings
 from .identity import brand_host, overview_domain, overview_offerings, possible_offering
 from .models import Candidate, Relationship, ResearchRequest, SemanticEvidence, Source
+from .peers import seller_task
 from .products import brand_name, canonical_product, product_pattern
 from .search import (
     _VENDOR_SITES,
@@ -189,13 +190,7 @@ def _target_tasks(
                 )
                 if not anchored:
                     subject = brand.match(without_listings(text))
-                    if not subject or not re.match(
-                        rf" +(?:{OFFERING_VERBS}|is (?:an? )?provider of) +",
-                        subject.string[subject.end() :],
-                        re.I,
-                    ):
-                        continue
-                    if not literal_topic(quoted, subject.string[subject.end() :]):
+                    if not subject or not seller_task(term, subject.string[subject.end() :].strip()):
                         continue
                 refs = tuple(p.id for p in pages if p.id in ids) if not scope.industry else (page.id,)
                 tasks.append(TargetTask(page.id, quoted, text, refs))
@@ -253,6 +248,18 @@ def _rival_excerpt(page: Source, name: str, task: str, target: str) -> str:
     brand = product_pattern(name)
     for raw in _lines(page):
         text = without_listings(raw)
+        if "|" in text:
+            # A two-cell comparison row can state an offer in the same way
+            # as a sentence. Never borrow a job from a neighboring column.
+            cells = [cell.strip(" *") for cell in text.split("|")]
+            if (
+                len(cells) == 2
+                and brand.fullmatch(cells[0])
+                and not product_pattern(target).search(cells[1])
+                and seller_task(task, cells[1]).casefold() == task.casefold()
+            ):
+                return raw
+            continue
         mention = brand.search(text)
         if not mention or disqualified_context(name, text) or disqualified_context(target, text):
             continue

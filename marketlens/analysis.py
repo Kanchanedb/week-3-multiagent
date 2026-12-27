@@ -22,11 +22,12 @@ from .models import (
     ResearchRequest,
     Source,
 )
+from .peers import seller_task
 from .pricing import MONEY, PERIOD, amount_supported, fee_matches_buyer, official, primary_price
 from .products import attributed, product_pattern
 from .providers import ModelRoute, chat_model
 from .semantic import ReviewRequest, SemanticReview, review_competitors
-from .vocabulary import task_phrase
+from .vocabulary import branded_predicate
 
 
 def current(source: Source, req: ResearchRequest, as_of: date) -> bool:
@@ -98,23 +99,20 @@ NEWS = re.compile(
 )
 
 
-def _has_feature(text: str, req: ResearchRequest) -> bool:
+def _has_feature(line: str, req: ResearchRequest, candidate: Candidate, source: Source) -> bool:
     """A concrete offering from the current category can qualify outside the fixed vocabulary."""
-    if FEATURE.search(text):
+    subject = product_pattern(candidate.name)
+    if FEATURE.search(subject.sub("", line)):
         return True
-    return bool(
-        req.industry
-        and re.search(
-            r"\b(?:offers?|makes?|manufactures?|designs?|provides?|sells?|produces?|operates?|"
-            r"builds?|develops?|supplies|delivers?|supports?|specializes? in)\b",
-            text,
-            re.I,
-        )
-        and task_phrase(req.industry, text)
-        and not re.search(
-            r"\b(?:competitors?|alternatives?|integrates? with|partner(?:s|ed)? with)\b", text, re.I
-        )
-    )
+    if not req.industry:
+        return False
+    predicate = branded_predicate(candidate.name, line)
+    if not predicate:
+        if match := subject.match(line):
+            predicate = line[match.end() :].lstrip(" :–—-")
+        elif official(candidate, source):
+            predicate = re.sub(r"^we +", "", line, flags=re.I)
+    return bool(seller_task(req.industry, predicate))
 
 
 def _positioning(line: str, req: ResearchRequest) -> bool:
@@ -385,7 +383,7 @@ def extract(candidate: Candidate, sources: list[Source], req: ResearchRequest, t
             size = len(line.split())
             if (
                 size <= 24
-                and _has_feature(description, req)
+                and _has_feature(line, req, candidate, src)
                 # A named subject and an explicit action can be complete in three words.
                 and (size >= 4 or (size == 3 and relevant and _CODING_ACTION.fullmatch(description)))
                 and "foundation of" not in line.lower()
@@ -546,7 +544,7 @@ def verify(profile: Profile, sources: list[Source], req: ResearchRequest, today:
                 not _positioning(line, req) or "/templates/" in urlsplit(source.url).path.lower()
             ):
                 continue
-            if feature and not _has_feature(product_pattern(profile.candidate.name).sub("", line), req):
+            if feature and not _has_feature(line, req, profile.candidate, source):
                 continue
             text = line
             ids.append(ref)

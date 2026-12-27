@@ -1,4 +1,4 @@
-# MarketLens V1.13.1
+# MarketLens V1.14.0
 
 [Read the decision history](docs/history/MarketLens-decisions.md) · [Record a new release](docs/history/README.md)
 
@@ -13,6 +13,12 @@ MarketLens compares one target with up to three competitors. The Competitive Wor
 Start with the [pipeline diagram and evaluation guide](docs/evaluation-pipeline.md). It connects the input, agent assignments, tools, retrieval, claim verification and final answer to the offline benchmarks, user feedback, optional LLM judge and independent review.
 
 The [live Asana study using Exa](reports/asana-exa-deep-2026-12-26.md) follows one partial run through all 111 events. All 11 Exa requests succeeded, yet one worker reached no sources and the comparison needed a fallback. The report includes every check, per-agent scores and two extraction errors found by inspecting the evidence.
+
+## V1.14.0 · Research an unfamiliar company
+
+Open **New research**, enter the company name and select **Run live research**. The other text fields are optional. When the first results leave the offering unclear, MarketLens checks the company's products and services before it chooses rivals. It can use a product description to find comparisons or look for suppliers in the same market. **Discovery notes** explains which evidence shaped the search. A category you enter takes priority.
+
+**Potential competitors** have evidence of a similar offering. They still need a buyer fit check. A shared name or sparse evidence can leave the report partial or prompt you to narrow the search. See the [cross-industry tests and their limits](reports/cross-industry-1.14.0.md).
 
 ## V1.13.1 · Measure what each provider attempt contributes
 
@@ -207,7 +213,7 @@ The curated and Tavily examples use different scopes and evidence. The saved Tav
 ## Run new research
 
 1. Follow the [connection guide](docs/setup.md), then open **New research**. Choose **Context.dev**, **Exa** or **Tavily** under **Search provider**. With **Auto** selected, set **Maximum depth** to **Quick Scan** to block all model calls. The default **Standard Research** ceiling permits two model requests across planning, semantic verification and final comparison. A **Deep Research** ceiling requires an explicit selection.
-2. Enter the company. Add a product category, audience or market when you want to narrow the results. **Use this scope** replaces the draft with the displayed briefing’s scope. It keeps the chosen mode and maximum depth and turns follow-up searches off. Choose a landscape scan, product and pricing comparison, market entry, strategic decision or market monitoring. Monitoring checks the selected news window once per run.
+2. Enter the company. Add a product category, audience or market when you want to narrow the results. **Use this scope** copies the displayed briefing’s settings and turns follow-up searches off. If you change the company, the form keeps your edits and clears unchanged copied criteria on submission. Turn on **Keep copied settings if I change companies** to reuse the same criteria. Your chosen mode and maximum depth stay in place. Monitoring checks the selected news window once per run.
 3. In **Comparison settings**, add a capability, seats and any known complexity factors. Leave seats at zero for products billed by other units. **Search once more for gaps** is off by default. It allows at most one extra search per affected company.
 4. Check the provider notice before clicking **Run live research**. Use public terms only. The selected search provider receives search queries. If page reads are enabled, Context.dev also receives selected public result URLs. Model-assisted paths share the research scope and selected public evidence with the selected provider. OpenRouter forwards this input to an upstream model provider.
 5. Inspect the decision, activity, missing evidence and source register. Download Markdown or JSON before refreshing the browser.

@@ -1,6 +1,6 @@
 # MarketLens decision history
 
-**26 December 2026 · Foundation through V1.13.1**
+**27 December 2026 · Foundation through V1.14.0**
 
 MarketLens started with a request to find three competitors. The harder question was whether a buyer had a good reason to switch. We used concrete failures to guide each change, then replayed the same cases to see what improved.
 
@@ -34,8 +34,11 @@ MarketLens started with a request to find three competitors. The harder question
 | [V1.12.1](#release-1121) | Protect company assignments, verify comparison references and test real extraction misses. | A completed handoff can contain no evidence, and a cited value can describe a feature instead of a price. |
 | [V1.13.0](#release-1130) | Separate search intents and rank eligible passages before analysis. | The previous run used no evidence from its second discovery query or either follow-up. |
 | [V1.13.1](#release-1131) | Check corroboration and verified gaps before another lookup. Count new evidence per attempt. | A second query can add evidence, duplicate a lookup or chase an already answered question. |
+| [V1.14.0](#release-1140) | Establish the company’s offering before finalizing the shortlist. | Product evidence can guide a search outside familiar markets, and copied example settings no longer follow a new company by default. |
 
 ### Where we stand
+
+**V1.14.0 brings company evidence into discovery.** In the [offline comparison](../../reports/cross-industry-1.14.0.md), the prior workflow missed all 12 cases where a product lookup supplied the key description. The revised workflow recovered the expected rival in each case. The six industries and two simulated provider paths measure a specific failure mode. Live coverage across industries remains unmeasured.
 
 **V1.13.1 measures the contribution of each search.** The [live comparison](../../reports/asana-exa-efficiency-2026-12-26.md) shows 14 of 15 attempts adding retained evidence, up from 12 of 16. ClickUp replaced Smartsheet. A separate fixed synthetic comparison keeps the same four subjects and measures request counts and verified coverage.
 
@@ -79,7 +82,7 @@ MarketLens started with a request to find three competitors. The harder question
 
 **Public web scans are complete.** The [second pass](../../reports/public-web.md) filled seven of nine rival slots across three markets. The separately funded Asana pilot remains on hold. Its proposed $0.42 cap is an estimate only.
 
-> **How to use this record.** Each decision has an ID from D01 to D58. The two architecture records, dated 24 December 2026, describe the original plans. Where the shipped behavior differs, this history follows the implementation. Test counts come from separate reviews.
+> **How to use this record.** Each decision has an ID from D01 to D61. The two architecture records, dated 24 December 2026, describe the original plans. Where the shipped behavior differs, this history follows the implementation. Test counts come from separate reviews.
 
 **Evidence** · [Project overview](../../README.md) · [Architecture decisions](../ADR-001-deep-agents-and-langgraph.md) · [Quality review](../review.md) · [Offline results](../../reports/evaluation.md)
 
@@ -628,3 +631,21 @@ A separate interrupted run in the browser showed eight search attempts and one m
 **Still open.** ClickUp replaced Smartsheet on the final shortlist. Smartsheet’s price remains unresolved. Both discovery searches contributed in the two new live runs, so the measured discovery skip is synthetic. Wrike still needed a follow-up. Compare more markets with independent passage labels before inferring general improvements in relevance.
 
 **Evidence** · [Live comparison](../../reports/asana-exa-efficiency-2026-12-26.md) · [Live scores](../../reports/asana-exa-efficiency-2026-12-26.json) · [Controlled benchmark](../../benchmarks/efficiency.py) · [Offline results](../../reports/efficiency-1.13.1.json) · [Evaluation pipeline](../evaluation-pipeline.md#search-efficiency) · [Trace metrics](../trajectory-evaluations.md#inspect-a-repeated-lookup) · [Discovery](../../marketlens/search.py) · [Verification](../../marketlens/analysis.py) · [Contribution scoring](../../marketlens/retrieval.py)
+
+---
+
+## Release 1.14.0
+
+### How can the app research a company outside its familiar markets?
+
+**D59. Use product evidence before choosing rivals.** Extend D27, D33 and D37. A company’s product page could arrive after the graph had already assigned every rival. When the offering is unclear or a broad description has no matching comparison, move the scheduled product lookup into discovery. Keep its evidence with the target worker, recheck ownership after the website is resolved and credit the originating query. This can add time before parallel work starts. It preserves the request ceilings and avoids repeating that lookup.
+
+**D60. Check the seller’s own activity across markets.** Extend D28, D29, D40 and D42. Use public descriptions, business lines, buyer context and attributed comparisons instead of adding a company-specific rule. A lone publisher can supply a search hint. A branded overview or independent corroboration can support a category. Keep website approval separate. Check headings and abbreviations against their sources, prefer an explicit offering over a longer slogan from the same page and label category suppliers as potential rivals. Ambiguous identities and weak evidence can still leave a gap.
+
+**D61. Make cross-company scope reuse explicit.** Preserve D27’s separation of submitted and inferred scope. Clear unchanged copied filters when the company changes, including hidden comparison criteria. Keep manual edits and run limits. Provide an option to retain the copied criteria. A second submission during a running job keeps its draft and displays a warning. Retrying takes an explicit submission to avoid starting another billable job automatically.
+
+**Verified.** On 27 December 2026, all 692 offline tests passed. The synthetic comparison went from 0/12 to 12/12 in six markets where only the product lookup identified the offering. Both archived evaluation paths matched their recorded results. Separate Streamlit replays retained cited shortlists for Baker Hughes, CrowdStrike and Zscaler. A credentials-disabled Streamlit check confirmed the copied-scope change. The earlier authorized live Baker Hughes observation predates this work. The 1.14.0 verification used no additional paid calls.
+
+**Still open.** The fixtures exercise known failure modes. Sparse public evidence, unfamiliar wording, multiple businesses with the same name and divergent product lines can still require clarification. Review independently labelled, varied live cases before drawing conclusions about general coverage, latency or cost.
+
+**Evidence** · [Cross-industry evaluation](../../reports/cross-industry-1.14.0.md) · [Earlier diagnosis](../../reports/baker-hughes-discovery-2026-12-27.md) · [Graph tests](../../tests/test_cross_industry_workflow.py) · [Offering tests](../../tests/test_unfamiliar_offerings.py) · [Evidence checks](../../tests/test_unfamiliar_evidence.py) · [Draft and concurrency tests](../../tests/test_research_drafts.py) · [Discovery sequence](../../marketlens/intelligence.py) · [Worker handoff](../../marketlens/workflow.py)

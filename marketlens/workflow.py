@@ -126,6 +126,7 @@ class State(TypedDict, total=False):
     target: Candidate
     candidates: list[Candidate]
     discovery: list[Source]
+    target_features: list[Source]
     discovery_notes: list[str]
     planner_note: str
     alias_evidence: dict[str, Source]
@@ -350,6 +351,7 @@ def build_graph(
         warnings = []
         notes: list[str] = []
         planner_note = ""
+        target_features: list[Source] | None = None
         try:
             candidates, evidence = research.discover(req)
         except Exception:
@@ -376,6 +378,7 @@ def build_graph(
             except AmbiguousCompany as exc:
                 raise ResearchError(str(exc)) from None
             req = result.scope
+            target_features = result.target_features
             target, candidates, evidence, notes = result.target, result.rivals, result.pages, result.notes
             planner_note = result.planner_note
             if result.planner_failed:
@@ -405,7 +408,7 @@ def build_graph(
         elif ranked and sum(c.relationship in ("direct", "unclassified") for c in ranked) < 3:
             warnings.append("Fewer than three direct competitors had sufficient comparison evidence.")
         if adaptive:
-            omitted = provider.allocate(req, [target, *ranked])
+            omitted = provider.allocate(req, [target, *ranked], previewed=target_features is not None)
             if omitted:
                 priority = "Dated news" if control and control.refresh == "news" else "Product features"
                 notes.append(f"The search cap left {omitted} product searches out. {priority} took priority.")
@@ -415,6 +418,7 @@ def build_graph(
             "target": target,
             "candidates": ranked,
             "discovery": evidence,
+            "target_features": target_features or [],
             "warnings": warnings,
             "discovery_notes": notes,
             "planner_note": planner_note,
@@ -423,7 +427,14 @@ def build_graph(
     def dispatch(state):
         return [
             Send(
-                "research", {"request": state["request"], "candidate": c, "as_of": state["as_of"], "index": i}
+                "research",
+                {
+                    "request": state["request"],
+                    "candidate": c,
+                    "as_of": state["as_of"],
+                    "index": i,
+                    "features": state["target_features"] if i == 0 else [],
+                },
             )
             for i, c in enumerate(_subjects(state))
         ]
@@ -438,6 +449,11 @@ def build_graph(
             partial.set()
             sources = []
             issues.append(f"Research failed. Check {search_label} access and limits.")
+        if job["features"]:
+            # A company domain may have been confirmed since the product
+            # search. Apply the final vendor restrictions to these pages too.
+            features = WebResearch._filter(candidate, "features", job["features"], today, today, False)
+            sources = features + sources
         if (
             requested != "auto"
             and not stopped()

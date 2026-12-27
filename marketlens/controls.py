@@ -326,6 +326,30 @@ def _close_panel() -> None:
     st.session_state.panel_revision = st.session_state.get("panel_revision", 0) + 1
 
 
+def _draft_key(field: str) -> str:
+    return f"scope_{st.session_state.get('draft_number', 0)}_{field}"
+
+
+def _submit_scope() -> None:
+    """Only carry untouched copied criteria to another company by explicit choice."""
+    _close_panel()
+    template: ResearchRequest | None = st.session_state.get("scope_template")
+    if not template or st.session_state.get(_draft_key("keep_copy")):
+        return
+    company = " ".join(st.session_state[_draft_key("company")].casefold().split())
+    if not company or company == " ".join(template.company.casefold().split()):
+        return
+
+    # A submit callback sees the just-submitted values before Streamlit redraws
+    # the form. Keep edits and run permissions, and show the cleaned draft on retry.
+    defaults = ResearchRequest(company=template.company).model_dump()
+    for name, copied in template.model_dump(exclude={"company", "max_depth", "follow_up"}).items():
+        key = _draft_key(name)
+        if copied != defaults[name] and st.session_state.get(key) == copied:
+            st.session_state[key] = defaults[name]
+    st.session_state.pop("scope_template")
+
+
 def _run_policy(
     ceiling: Depth,
     search_limit: int,
@@ -487,6 +511,7 @@ def research(*, opened: bool = False) -> Submission | None:
             company = first.text_input(
                 "Company",
                 template.company if template else "",
+                key=_draft_key("company"),
                 placeholder="Company name",
                 max_chars=100,
                 required=True,
@@ -495,6 +520,7 @@ def research(*, opened: bool = False) -> Submission | None:
             industry = second.text_input(
                 "Product category",
                 template.industry if template else "",
+                key=_draft_key("industry"),
                 placeholder="Optional category",
                 max_chars=120,
             )
@@ -502,12 +528,14 @@ def research(*, opened: bool = False) -> Submission | None:
             audience = first.text_input(
                 "Target customers",
                 template.audience if template else "",
+                key=_draft_key("audience"),
                 placeholder="Optional buyer group",
                 max_chars=100,
             )
             region = second.text_input(
                 "Market",
                 template.region if template else "",
+                key=_draft_key("region"),
                 placeholder="Optional country or region",
                 max_chars=80,
             )
@@ -515,6 +543,7 @@ def research(*, opened: bool = False) -> Submission | None:
                 "Research objective",
                 list(OBJECTIVES),
                 index=list(OBJECTIVES).index(defaults.objective),
+                key=_draft_key("objective"),
                 format_func=OBJECTIVES.__getitem__,
             )
             with st.expander("Comparison settings"):
@@ -524,29 +553,53 @@ def research(*, opened: bool = False) -> Submission | None:
                     "News window",
                     windows,
                     index=windows.index(defaults.news_days),
+                    key=_draft_key("news_days"),
                     format_func=lambda n: f"Past {n} days" if n > 1 else "Past day",
                 )
                 seats = second.number_input(
-                    "Seats (0 if unspecified)", min_value=0, max_value=100000, value=defaults.seats, step=1
+                    "Seats (0 if unspecified)",
+                    min_value=0,
+                    max_value=100000,
+                    value=defaults.seats,
+                    step=1,
+                    key=_draft_key("seats"),
                 )
                 capability = st.text_input(
                     "Required capability",
                     defaults.capability,
+                    key=_draft_key("capability"),
                     placeholder="Optional feature or task",
                     max_chars=100,
                 )
                 st.caption("Select any that apply to this decision.")
-                emerging = st.checkbox("Unfamiliar or emerging market", defaults.emerging_market)
-                complex_pricing = st.checkbox("Complex pricing or business model", defaults.complex_pricing)
-                multiple_markets = st.checkbox(
-                    "Multiple buyer segments or markets", defaults.multiple_markets
+                emerging = st.checkbox(
+                    "Unfamiliar or emerging market",
+                    defaults.emerging_market,
+                    key=_draft_key("emerging_market"),
                 )
-                recommendations = st.checkbox("Detailed recommendations", defaults.detailed_recommendations)
+                complex_pricing = st.checkbox(
+                    "Complex pricing or business model",
+                    defaults.complex_pricing,
+                    key=_draft_key("complex_pricing"),
+                )
+                multiple_markets = st.checkbox(
+                    "Multiple buyer segments or markets",
+                    defaults.multiple_markets,
+                    key=_draft_key("multiple_markets"),
+                )
+                recommendations = st.checkbox(
+                    "Detailed recommendations",
+                    defaults.detailed_recommendations,
+                    key=_draft_key("detailed_recommendations"),
+                )
                 follow_up = st.toggle(
                     "Search once more for gaps",
                     value=False,
                     help="Allow one more search per company with a material gap, within the total search limit.",
                 )
+            if template:
+                st.toggle("Keep copied settings if I change companies", key=_draft_key("keep_copy"))
+                st.caption("Leave this off to carry over only your edits when you enter a new company.")
             try:
                 policy = _run_policy(ceiling, search_limit, provider, route, context_scrape=context_scrape)
             except ValidationError:
@@ -563,15 +616,15 @@ def research(*, opened: bool = False) -> Submission | None:
                 _budget_notice(mode, ceiling, search_limit, provider, route, context_scrape=context_scrape)
             )
             with st.container(horizontal=True, gap="small"):
-                submitted = st.form_submit_button("Run live research", type="primary", on_click=_close_panel)
+                submitted = st.form_submit_button("Run live research", type="primary", on_click=_submit_scope)
                 news_only = st.form_submit_button(
                     "Update news",
-                    on_click=_close_panel,
+                    on_click=_submit_scope,
                     help="Fetch news again and reuse fresh matching searches. Model calls may still apply.",
                 )
                 refresh = st.form_submit_button(
                     "Refresh",
-                    on_click=_close_panel,
+                    on_click=_submit_scope,
                     help="Run the current settings again with fresh provider requests. Charges may apply.",
                 )
             st.caption(
@@ -703,6 +756,11 @@ def run(action: Submission | Replay | None) -> None:
     """Render progress in the main workspace after the initiating popover closes."""
     job: LiveJob | None = st.session_state.get("live_job")
     if job is not None:
+        if isinstance(action, Submission):
+            st.warning(
+                "Your new search did not start because another search was running. "
+                "Your draft is saved. Open New research and submit it once the current search ends."
+            )
         action = job.action
     if action is None:
         return
