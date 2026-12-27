@@ -4,7 +4,7 @@
 
 [New research](../marketlens/research_scope.py) asks what the reader needs to understand. Each question maps to an existing objective and brings related settings forward. Switching questions keeps the draft. A new draft defaults to the competitive landscape, the past 30 days, unspecified team size and no required capability or complexity flags. Only the company is required. The [form tests](../tests/test_research_form.py) cover the five questions, preserved edits and displayed limits.
 
-The reader sees a recommendation, its rationale and a next step before the comparison. **Supporting evidence** groups the competitive landscape and ranking, news for the selected period, methods and assumptions, and the source register. Usage and optional feedback follow. **Developer workspace** beside **New research** opens evaluations and run details for the same briefing. **Back to briefing** returns to the reader. Both views export the original Markdown and JSON.
+The reader sees a recommendation, its rationale and a next step before the comparison. **Supporting evidence** groups the competitive landscape and ranking, news for the selected period, methods and assumptions, and the source register. The reader can then check usage when available and leave optional feedback. **Developer workspace** beside **New research** opens evaluations and run details for the same briefing. **Back to briefing** returns to the reader. Both views export the original Markdown and JSON.
 
 ## What changes a discovery or follow-up decision
 

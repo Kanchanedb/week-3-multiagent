@@ -93,7 +93,7 @@ In **Edit limits**, set the deadline from 1 to 900 seconds and the request limit
 
 Choose **Open billing settings** if a rate is missing, or open **Developer workspace → Billing settings**. Enter the highest applicable price per Context.dev credit, Exa search or basic Tavily search. Direct OpenAI calls also need the input and output rates per million tokens and the full context window for the selected model. OpenRouter uses the built-in ceilings below. Select **Save billing settings** and reopen **New research** to continue your draft. Rates apply to subsequent runs in this session. Clear a field and save to remove its rate. The JSON download includes the rates applied to the original run.
 
-During research, watch the time remaining, provider requests, AI calls and estimated cost. **Estimate unavailable** means some charges are unknown. Check any amount already accounted for or reserved before using **Stop research**. Afterward, look below **Source register** for the usage summary. **Original run** refers to a reused report. **Simulated run** indicates no provider requests.
+During research, watch the time remaining, provider requests, AI calls and estimated cost. **Estimate unavailable** means some charges are unknown. Any known amounts and temporary reservations appear separately. Use **Stop research** to prevent further requests. Afterward, look below **Source register** for the usage summary. **Original run** refers to a reused report. **Simulated run** indicates no provider requests.
 
 ### OpenRouter spending controls
 
