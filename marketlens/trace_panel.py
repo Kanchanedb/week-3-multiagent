@@ -6,6 +6,7 @@ from html import escape
 import streamlit as st
 
 _STATES = {"pass": "Passed", "skip": "Skipped", "fail": "Failed", "warn": "Review"}
+_TABS = ["Trajectory checks", "Retrieval quality", "Event timeline"]
 
 
 def _pct(number: float | None) -> str:
@@ -147,13 +148,20 @@ def _timeline(snapshot: dict) -> None:
 
 @st.fragment
 def trajectory_panel(snapshot: dict | None) -> None:
+    label = "**Agent evals** · " + " · ".join(_TABS)
+    icon = ":material/timeline:"
     if not snapshot:
+        with st.expander(f"{label} :gray-badge[No trace]", icon=icon):
+            st.caption(
+                "This briefing has no recorded trace. Choose **Offline runs · Asana → Replay Deep Agents** "
+                "to inspect an example without using API credits."
+            )
         return
     flagged = sum(c["status"] in ("fail", "warn") for c in snapshot["checks"])
-    label = f"Agent trajectory · {len(snapshot['events'])} events"
+    label += f" :blue-badge[{len(snapshot['events'])} events]"
     if flagged:
-        label += f" · {flagged} to review"
-    panel = st.expander(label, key="trace_" + snapshot["run_id"], on_change="rerun")
+        label += f" :orange-badge[{flagged} to review]"
+    panel = st.expander(label, icon=icon, key="trace_" + snapshot["run_id"], on_change="rerun")
     if not panel.open:
         return
     with panel:
@@ -162,7 +170,7 @@ def trajectory_panel(snapshot: dict | None) -> None:
             f"{origin} · {snapshot['status']} · {snapshot['elapsed_ms'] / 1000:.2f} s · "
             f"Run `{snapshot['run_id'][:12]}`"
         )
-        checks, quality, timeline = st.tabs(["Trajectory checks", "Retrieval quality", "Event timeline"])
+        checks, quality, timeline = st.tabs(_TABS)
         with checks:
             _table(
                 ["Check", "Status", "Observation"],

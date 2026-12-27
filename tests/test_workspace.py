@@ -1,12 +1,13 @@
 """Workspace rendering contracts, independent of Streamlit's web browser."""
 
+import tomllib
 from html.parser import HTMLParser
 from pathlib import Path
 from unittest import TestCase
 
-from marketlens.models import Briefing
+from marketlens.models import Briefing, Objective
 from marketlens.report import BriefView
-from marketlens.workspace import Reader
+from marketlens.workspace import Reader, brand
 
 SAMPLES = Path(__file__).resolve().parents[1] / "samples"
 
@@ -30,6 +31,102 @@ class Elements(HTMLParser):
 
 
 class WorkspaceMarkupTests(TestCase):
+    def test_brand_shows_project_version_beside_name_with_or_without_a_briefing(self):
+        with (SAMPLES.parent / "pyproject.toml").open("rb") as metadata:
+            version = tomllib.load(metadata)["project"]["version"]
+        for view in (BriefView(load()), None):
+            header = brand(view, "Research status")
+            self.assertIn(f'MarketLens <span class="ml-version">v{version}</span>', header)
+            self.assertLess(header.index("ml-version"), header.index("Research status"))
+
+    def test_curated_decision_and_trial_precede_plan_controls_and_optional_detail(self):
+        brief = load()
+        original = brief.model_dump_json()
+        view = BriefView(brief)
+        page = Reader(view).render("Offline sample")
+        sequence = (
+            "Should Asana match ClickUp’s price?",
+            "Compare three alternatives for a US team of 10",
+            "Test how chats become tasks before offering a discount.",
+            "Next step · Two-week test",
+            "Count missed tasks and track setup time.",
+            "What would change the decision?",
+            "How the plans compare",
+            ">$9 offer<",
+            ">$12 regular<",
+            "Side-by-side comparison",
+            "Annual totals require confirmed Gantt charts.",
+            "Evidence coverage",
+            "Plan terms · Original offers",
+            "Reasons to switch or stay",
+        )
+        positions = [page.index(fragment) for fragment in sequence]
+        self.assertEqual(positions, sorted(positions))
+        lead = page.split("How the plans compare")[0]
+        for phrase in ("$238.80 a year", "if its $9 offer lasts 12 months", "$121.20 more per year"):
+            self.assertIn(phrase, lead)
+        for source_id in ("asana-price", "clickup-price", "asana-release", "clickup-chat"):
+            n = view.index[source_id]
+            self.assertIn(f'popovertarget="ml-ref-{n}"', lead)
+        self.assertEqual(page.count("Count missed tasks and track setup time."), 1)
+        self.assertEqual(page.count("Evidence coverage"), 1)
+        self.assertIn("$1,080.00", page)
+        self.assertIn("$1,440.00", page)
+        self.assertEqual(brief.model_dump_json(), original)
+
+    def test_reported_questions_follow_objective_and_keep_original_next_step(self):
+        questions: dict[Objective, str] = {
+            "landscape": "Which alternatives to Asana matter most to small project teams?",
+            "comparison": "How does Asana compare on price and features?",
+            "market_entry": "Who would Asana compete with in this market?",
+            "strategy": "How should Asana respond to competitors?",
+            "monitoring": "Which recent developments matter to Asana?",
+        }
+        for objective, question in questions.items():
+            with self.subTest(objective=objective):
+                brief = load("asana-auto")
+                brief.request.objective = objective
+                page = Reader(BriefView(brief)).render("Replay")
+                self.assertIn(question, page)
+                self.assertEqual(page.count(brief.headline), 1)
+                self.assertIn(brief.summary, page)
+                self.assertIn(brief.counterpoint, page)
+                self.assertIn("10 seats · Requires Gantt charts", page)
+                self.assertLess(page.index(brief.action), page.index("How the alternatives compare"))
+                self.assertIn(brief.change_trigger, page)
+                self.assertNotIn("ml-price", page)
+                self.assertNotIn("Should Asana match", page)
+
+    def test_single_rival_keeps_headline_and_gaps_without_an_orphan_picker(self):
+        brief = load("asana-auto")
+        brief.profiles = brief.profiles[1:2]
+        brief.profiles[0].candidate.confidence = "weak"
+        brief.headline = "New findings"
+        brief.summary = "Plan support remains unconfirmed."
+        brief.action = "Check the intended plan."
+        page = Reader(BriefView(brief)).render("Replay")
+        self.assertLess(page.index(brief.headline), page.index(brief.summary))
+        self.assertLess(page.index(brief.summary), page.index(brief.action))
+        for phrase in ("weak evidence", "Verify the requirement first", "Unverified", "Differences only"):
+            self.assertIn(phrase, page)
+        for selector in ("Choose a challenger", "Compare rivals", "ml-price", "focus-1"):
+            self.assertNotIn(selector, page)
+
+    def test_reported_reader_excludes_operational_details_and_keeps_context(self):
+        brief = load("asana-auto")
+        brief.discovery_notes = ["Internal query expansion"]
+        brief.warnings = ["Internal provider details"]
+        view = BriefView(brief)
+        page = Reader(view).render("Replay")
+        for private in (*brief.discovery_notes, *brief.warnings, "Discovery notes", view.depth_summary):
+            self.assertNotIn(private, page)
+        self.assertIn("Compare rivals", page)
+        self.assertIn("Choose a challenger", page)
+        self.assertIn("How does Asana compare with Wrike?", page)
+        self.assertIn("Verify the requirement first", page)
+        self.assertIn("Required feature supported 2/4", page)
+        self.assertIn("Check first", page)
+
     def test_citation_targets_and_external_links_resolve_for_every_example(self):
         for name in ("asana", "asana-tavily", "asana-auto", "asana-deep-replay"):
             with self.subTest(name=name):
@@ -61,7 +158,8 @@ class WorkspaceMarkupTests(TestCase):
         dom = Elements(html)
         self.assertFalse(dom.attributes("onerror"))
         self.assertNotIn("x", dom.attributes("src"))
-        self.assertIn("ml-notes", dom.attributes("id"))
+        self.assertNotIn("ml-notes", dom.attributes("id"))
+        self.assertNotIn("ml-discovery", dom.attributes("id"))
 
     def test_difference_filter_keeps_missing_values_and_only_hides_matches(self):
         dom = Elements(Reader(BriefView(load())).render("Sample"))
@@ -89,6 +187,9 @@ class WorkspaceMarkupTests(TestCase):
         self.assertIn(brief.action, html)
         self.assertIn("Target baseline unavailable", html)
         self.assertNotIn("Recommended response", html)
+        self.assertNotIn("Reasons to switch or stay", html)
+        self.assertIn("What we could verify", html)
+        self.assertIn("Verify support for Gantt charts on each plan.", html)
         self.assertNotIn('class="diff"', html)
         self.assertNotIn("ClickUp", html)
         self.assertNotIn("ml-sources", html)

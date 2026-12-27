@@ -2,20 +2,20 @@
 
 See the [evaluation pipeline](evaluation-pipeline.md) for where these optional reviews fit and how to trace a disputed finding back to a tool and its evidence.
 
-Open **Evaluate this briefing** below the comparison. The 12-character ID identifies the original briefing, including every rival. Changing the display filters or pricing scenario leaves the evaluation target unchanged. Both reviews are optional. Research, examples and exports continue to work without either review.
+Readers can leave feedback after the supporting evidence. Developers can request a separate model assessment in the [developer workspace](../README.md#developer-workspace). Both cover the full original briefing, including every rival. Changing the display filters or pricing scenario leaves the evaluation target unchanged. Both reviews are optional. Research, examples and exports continue to work without either review.
 
 ## Collect a user rating
 
-1. Open **Rate this briefing** before reading the model's opinion.
-2. Choose a usefulness rating from 1 to 5 and answer whether the briefing helped you decide what to do next. Both questions start blank.
-3. Optionally flag problems with competitors, prices, features, positioning, news, citations or next steps. Use the comment for a specific correction or improvement. For example, “Show the renewal price next to the introductory offer.”
+1. Find **Did this help you decide what to do next?** below **Supporting evidence**.
+2. Choose **Yes**, **Partly** or **No**. Only **Save feedback** writes a response.
+3. Open **What was missing?** or **Add details** to optionally rate usefulness from 1 to 5 and flag problems with competitors, prices, features, positioning, news, citations or next steps. Use the comment for a specific correction or improvement. For example, “Show the renewal price next to the introductory offer.”
 4. Select **Save feedback**. You can edit and save again in the same Streamlit session. Only the latest response for that briefing and session counts. A new tab or reload can start a new session, so response counts cannot establish how many distinct people took part.
 
 Feedback requires no provider calls. The local comment limit is 1,000 characters. Keep personal details, credentials and confidential material out of comments. Screening catches some email and credential patterns and cannot detect all sensitive information.
 
 ## Run an LLM judge
 
-Open **LLM judge** and check the displayed account and model. The default follows `LLM_PROVIDER` and the model settings in [setup](setup.md). You can select a different supported model from the one used for research. Using the same model can reproduce its original blind spots.
+Open **Developer workspace → Evaluations → LLM as judge** and check the displayed account and model. The default follows `LLM_PROVIDER` and the model settings in [setup](setup.md). You can select a different supported model from the one used for research. Using the same model can reproduce its original blind spots.
 
 **Run LLM judge** can incur one model charge outside the research budget, even for a free example or Quick Scan. The selected provider receives the buyer scope, report findings, assumptions, limitations, citations and saved source excerpts. OpenRouter also forwards the request to its upstream provider. Use public inputs. The request excludes user feedback, run metrics and provider credentials from the model prompt. No agent runs a new search.
 
@@ -41,7 +41,7 @@ Reopening the same briefing, provider, model and rubric reuses the saved judgmen
 
 ## Review results locally
 
-Run these commands from the project folder. Substitute the ID shown in the app for `BRIEFING_ID`.
+Run these commands from the project folder. Substitute the 12-character briefing ID shown inside **LLM as judge** for `BRIEFING_ID`.
 
 ```sh
 .venv/bin/python -m benchmarks.feedback
@@ -49,7 +49,7 @@ Run these commands from the project folder. Substitute the ID shown in the app f
 .venv/bin/python -m benchmarks.feedback --json
 ```
 
-The summary separates live reports, archives, samples and replays, then groups by search provider and completion status. It reports the number of responses, mean usefulness, decision counts and issue counts. Each response may flag several issues. Judge results show per-criterion averages, weighted scores and critical findings by provider, model and rubric. Comments, company names and reviewer identifiers stay out of the summary.
+The summary separates live reports, archives, samples and replays, then groups by search provider and completion status. It reports the number of responses, decision counts and issue counts. The usefulness average includes only responses with a score and shows how many scores were submitted. Each response may flag several issues. Judge results show per-criterion averages, weighted scores and critical findings by provider, model and rubric. Comments, company names and reviewer identifiers stay out of the summary.
 
 Look for disagreement. For example, if a highly rated report still receives “No” on decision support, check whether its proposed action fits the buyer's constraints. Treat a pattern as a reason to investigate. Compare a correction on the [fixed regression cases](evaluation.md) and seek [independent review](../reports/human-evaluation.md) before changing quality thresholds.
 

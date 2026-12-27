@@ -431,21 +431,31 @@ class RuntimeGraphTests(TestCase):
 
         from streamlit.testing.v1 import AppTest
 
+        from tests.test_controls import save_billing_settings
+
         app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=8).run()
 
         def field(label):
             return next(f for f in app.number_input if f.label == label)
 
         def submit(label="Run live research"):
-            next(b for b in app.form_submit_button if b.label == label).click().run()
+            next(b for b in app.button if b.label == label).click().run()
             self.assertFalse(app.exception)
             self.assertFalse(app.error)
             self.assertNotIn("live_job", app.session_state)
             return app.session_state.briefing.usage.metrics
 
+        save_billing_settings(
+            app,
+            {
+                "USD per basic search": 0.01,
+                "Input rate": 1.0,
+                "Output rate": 2.0,
+                "Model context window (tokens)": 10000,
+            },
+        )
         field("Deadline in seconds").set_value(30)
         field("Maximum estimated spend (USD)").set_value(0.50)
-        field("USD per basic search").set_value(0.01)
         self.search.assert_not_called()
         scope = ("Asana", "project management software", "small teams", "United States")
         for field_input, value in zip(app.text_input, scope, strict=False):
@@ -453,7 +463,14 @@ class RuntimeGraphTests(TestCase):
         metrics = submit()
         self.assertEqual(metrics.policy.deadline_seconds, 30)
         self.assertEqual(metrics.estimated_usd, Decimal("0.08"))
+        self.assertIn("Estimated cost USD 0.08 of 0.50", " ".join(item.value for item in app.caption))
+        self.assertNotIn("Estimated cost", "".join(item.value for item in app.html))
+        app.button(key="switch_workspace").click().run()
+        self.assertFalse(app.exception)
         self.assertIn("Estimated cost", "".join(item.value for item in app.html))
+        app.button(key="switch_workspace").click().run()
+        self.assertFalse(app.exception)
+        self.assertEqual(app.session_state.briefing.usage.metrics, metrics)
         self.assertEqual(submit(), metrics)
         self.assertTrue(app.session_state.reused)
         field("Deadline in seconds").set_value(25)

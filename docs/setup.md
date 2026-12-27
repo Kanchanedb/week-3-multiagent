@@ -1,10 +1,14 @@
 # Setup and connection checks
 
-Try **Replay Auto** and **Replay Deep Agents** without keys. Live Quick Scan uses Context.dev, Exa or Tavily. Standard and Deep Research also use the selected model account. Auto defaults to a Standard ceiling and can send the scope and excerpts in up to two model requests. An optional semantic review can use the second request after planning. In that case local rules handle the final comparison. Set its ceiling to Quick Scan for zero model calls.
+Use **Start MarketLens.command** to read the offline Asana briefing or start new research. Select [Developer workspace](../README.md#developer-workspace) beside **New research** for offline runs, trace controls, research diagnostics and model review. Select **Back to briefing** to return to the report in the same tab.
 
-**New research** starts with a blank company field. Only the name is required. For a first test, enter a public company name and choose a Quick Scan ceiling to avoid model calls. If the name is ambiguous, add a product or service and a location. Live Quick Scan can incur search charges.
+Try **Offline runs · Asana → Replay Auto** or **Replay Deep Agents** without keys. These run the workflow on saved evidence with scripted decisions. **View offline sample** and **View saved Tavily run** open existing reports without generating new traces.
 
-The optional [LLM judge](briefing-evaluations.md) uses the configured model accounts. **Run LLM judge** can incur one additional model charge outside any research limit. Rating the briefing yourself is free and requires no keys.
+**New research** starts with **Who are my competitors?** Only **Company** is required. Add a **Product category** or **Market** to distinguish similar names. **Refine your research (optional)** brings the most relevant criteria forward for each question. Its nested **Advanced settings** holds the other criteria. Switching questions preserves edits. A fresh draft uses the past 30 days, a blank team size, no required capability and no checked options. **What has changed recently?** runs a one-time news check.
+
+**Research depth** defaults to **Auto** with a **Standard Research** ceiling. Under **Advanced research settings**, select the search provider, AI account and Auto’s **Maximum allowed depth**. For a first live test, choose **Quick Scan** as the ceiling for zero model calls. Search charges can still apply.
+
+Open **Developer workspace → Evaluations → Agent evals** to inspect the [recorded run](trajectory-evaluations.md) at no additional cost. **Evaluations → LLM as judge** offers an optional [briefing review](briefing-evaluations.md) using the configured model accounts. **Run LLM judge** can incur one additional model charge outside any research limit. Rating the briefing yourself is free and requires no keys.
 
 ## 1. Open the project
 
@@ -34,7 +38,7 @@ SEARCH_PROVIDER=exa
 EXA_API_KEY=
 ```
 
-Open **New research → Search provider** and check that **Exa** is selected. For a first run, select **Quick Scan** and lower **Maximum Exa searches** to three. This limits retrieval and can leave evidence gaps. In **Run activity**, check the search count and the number of Exa cost estimates received.
+Open **New research → Advanced research settings → Search provider** and check that **Exa** is selected. For a first run, select **Quick Scan** and lower **Research limits → Edit limits → Maximum Exa searches** to three. This limits retrieval and can leave evidence gaps. In **Developer workspace → Run details → Run activity**, check the search count and the number of Exa cost estimates received.
 
 Leave `SEARCH_PROVIDER` blank to use the first available key in this order — Exa, Tavily, Context.dev. To pin Tavily, set `SEARCH_PROVIDER=tavily` and add a [Tavily key](https://app.tavily.com/) as `TAVILY_API_KEY`. The panel overrides the default for a submitted run. Missing keys or service errors never trigger a switch. All three search providers use the same checks for public links, official domains, dates and citations.
 
@@ -42,11 +46,11 @@ For a positive spending limit, enter your highest [Exa rate](https://exa.ai/docs
 
 ### Context.dev search and page reads
 
-Add `CONTEXT_DEV_API_KEY` to the local `.env` and select **New research → Search provider → Context.dev**. To make it the default, set `SEARCH_PROVIDER=context`. No other search key is required. Keep the existing model provider if you use one.
+Add `CONTEXT_DEV_API_KEY` to the local `.env` and select **New research → Advanced research settings → Search provider → Context.dev**. To make it the default, set `SEARCH_PROVIDER=context`. No other search key is required. Keep the existing model provider if you use one.
 
 MarketLens requests [web search highlights](https://docs.context.dev/search/web) and dated news. **Scrape up to 2 relevant public pages** is off by default. When checked, MarketLens can send selected HTTPS result URLs to the [Markdown scraper](https://docs.context.dev/api-reference/web-scraping/scrape). It excludes query strings, private addresses and credential-bearing links. Model-assisted paths may share the selected excerpts with the configured model. Scraping grants no direct browsing tool to a model.
 
-Each search or page read counts as one request, including failed attempts. A [standard search with highlights](https://docs.context.dev/account/credits) for up to ten results can cost two credits. A basic Markdown read costs one credit. Burst Mode can double the cost for requests over the normal concurrency limit. For a spending limit, enter a conservative **USD per Context.dev credit** rate that covers your plan and any premium. A receipt above the reserved credit count stops new requests on capped runs. Outstanding calls may still complete. Use **Run activity** for attempts and reported credits. Check the provider account for final charges.
+Each search or page read counts as one request, including failed attempts. A [standard search with highlights](https://docs.context.dev/account/credits) for up to ten results can cost two credits. A basic Markdown read costs one credit. Burst Mode can double the cost for requests over the normal concurrency limit. For a spending limit, use **Developer workspace → Billing settings** to enter a conservative **USD per Context.dev credit** rate that covers your plan and any premium. A receipt above the reserved credit count stops new requests on capped runs. Outstanding calls may still complete. Use **Developer workspace → Run details → Run activity** for attempts and reported credits. Check the provider account for final charges.
 
 ### Model accounts
 
@@ -60,7 +64,7 @@ OPENROUTER_API_KEY=
 OPENROUTER_MODEL=openai/gpt-4.1-mini
 ```
 
-For direct OpenAI, select `LLM_PROVIDER=openai` and set `OPENAI_API_KEY`. This is the default for older installations. A manual choice in **New research** overrides the configured provider for the submitted run. No automatic switch between billing accounts occurs. Changing model or provider prevents reuse of a completed briefing. Switching models can reuse fresh evidence from the same search account. Switching search providers starts a separate cache.
+For direct OpenAI, select `LLM_PROVIDER=openai` and set `OPENAI_API_KEY`. This is the default for older installations. A manual choice in **New research → Advanced research settings** overrides the configured provider for the submitted run. No automatic switch between billing accounts occurs. Changing model or provider prevents reuse of a completed briefing. Switching models can reuse fresh evidence from the same search account. Switching search providers starts a separate cache.
 
 ### Connection checks
 
@@ -75,9 +79,25 @@ For direct OpenAI, select `LLM_PROVIDER=openai` and set `OPENAI_API_KEY`. This i
 
 Authentication cannot establish model availability, output quality, remaining purchasing power or actual inference costs. **Run live research** is separate from these checks.
 
+### Research limits and billing settings
+
+Review **Research limits** above **Run live research**, **Update news** and **Refresh**. The initial Auto limits are **2 minutes, 15 searches, 2 AI calls and no spending cap**. Planning and competitor verification can use both calls, leaving local rules to finish the comparison. **Update news** can reuse fresh non-news evidence and still make model calls. **Refresh** requests fresh evidence. All three actions can incur charges.
+
+In **Edit limits**, set the deadline from 1 to 900 seconds and the request limit from 3 to the selected maximum of 8 for Quick Scan, 15 for Standard Research or 25 for Deep Research. Discovery, product searches and any Context.dev page reads share this limit. **Search once more for gaps** starts off. Turning it on allows up to one extra search per company with a material gap within the same limit. With a Deep Research ceiling, Auto can separately [retry an empty shortlist](../reports/auto-discovery-1.14.1.md) even when product follow-up is off.
+
+| Maximum estimated spend (USD) | Effect |
+|---|---|
+| Blank (default) | Paid requests are allowed within the time, request and applicable model price limits. |
+| 0 | Cached results only. No paid requests. |
+| Positive | All three run actions stay disabled until the applicable rates are available. The cap relies on estimates. Requests already sent may still be billed after stopping. |
+
+Choose **Open billing settings** if a rate is missing, or open **Developer workspace → Billing settings**. Enter the highest applicable price per Context.dev credit, Exa search or basic Tavily search. Direct OpenAI calls also need the input and output rates per million tokens and the full context window for the selected model. OpenRouter uses the built-in ceilings below. Select **Save billing settings** and reopen **New research** to continue your draft. Rates apply to subsequent runs in this session. Clear a field and save to remove its rate. The JSON download includes the rates applied to the original run.
+
+During research, watch the time remaining, provider requests, AI calls and estimated cost. **Estimate unavailable** means some charges are unknown. Check any amount already accounted for or reserved before using **Stop research**. Afterward, look below **Source register** for the usage summary. **Original run** refers to a reused report. **Simulated run** indicates no provider requests.
+
 ### OpenRouter spending controls
 
-In **New research**, set the search limit for the selected provider between 3 and the selected maximum of 8 for Quick, 15 for Standard or 25 for Deep. This includes discovery, optional follow-up and any Context.dev page reads. Auto uses its chosen ceiling. Open **Time and spending limits** to adjust the deadline or spending limit. To cap spending, enter a USD limit and the highest applicable price per Context.dev credit, Exa search or basic Tavily search. Zero permits cached searches only. A blank limit leaves the request-count and model price ceilings in force. The current [routing controls](https://openrouter.ai/docs/guides/routing/provider-selection) require compatible parameters, disable provider fallback and set maximum token prices and a zero extra per-request fee.
+The current [routing controls](https://openrouter.ai/docs/guides/routing/provider-selection) require compatible parameters, disable provider fallback and set maximum token prices and a zero extra per-request fee.
 
 | Preset | Input USD per million | Output USD per million | Standard hold per request | Deep hold per request |
 |---|---:|---:|---:|---:|
@@ -146,6 +166,6 @@ For a limited [public Tavily test](https://docs.tavily.com/documentation/keyless
 
 These tests exercise the real Deep Agents, LangChain and LangGraph libraries with local replies, including missing credentials and quota failures. They use no API credits and cannot verify live account access.
 
-After authorization, use the generation command for the selected account. For a bounded live comparison, keep **Auto**, use its default **Standard Research** ceiling, select **Strategic decision** and **Detailed recommendations**, and leave follow-up off. This permits up to 15 searches and two model requests. Check the actual decision, facts and activity. Auto may stop early if the evidence does not support a model comparison.
+For a bounded live comparison, choose **How should we respond to competitors?** and select **Refine your research (optional) → Detailed recommendations**. Keep **Auto**, its default **Standard Research** ceiling and product follow-up off. This permits up to 15 searches and two model requests. Check the actual decision, facts and activity. Auto may stop early if the evidence does not support a model comparison.
 
 A manual **Deep Research** run allows up to 25 searches and 36 model calls. Review those limits separately before testing it. Model charges depend on token usage.

@@ -121,6 +121,10 @@ class ReaderTraceTests(TestCase):
         self.folder = Path(self.enterContext(TemporaryDirectory())) / "local" / "traces"
         self.enterContext(patch("marketlens.trace_store.TRACE_DIR", self.folder))
         self.app = AppTest.from_file(str(APP), default_timeout=15).run()
+        self.assertFalse(self.app.exception)
+        self.assertNotIn("Save new traces on this computer", [t.label for t in self.app.toggle])
+        self.assertNotIn("Replay Deep Agents", [b.label for b in self.app.button])
+        self.click("Developer workspace")
 
     def click(self, label):
         next(b for b in self.app.button if b.label == label).click().run()
@@ -136,18 +140,44 @@ class ReaderTraceTests(TestCase):
         self.assertFalse(self.app.exception)
         self.assertIn("Download trajectory", [b.label for b in self.app.download_button])
 
+    def test_evaluations_are_visible_before_run_details_even_without_a_trace(self):
+        self.assertEqual([s.value for s in self.app.subheader], ["Evaluations", "Run details"])
+        group = self.app.container(key="evaluations")
+        agent, judge = group.expander
+        self.assertIn("Agent evals", agent.label)
+        self.assertIn("No trace", agent.label)
+        self.assertTrue(any("Replay Deep Agents" in c.value for c in agent.caption))
+        self.assertIn("LLM as judge", judge.label)
+        self.assertIn("Paid", judge.label)
+        self.assertFalse(group.download_button)
+        self.assertFalse(group.button)
+        self.http.assert_not_called()
+
     def test_replay_reader_and_switch_to_sample(self):
         self.assertFalse(self.app.session_state.displayed_trace)
         self.click("Replay Deep Agents")
         snap = self.app.session_state.displayed_trace
         self.assertTrue(snap["simulated"])
         self.assertEqual(snap["briefing_id"], briefing_id(self.app.session_state.briefing))
+        agent, judge = self.app.container(key="evaluations").expander
+        self.assertIn("Agent evals", agent.label)
+        self.assertIn(f"{len(snap['events'])} events", agent.label)
+        self.assertIn("LLM as judge", judge.label)
+        tabs = ["Trajectory checks", "Retrieval quality", "Event timeline"]
+        for tab in tabs:
+            self.assertIn(tab, agent.label)
         self.inspect(snap)
+        self.assertEqual([t.label for t in self.app.container(key="evaluations").tabs], tabs)
         self.choose("Event type", "tool")
         rendered = " ".join(b.value for b in self.app.html)
         self.assertIn("workflow dependencies", rendered)
         self.assertIn("company-research", rendered)
         self.assertIn("Tool permissions", rendered)
+        self.click("Back to briefing")
+        self.assertEqual(self.app.session_state.displayed_trace["run_id"], snap["run_id"])
+        self.assertNotIn("Download trajectory", [b.label for b in self.app.download_button])
+        self.assertFalse(any("Agent evals" in e.label for e in self.app.expander))
+        self.assertNotIn("Tool permissions", " ".join(b.value for b in self.app.html))
         self.click("View offline sample")
         self.assertFalse(self.app.session_state.displayed_trace)
         self.assertEqual(len(self.app.download_button), 2)
@@ -155,7 +185,7 @@ class ReaderTraceTests(TestCase):
         self.assertFalse(self.folder.exists())
 
     def test_real_ui_mocked_provider_archive_reuse_and_failed_scope(self):
-        self.choose("Research mode", "tavily")
+        self.choose("Research depth", "tavily")
         self.choose("Search provider", "exa")
         for widget, value in zip(
             self.app.text_input,
@@ -180,6 +210,9 @@ class ReaderTraceTests(TestCase):
         self.click("Run live research")
         failure = self.app.session_state.failed_research
         self.assertEqual(failure.trace["status"], "failed")
+        (agent,) = self.app.container(key="evaluations").expander
+        self.assertIn("Agent evals", agent.label)
+        self.assertIn("to review", agent.label)
         self.inspect(failure.trace)
         self.assertNotIn("private@example.test", json.dumps(failure.trace))
         self.assertEqual(self.http.call_count, snap["retrieval"]["queries"])

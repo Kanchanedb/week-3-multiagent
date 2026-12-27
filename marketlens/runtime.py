@@ -23,7 +23,7 @@ Refresh = Literal["expired", "news", "all"]
 TTL = {"discovery": 1800, "features": 7200, "pricing": 1800, "news": 600}
 ZERO = Decimal(0)
 MISSING_SEARCH_RATE = (
-    "Your spending limit requires a Tavily rate. In New research → Time and spending limits, "
+    "Your spending limit requires a Tavily rate. In Developer workspace → Billing settings, "
     "enter your account rate in “USD per basic search”."
 )
 
@@ -31,12 +31,12 @@ MISSING_SEARCH_RATE = (
 def missing_search_rate(provider: SearchProvider) -> str:
     if provider == "context":
         return (
-            "Your spending limit requires a Context.dev rate. In New research → Time and spending limits, "
+            "Your spending limit requires a Context.dev rate. In Developer workspace → Billing settings, "
             "enter your highest applicable rate in “USD per Context.dev credit”, including any burst premium."
         )
     if provider == "exa":
         return (
-            "Your spending limit requires an Exa rate. In New research → Time and spending limits, "
+            "Your spending limit requires an Exa rate. In Developer workspace → Billing settings, "
             "enter your account rate in “USD per Exa search”."
         )
     return MISSING_SEARCH_RATE
@@ -96,6 +96,20 @@ class EvidenceCache:
             self._entries.move_to_end(key)
             while len(self._entries) > 96:
                 self._entries.popitem(last=False)
+
+
+@dataclass(frozen=True)
+class RunProgress:
+    """A single read of the shared budget, with pending reservations kept separate."""
+
+    policy: RunPolicy
+    remaining: float
+    stopped: str
+    searches: int
+    model_calls: int
+    estimated_usd: Decimal | None
+    accounted_usd: Decimal
+    held_usd: Decimal
 
 
 class RunControl:
@@ -469,11 +483,34 @@ class RunControl:
         self._base_searches = searches
         self._base_models = models
 
+    def _estimate(self, models: int) -> Decimal | None:
+        """Use the same completeness checks for live and final readings under the ledger lock."""
+        if not self._priced or self._reported != models:
+            return None
+        if (
+            self.policy.search_provider == "exa"
+            and self.policy.search_usd is None
+            and self._receipts < self._searches
+        ):
+            return None
+        return self._spent
+
+    def progress(self) -> RunProgress:
+        with self._lock:
+            return RunProgress(
+                policy=self.policy,
+                remaining=self.remaining,
+                stopped=self._stop(),
+                searches=self._searches,
+                model_calls=self.http_calls,
+                estimated_usd=self._estimate(self.http_calls),
+                accounted_usd=self._spent,
+                held_usd=self._held,
+            )
+
     def metrics(self, fields: set[tuple[str, str]], searches: int, models: int) -> RunMetrics:
         with self._lock:
             exa = self.policy.search_provider == "exa"
-            missing_search_cost = exa and self.policy.search_usd is None and self._receipts < self._searches
-            known = self._priced and not missing_search_cost and self._reported == models
             return RunMetrics(
                 policy=self.policy,
                 elapsed_ms=round((self.clock() - self.started) * 1000),
@@ -490,7 +527,7 @@ class RunControl:
                 context_scrapes=self._context_scrapes,
                 search_receipts=self._receipts,
                 search_credits=self._credits,
-                estimated_usd=self._spent if known else None,
+                estimated_usd=self._estimate(models),
                 accounted_usd=self._spent,
                 held_usd=self._held,
                 stopped=self.reason,

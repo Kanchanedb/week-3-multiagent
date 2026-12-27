@@ -1,7 +1,6 @@
 """MarketLens workspace. Live work starts only through explicit actions."""
 
 import re
-from collections.abc import Callable
 from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -9,93 +8,85 @@ from urllib.parse import urlsplit
 import streamlit as st
 
 from marketlens import controls
+from marketlens.billing import render_billing
 from marketlens.comparison import current_comparison
-from marketlens.eval_panel import evaluations
-from marketlens.models import QUESTIONS, Briefing
-from marketlens.report import PARTIAL_NOTE, BriefView, cited_reason, price_terms, render_markdown
+from marketlens.eval_panel import developer_review, feedback
+from marketlens.models import Briefing, Source
+from marketlens.report import BriefView, cited_reason, render_markdown
 from marketlens.search import company_label
-from marketlens.trace_panel import trajectory_panel
+from marketlens.usage_display import final_usage
 from marketlens.workspace import Reader, brand
 
 ASSETS = Path(__file__).resolve().parent / "marketlens"
 LABELS = {
-    "sample": "Curated · Offline sample · No API usage",
+    "sample": "Offline sample · No API usage",
     "tavily": "{search} · Source excerpts",
     "openai": "{search} + {model} mode",
     "deepagents": "Deep Agents · {search} + {model}",
 }
 
 
-def cost_chart(view: BriefView, cites: Callable[[list[str]], str]) -> None:
-    """Compare cited annual totals only when they appear in the briefing."""
+def link(source: Source, label: str) -> str:
+    return (
+        f'<a href="{escape(source.url)}" title="{escape(source.title)}" '
+        f'target="_blank" rel="noopener noreferrer">{escape(label)}</a>'
+    )
+
+
+def cites(view: BriefView, ids: list[str]) -> str:
+    links = [link(view.sources[i], f"[{view.index[i]}]") for i in dict.fromkeys(ids) if i in view.sources]
+    return "<sup>" + " ".join(links) + "</sup>" if links else ""
+
+
+def entry(name: str, detail: str, note: str = "") -> str:
+    extra = f'<span class="meta">{escape(note)}</span>' if note else ""
+    return f'<div class="entry"><div><strong>{escape(name)}</strong>{extra}</div><div>{detail}</div></div>'
+
+
+def scope_evidence(view: BriefView) -> None:
+    """Keep the cited basis for a category and company identity available to readers."""
     brief = view.brief
-    seats = brief.request.seats
-    unit = f"{seats:,} seats" if seats else "the team"
-    costs = view.costs()
-    base = next((cost for cost in costs if cost.name == brief.request.company), None)
-    maximum = max((c.usd for c in costs), default=0)
-    if not base or not maximum:
-        return
-    marker = base.usd / maximum * 100
-    rows = []
-    for cost in costs:
-        diff = round(cost.usd - base.usd, 2)
-        delta = ("−" if diff < 0 else "+") + f"${abs(diff):,.2f}"
-        rows.append(f"""
-          <div class="cost{" base" if cost is base else ""}">
-            <span>{escape(cost.name)} {cites([cost.source_id])}</span>
-            <div class="track" aria-hidden="true">
-              <div class="bar" style="width:{cost.usd / maximum * 100:.3f}%"></div>
-              <div class="mark" style="left:{marker:.3f}%"></div>
-            </div>
-            <span class="amount">${cost.usd:,.2f}</span>
-            <span class="delta">{"Baseline" if cost is base else delta}</span>
-          </div>""")
-    st.html(f"""
-      <div class="ml"><figure>
-        <figcaption><span class="tag">Annual cost for {unit} · USD · Derived</span>
-        <span class="meta">Difference from {escape(base.name)}</span></figcaption>
-        {"".join(rows)}
-      </figure></div>""")
+    if brief.category_refs:
+        st.html(
+            f'<div class="ml">Category evidence · {escape(brief.inferred_category)} '
+            f"{cites(view, brief.category_refs)}</div>"
+        )
+    if brief.offering_refs:
+        st.html(f'<div class="ml">Target offering evidence {cites(view, brief.offering_refs)}</div>')
+    if brief.alias_refs:
+        st.html(f'<div class="ml">Company alias evidence {cites(view, brief.alias_refs)}</div>')
+    if view.official_sites:
+        sites = "".join(
+            entry(name, f"{escape(domain)} {cites(view, ids)}")
+            for name, (domain, ids) in view.official_sites.items()
+        )
+        st.html(f'<div class="ml"><h3>Official sites</h3>{sites}</div>')
 
 
-def details(view: BriefView) -> None:
-    """Keep the original report, its assumptions and provenance together."""
+def diagnostics(view: BriefView) -> None:
     brief = view.brief
-    req = brief.request
+    st.html(f'<div class="workspace"><h2>{escape(brief.request.company)} · {brief.as_of:%d %b %Y}</h2></div>')
+    if view.scope:
+        st.text(" · ".join(view.scope))
+    if view.simulated:
+        st.html(f'<div class="ml">{escape(view.replay_note)}</div>')
+    developer_review(view, st.session_state.get("displayed_trace"))
 
-    def link(source, label):
-        return (
-            f'<a href="{escape(source.url)}" title="{escape(source.title)}" '
-            f'target="_blank" rel="noopener noreferrer">{escape(label)}</a>'
-        )
-
-    def cites(ids):
-        links = [link(view.sources[i], f"[{view.index[i]}]") for i in dict.fromkeys(ids) if i in view.sources]
-        return "<sup>" + " ".join(links) + "</sup>" if links else ""
-
-    missing = '<span class="meta">Unverified</span>'
-
-    def finding(item):
-        if not item or not (refs := cites(item.source_ids)):
-            return missing
-        return f'<div class="finding">{escape(item.text)} {refs}</div>'
-
-    def section(number, label):
-        return (
-            f'<div class="section"><span class="tag">0{number} · {label}</span>'
-            f"<h2>{QUESTIONS[number - 1]}</h2></div>"
-        )
-
-    def entry(name, detail, note=""):
-        note = f'<span class="meta">{escape(note)}</span>' if note else ""
-        return f'<div class="entry"><div><strong>{escape(name)}</strong>{note}</div><div>{detail}</div></div>'
-
-    st.html('<div class="workspace"><h2>Research details</h2></div>')
-    if route_rows := view.route_details():
+    route_rows = view.route_details()
+    has_discovery = (
+        brief.discovery_notes
+        or view.official_sites
+        or brief.category_refs
+        or brief.offering_refs
+        or brief.alias_refs
+    )
+    if route_rows or brief.usage or has_discovery or view.notes:
+        st.subheader("Run details", anchor=False)
+    if route_rows:
         with st.expander("Research decision and remaining gaps"):
+            st.html(f'<div class="ml">{escape(view.depth_summary)}</div>')
             explanation = "".join(
-                entry(label, f"{escape(value)} {cites(ids)}") for label, value, ids in route_rows
+                entry(label, f"{escape(value)} {cites(view, ids)}") for label, value, ids in route_rows
             )
             st.html(f'<div class="ml">{explanation}</div>')
 
@@ -129,146 +120,114 @@ def details(view: BriefView) -> None:
                 {assignments}
               </div>""")
 
-    if brief.discovery_notes or view.official_sites or brief.category_refs or brief.offering_refs:
+    if has_discovery:
         with st.expander("Discovery notes", expanded=not brief.profiles):
             for note in brief.discovery_notes:
                 st.text(note)
-            if brief.category_refs:
-                st.html(
-                    f'<div class="ml">Category evidence · {escape(brief.inferred_category)} '
-                    f"{cites(brief.category_refs)}</div>"
-                )
-            if brief.offering_refs:
-                st.html(f'<div class="ml">Target offering evidence {cites(brief.offering_refs)}</div>')
-            if brief.alias_refs:
-                st.html(f'<div class="ml">Company alias evidence {cites(brief.alias_refs)}</div>')
-            if view.official_sites:
-                sites = "".join(
-                    entry(name, f"{escape(domain)} {cites(ids)}")
-                    for name, (domain, ids) in view.official_sites.items()
-                )
-                st.html(f'<div class="ml"><h3>Official sites</h3>{sites}</div>')
+            scope_evidence(view)
     if view.notes:
         with st.expander("Evidence gaps and research notes"):
             for note in view.notes:
                 st.text(note)
 
-    landscape = []
-    switches = []
-    for rank, rival in enumerate(brief.profiles, start=1):
-        c = rival.candidate
-        confidence = (
-            f"{c.confidence.title()} confidence" if c.confidence != "unrated" else "Confidence unrated"
+
+def shortlist_guidance(view: BriefView) -> None:
+    if view.brief.profiles:
+        return
+    if view.brief.category_refs:
+        hint = (
+            "Check the inferred category against its sources in Methods and assumptions. "
+            "If it misses your use case, enter a more specific category in New research."
         )
-        relationship = view.relationships.get(c.name)
-        landscape.append(
-            entry(
-                f"{rank}. {c.name}",
-                cited_reason(c, brief.request.company, lambda text, ids: escape(text) + cites(ids)),
-                f"{relationship} · {confidence}" if relationship else confidence,
-            )
-        )
-        switches.append(
-            f'<tr><th scope="row">{escape(c.name)}</th>'
-            f'<td data-label="Potential advantage">{finding(rival.advantage)}</td>'
-            f'<td data-label="Limitation">{finding(rival.limitation)}</td></tr>'
-        )
+    elif view.brief.request.industry:
+        hint = "In New research, narrow the product category to the task buyers need to complete."
+    else:
+        hint = "Check the company name and add a product category or market in New research."
+    message = f"No candidates had enough evidence for a shortlist. {hint}"
+    if view.brief.usage and view.brief.usage.partial:
+        st.warning(f"Partial results. {message}")
+    else:
+        st.info(message)
+
+
+def supporting_evidence(view: BriefView) -> None:
+    """Explain the shortlist, date window, method and sources in reading order."""
+    brief = view.brief
+    req = brief.request
+    st.html('<div class="workspace"><h2>Supporting evidence</h2></div>')
     with st.expander("Competitive landscape and ranking"):
-        st.html(f"""<div class="ml">{section(1, "Competitive landscape")}
-            <p><b>{escape(brief.headline)}</b> {escape(brief.summary)} {cites(brief.summary_ids)}</p>
-            {"".join(landscape)}</div>""")
-    if not landscape:
-        if brief.category_refs:
-            hint = (
-                "Check the inferred category against its sources in Discovery notes. "
-                "If it misses your use case, enter a more specific category in New research."
+        if brief.profiles:
+            st.caption(
+                "The target is the unranked baseline. Confidence describes the evidence for buyer overlap."
             )
-        elif req.industry:
-            hint = "Narrow the product category to the task buyers need to complete."
         else:
-            hint = "Check the company name and add a product category or market to narrow the search."
-        st.info(f"No candidates had enough evidence for a shortlist. {hint}")
-
-    rows, terms, news = [], [], []
-    for name, p in view.products:
-        baseline = name == req.company
-        badge = '<span class="meta primary">Unranked baseline</span>' if baseline else ""
-        features = "".join(finding(c) for c in p.features) if p else ""
-        positioning = finding(p and p.positioning)
-        if p and p.analyst_fit:
-            positioning += "<strong>Analyst interpretation</strong>" + finding(p.analyst_fit)
-        rows.append(
-            f'<tr><th scope="row">{escape(name)}{badge}</th>'
-            f'<td data-label="Pricing">{finding(p and p.pricing)}</td>'
-            f'<td data-label="Features">{features or missing}</td>'
-            f'<td data-label="Positioning">{positioning}</td></tr>'
-        )
-        fields = price_terms(p)
-        details = " · ".join(f"<b>{k}</b> {escape(v or 'Unverified')}" for k, v in fields)
-        refs = cites(p.pricing.source_ids) if fields and p and p.pricing else ""
-        parity = escape(p.comparability) if p and p.comparability else "Parity unverified."
-        terms.append(
-            entry(
-                name, f'<div class="terms">{details or missing} {refs}</div><div class="meta">{parity}</div>'
+            st.caption("No competitors met the evidence threshold for this scope.")
+        landscape = []
+        for rank, rival in enumerate(brief.profiles, start=1):
+            c = rival.candidate
+            confidence = (
+                f"{c.confidence.title()} confidence" if c.confidence != "unrated" else "Confidence unrated"
             )
-        )
-        updates = "".join(
-            f'<div class="finding"><time>{dates}</time> — {escape(text)} {cites(ids)}</div>'
-            for dates, text, ids in view.updates(p)
-        )
-        news.append(entry(name, updates or '<span class="meta">No verified update in this window.</span>'))
-
-    with st.expander("Original comparison, plan terms and switching considerations"):
-        st.html(
-            f'<div class="ml">{section(2, "Product comparison")}<div class="meta">Reported facts and vendor positioning · Missing terms are marked unverified.</div></div>'
-        )
-        cost_chart(view, cites)
-        st.html(f"""
-          <div class="ml">
-            <div class="compare"><table aria-label="Competitor comparison">
-              <thead><tr><th>Product</th><th>Pricing</th><th>Core features</th>
-              <th>Positioning</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
-            <h3>Terms and comparability</h3>{"".join(terms)}
-          </div>""")
-        if switches:
-            st.html(f"""
-              <div class="ml">
-                <h3>{escape(view.switching_heading)} · Inferences</h3>
-                <div class="compare"><table aria-label="Reasons to switch">
-                  <thead><tr><th>Competitor</th><th>Potential advantage</th>
-                  <th>Limitation</th></tr></thead><tbody>{"".join(switches)}</tbody></table></div>
-              </div>""")
-
-    with st.expander(f"News from the last {req.news_days} days and strategic implications"):
-        decisions = []
-        for label, text, ids in view.decisions:
-            style = "next" if label == "Recommended action" else ""
-            decisions.append(
-                f'<h3>{label}</h3><div class="{style}">{escape(text) or missing} {cites(ids)}</div>'
+            relationship = view.relationships.get(c.name)
+            landscape.append(
+                entry(
+                    f"{rank}. {c.name}",
+                    cited_reason(c, req.company, lambda text, ids: escape(text) + cites(view, ids)),
+                    f"{relationship} · {confidence}" if relationship else confidence,
+                )
             )
-        st.html(f"""
-          <div class="ml">
-            {section(3, "Market signals and next steps")}
-            <h3>News · {req.news_days} days through {brief.as_of}</h3>{"".join(news)}
-            {"".join(decisions)}
-          </div>""")
+        if landscape:
+            st.html(f'<div class="ml">{"".join(landscape)}</div>')
+
+    with st.expander(f"News from the last {req.news_days} days"):
+        st.caption(
+            f"Published through {brief.as_of:%d %b %Y}. A missing update means we could not verify one in this period."
+        )
+        news = []
+        for name, profile in view.products:
+            updates = "".join(
+                f'<div class="finding"><time>{dates}</time> — {escape(text)} {cites(view, ids)}</div>'
+                for dates, text, ids in view.updates(profile)
+            )
+            news.append(
+                entry(name, updates or '<span class="meta">No verified update in this window.</span>')
+            )
+        st.html(f'<div class="ml">{"".join(news)}</div>')
+
     with st.expander("Methods and assumptions"):
         notes = "".join(f"<li>{escape(a)}</li>" for a in brief.assumptions)
         st.html(f'<div class="ml">{escape(view.method)}<ul>{notes}</ul></div>')
-    if brief.sources:
-        with st.expander(f"Source register · {len(brief.sources)}"):
+        scope_evidence(view)
+        if brief.routing and brief.routing.gaps:
+            st.markdown("**What still needs verification**")
+            for gap in brief.routing.gaps:
+                st.text(gap)
+        for name, _ in view.products:
+            ids = list(view.disputed.get(name.casefold(), ()))
+            if len(ids) >= 2:
+                st.html(
+                    f'<div class="ml">{entry(f"Conflicting offers · {name}", "Price withheld pending verification." + cites(view, ids))}</div>'
+                )
+
+    with st.expander(f"Source register · {len(brief.sources)}"):
+        if brief.sources:
             entries = []
             for s in brief.sources:
                 host = escape(urlsplit(s.url).hostname or "")
                 when = f" · {s.published}" if s.published else ""
                 origin = " · Context.dev page" if getattr(s, "scraped", False) else ""
+                excerpt = (
+                    f"<details><summary>Saved excerpt</summary>{escape(s.excerpt)}</details>"
+                    if s.excerpt
+                    else ""
+                )
                 entries.append(
-                    f'<li>{link(s, s.title)}<div class="meta">{host} · {s.kind}{when}{origin}</div></li>'
+                    f'<li>{link(s, s.title)}<div class="meta">{host} · {s.kind}{when}{origin}</div>{excerpt}</li>'
                 )
             st.html('<div class="ml"><ol>' + "".join(entries) + "</ol></div>")
 
-    else:
-        st.caption("No sources were verified.")
+        else:
+            st.caption("No sources were verified.")
 
 
 def downloads(view: BriefView) -> None:
@@ -312,15 +271,20 @@ def downloads(view: BriefView) -> None:
         )
 
 
-def stopped(failure: controls.FailedResearch) -> None:
+def stopped(failure: controls.FailedResearch, *, developer: bool) -> None:
     title = f"No briefing for {failure.company}" if failure.company else "No briefing available"
     st.html(f'<div class="workspace"><h1>{escape(title)}</h1></div>')
     st.error(failure.reason)
     if failure.attempts:
         st.caption(failure.attempts)
     st.markdown("Open **New research** to review your settings and try again.")
-    trajectory_panel(getattr(failure, "trace", None))
+    if developer and (trace := getattr(failure, "trace", None)):
+        developer_review(None, trace)
     st.button("Show previous briefing", on_click=controls.restore_briefing)
+
+
+def switch_workspace() -> None:
+    st.session_state.developer_workspace = not st.session_state.developer_workspace
 
 
 def main() -> None:
@@ -328,20 +292,37 @@ def main() -> None:
     st.html(ASSETS / "workspace.css")
     st.html(ASSETS / "briefing.css")
     controls.initialize()
-    with st.container(horizontal=True, vertical_alignment="center", wrap=False, key="masthead"):
+    developer = st.session_state.setdefault("developer_workspace", False)
+    with st.container(
+        horizontal=True, horizontal_alignment="right", vertical_alignment="center", key="masthead"
+    ):
         mast = st.empty()
-        with st.popover("Examples", key=controls.panel_key("examples")):
-            example = controls.examples()
         export_slot = st.empty()
-        panel = st.popover(
-            "New research",
-            type="primary",
-            icon=":material/add:",
-            key=controls.panel_key("research"),
-            on_change="rerun",
-        )
-        with panel:
-            live = controls.research(opened=bool(panel.open))
+        with st.container(
+            horizontal=True, vertical_alignment="center", width="content", key="workspace_actions"
+        ):
+            st.button(
+                "Back to briefing" if developer else "Developer workspace",
+                icon=":material/arrow_back:" if developer else ":material/code:",
+                key="switch_workspace",
+                on_click=switch_workspace,
+            )
+            panel = st.popover(
+                "New research",
+                type="primary",
+                icon=":material/add:",
+                key=controls.panel_key("research"),
+                on_change="rerun",
+            )
+
+    with panel:
+        live = controls.research(opened=bool(panel.open), developer=developer)
+        sample_slot = st.empty()
+    example = None
+    if developer:
+        st.title("Developer workspace", anchor=False)
+        example = controls.offline_runs()
+        render_billing()
 
     # Replace the previous report and its downloads before waiting on the worker.
     activity = st.empty()
@@ -353,11 +334,16 @@ def main() -> None:
         mast.html(brand(None, f"Researching {company}" if company else "Research in progress"))
     if active or example:
         with activity.container():
-            controls.run(live or example)
+            controls.run(live or example, developer=developer)
+    if not developer and (
+        st.session_state.get("failed_research") or st.session_state.briefing.mode != "sample"
+    ):
+        with sample_slot.container():
+            controls.sample_button()
     if failure := st.session_state.get("failed_research"):
         mast.html(brand(None, "Research stopped"))
         with output.container():
-            stopped(failure)
+            stopped(failure, developer=developer)
         return
     brief: Briefing = current_comparison(st.session_state.briefing)
     view = BriefView(brief)
@@ -372,23 +358,32 @@ def main() -> None:
     with export_slot.popover("Export", icon=":material/download:", key="export_panel"):
         downloads(view)
     with output.container():
-        show_report(view, label)
+        show_report(view, label, developer=developer)
 
 
-def show_report(view: BriefView, label: str) -> None:
+def show_report(view: BriefView, label: str, *, developer: bool) -> None:
     brief = view.brief
     if st.session_state.get("reused"):
-        st.info(
-            "Reused the previous matching briefing. No new API calls. Activity reflects the original run."
+        st.info("Reused the previous matching briefing. No new API calls.")
+    if brief.usage and brief.usage.partial and (developer or brief.profiles):
+        st.warning(
+            "Partial results. Check unverified findings and review Methods and assumptions before deciding."
+            if not developer
+            else "Partial results. Check the run and evidence gaps below."
         )
-    if brief.usage and brief.usage.partial:
-        st.warning(PARTIAL_NOTE)
 
+    if developer:
+        diagnostics(view)
+        return
+    shortlist_guidance(view)
     st.html(Reader(view).render(label))
     with st.container(key="evidence", gap="small"):
-        evaluations(view)
-        trajectory_panel(st.session_state.get("displayed_trace"))
-        details(view)
+        supporting_evidence(view)
+    if receipt := final_usage(brief):
+        origin = "Original run · " if st.session_state.get("reused") else ""
+        st.caption(origin + receipt)
+    st.divider()
+    feedback(view)
 
 
 main()

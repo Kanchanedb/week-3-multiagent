@@ -4,20 +4,26 @@ All reading controls are native HTML. Neither changing rivals nor testing a
 price submits a Streamlit form. The document remains usable without scripts.
 """
 
-import re
+import tomllib
 from collections.abc import Iterable
 from html import escape
+from pathlib import Path
 from urllib.parse import urlsplit
 
-from .icons import MINT, TEAL, WARNING, icon, logo
+from .icons import TEAL, icon, logo
 from .models import Candidate, Claim, Source
+from .plan_details import plan_terms
 from .report import BriefView, cited_reason
-from .workspace_data import Advice, Cell, Row, Workspace, workspace
+from .workspace_data import Cell, Row, workspace
+
+with (Path(__file__).resolve().parents[1] / "pyproject.toml").open("rb") as _metadata:
+    _VERSION = tomllib.load(_metadata)["project"]["version"]
 
 
 def brand(view: BriefView | None, label: str) -> str:
     stamp = f' <span class="date-stamp">{view.brief.as_of:%d %b %Y}</span>' if view else ""
-    return f"""<div class="ml-brand">{icon("brand")}MarketLens
+    return f"""<div class="ml-brand">
+        <span class="ml-wordmark">{icon("brand")}MarketLens <span class="ml-version">v{escape(_VERSION)}</span></span>
         <span class="ml-date"><span>{escape(label)}</span>{stamp}</span>
         </div>"""
 
@@ -49,22 +55,18 @@ def _source_link(source: Source, text: str) -> str:
     )
 
 
-def _register(view: BriefView) -> str:
-    entries, notes = [], []
+def _excerpts(view: BriefView) -> str:
+    notes = []
     for n, source in enumerate(view.brief.sources, 1):
         host = urlsplit(source.url).hostname or ""
         date = f" · {source.published}" if source.published else ""
         origin = " · Context.dev page" if getattr(source, "scraped", False) else ""
         meta = f"<small>{escape(host)} · {escape(source.kind)}{date}{origin}</small>"
-        entries.append(f"<li>{_source_link(source, source.title)}{meta}</li>")
         detail = f"<h3>{escape(source.title)}</h3>{meta}"
         if source.excerpt:
             detail += f"<p>{escape(source.excerpt)}</p>"
         notes.append(_popup(f"ref-{n}", f"Source {n}", detail + _source_link(source, "Open original source")))
-    if not entries:
-        return ""
-    index = _popup("sources", "Source register", f"<ol>{''.join(entries)}</ol>")
-    return index + "".join(notes)
+    return "".join(notes)
 
 
 def _controls(names: list[str]) -> str:
@@ -117,47 +119,144 @@ class Reader:
     def _text(self, cell: Cell) -> str:
         return escape(cell.text) + self.refs(cell.ids)
 
-    def _summary(self, data: Workspace | Advice) -> str:
-        heading = escape(data.headline)
+    def _question(self) -> str:
+        brief = self.view.brief
+        target = self.names[0]
+        if not brief.profiles:
+            return f"What do we still need to compare {target} with alternatives?"
         if self.edition.curated:
-            heading = heading.replace("depends on the offer.", "<em>depends on the offer.</em>")
-        text = escape(data.summary.text)
+            return "Should Asana match ClickUp’s price?"
+        if brief.request.objective == "landscape" and brief.headline.endswith("?"):
+            return brief.headline
+        return {
+            "landscape": f"Which competitors should {target} watch?",
+            "comparison": f"How does {target} compare on price and features?",
+            "market_entry": f"Who would {target} compete with in this market?",
+            "strategy": f"How should {target} respond to competitors?",
+            "monitoring": f"Which recent developments matter to {target}?",
+        }[brief.request.objective]
+
+    def _heading(self) -> str:
+        brief = self.view.brief
+        title = escape(self._question())
         if self.edition.curated:
-            text = re.sub(r"(\$\d+\.\d\d(?: more)?)", r"<b>\1</b>", text)
-        return f'<strong class="finding-title">{heading}</strong>{text}{self.refs(data.summary.ids)}'
+            scope = (
+                "Compare three alternatives for a US team of 10 that needs Gantt charts and pays annually."
+            )
+        else:
+            # The question already states the objective in routed briefings.
+            context = self.view.scope[1:] if brief.routing else self.view.scope
+            scope = escape(" · ".join(context)) + self.refs(brief.category_refs)
+        if len(self.names) > 2:
+            target = escape(self.names[0])
+            state = "lead" if self.edition.curated else "overall"
+            title = f'<span class="{state}">{title}</span>'
+            for i, name in enumerate(self.names[1:], 1):
+                if i == 1 and self.edition.curated:
+                    continue
+                title += f'<span class="focus-{i}">How does {target} compare with {escape(name)}?</span>'
+        scope_line = f'<div class="scope">{scope}</div>' if scope else ""
+        return f'<div class="workspace-heading"><h1>{title}</h1>{scope_line}</div>'
+
+    @staticmethod
+    def _verdict(title: str, rationale: str, action: str, criteria: str, step: str = "Next step") -> str:
+        heading = '<h2 class="overline">Recommendation</h2>'
+        if title:
+            heading = f'<div class="overline">Recommendation</div><h2 class="finding-title">{title}</h2>'
+        reconsider = ""
+        if criteria:
+            reconsider = f"<details><summary>What would change the decision?</summary>{criteria}</details>"
+        return f"""<div class="executive">
+            <div class="story">{heading}{rationale}</div>
+            <div class="next-step"><div class="overline">{step}</div>
+            {action}{reconsider}</div></div>"""
+
+    def _criteria(self, trigger: str) -> str:
+        brief = self.view.brief
+        if brief.counterpoint and not set(brief.counterpoint_ids).difference(self.view.sources):
+            trigger += (
+                '<div class="counterpoint"><strong>Counterargument</strong> '
+                f"{escape(brief.counterpoint)}{self.refs(brief.counterpoint_ids)}</div>"
+            )
+        return trigger
+
+    def _price_decision(self) -> str:
+        # Only the reviewed offline edition has a second rate and a two-week test.
+        trial = self.edition.advice[0]
+        offer = escape(self.edition.rows[0].cells[1].detail.removesuffix(" less"))
+        regular = escape(self.other.rows[0].cells[1].detail)
+        costs = _scenario(
+            f"ClickUp saves <b>{offer} a year</b> if its $9 offer lasts 12 months. "
+            f"At $12 per seat, it costs <b>{regular}</b> than Asana.",
+            f"At $12 per seat, ClickUp costs <b>{regular} per year</b> than Asana. "
+            f"The team saves <b>{offer}</b> only if the $9 offer lasts 12 months.",
+        )
+        return self._verdict(
+            "Test how chats become tasks before offering a discount.",
+            costs + self.refs(self.edition.summary.ids),
+            "Compare ClickUp’s chat-to-task feature with Asana’s Slack sync, where available. "
+            "Count missed tasks and track setup time." + self.refs(trial.body.ids),
+            self._criteria(self._text(trial.criteria)),
+            "Next step · Two-week test",
+        )
 
     def executive(self) -> str:
-        w, alt = self.edition, self.other
-        summaries = [f'<div class="overall">{_scenario(self._summary(w), self._summary(alt))}</div>']
-        for i, (a, b) in enumerate(zip(w.advice, alt.advice, strict=True), 1):
-            candidate = self.view.brief.profiles[i - 1].candidate
-            if candidate.semantic_evidence:
-                summary = (
-                    f'<strong class="finding-title">{escape(a.headline)}</strong>{self._reason(candidate)}'
+        brief = self.view.brief
+        if self.edition.curated:
+            panels = [f'<div class="lead">{self._price_decision()}</div>']
+        else:
+            headline = "" if brief.headline == self._question() else escape(brief.headline)
+            trigger = ""
+            if brief.change_trigger and not set(brief.change_ids).difference(self.view.sources):
+                trigger = escape(brief.change_trigger) + self.refs(brief.change_ids)
+            main = self._verdict(
+                headline,
+                self._text(self.edition.summary),
+                escape(brief.action) + self.refs(brief.action_ids)
+                if brief.action
+                else "Check the cited evidence before making a decision.",
+                self._criteria(trigger),
+            )
+            panels = [f'<div class="overall">{main}</div>']
+        # A single-rival view needs that rival’s evidence and next step. The full
+        # report may recommend a different product, including on small screens.
+        if len(self.names) > 2:
+            for i, a in enumerate(self.edition.advice, 1):
+                if i == 1 and self.edition.curated:
+                    continue
+                name = self.names[i]
+                reason = (
+                    self._text(a.summary)
+                    if self.edition.curated
+                    else self._reason(brief.profiles[i - 1].candidate)
                 )
-            else:
-                summary = _scenario(self._summary(a), self._summary(b))
-            summaries.append(f'<div class="focus-{i}">{summary}</div>')
-        switch = ""
-        if w.curated:
-            switch = f"""<div class="rates"><small>ClickUp · monthly rate</small>
-                <div class="segments" role="radiogroup" aria-label="ClickUp price scenario">
-                {_radio("price", 0, "Offer $9", True)}{_radio("price", 1, "Regular $12")}</div></div>"""
-        return f"""<section class="executive" aria-label="Executive summary">
-            <div class="story"><div class="overline">{icon("change", MINT)}Executive summary</div>
-            <div aria-live="polite">{"".join(summaries)}</div></div>{switch}</section>"""
+                if name in self.view.contextual:
+                    panel = self._verdict(
+                        f"Check where buyers consider {escape(name)}.",
+                        reason,
+                        "Ask buyers which tasks overlap and whether one product could cover the full workflow.",
+                        "",
+                    )
+                else:
+                    panel = self._verdict(
+                        escape(a.title), reason, self._text(a.body), self._text(a.criteria), escape(a.act)
+                    )
+                panels.append(f'<div class="focus-{i}">{panel}</div>')
+        return f'<section aria-label="Recommendation" aria-live="polite">{"".join(panels)}</section>'
 
     def _product(self, i: int, name: str, plan: str) -> str:
         badge = "<b>Baseline</b>" if i == 0 else ""
         detail = f"<small>{escape(plan)} {badge}</small>" if plan or badge else ""
         if relationship := self.view.relationships.get(name):
             detail += f"<small>{escape(relationship)}</small>"
+        if i and self.view.brief.profiles[i - 1].candidate.confidence == "weak":
+            detail += '<small class="caution">Confirm buyer overlap (weak evidence)</small>'
         return f"""<th scope="col" class="col-{i}">
             <button type="button" popovertarget="ml-product-{i}" aria-label="View {escape(name)} profile">
             {logo(name)}<span>{escape(name)}</span>{icon("next")}</button>{detail}</th>"""
 
     def _value(self, cell: Cell, key: str) -> str:
-        if key == "cost":
+        if key == "cost" and cell.ids:
             return f'<b>{escape(cell.text)}</b><small class="{cell.tone}">{escape(cell.detail)}</small>'
         tick = icon("check", TEAL) if key == "gantt" and cell.text == "Included" else ""
         return f'<span class="{cell.tone}">{tick}{self._text(cell)}</span>'
@@ -178,16 +277,34 @@ class Reader:
             pictogram = {"pricing": "rate", "features": "plan"}.get(row.key, row.key)
             rows.append(f"""<tr class="r-{row.key} {_matching(row)}">
                 <th scope="row">{icon(pictogram)}{escape(row.label)}{unit}</th>{"".join(cells)}</tr>""")
-        note = (
-            "Annual estimates assume 12 months at the quoted US rates. Plans without explicit Gantt chart evidence are excluded."
-            if w.curated
-            else "Unverified fields lack comparable evidence."
-        )
-        return f"""<div class="matrix"><table aria-label="Side-by-side comparison">
+        heading = "How the alternatives compare" if w.advice else "What we could verify"
+        note = "Unverified means the available sources do not settle the question."
+        switch = ""
+        if w.curated:
+            heading = "How the plans compare"
+            switch = f"""<div class="rates"><small>ClickUp rate</small>
+                <div class="segments" role="radiogroup" aria-label="ClickUp monthly price scenario">
+                {_radio("price", 0, "$9 offer", True)}{_radio("price", 1, "$12 regular")}</div></div>"""
+            note = "Annual totals require confirmed Gantt charts. Check access on Wrike Team and monday.com Standard."
+        caveats = []
+        if not self.view.brief.baseline:
+            caveats.append("Target baseline unavailable. Direct comparisons remain unverified.")
+        if self.view.brief.request.capability and not any(r.key in ("gantt", "check") for r in w.rows):
+            caveats.append(f"Verify support for {escape(self.view.brief.request.capability)} on each plan.")
+        if self.view.context_note:
+            caveats.append(escape(self.view.context_note))
+        context = f'<div class="signals">{" ".join(caveats)}</div>' if caveats else ""
+        label = escape(self.names[0]) + (" vs. competitors" if w.advice else " profile")
+        return f"""<section aria-label="{label}">
+          <div class="comparison-heading"><h2>{heading}</h2>
+          <div class="filters">{switch}{_controls(self.names)}</div></div>{context}
+          <div class="matrix"><table aria-label="Side-by-side comparison">
           <thead><tr><th scope="col">{stub}</th>{headers}</tr></thead>
-          <tbody>{"".join(rows)}</tbody></table></div>
+          <tbody>{"".join(rows)}</tbody></table>
           <div class="matrix-foot"><span>{note}</span>
-          <span class="on-filter">Only verified matches are hidden. Evidence gaps stay visible.</span></div>"""
+          <span class="on-filter">Only verified matches are hidden. Evidence gaps stay visible.</span>
+          <details class="coverage"><summary>Evidence coverage</summary>
+          Across the full briefing · {escape(self.view.coverage)}</details></div></div></section>"""
 
     def _reason(self, candidate: Candidate) -> str:
         return cited_reason(
@@ -202,6 +319,8 @@ class Reader:
 
         profile = self.view.products[i][1]
         parts = []
+        if not i and self.view.brief.alias_refs:
+            parts.append(f"<h3>Company alias evidence</h3>{self.refs(self.view.brief.alias_refs)}")
         if site := self.view.official_sites.get(name):
             domain, ids = site
             parts.append(f"<h3>Official site</h3>{escape(domain)}{self.refs(ids)}")
@@ -239,90 +358,43 @@ class Reader:
     def advisor(self) -> str:
         w = self.edition
         if not w.advice:
-            if not self.view.brief.action:
-                return ""
-            action = self.view.brief
-            return (
-                f'<section class="advisor"><h2>Next step</h2>{escape(action.action)}'
-                f"{self.refs(action.action_ids)}</section>"
-            )
+            return ""
         choices, panels = [], []
         for i, a in enumerate(w.advice, 1):
             name = self.names[i]
             rival = f"{logo(name)}{escape(name)}"
-            delta = ""
-            if w.curated:
-                delta = _scenario(w.rows[0].cells[i].detail, self.other.rows[0].cells[i].detail)
-                delta = f"<small>{delta} a year</small>"
-            option = f"<b>{rival}{icon('next', TEAL)}</b><small>{escape(a.topic)}</small>{delta}"
+            option = f"<b>{rival}{icon('next', TEAL)}</b><small>{escape(a.topic)}</small>"
             choices.append(_radio("advice", i, option, i == 1))
             if name in self.view.contextual:
                 candidate = self.view.brief.profiles[i - 1].candidate
                 panels.append(f"""<article class="response show-{i}" aria-label="{escape(name)} market context">
-                    <div class="decision">
-                    <div class="overline">{icon("flag", MINT)}{escape(self.view.relationships[name])}</div>
-                    <h3>Check where buyers consider {escape(name)}.</h3></div>
-                    <div class="trial">{self._reason(candidate)}
+                    <div class="trial"><h3>Check where buyers consider {escape(name)}.</h3>
+                    {self._reason(candidate)}
                     <h4>What to verify</h4>Ask buyers which tasks overlap and whether one product
                     could cover the full workflow on its own.</div></article>""")
                 continue
+            # A focused pair already has its trial above the matrix. The reviewed
+            # ClickUp trial also leads the unfiltered sample.
+            trial = ""
+            if not (w.curated and i == 1):
+                trial = f"""<div class="trial overall">
+                    <h4>{icon("plan", TEAL)}{escape(a.act)}</h4>{self._text(a.body)}
+                    <details><summary>What would change the decision?</summary>
+                    {self._text(a.criteria)}</details></div>"""
             panels.append(f"""<article class="response show-{i}" aria-label="{escape(name)} recommendation">
-                <div class="decision">
-                <div class="overline">{icon("flag", MINT)}Recommended response &nbsp; / &nbsp; {escape(name)}</div>
-                <h3>{escape(a.title)}</h3></div>
-                <div class="argument"><div><h4>{icon("change", TEAL)}Why teams might switch</h4>
-                {self._text(a.why)}</div><div><h4>{icon("check", TEAL)}Why they might stay</h4>
-                {self._text(a.stay)}</div></div>
-                <div class="trial"><h4>{icon("plan", TEAL)}{escape(a.act)}</h4>{self._text(a.body)}
-                <details><summary>What would change the decision?</summary>
-                {self._text(a.criteria)}</details></div></article>""")
+                <div class="argument"><div><h3>{icon("change", TEAL)}Why teams might switch</h3>
+                {self._text(a.why)}</div><div><h3>{icon("check", TEAL)}Why they might stay</h3>
+                {self._text(a.stay)}</div></div>{trial}</article>""")
         select = ""
         if len(choices) > 1:
             select = f'<div class="challengers" role="radiogroup" aria-label="Choose a challenger">{"".join(choices)}</div>'
-        return f"""<section class="advisor"><h2>How should {escape(self.names[0])} respond?</h2>
-            <div class="advice-grid">{select}<div class="responses">{"".join(panels)}</div></div></section>"""
+        heading = "How buyers might choose" if self.view.contextual else "Reasons to switch or stay"
+        return f"""<details class="advisor"><summary>{heading}</summary>
+            <div class="advice-grid">{select}<div class="responses">{"".join(panels)}</div></div></details>"""
 
     def render(self, label: str) -> str:
-        view = self.view
-        count = len(view.brief.sources)
-        sources = ""
-        if count:
-            noun = "source" if count == 1 else "sources"
-            sources = f'<button type="button" class="book" popovertarget="ml-sources">{icon("book", TEAL)}{count} {noun}</button>'
-        signals = " · ".join(
-            escape(v) for v in (view.depth_summary, view.replay_note if view.simulated else "") if v
-        )
-        notes = ""
-        if view.brief.discovery_notes:
-            items = "".join(f"<li>{escape(note)}</li>" for note in view.brief.discovery_notes)
-            if view.brief.category_refs:
-                items += f"<li>Category evidence {self.refs(view.brief.category_refs)}</li>"
-            if view.brief.offering_refs:
-                items += f"<li>Target offering evidence {self.refs(view.brief.offering_refs)}</li>"
-            if view.brief.alias_refs:
-                items += f"<li>Company alias evidence {self.refs(view.brief.alias_refs)}</li>"
-            notes = _popup("discovery", "Discovery notes", f"<ul>{items}</ul>")
-            signals += (
-                '<button type="button" class="book" popovertarget="ml-discovery">Discovery notes</button>'
-            )
-        if view.notes:
-            items = "".join(f"<li>{escape(note)}</li>" for note in view.notes)
-            notes += _popup("notes", "Evidence gaps and research notes", f"<ul>{items}</ul>")
-            count_label = "research note" if len(view.notes) == 1 else "research notes"
-            signals += (
-                f'<button type="button" class="note-link" popovertarget="ml-notes">'
-                f"{icon('alert', WARNING)}{len(view.notes)} {count_label}</button>"
-            )
-        status = f'<div class="signals">{signals}</div>' if signals else ""
-        context = f'<div class="signals">{escape(view.context_note)}</div>' if view.context_note else ""
-        title = escape(self.names[0]) + (" vs. competitors" if view.brief.profiles else " research")
-        scope = " ".join(filter(None, (escape(self.edition.scope), sources)))
-        scope_line = f'<div class="scope">{scope}</div>' if scope else ""
         profiles = "".join(self._profile(i, name) for i, name in enumerate(self.names))
         return f"""<div class="workspace {"curated" if self.edition.curated else "reported"}">
-            <div class="compact-date">{escape(label)} · {view.brief.as_of:%d %b %Y}</div>
-            <div class="workspace-heading"><div><h1>{title}</h1>{scope_line}</div>
-            <div class="filters">{sources}{_controls(self.names)}</div></div>{status}
-            {self.executive()}<div class="signals" aria-label="Evidence coverage">
-            <strong>Evidence coverage</strong> · {escape(view.coverage)}</div>
-            {context}{self.matrix()}{self.advisor()}{profiles}{notes}{_register(view)}</div>"""
+            <div class="compact-date">{escape(label)} · {self.view.brief.as_of:%d %b %Y}</div>
+            {self._heading()}{self.executive()}{self.matrix()}{plan_terms(self.view, self.refs)}
+            {self.advisor()}{profiles}{_excerpts(self.view)}</div>"""

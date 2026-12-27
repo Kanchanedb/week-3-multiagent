@@ -12,7 +12,6 @@ from marketlens.models import (
     DEEP_MODEL_LIMIT,
     DEEP_TOOL_LIMIT,
     DEEP_TURN_LIMIT,
-    OBJECTIVES,
     QUESTIONS,
     SEARCH_LIMITS,
     AgentUsage,
@@ -28,6 +27,7 @@ from marketlens.models import (
 )
 from marketlens.report import render_markdown
 from marketlens.workflow import ResearchError
+from tests.test_controls import save_billing_settings
 
 APP = Path(__file__).resolve().parents[1] / "app.py"
 ASANA = ResearchRequest(
@@ -67,8 +67,18 @@ class ReaderTests(unittest.TestCase):
     def html(self):
         return "\n".join(item.value for item in self.app.html)
 
+    def _developer(self):
+        self.app.button(key="switch_workspace").click().run()
+        self.assertFalse(self.app.exception)
+
     def _choice(self, label):
         return next(field for field in self.app.selectbox if field.label == label)
+
+    def _team_size(self):
+        return next(field for field in self.app.number_input if field.label == "Team size (optional)")
+
+    def _allow_follow_up(self):
+        next(field for field in self.app.toggle if field.label == "Search once more for gaps").set_value(True)
 
     def _caption(self):
         return " ".join(item.value for item in self.app.caption)
@@ -114,7 +124,7 @@ class ReaderTests(unittest.TestCase):
 
     def _submit(self, *, refresh=False):
         label = "Refresh" if refresh else "Run live research"
-        next(b for b in self.app.form_submit_button if b.label == label).click().run()
+        next(b for b in self.app.button if b.label == label).click().run()
         self.assertFalse(self.app.exception)
 
     def test_company_only_keeps_the_sample_scope_out_of_research_and_reuse(self):
@@ -123,7 +133,7 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual([f.proto.required for f in fields], [True, False, False, False])
         self.assertEqual(self.app.text_input[4].value, "")
         self.assertEqual(self.app.text_input[4].proto.placeholder, "Optional feature or task")
-        self.assertIn("product category or market", self._caption())
+        self.assertIn("product category or market", fields[0].proto.help)
         fields[0].set_value("Northwind")
         fields[2].set_value("   ")
         self.live.assert_not_called()
@@ -141,7 +151,11 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual(self.app.session_state.briefing.request, submitted)
         for output in (self.html(), render_markdown(self.app.session_state.briefing)):
             self.assertIn("Inferred category — Freight &lt;script&gt;", output)
-            self.assertIn("Category inferred from the vendor description.", output)
+        self.assertNotIn("Category inferred from the vendor description.", self.html())
+        self.assertIn(
+            "Category inferred from the vendor description.", render_markdown(self.app.session_state.briefing)
+        )
+        for output in (self.html(), render_markdown(self.app.session_state.briefing)):
             for stale in ("Asana", "project management software", "small teams", "United States", " ·  · "):
                 self.assertNotIn(stale, output)
         self._submit()
@@ -172,9 +186,10 @@ class ReaderTests(unittest.TestCase):
         self.live.assert_not_called()
 
     def test_matching_live_report_is_reused_across_saved_views_until_expiry(self):
+        self._developer()
         self._enter_sample_scope()
         self.live.side_effect = self._live_report
-        self.assertIn("10 minutes", " ".join(item.value for item in self.app.caption))
+        self.assertIn("10 minutes", self.app.button(key="run_research").proto.help)
         self._submit()
         expiry, original = self.app.session_state.recent_live
         next(b for b in self.app.button if b.label == "View saved Tavily run").click().run()
@@ -211,19 +226,19 @@ class ReaderTests(unittest.TestCase):
                 lambda: self.app.text_input[2].set_value("large teams"),
                 lambda: self.app.text_input[3].set_value("Canada"),
                 lambda: self.app.text_input[4].set_value("Gantt"),
-                lambda: self.app.number_input[0].set_value(12),
+                lambda: self._team_size().set_value(12),
                 lambda: self._choice("News window").select(90),
-                lambda: self.app.toggle[0].set_value(True),
-                lambda: self._choice("Research objective").select("strategy"),
-                lambda: self.app.checkbox[0].check(),
-                lambda: self.app.checkbox[1].check(),
-                lambda: self.app.checkbox[2].check(),
-                lambda: self.app.checkbox[3].check(),
+                self._allow_follow_up,
+                lambda: self._choice("What would you like to understand?").select("strategy"),
+                lambda: self.app.checkbox(key="scope_0_emerging_market").check(),
+                lambda: self.app.checkbox(key="scope_0_complex_pricing").check(),
+                lambda: self.app.checkbox(key="scope_0_multiple_markets").check(),
+                lambda: self.app.checkbox(key="scope_0_detailed_recommendations").check(),
                 lambda: self._choice("Maximum allowed depth").select("tavily"),
                 # Same ceiling and executed mode as Auto, distinct manual request.
-                lambda: self._choice("Research mode").select("tavily"),
-                lambda: self._choice("Research mode").select("openai"),
-                lambda: self._choice("Research mode").select("deepagents"),
+                lambda: self._choice("Research depth").select("tavily"),
+                lambda: self._choice("Research depth").select("openai"),
+                lambda: self._choice("Research depth").select("deepagents"),
             ],
             3,
         ):
@@ -237,7 +252,7 @@ class ReaderTests(unittest.TestCase):
         self._submit()
         other = AppTest.from_file(str(APP), default_timeout=8).run()
         self._enter_sample_scope(other)
-        other.form_submit_button[0].click().run()
+        other.button(key="run_research").click().run()
         self.assertFalse(other.exception)
         self.assertEqual(self.live.call_count, 2)
         self._submit()
@@ -263,17 +278,13 @@ class ReaderTests(unittest.TestCase):
         report.usage.model_calls = 1
         self.live.return_value = report
         self._submit()
-        label = self.app.status[0].label
-        self.assertIn("Partial results", label)
-        self.assertIn("No competitors verified", label)
-        self.assertIn("Auto chose Quick Scan", label)
-        self.assertIn(report.routing.reasons[0], label)
-        self.assertIn("Add a product category", label)
-        self.assertNotIn("Research complete", label)
+        self.assertFalse(self.app.status)
+        self.assertIn("add a product category", self.app.warning[0].value)
+        self.assertNotIn("Auto chose", self.html())
         self.assertNotIn("recent_live", self.app.session_state)
         self.app.run()
         self.live.assert_called_once()
-        self.assertIn("CrowdStrike research", self.html())
+        self.assertIn("compare CrowdStrike with alternatives?", self.html())
         self.assertIn("Partial results", self.app.warning[0].value)
         self.assertEqual(len(self.app.download_button), 2)
         displayed = self.app.session_state.briefing
@@ -282,7 +293,8 @@ class ReaderTests(unittest.TestCase):
         self.assertIn("Partial results", render_markdown(displayed))
         self.live.side_effect = self._live_report
         self._submit()
-        self.assertIn("Research complete", self.app.status[0].label)
+        self.assertFalse(self.app.status)
+        self.assertTrue(self.app.session_state.briefing.profiles)
         self.assertFalse(self.app.warning)
         self._submit()
         self.assertEqual(self.live.call_count, 2)
@@ -300,15 +312,25 @@ class ReaderTests(unittest.TestCase):
             self.app.session_state.recent_live = (expiry, stale)
             self._submit()
             self.assertFalse(self.app.session_state.reused)
-            self.assertIn("Research complete", self.app.status[0].label)
+            self.assertFalse(self.app.status)
+            self.assertTrue(self.app.session_state.briefing.profiles)
         self.assertEqual(self.live.call_count, 3)
 
     def test_auto_discloses_escalation_and_respects_zero_model_choice(self):
-        mode = self._choice("Research mode")
+        mode = self._choice("Research depth")
         self.assertEqual(mode.options, ["Auto", "Quick Scan", "Standard Research", "Deep Research"])
         self.assertEqual(mode.value, "auto")
         self.assertEqual(self._choice("Maximum allowed depth").value, "openai")
-        self.assertEqual(self._choice("Research objective").options, list(OBJECTIVES.values()))
+        self.assertEqual(
+            self._choice("What would you like to understand?").options,
+            [
+                "Who are my competitors?",
+                "How do products and prices compare?",
+                "Should we enter this market?",
+                "How should we respond to competitors?",
+                "What has changed recently?",
+            ],
+        )
         for text in (
             "15 basic searches",
             "including optional follow-up",
@@ -320,19 +342,19 @@ class ReaderTests(unittest.TestCase):
             self.assertIn(text, self._caption())
         self.assertNotIn("retry discovery", self._caption())
         self._choice("Maximum allowed depth").select("deepagents").run()
-        self.assertEqual(self._choice("Research mode").value, "auto")
+        self.assertEqual(self._choice("Research depth").value, "auto")
         self.assertIn("If no competitors are verified and enough budget remains", self._caption())
         self.assertIn("retry discovery even when “Search once more for gaps” is off", self._caption())
         self.assertIn("25 basic searches", self._caption())
         self.assertIn(f"{DEEP_MODEL_LIMIT} model calls", self._caption())
         self.assertIn(f"{DEEP_TOOL_LIMIT} tool calls", self._caption())
         self._choice("Maximum allowed depth").select("tavily").run()
-        self._choice("Research mode").select("openai").run()
+        self._choice("Research depth").select("openai").run()
         self.assertNotIn("Maximum allowed depth", [field.label for field in self.app.selectbox])
         self.assertNotIn("Auto can escalate", self._caption())
         self.assertNotIn("retry discovery", self._caption())
         self.assertIn("6 model calls", self._caption())
-        self._choice("Research mode").select("auto").run()
+        self._choice("Research depth").select("auto").run()
         self.assertIn("8 basic searches", self._caption())
         self.assertIn("prioritizes product evidence", self._caption())
         self.assertNotIn("model-assisted discovery", self._caption())
@@ -341,7 +363,7 @@ class ReaderTests(unittest.TestCase):
         self._enter_sample_scope()
         self.live.assert_not_called()
         self.live.side_effect = self._live_report
-        self._choice("Research objective").select("market_entry")
+        self._choice("What would you like to understand?").select("market_entry")
         for field in self.app.checkbox:
             field.check()
         self._submit()
@@ -354,7 +376,10 @@ class ReaderTests(unittest.TestCase):
         self.assertFalse(request.follow_up)
         report = self.app.session_state.briefing
         self.assertIn("| OpenAI model calls | 0 | 0 |", render_markdown(report))
-        for output in (self.html(), render_markdown(report)):
+        self.assertIn("Who would Asana compete with in this market?", self.html())
+        self.assertNotIn("Requested Auto", self.html())
+        self._developer()
+        for output in (self.html() + " ".join(item.value for item in self.app.text), render_markdown(report)):
             self.assertIn("Requested Auto · Maximum Quick Scan · Executed Quick Scan", output)
             self.assertIn("Market entry", output)
             self.assertIn(report.routing.reasons[0], output)
@@ -365,6 +390,7 @@ class ReaderTests(unittest.TestCase):
         return result
 
     def test_search_provider_pins_requests_labels_and_report_reuse(self):
+        self._developer()
         self.live.side_effect = self._metered_report
         self._choice("Maximum allowed depth").select("tavily").run()
         self._choice("Search provider").select("exa").run()
@@ -394,10 +420,12 @@ class ReaderTests(unittest.TestCase):
 
     def test_search_rate_does_not_transfer_to_another_provider(self):
         self._choice("Search provider").select("exa").run()
-        self._choice("Research mode").select("deepagents").run()
+        self._choice("Research depth").select("deepagents").run()
         self.assertIn("Exa receives search terms for up to 25 searches", self._caption())
         self.assertIn("OpenAI", self._caption())
-        next(f for f in self.app.number_input if f.label == "USD per Exa search").set_value(0.011)
+        self.assertNotIn("USD per Exa search", [f.label for f in self.app.number_input])
+        with patch("marketlens.workflow.dotenv_values", return_value={}):
+            save_billing_settings(self.app, {"USD per Exa search": 0.011})
         self._enter_sample_scope()
         self.live.side_effect = self._metered_report
         self._submit()
@@ -406,8 +434,11 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual(policy.search_provider, "exa")
         self.assertEqual(str(policy.search_usd), "0.011")
         self._choice("Search provider").select("tavily").run()
-        self.assertIsNone(next(f for f in self.app.number_input if f.label == "USD per basic search").value)
+        self.assertNotIn("USD per basic search", [f.label for f in self.app.number_input])
         self.live.assert_called_once()
+        self._submit()
+        self.assertEqual(self.live.call_count, 2)
+        self.assertIsNone(self.live.call_args.kwargs["control"].policy.search_usd)
 
     def test_search_limit_updates_before_submit_and_participates_in_reuse(self):
         self.live.side_effect = self._live_report
@@ -456,6 +487,9 @@ class ReaderTests(unittest.TestCase):
         self._submit()
         restored = Briefing.model_validate_json(brief.model_dump_json())
         self.assertEqual(restored.routing, brief.routing)
+        self.assertNotIn("Provisional score", self.html())
+        self.assertIn(brief.routing.gaps[0], [t.value for t in self.app.text])
+        self._developer()
         for output in (self.html(), render_markdown(restored)):
             for text in (
                 "Requested Auto · Maximum Deep Research · Executed Quick Scan",
@@ -498,10 +532,11 @@ class ReaderTests(unittest.TestCase):
         self.assertNotIn("Conflicting offers ·", render_markdown(brief))
 
     def test_non_agent_activity_shows_only_applicable_counters(self):
+        self._developer()
         self._enter_sample_scope()
         self.live.side_effect = self._live_report
         for mode in ["tavily", "openai"]:
-            self._choice("Research mode").select(mode)
+            self._choice("Research depth").select(mode)
             self._submit()
             for output in (self.html(), render_markdown(self.app.session_state.briefing)):
                 self.assertIn("Tavily searches", output)
@@ -552,9 +587,12 @@ class ReaderTests(unittest.TestCase):
 
         self.live.side_effect = research
         self.app.text_input[0].set_value("Test company")
-        self.app.form_submit_button[0].click().run()
+        self.app.button(key="run_research").click().run()
         self.assertFalse(self.app.exception)
+        self.assertNotIn("Collecting evidence", [item.value for item in self.app.text])
+        self._developer()
         self.assertIn("Partial data", [item.value for item in self.app.text])
+        self.app.button(key="switch_workspace").click().run()
         self.app.run()
         self.assertIn("New findings", self.html())
         self.assertEqual(self.app.session_state.briefing.request.company, "Test company")
@@ -564,11 +602,12 @@ class ReaderTests(unittest.TestCase):
         self.live.assert_called_once()
 
     def test_deep_agents_is_explicit_and_offline_controls_stay_local(self):
-        mode_field = self._choice("Research mode")
+        mode_field = self._choice("Research depth")
         mode_field.select("deepagents").run()
         self._enter_sample_scope()
-        self.assertIn(f"{DEEP_TURN_LIMIT} model turns", mode_field.proto.help)
+        self.assertIn("Deep Research can delegate to specialists", mode_field.proto.help)
         caption = " ".join(item.value for item in self.app.caption)
+        self.assertIn(f"{DEEP_TURN_LIMIT} turns per agent loop", caption)
         self.assertIn(f"{DEEP_MODEL_LIMIT} model calls", caption)
         self.assertIn(f"{DEEP_TOOL_LIMIT} tool calls", caption)
         self.live.assert_not_called()
@@ -579,10 +618,10 @@ class ReaderTests(unittest.TestCase):
             return self.sample.model_copy(update={"request": req, "mode": mode})
 
         self.live.side_effect = research
-        self.app.form_submit_button[0].click().run()
+        self.app.button(key="run_research").click().run()
         self.assertFalse(self.app.exception)
         self.assertEqual(self.live.call_args.kwargs["mode"], "deepagents")
-        self.assertIn("Reviewing evidence", [t.value for t in self.app.text])
+        self.assertNotIn("Reviewing evidence", [t.value for t in self.app.text])
         self.assertIn("Deep Agents", self.html())
         self.assertIn("Deep Agents", render_markdown(self.app.session_state.briefing))
         self.app.run()
@@ -591,6 +630,7 @@ class ReaderTests(unittest.TestCase):
         self.live.assert_called_once()
 
     def test_run_activity_is_separate_from_evidence_and_exports(self):
+        self._developer()
         self._enter_sample_scope()
         usage = AgentUsage(
             model_calls=11,
@@ -608,8 +648,8 @@ class ReaderTests(unittest.TestCase):
             }
         )
         self.live.return_value = brief
-        self._choice("Research mode").select("deepagents")
-        self.app.form_submit_button[0].click().run()
+        self._choice("Research depth").select("deepagents")
+        self.app.button(key="run_research").click().run()
         self.assertFalse(self.app.exception)
         self.assertTrue(any("6 searches · 11 model calls" in e.label for e in self.app.expander))
         self.assertIn("Tavily searches</th><td>6</td><td>10</td>", self.html())
@@ -630,6 +670,7 @@ class ReaderTests(unittest.TestCase):
         self.live.assert_called_once()
 
     def test_replay_uses_archived_scope_and_labels_simulated_counts(self):
+        self._developer()
         usage = AgentUsage(
             model_calls=9,
             searches=7,
@@ -647,7 +688,7 @@ class ReaderTests(unittest.TestCase):
         demo = Mock(side_effect=replay)
         with patch.dict("sys.modules", {"marketlens.replay": SimpleNamespace(run_demo=demo)}):
             self.app.text_input[0].set_value("  ")
-            self._choice("Research mode").select("deepagents")
+            self._choice("Research depth").select("deepagents")
             next(b for b in self.app.button if b.label == "Replay Deep Agents").click().run()
             self.assertFalse(self.app.exception)
             self.assertFalse(self.app.error)
@@ -665,6 +706,7 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual(len(self.app.download_button), 2)
 
     def test_auto_replay_has_a_distinct_label_and_never_replaces_cached_live_result(self):
+        self._developer()
         self._enter_sample_scope()
         self.live.side_effect = self._live_report
         self._submit()
@@ -689,6 +731,7 @@ class ReaderTests(unittest.TestCase):
             self.assertNotIn("Deep Agents replay", text)
 
     def test_failed_replay_never_submits_live_research(self):
+        self._developer()
         demo = Mock(side_effect=RuntimeError("private-replay-exception"))
         with patch.dict("sys.modules", {"marketlens.replay": SimpleNamespace(run_demo=demo)}):
             next(b for b in self.app.button if b.label == "Replay Deep Agents").click().run()
@@ -701,11 +744,11 @@ class ReaderTests(unittest.TestCase):
     def test_optional_scope_and_search_budget(self):
         self._enter_sample_scope()
         self.live.side_effect = self._live_report
-        self.app.number_input[0].set_value(15)
+        self._team_size().set_value(15)
         self.app.text_input[4].set_value("Calendar sync")
-        self.app.toggle[0].set_value(True)
+        self._allow_follow_up()
         self.live.assert_not_called()
-        self.app.form_submit_button[0].click().run()
+        self.app.button(key="run_research").click().run()
         self.assertFalse(self.app.exception)
         self.live.assert_called_once()
         req = self.live.call_args.args[0]
@@ -741,14 +784,20 @@ class ReaderTests(unittest.TestCase):
                 "Emerging competitor",
                 "Verify buyer overlap",
                 "Delta serves adjacent buyers &lt;script&gt;",
-                "Discovery notes",
-                "Expanded search &lt;script&gt;",
             ):
                 self.assertIn(text, output)
             self.assertNotIn("<script>", output)
             self.assertNotIn("Switching from Asana", output)
         self.assertIn("Check where buyers consider Delta", self.html())
         self.assertIn("Check where buyers consider Sprint", self.html())
+        self.assertNotIn("Discovery notes", self.html())
+        self.assertNotIn("Expanded search", self.html())
+        self.assertIn("Discovery notes", markdown)
+        self.assertIn("Expanded search &lt;script&gt;", markdown)
+        self._developer()
+        self.assertIn("Discovery notes", [e.label for e in self.app.expander])
+        self.assertIn(report.discovery_notes[0], [t.value for t in self.app.text])
+        self.assertNotIn("<script>", self.html())
         self.assertNotIn("https://fake.test", markdown)
         self.assertIn(r"\| \[fake\]", markdown)
         self.live.assert_not_called()
@@ -809,7 +858,7 @@ class ReaderTests(unittest.TestCase):
             published="2024-01-01",
         )
         base = Profile(
-            candidate=Candidate(name="Asana", reason="Target company"),
+            candidate=Candidate(name="Asana", domain="example.org", reason="Target company"),
             pricing=Claim(text="Standard", source_ids=["p"]),
             terms=Terms(
                 plan="Standard",
@@ -840,23 +889,27 @@ class ReaderTests(unittest.TestCase):
         self.app.session_state.briefing = b
         self.app.run()
         self.assertFalse(self.app.exception)
-        self.assertIn("weak evidence", " ".join(t.value for t in self.app.text))
-        self.assertIn("weak evidence", render_markdown(b))
-        for output in (self.html(), render_markdown(b)):
-            for question in QUESTIONS:
-                self.assertEqual(output.count(question), 1)
-            self.assertLess(output.index(QUESTIONS[0]), output.index(QUESTIONS[1]))
-            self.assertLess(output.index(QUESTIONS[1]), output.index(QUESTIONS[2]))
-            comparison = output.split(QUESTIONS[1])[1].split(QUESTIONS[2])[0]
-            self.assertLess(comparison.index("Asana"), comparison.index("A &lt;script&gt;"))
-            self.assertIn("unranked baseline", comparison.lower())
+        page, md = self.html(), render_markdown(b)
+        self.assertIn("weak evidence", page.lower())
+        self.assertIn("weak evidence", md)
+        for question in QUESTIONS:
+            self.assertEqual(md.count(question), 1)
+        self.assertLess(md.index(QUESTIONS[0]), md.index(QUESTIONS[1]))
+        self.assertLess(md.index(QUESTIONS[1]), md.index(QUESTIONS[2]))
+        self.assertIn("Inferences", md)
+        self.assertIn("unranked baseline", md.lower())
+        comparison = page.split('aria-label="Side-by-side comparison"')[1].split("</table>")[0]
+        self.assertLess(comparison.index("Asana"), comparison.index("A &lt;script&gt;"))
+        self.assertIn("Baseline", comparison)
+        self.assertIn("Plan terms · Original offers", page)
+        self.assertIn("Why teams might switch", page)
+        for output in (page, md):
             for text in (
                 "USD",
                 "Annual",
                 "Limited offer",
                 "Partial parity",
                 "Calendar support",
-                "Inferences",
                 "Easier migration",
                 "Trial needed",
                 "2026-10-12",
@@ -871,9 +924,11 @@ class ReaderTests(unittest.TestCase):
             self.assertNotIn("<script>", output)
 
     def test_saved_tavily_run_is_offline(self):
+        self._developer()
         next(b for b in self.app.button if b.label == "View saved Tavily run").click().run()
         self.assertFalse(self.app.exception)
         self.assertIn("Saved Tavily run", self.html())
+        self.app.button(key="switch_workspace").click().run()
         brief = self.app.session_state.briefing
         self.assertEqual(brief.mode, "tavily")
         self.assertTrue(brief.profiles)
@@ -888,13 +943,13 @@ class ReaderTests(unittest.TestCase):
         self.assertFalse(self.app.exception)
         self.assertIn("No candidates", self.app.info[0].value)
         self.assertIn("No sources were verified.", render_markdown(b))
-        self.assertIn("Unranked baseline", self.html())
+        self.assertIn("Target baseline unavailable", self.html())
         self.assertNotIn("Switching from", self.html())
         self.assertNotIn("Annual cost for", self.html())
 
     def test_empty_input_does_not_consume_credits(self):
         self.app.text_input[0].set_value("   ")
-        self.app.form_submit_button[0].click().run()
+        self.app.button(key="run_research").click().run()
         self.assertTrue(self.app.error)
         self.live.assert_not_called()
 
@@ -943,8 +998,8 @@ class ReaderTests(unittest.TestCase):
     def test_failure_preserves_last_report_for_explicit_restore_and_hides_internal_errors(self):
         self._enter_sample_scope()
         self.live.side_effect = RuntimeError("private-provider-error")
-        self._choice("Research mode").select("openai")
-        self.app.form_submit_button[0].click().run()
+        self._choice("Research depth").select("openai")
+        self.app.button(key="run_research").click().run()
         self.assertFalse(self.app.exception)
         self.assertEqual(self.live.call_args.kwargs["mode"], "openai")
         self.assertTrue(self.app.error)
@@ -1006,6 +1061,75 @@ class ReaderTests(unittest.TestCase):
 
 
 class SampleTests(unittest.TestCase):
+    def test_reader_has_four_evidence_sections_then_optional_feedback(self):
+        app = AppTest.from_file(str(APP), default_timeout=12).run()
+        self.assertFalse(app.exception)
+        self.assertEqual([p.proto.popover.label for p in app.get("popover")], ["Export", "New research"])
+        self.assertEqual(
+            [e.label for e in app.container(key="evidence").expander],
+            [
+                "Competitive landscape and ranking",
+                "News from the last 30 days",
+                "Methods and assumptions",
+                "Source register · 14",
+            ],
+        )
+        self.assertEqual(app.button(key="switch_workspace").label, "Developer workspace")
+        self.assertFalse(any(t.key == "developer_workspace" for t in app.toggle))
+        self.assertFalse(any(b.label.startswith("Replay") for b in app.button))
+        self.assertEqual(
+            [item.label for item in app.segmented_control], ["Did this help you decide what to do next?"]
+        )
+        page = " ".join(h.value for h in app.html)
+        self.assertLess(page.index("How the plans compare"), page.index("Supporting evidence"))
+        for stale in ("Evaluate this briefing", "Research details", "Original comparison, plan terms"):
+            self.assertNotIn(stale, page)
+
+    def test_both_workspaces_preserve_the_original_downloads(self):
+        app = AppTest.from_file(str(APP), default_timeout=12).run()
+        for filename, mode in (
+            ("asana", "sample"),
+            ("asana-tavily", "tavily"),
+            ("asana-auto", "auto-replay"),
+            ("asana-deep-replay", "deepagents-replay"),
+        ):
+            sample = APP.parent / "samples" / filename
+            brief = Briefing.model_validate_json(sample.with_suffix(".json").read_bytes())
+            original_json = brief.model_dump_json(indent=2)
+            app.session_state.briefing = brief
+            app.session_state.snapshot = filename == "asana-tavily"
+            for developer in (True, False):
+                with (
+                    self.subTest(sample=filename, developer=developer),
+                    patch("streamlit.download_button") as save,
+                ):
+                    app.button(key="switch_workspace").click().run()
+                    self.assertFalse(app.exception)
+                    self.assertEqual(
+                        app.button(key="switch_workspace").label,
+                        "Back to briefing" if developer else "Developer workspace",
+                    )
+                    stem = f"marketlens-asana-{mode}-{brief.as_of}"
+                    self.assertEqual(
+                        [call.args for call in save.call_args_list],
+                        [
+                            (
+                                "Download briefing",
+                                sample.with_suffix(".md").read_text(),
+                                f"{stem}.md",
+                                "text/markdown",
+                            ),
+                            (
+                                "Download data",
+                                original_json,
+                                f"{stem}.json",
+                                "application/json",
+                            ),
+                        ],
+                    )
+                    self.assertTrue(all(c.kwargs["on_click"] == "ignore" for c in save.call_args_list))
+                    self.assertNotIn("Examples", [p.proto.popover.label for p in app.get("popover")])
+
     def test_archived_auto_runs_the_graph_without_provider_access(self):
         with (
             patch("marketlens.workflow.dotenv_values") as dotenv,
@@ -1013,6 +1137,7 @@ class SampleTests(unittest.TestCase):
             patch("marketlens.workflow.ModelAnalyst") as analyst,
         ):
             app = AppTest.from_file(str(APP), default_timeout=20).run()
+            app.button(key="switch_workspace").click().run()
             next(b for b in app.button if b.label == "Replay Auto").click().run()
             self.assertFalse(app.exception)
             self.assertFalse(app.error)

@@ -161,20 +161,22 @@ class ProcessIntelligenceTests(TestCase):
         def amount(label):
             return next(field for field in app.number_input if field.label == label)
 
-        def submit():
-            next(b for b in app.form_submit_button if b.label == "Run live research").click().run()
-            self.assertFalse(app.exception)
-
         app.text_input[0].set_value(REQUEST.company)
         app.text_input[1].set_value(REQUEST.industry)
         app.text_input[2].set_value(REQUEST.audience)
         app.text_input[3].set_value(REQUEST.region)
-        amount("Maximum estimated spend (USD)").set_value(5.0)
-        submit()
+        original = app.session_state.briefing
+        amount("Maximum estimated spend (USD)").set_value(5.0).run()
+        self.assertFalse(app.exception)
         self.search.assert_not_called()
         self.assertIn("USD per basic search", app.error[0].value)
-        self.assertIn("0 search attempts · 0 model requests", " ".join(c.value for c in app.caption))
-        self.assertFalse(app.download_button)
+        self.assertIn("Developer workspace", app.error[0].value)
+        for key in ("run_research", "update_news", "refresh_research"):
+            self.assertTrue(app.button(key=key).disabled)
+        self.assertNotIn("live_job", app.session_state)
+        self.assertNotIn("failed_research", app.session_state)
+        self.assertEqual(app.session_state.briefing, original)
+        self.assertEqual(len(app.download_button), 2)
         app.run()
         self.assertEqual(amount("Maximum estimated spend (USD)").value, 5.0)
         self.search.assert_not_called()
@@ -187,14 +189,26 @@ class ProcessIntelligenceTests(TestCase):
                 }
             ]
         }
+        app.button(key="open_billing").click().run()
+        self.assertFalse(app.exception)
+        self.assertTrue(app.session_state.developer_workspace)
         amount("USD per basic search").set_value(0.008)
-        submit()
+        app.form_submit_button(key="save_billing").click().run()
+        self.assertFalse(app.exception)
+        app.button(key="switch_workspace").click().run()
+        self.assertFalse(app.exception)
+        self.assertFalse(app.error)
+        self.assertEqual(amount("Maximum estimated spend (USD)").value, 5.0)
+        self.assertFalse(app.button(key="run_research").disabled)
+        self.search.assert_not_called()
+        app.button(key="run_research").click().run()
+        self.assertFalse(app.exception)
         self.assertFalse(app.error)
         self.assertEqual(app.session_state.briefing.request, REQUEST)
         metrics = app.session_state.briefing.usage.metrics
         self.assertEqual(metrics.policy.limit_usd, 5)
         self.assertEqual(metrics.estimated_usd, Decimal("0.008") * self.search.call_count)
         html = " ".join(element.value for element in app.html)
-        self.assertIn("<h1>Celonis research</h1>", html)
+        self.assertIn("<h1>What do we still need to compare Celonis with alternatives?</h1>", html)
         self.assertNotIn("Asana", html)
         self.assertEqual(len(app.download_button), 2)

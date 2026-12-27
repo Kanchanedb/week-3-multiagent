@@ -127,7 +127,7 @@ class TickerWorkflowTests(TestCase):
             app = AppTest.from_file("../app.py", default_timeout=12).run()
             next(s for s in app.selectbox if s.label == "Maximum allowed depth").select("tavily").run()
             app.text_input[0].set_value("Baker Hughes")
-            next(b for b in app.form_submit_button if b.label == "Run live research").click().run()
+            app.button(key="run_research").click().run()
         self.assertFalse(app.exception)
         self.assertFalse(app.error)
         brief = app.session_state.briefing

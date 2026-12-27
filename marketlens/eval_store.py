@@ -37,7 +37,7 @@ _PRIVATE = re.compile(
 
 class Feedback(Record):
     model_config = ConfigDict(strict=True, hide_input_in_errors=True, revalidate_instances="always")
-    usefulness: int = Field(ge=1, le=5)
+    usefulness: int | None = Field(default=None, ge=1, le=5)
     decision: Literal["Yes", "Partly", "No"]
     issues: list[str] = Field(default_factory=list, max_length=len(ISSUE_TYPES))
     comment: str = Field(default="", max_length=1000)

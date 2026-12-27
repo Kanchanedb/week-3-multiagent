@@ -221,7 +221,7 @@ class CompanySearchTests(TestCase):
         app = AppTest.from_file("../app.py", default_timeout=12).run()
         next(s for s in app.selectbox if s.label == "Maximum allowed depth").select("tavily").run()
         app.text_input[0].set_value("Windglass")
-        next(b for b in app.form_submit_button if b.label == "Run live research").click().run()
+        app.button(key="run_research").click().run()
         self.assertFalse(app.exception)
         self.assertFalse(app.error)
         html = " ".join(item.value for item in app.html)

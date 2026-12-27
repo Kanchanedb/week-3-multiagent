@@ -1,4 +1,4 @@
-"""Two optional reviews of the original briefing, separate from research and exports."""
+"""Local reader feedback, agent diagnostics and optional model review."""
 
 import json
 from html import escape
@@ -13,89 +13,82 @@ from . import judge, workflow
 from .eval_store import ISSUE_TYPES, EvalStore, Feedback, StoreError, briefing_id
 from .providers import ROUTER_RATES, ModelRoute, configured
 from .report import BriefView
+from .trace_panel import trajectory_panel
 
 # A second tab may submit the same request before the first tab has saved its result.
 _JUDGE_LOCK = Lock()
 _DECISIONS: tuple[Literal["Yes", "Partly", "No"], ...] = ("Yes", "Partly", "No")
 
 
-def evaluations(view: BriefView) -> None:
-    identity = briefing_id(view.brief)
-    st.html('<div class="workspace"><h2>Evaluate this briefing</h2></div>')
-    st.caption(
-        f"Briefing `{identity[:12]}` · Both reviews use the original comparison, including hidden rivals. "
-        "Try rating it before looking at the model’s assessment."
-    )
-    _feedback_panel(view, identity)
-    _judge_panel(view, identity)
+def developer_review(view: BriefView | None, snapshot: dict | None) -> None:
+    """A stopped run can have a trace without a briefing to judge."""
+    with st.container(key="evaluations", gap="small"):
+        st.subheader("Evaluations", anchor=False, divider="blue")
+        trajectory_panel(snapshot)
+        if view is not None:
+            _judge_panel(view, briefing_id(view.brief))
 
 
 @st.fragment
-def _feedback_panel(view: BriefView, identity: str) -> None:
-    panel = st.expander("Rate this briefing", key=f"rate_{identity}", on_change="rerun")
-    if not panel.open:
-        return
-    with panel:
-        if "evaluation_reviewer" not in st.session_state:
-            st.session_state.evaluation_reviewer = uuid4().hex
-        try:
-            _feedback_form(view, identity, EvalStore(), st.session_state.evaluation_reviewer)
-        except StoreError:
-            st.error("Could not access local feedback. Check write access to the .marketlens folder.")
+def feedback(view: BriefView) -> None:
+    """Keep feedback independent of the report's local comparison controls."""
+    try:
+        _feedback_form(view, briefing_id(view.brief), EvalStore())
+    except StoreError:
+        st.error("Could not access local feedback. Check access to the .marketlens folder.")
 
 
-def _feedback_form(view: BriefView, identity: str, store: EvalStore, reviewer: str) -> None:
-    previous = store.get_feedback(view.brief, reviewer)
-    st.caption(
-        "Feedback stays on this machine. Saving again in this session replaces your previous rating. "
-        "Leave out names, contact details and confidential information."
+def _feedback_form(view: BriefView, identity: str, store: EvalStore) -> None:
+    reviewer = st.session_state.get("evaluation_reviewer")
+    previous = store.get_feedback(view.brief, reviewer) if reviewer else None
+    decision = st.segmented_control(
+        "Did this help you decide what to do next?",
+        _DECISIONS,
+        key=f"decision_{identity}",
+        default=previous.decision if previous else None,
     )
+    st.caption(
+        "Help improve future briefings. Optional feedback covers the full original briefing, "
+        "including hidden rivals. It stays on the computer running MarketLens."
+    )
+    if decision is None:
+        return
+    prompt = "Add details" if decision == "Yes" else "What was missing?"
     with st.form(f"feedback_{identity}", border=False, enter_to_submit=False):
-        left, right = st.columns(2)
-        rating = left.radio(
-            "How useful was this briefing?",
-            [1, 2, 3, 4, 5],
-            key=f"usefulness_{identity}",
-            index=previous.usefulness - 1 if previous else None,
-            horizontal=True,
-        )
-        left.caption("1 = Not useful · 5 = Very useful")
-        decision = right.radio(
-            "Did it help you decide what to do next?",
-            _DECISIONS,
-            key=f"decision_{identity}",
-            index=_DECISIONS.index(previous.decision) if previous else None,
-            horizontal=True,
-        )
-        issues = st.multiselect(
-            "What needs improvement? (optional)",
-            ISSUE_TYPES,
-            key=f"issues_{identity}",
-            default=previous.issues if previous else [],
-            placeholder="Select any issues you noticed",
-        )
-        comment = st.text_area(
-            "What would make this briefing more useful? (optional)",
-            key=f"comment_{identity}",
-            value=previous.comment if previous else "",
-            max_chars=1000,
-        )
+        with st.expander(f"{prompt} (optional)"):
+            issues = st.multiselect(
+                "What needs improvement?",
+                ISSUE_TYPES,
+                key=f"issues_{identity}",
+                default=previous.issues if previous else [],
+                placeholder="Select any issues you noticed",
+            )
+            st.caption("Leave out names, contact details and confidential information.")
+            comment = st.text_area(
+                "What would make this briefing more useful?",
+                key=f"comment_{identity}",
+                value=previous.comment if previous else "",
+                max_chars=1000,
+            )
+            rating = st.segmented_control(
+                "How useful was this briefing? (1 = Not useful, 5 = Very useful)",
+                [1, 2, 3, 4, 5],
+                key=f"usefulness_{identity}",
+                default=previous.usefulness if previous else None,
+            )
+        if previous:
+            st.caption("Saving again replaces your previous response for this briefing in this session.")
         save = st.form_submit_button("Save feedback", key=f"save_{identity}")
     if save:
-        if rating is None or decision is None:
-            st.warning("Choose a usefulness rating and tell us whether the briefing helped your decision.")
-            return
         try:
-            feedback = Feedback(usefulness=rating, decision=decision, issues=issues, comment=comment)
+            response = Feedback(usefulness=rating, decision=decision, issues=issues, comment=comment)
         except ValidationError:
             st.warning("Check the selections and remove any contact details or credentials from the comment.")
             return
-        store.save_feedback(view.brief, reviewer, feedback)
-        previous = feedback
-    if previous:
-        st.success(
-            f"Feedback saved locally · {previous.usefulness}/5 for usefulness · Decision help — {previous.decision}"
-        )
+        if not reviewer:
+            reviewer = st.session_state.evaluation_reviewer = uuid4().hex
+        store.save_feedback(view.brief, reviewer, response)
+        st.success("Thanks. Your feedback was saved locally.")
 
 
 def _choose_route(identity: str) -> ModelRoute | None:
@@ -119,10 +112,18 @@ def _choose_route(identity: str) -> ModelRoute | None:
 
 @st.fragment
 def _judge_panel(view: BriefView, identity: str) -> None:
-    panel = st.expander("LLM judge", key=f"judge_{identity}", on_change="rerun")
+    panel = st.expander(
+        "**LLM as judge** · Briefing quality and source support :gray-badge[Paid per new review]",
+        icon=":material/fact_check:",
+        key=f"judge_{identity}",
+        on_change="rerun",
+    )
     if not panel.open:
         return
     with panel:
+        st.caption(
+            f"Briefing `{identity[:12]}` · The model reviews the full original comparison, including hidden rivals."
+        )
         st.caption(
             "The model rates seven criteria from 1 to 5 using the saved excerpts. It can miss errors. "
             "Use the cited passages to check its reasoning."

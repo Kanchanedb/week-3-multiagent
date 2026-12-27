@@ -1,5 +1,7 @@
 # MarketLens V1.4.1 review
 
+This page preserves the findings and pending checks from V1.4.1 and earlier releases. For current controls, see [setup and research limits](setup.md#research-limits-and-billing-settings). For later live studies and offline checks, see the [evaluation pipeline](evaluation-pipeline.md) and [implementation notes](plan.md).
+
 The [curated briefing](../samples/asana.md), Auto and Deep replays now agree on two explicit Gantt offers and zero verified buyer-positioning statements. Analyst interpretations have their own field and citations. The archived plan text does not establish unlimited ClickUp chart or form usage. Comparable annual totals require positive evidence on the quoted offer. For dated release notes, preserve the change and qualifiers from the saved passage.
 
 The [regression tests](../tests/test_release_141.py) cover incorrect plan evidence, speculative or generic release notes, ranking order and blinded reviewer packets. The [scorecard](../reports/index.html) separates synthetic from archived evidence. See the [method](evaluation.md) and [pending human assessment](../reports/human-evaluation.md) for the limits of these development cases. Live retrieval, real model choices, billing and latency remain unmeasured.

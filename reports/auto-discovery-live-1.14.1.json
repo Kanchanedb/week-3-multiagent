@@ -1,0 +1,456 @@
+{
+  "run_id": "bc659f1c4cd544c59ef83e6f46040345",
+  "started_at": "2026-12-27T19:28:06.112005+00:00",
+  "simulated": false,
+  "truncated": false,
+  "requested": "auto",
+  "executed": "deepagents",
+  "status": "partial",
+  "checks": [
+    {
+      "name": "Input scope",
+      "status": "pass",
+      "detail": "Submitted scope preserved."
+    },
+    {
+      "name": "Tool permissions",
+      "status": "pass",
+      "detail": "4 dispatches · 0 unmatched · 0 unexecuted · 0 blocked actions or batches."
+    },
+    {
+      "name": "Assignment boundaries",
+      "status": "pass",
+      "detail": "1 specialist assignments · 0 calls outside their assigned role or company."
+    },
+    {
+      "name": "Search topic overlap",
+      "status": "pass",
+      "detail": "2 agent queries share terms with their topic or scope."
+    },
+    {
+      "name": "Completion",
+      "status": "warn",
+      "detail": "Partial briefing."
+    },
+    {
+      "name": "Graph order",
+      "status": "pass",
+      "detail": "discover → research → screen → analysis → verify → route → compile"
+    },
+    {
+      "name": "Routing",
+      "status": "pass",
+      "detail": "Deep Research · 0 planned follow-ups · Deep Research ceiling."
+    },
+    {
+      "name": "Worker coverage",
+      "status": "pass",
+      "detail": "1 workers for 1 expected subjects."
+    },
+    {
+      "name": "Evidence handoffs",
+      "status": "pass",
+      "detail": "1 analysis packets match screened inputs."
+    },
+    {
+      "name": "Screened evidence",
+      "status": "pass",
+      "detail": "1/1 initial analysis packets contain evidence."
+    },
+    {
+      "name": "Citation ownership",
+      "status": "pass",
+      "detail": "0 product claims outside assigned evidence · 0 unresolved decision references."
+    },
+    {
+      "name": "Request limits",
+      "status": "pass",
+      "detail": "10/25 search requests · 4/36 model calls · 4/48 tools."
+    }
+  ],
+  "elapsed_ms": 14214.457,
+  "usage": {
+    "simulated": false,
+    "partial": true,
+    "model_calls": 4,
+    "model_limit": 36,
+    "searches": 10,
+    "search_limit": 25,
+    "tool_calls": 4,
+    "tool_limit": 48,
+    "delegations": {
+      "competitor-discovery": 1
+    },
+    "notes": 0
+  },
+  "metrics": {
+    "elapsed_ms": 14213,
+    "stage_ms": {
+      "Discovery": 14088,
+      "Research": 121,
+      "Analysis and verification": 3,
+      "Briefing": 0
+    },
+    "cache_hits": 0,
+    "oldest_hit_seconds": 0,
+    "reuse_seconds": 585,
+    "input_tokens": 8234,
+    "output_tokens": 553,
+    "reported_calls": 4,
+    "router_cost_usd": "0.0041784",
+    "keyless_searches": 0,
+    "search_receipts": 10,
+    "search_credits": 10,
+    "estimated_usd": null,
+    "accounted_usd": "0.0041784",
+    "held_usd": "0.00000",
+    "before_fields": 1,
+    "after_fields": 1,
+    "added_fields": 0,
+    "lost_fields": 0,
+    "extra_searches": 0,
+    "extra_model_calls": 0
+  },
+  "events": [
+    {
+      "id": 2,
+      "parent": null,
+      "kind": "node",
+      "name": "discover",
+      "status": "ok",
+      "details": {
+        "initial_rivals": 0,
+        "searches_remaining": 18,
+        "searches_required": 5,
+        "deep_discovery": true,
+        "rivals": []
+      }
+    },
+    {
+      "id": 3,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "status": "ok",
+      "details": {
+        "intent": "discovery",
+        "provider": "tavily",
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 10
+      }
+    },
+    {
+      "id": 4,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "status": "ok",
+      "details": {
+        "intent": "discovery",
+        "provider": "tavily",
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 10
+      }
+    },
+    {
+      "id": 5,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "status": "ok",
+      "details": {
+        "intent": "discovery",
+        "provider": "tavily",
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 6
+      }
+    },
+    {
+      "id": 6,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "features",
+      "status": "ok",
+      "details": {
+        "intent": "features",
+        "provider": "tavily",
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 5
+      }
+    },
+    {
+      "id": 7,
+      "parent": 2,
+      "kind": "model",
+      "name": "discovery-planner",
+      "status": "ok",
+      "details": {}
+    },
+    {
+      "id": 8,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "status": "ok",
+      "details": {
+        "intent": "discovery",
+        "provider": "tavily",
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 10
+      }
+    },
+    {
+      "id": 9,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "status": "ok",
+      "details": {
+        "intent": "discovery",
+        "provider": "tavily",
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 10
+      }
+    },
+    {
+      "id": 10,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "status": "ok",
+      "details": {
+        "intent": "discovery",
+        "provider": "tavily",
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 10
+      }
+    },
+    {
+      "id": 11,
+      "parent": 2,
+      "kind": "assignment",
+      "name": "competitor-discovery",
+      "status": "ok",
+      "details": {
+        "supervisor_turns": 2,
+        "worker_turns": 1,
+        "source_count": 15
+      }
+    },
+    {
+      "id": 12,
+      "parent": 11,
+      "kind": "model",
+      "name": "supervisor",
+      "status": "ok",
+      "details": {
+        "turn": 1
+      }
+    },
+    {
+      "id": 13,
+      "parent": 11,
+      "kind": "tool",
+      "name": "write_todos",
+      "status": "ok",
+      "details": {
+        "actor": "supervisor",
+        "turn": 1
+      }
+    },
+    {
+      "id": 14,
+      "parent": 11,
+      "kind": "model",
+      "name": "supervisor",
+      "status": "ok",
+      "details": {
+        "turn": 2
+      }
+    },
+    {
+      "id": 15,
+      "parent": 11,
+      "kind": "tool",
+      "name": "task",
+      "status": "ok",
+      "details": {
+        "actor": "supervisor",
+        "turn": 2,
+        "subagent_type": "competitor-discovery"
+      }
+    },
+    {
+      "id": 16,
+      "parent": 15,
+      "kind": "model",
+      "name": "competitor-discovery",
+      "status": "ok",
+      "details": {
+        "turn": 1
+      }
+    },
+    {
+      "id": 17,
+      "parent": 15,
+      "kind": "tool",
+      "name": "search_discovery",
+      "status": "ok",
+      "details": {
+        "actor": "competitor-discovery",
+        "turn": 1
+      }
+    },
+    {
+      "id": 18,
+      "parent": 15,
+      "kind": "tool",
+      "name": "search_discovery",
+      "status": "ok",
+      "details": {
+        "actor": "competitor-discovery",
+        "turn": 1
+      }
+    },
+    {
+      "id": 19,
+      "parent": 17,
+      "kind": "retrieval",
+      "name": "discovery",
+      "status": "ok",
+      "details": {
+        "intent": "offering",
+        "provider": "tavily",
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 10,
+        "query": "\"The Gen Academy\" AI or Agentic trainings services and offerings similar"
+      }
+    },
+    {
+      "id": 20,
+      "parent": 18,
+      "kind": "retrieval",
+      "name": "discovery",
+      "status": "ok",
+      "details": {
+        "intent": "substitutes",
+        "provider": "tavily",
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 10,
+        "query": "\"The Gen Academy\" AI or Agentic trainings competing providers comparison independent comparisons"
+      }
+    },
+    {
+      "id": 22,
+      "parent": 21,
+      "kind": "retrieval",
+      "name": "news",
+      "status": "ok",
+      "details": {
+        "intent": "news",
+        "provider": "tavily",
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 5
+      }
+    },
+    {
+      "id": 27,
+      "parent": null,
+      "kind": "node",
+      "name": "route",
+      "status": "ok",
+      "details": {
+        "selected": "deepagents",
+        "ceiling": "deepagents",
+        "suggested": "tavily"
+      }
+    }
+  ],
+  "progress": [
+    "Finding direct competitors in comparison sources…",
+    "No competitors verified. Auto is escalating to Deep Research for another discovery pass with 18 searches remaining…",
+    "Researching The Gen Academy as the baseline…",
+    "Checking prices and dates, then analyzing each evidence set…",
+    "Auto chose Deep Research. No competitors verified on the first pass. Citations checked. Comparing verified findings…"
+  ],
+  "scope": {
+    "objective": "landscape",
+    "max_depth": "deepagents",
+    "emerging_market": false,
+    "complex_pricing": false,
+    "multiple_markets": false,
+    "detailed_recommendations": false,
+    "company": "The Gen Academy",
+    "industry": "AI or Agentic trainings",
+    "audience": "",
+    "region": "",
+    "seats": 0,
+    "capability": "",
+    "follow_up": false,
+    "news_days": 30
+  },
+  "policy": {
+    "model_route": {
+      "provider": "openrouter",
+      "model": "openai/gpt-4.1-mini"
+    },
+    "search_provider": "tavily",
+    "search_limit": 25,
+    "deadline_seconds": 120,
+    "limit_usd": null,
+    "search_usd": null,
+    "input_per_million": "0.40",
+    "output_per_million": "1.60",
+    "context_tokens": 1050000
+  },
+  "routing": {
+    "requested": "auto",
+    "ceiling": "deepagents",
+    "suggested": "tavily",
+    "executed": "deepagents",
+    "score": 3,
+    "signals": [
+      "Conflicting or insufficient evidence (+3)"
+    ],
+    "reasons": [
+      "No competitors verified on the first pass.",
+      "A model cannot supply missing source evidence. Preserve the verified findings and gaps.",
+      "A supported product comparison needs target features and a credible rival’s features.",
+      "Additional product follow-ups were disabled. Unverified facts remain gaps.",
+      "No useful model comparison remains. Skipped the comparison specialist."
+    ],
+    "gaps": [
+      "Discovery supported 0 of three requested competitors.",
+      "The Gen Academy — no verified affirmative product feature.",
+      "The Gen Academy — no verified official price or fee."
+    ],
+    "conflict_ids": {}
+  },
+  "competitors": [],
+  "discovery_notes": [
+    "Checked the company's product evidence before selecting competitors.",
+    "Model-assisted discovery grounded 1 proposed name in source excerpts. Each still had to pass the comparison checks.",
+    "Semantic verification skipped. No source established a task offered by the requested company.",
+    "The target website could not be corroborated. Pricing remains unverified.",
+    "Used 4 additional discovery searches within the selected cap.",
+    "No competitors verified on the first pass. Auto retried discovery with Deep Research."
+  ],
+  "warnings": [
+    "1 of 45 discovery results mentioned the target and a comparison. No rival had a matching use case backed by a direct comparison or two independent sites.",
+    "The Gen Academy — pricing search skipped. Official domain unverified.",
+    "The Gen Academy — unverified: canonical price or fee terms, features, dated news in the last 30 days."
+  ],
+  "version": "1.14.1",
+  "evidence_type": "Live run, selected trace events and reporting fields only",
+  "turn_limit": 6
+}

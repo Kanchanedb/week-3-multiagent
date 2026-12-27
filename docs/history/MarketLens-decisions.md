@@ -1,6 +1,6 @@
 # MarketLens decision history
 
-**27 December 2026 · Foundation through V1.14.1**
+**27 December 2026 · Foundation through V1.16.0**
 
 MarketLens started with a request to find three competitors. The harder question was whether a buyer had a good reason to switch. We used concrete failures to guide each change, then replayed the same cases to see what improved.
 
@@ -35,11 +35,27 @@ MarketLens started with a request to find three competitors. The harder question
 | [V1.13.0](#release-1130) | Separate search intents and rank eligible passages before analysis. | The previous run used no evidence from its second discovery query or either follow-up. |
 | [V1.13.1](#release-1131) | Check corroboration and verified gaps before another lookup. Count new evidence per attempt. | A second query can add evidence, duplicate a lookup or chase an already answered question. |
 | [V1.14.0](#release-1140) | Establish the company’s offering before finalizing the shortlist. | Product evidence can guide a search outside familiar markets, and copied example settings no longer follow a new company by default. |
-| [V1.14.1](#release-1141) | Let Auto retry an empty shortlist when Deep Research is allowed. | The Gen Academy run finished at Quick Scan with 17 searches unused. |
+| [V1.14.1](#release-1141) | Let Auto retry an empty shortlist when Deep Research is allowed. | The original Gen Academy run finished at Quick Scan with 17 searches unused. |
+| [V1.15.0](#release-1150) | Check an offering when comparisons are scarce. Put the decision first and give developers a separate workspace. | Buyers can get a cited partial briefing within the Standard limit and see what to do next without reading run logs. |
+| [V1.15.1](#release-1151) | Open Developer workspace beside New research. | The owner can inspect the current run and return to the same briefing in one tab. |
+| [V1.15.2](#release-1152) | Group Agent evals and LLM as judge above the run details. | Developers can see which checks cover the research process and which review covers the finished briefing. |
+| [V1.16.0](#release-1160) | Start with the buyer’s question and keep run limits visible. | Readers can see the scope and spending decision together. Provider rates stay in the developer workspace. |
 
 ### Where we stand
 
-**V1.14.1 explains the selected depth and retries empty discovery.** [The Gen Academy check](../../reports/auto-discovery-1.14.1.md) reproduced the earlier Quick Scan and verified a Deep Research assignment with the same offline inputs.
+**V1.16.0 makes research limits visible before a run.** [New research](../../README.md#run-new-research) gives each of the five objectives a question and brings the relevant settings forward. The reader can review time, requests and estimated spend before, during and after research. A missing rate on a positive cap links to the [billing settings](../../marketlens/billing.py) in the same session.
+
+**The [live Gen Academy check](../../reports/gen-academy-exa-standard-2026-12-27.md) recovered a cited company description.** Both runs stayed within a combined 15 searches and two model calls. The company’s own account supports a partial briefing only.
+
+**V1.15.2 makes both evaluations visible together.** In [Developer workspace](../../README.md#developer-workspace), Agent evals lists the three views of a recorded run. LLM as judge explains that each new model review costs money.
+
+**V1.15.1 uses one launcher.** Open [Developer workspace](../../README.md#developer-workspace) from the header to inspect the current run. Back to briefing returns to the reader. Both views share the same downloads.
+
+**V1.15.0 puts the decision and next step on one page.** The comparison leads into four supporting sections and an optional feedback question. The [developer workspace](../../README.md#developer-workspace) holds offline runs, diagnostics and model review. Both views export the original briefing.
+
+**V1.15.0 checks an offering when comparisons are missing.** In the [offline Exa test](../../reports/gen-academy-exa-standard-2026-12-27.md), the revised search found a second publisher within the same seven simulated requests. A copied description still failed verification.
+
+**V1.14.1 explains the selected depth and retries empty discovery.** [The Gen Academy check](../../reports/auto-discovery-1.14.1.md) reproduced the earlier Quick Scan and verified a Deep Research assignment with the same offline inputs. A subsequent live run confirmed the escalation with 18 searches remaining.
 
 **V1.14.0 brings company evidence into discovery.** In the [offline comparison](../../reports/cross-industry-1.14.0.md), the prior workflow missed all 12 cases where a product lookup supplied the key description. The revised workflow recovered the expected rival in each case. The six industries and two simulated provider paths measure a specific failure mode. Live coverage across industries remains unmeasured.
 
@@ -85,7 +101,7 @@ MarketLens started with a request to find three competitors. The harder question
 
 **Public web scans are complete.** The [second pass](../../reports/public-web.md) filled seven of nine rival slots across three markets. The separately funded Asana pilot remains on hold. Its proposed $0.42 cap is an estimate only.
 
-> **How to use this record.** Each decision has an ID from D01 to D62. The two architecture records, dated 24 December 2026, describe the original plans. Where the shipped behavior differs, this history follows the implementation. Test counts come from separate reviews.
+> **How to use this record.** Each decision has an ID from D01 to D70. The two architecture records, dated 24 December 2026, describe the original plans. Where the shipped behavior differs, this history follows the implementation. Test counts come from separate reviews.
 
 **Evidence** · [Project overview](../../README.md) · [Architecture decisions](../ADR-001-deep-agents-and-langgraph.md) · [Quality review](../review.md) · [Offline results](../../reports/evaluation.md)
 
@@ -663,8 +679,88 @@ A separate interrupted run in the browser showed eight search attempts and one m
 
 **Verified.** On 27 December 2026 the offline Gen Academy comparison moved from Quick Scan to one Deep Research assignment. The request counts changed from eight searches and one model call to ten searches and four model calls. Five remaining search slots allowed delegation after the target product lookup. Four did not. The Streamlit test used simulated Tavily and OpenRouter responses.
 
-**Follow-up checks.** A separate authorized live run confirmed the Deep Research handoff. A Standard Research run with Exa exposed a gap when the company lookup returned a complete description that the product search missed. The revised checks retained a partial briefing from a matching organization profile. Its self-description did not verify a competitor or a price.
+**Live verification.** On 27 December 2026 an authorized run with Tavily and OpenRouter verified zero initial rivals, one discovery assignment and two successful specialist searches. The final mode was Deep Research. Usage was ten Tavily credits and USD 0.0041784 for four GPT-4.1 Mini requests.
 
-**Still open.** Delegation can still finish without verified competitors. Evaluate evidence quality across more companies before adjusting the budget threshold.
+**Still open.** No competitor met the evidence threshold in this run. One live case confirms routing behavior but cannot measure the wider effect on shortlist quality. The Tavily dollar cost was unavailable.
 
-**Evidence** · [Offline comparison](../../reports/auto-discovery-1.14.1.md) · [Discovery tests](../../tests/test_auto_discovery.py) · [Form and transport tests](../../tests/test_openrouter.py) · [Workflow](../../marketlens/workflow.py) · [Controls](../../marketlens/controls.py)
+**Evidence** · [Live and offline comparison](../../reports/auto-discovery-1.14.1.md) · [Live trace extract](../../reports/auto-discovery-live-1.14.1.json) · [Discovery tests](../../tests/test_auto_discovery.py) · [Form and transport tests](../../tests/test_openrouter.py) · [Workflow](../../marketlens/workflow.py) · [Controls](../../marketlens/controls.py)
+
+---
+
+## Release 1.15.0
+
+### Can Standard Research recover a briefing without a direct comparison?
+
+**D63. Check a scoped offering before repeating a competitor query.** Extend D60 and D62. When a publisher describes the requested offering but the website and comparisons remain unconfirmed, use one available search to seek a second account. Preserve the final competitor search. A single outside description can guide this lookup. It cannot establish the market by itself or authorize a price. Auto still respects the selected depth.
+
+**Verified.** On 27 December 2026 a synthetic Exa run for The Gen Academy reproduced the reported error at Standard Research. The revised run used the same seven searches and one model call. Independent support produced a partial briefing with two citations. Missing, copied or unrelated descriptions still produced no briefing. A Streamlit form test used simulated provider responses. All 713 offline tests passed.
+
+**Still open.** The original Exa excerpts were unavailable. A live result with these settings remains unverified. The earlier Tavily run used a different category and allowed Deep Research.
+
+**Evidence** · [Exa reproduction](../../reports/gen-academy-exa-standard-2026-12-27.md) · [Discovery tests](../../tests/test_auto_discovery.py) · [Verification tests](../../tests/test_scoped_offering.py) · [Discovery logic](../../marketlens/intelligence.py) · [Depth limits](../../marketlens/workflow.py)
+
+### What should a reader decide, and what should a developer inspect?
+
+**D64. Put the recommendation and next step beside each other.** The owner chose the one-page design, Option A, on 27 December 2026. The former headings gave readers little guidance about the decision. Open with the question and scope, explain the recommendation and show the proposed action and what would change it. Keep the interactive comparison and its original plan terms together. Group the ranking, news for the requested period, methods and source register under Supporting evidence. Preserve D07 and the original Markdown and JSON downloads.
+
+**D65. Separate the reader from the developer workspace.** The Examples menu offered four versions of the same Asana research. Keep the offline sample as the starting point. Put the archived run, replays, research decisions, activity, discovery notes, trajectory and D46 model review in an opt-in local workspace. Switching views keeps the same briefing in that session. Keep D47 reader feedback at the end of the page and make the usefulness rating optional. The developer setting applies to the entire server, so the launcher uses a separate local port.
+
+**Verified.** On 27 December 2026 all 715 offline tests passed. Tests compared both downloads in both views for the curated Asana sample, the saved Tavily run and two offline replays, including filenames and contents. Local Streamlit sessions ran the Auto and Deep Agents simulations and returned to the reader with four supporting sections and no run diagnostics. The simulations used saved evidence and made no provider requests.
+
+**Still open.** The Streamlit checks covered the rendered content and interactions. Browser access was unavailable for visual review. Check narrow screens and observe whether readers can identify the proposed action and find its evidence before changing the layout again.
+
+**Evidence** · [Briefing and diagnostics](../../app.py) · [Decision and comparison](../../marketlens/workspace.py) · [Plan terms](../../marketlens/plan_details.py) · [Local launch](../../README.md#developer-workspace) · [Reader and export tests](../../tests/test_app.py) · [View controls](../../tests/test_controls.py) · [Feedback checks](../../tests/test_eval_panel.py)
+
+---
+
+## Release 1.15.1
+
+### How can the owner inspect a run already open in the reader?
+
+**D66. Put Developer workspace beside New research.** On 27 December 2026 the owner asked to keep both views in the current app. This supersedes the separate launcher and server setting in D65. A second server opened a new session without the current report. The regular app now starts in the reader and offers a header button to inspect the run. Back to briefing returns to the reader. The view choice stays within the session. Opening either view leaves the research and original exports unchanged.
+
+**Verified.** On 27 December 2026 all 715 offline tests passed. Tests checked header order, independent sessions, preserved research settings and the two downloads across four saved examples. A local Streamlit session returned identical reader content after opening and closing the developer view. Desktop Chrome showed the button between Export and New research. No live searches or model reviews ran during these checks.
+
+**Still open.** Anyone using the app can inspect their session and access the developer tools. Revisit access controls before sharing the app with people who should only read briefings. Narrow screens still need a visual check.
+
+**Evidence** · [Header and view selection](../../app.py) · [Responsive layout](../../marketlens/workspace.css) · [Session tests](../../tests/test_controls.py) · [Export tests](../../tests/test_app.py) · [Launch instructions](../../README.md#developer-workspace)
+
+---
+
+## Release 1.15.2
+
+### Where can a developer check the research process and the finished briefing?
+
+**D67. Group both reviews under Evaluations.** The owner found that “Agent trajectory” hid the scope of the panel. Extend D46, D48, D49 and D66 by placing two full-width panels above Run details. Agent evals names Trajectory checks, Retrieval quality and Event timeline before opening. The longer label keeps the event count and any flagged checks visible. A briefing without a trace points to an offline replay. LLM as judge reviews the original briefing against saved sources. Opening it is free. Only Run LLM judge can start a paid request. A stopped run with a trace offers only Agent evals.
+
+**Verified.** On 27 December 2026 all 716 offline tests passed. A local Streamlit check used an 85-event Deep Agents replay with archived evidence and scripted responses. It opened the trace, filtered tool events, opened the judge controls and returned to the reader. Desktop Chrome showed both panels above Run details on the sample and preserved the open 32-event Auto replay after a rerun. Tests covered a failed run and used simulated provider responses for judging. No live search or paid review ran.
+
+**Still open.** The longer labels were checked visually on desktop. Check their wrapping on narrow screens and revisit the wording if users have trouble distinguishing run checks from a paid briefing review.
+
+**Evidence** · [Workspace order](../../app.py) · [Evaluation group and judge](../../marketlens/eval_panel.py) · [Trace labels and tabs](../../marketlens/trace_panel.py) · [Replay and failure tests](../../tests/test_trajectory.py) · [Judge tests](../../tests/test_eval_panel.py) · [Session tests](../../tests/test_controls.py) · [Developer guide](../../README.md#developer-workspace)
+
+### What can Standard Research keep when a product search misses the company description?
+
+**D68. Recheck the company’s own description before stopping.** Extend D63. When there are no rivals, verified site or usable product claims, a matching LinkedIn organization page from discovery may supply one complete sentence about the named seller and requested offering. Run the normal evidence checks and credit the original query. Label the statement as self-reported. Keep pricing, identity and competitor thresholds unchanged.
+
+**Verified.** On 27 December 2026 the authorized live Exa and OpenRouter test returned no briefing before the correction and a partial one afterward. Combined usage was 14 searches and two GPT-4.1 Mini calls at an estimated $0.1032336. Replaying either set of responses offline reproduced the change. All 731 offline tests passed.
+
+**Still open.** One company description is insufficient for a comparison. No competitor or official price was verified. Other profiles and companies need separate evidence.
+
+**Evidence** · [Live verification](../../reports/gen-academy-exa-standard-2026-12-27.md) · [Briefing](../../reports/gen-academy-exa-briefing-2026-12-27.md) · [Company statements](../../marketlens/target.py) · [Evidence screening](../../marketlens/workflow.py) · [Retrieval credit](../../marketlens/retrieval.py) · [Tests](../../tests/test_auto_discovery.py)
+
+---
+
+## Release 1.16.0
+
+### Which settings help a reader start research and keep track of spending?
+
+**D69. Ask the question before configuring the search.** On 27 December 2026 the owner approved the redesign of New research. Extend D05 and D64 by explaining the five existing objectives in buyer language. Each question puts the relevant criteria first and keeps the other options under Advanced settings. Blank team size retains the existing unspecified value in the research request. Auto still starts with a Standard ceiling. The developer workspace and the reader share the same draft under D66. The original briefing formats stay unchanged.
+
+**D70. Separate run limits from account rates.** Group the deadline, search count, optional gap searches and estimated spending cap above the run actions. Keep provider and model choices under Advanced research settings. Put provider rates and model reservation details in Developer workspace. Positive caps require the applicable rates before submission. A zero cap permits cached results only. Show the remaining time budget, requests and estimated cost during research and a compact summary under the completed briefing. Mark unknown estimates, reservations, replays and reused reports explicitly.
+
+**Verified.** On 27 December 2026 all 735 offline tests passed. A local Streamlit session switched between the five questions, retained a team size and news window, tested a zero cap and blocked all three run actions when a positive cap lacked a rate. Saving a synthetic Exa rate restored the actions without starting research. Desktop Chrome showed the uncapped warning and request limits above the run buttons. The usage tests covered simulated progress, concurrent requests, unavailable costs and replay labels. These checks made no live provider requests.
+
+**Still open.** Account rates last for the current Streamlit session. Estimates depend on the entered rates and provider receipts. The visual check covered desktop Chrome. Narrow screens and the clarity of the limits for first-time users still need review.
+
+**Evidence** · [Question and scope](../../marketlens/research_scope.py) · [Limits and actions](../../marketlens/controls.py) · [Billing](../../marketlens/billing.py) · [Run counters](../../marketlens/runtime.py) · [Usage summary](../../marketlens/usage_display.py) · [Form tests](../../tests/test_research_form.py) · [Billing tests](../../tests/test_billing.py) · [Usage tests](../../tests/test_usage_display.py) · [Reader and export tests](../../tests/test_app.py) · [Offline graph checks](../../tests/test_runtime.py) · [Setup](../setup.md)

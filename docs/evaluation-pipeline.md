@@ -1,6 +1,6 @@
 # MarketLens evaluation pipeline
 
-Start with the [Asana Deep Research run using Exa](../reports/asana-exa-deep-2026-12-26.md) for a live example. For a free walkthrough, choose **Examples → Replay Deep Agents**, then **Evaluate this briefing → Agent trajectory**.
+Start with the [Asana Deep Research run using Exa](../reports/asana-exa-deep-2026-12-26.md) for a live example. For a free walkthrough, open the [developer workspace](../README.md#developer-workspace), choose **Offline runs · Asana → Replay Deep Agents**, then open **Evaluations → Agent evals**. Inspect **Trajectory checks**, **Retrieval quality** and **Event timeline** to see how the agents produced the briefing.
 
 MarketLens evaluates the **path through the system** on each new run. It also tests **retrieval and final answers** against fixed evidence offline. A user, an optional LLM judge and an independent reviewer can assess the resulting briefing from different perspectives. Keep these results separate. A workflow can pass all its checks and still miss the best alternative.
 
@@ -57,6 +57,15 @@ The [workflow](../marketlens/workflow.py) runs the graph. The [recorder](../mark
 
 Quick Scan uses local rules without model calls. Standard can use structured model calls. Deep can use the [supervisor and specialists](../marketlens/autonomous.py). Auto can finish at Quick even after using a discovery model. Its depth score guides routing and says nothing about answer accuracy. See [mode limits and routing](../README.md#run-new-research).
 
+### Check a partial briefing
+
+Start with **Supporting evidence → Methods and assumptions**. Verify the inferred category and missing facts against the source register. Then switch to **Developer workspace → Evaluations → Agent evals → Event timeline** for the same report. The two runs below used different scopes, providers and ceilings.
+
+- **Empty shortlist with a Deep ceiling.** In the [Auto discovery study](../reports/auto-discovery-1.14.1.md), the initial shortlist was empty. Inspect the `discover` event for `initial_rivals`, `searches_remaining`, `searches_required` and `deep_discovery`. Auto can delegate one extra discovery pass when the remaining budget covers the queries and product reservations. This is separate from **Search once more for gaps**, which controls later product searches.
+- **Target evidence with a Standard ceiling.** In the [live Exa check](../reports/gen-academy-exa-standard-2026-12-27.md), one company profile supplied the target offering. The same statement supported positioning. Count it as one self-report. Inspect `profile_origin` on the screening event and the cited passage. The run left rivals, the official site, prices and news unverified.
+
+Under **Run details**, compare **Research decision and remaining gaps**, **Run activity** and **Discovery notes** when available. Check the recorded request counts even if the final comparison used local rules. The [offline discovery tests](../tests/test_auto_discovery.py) cover the budget boundary and mismatched company pages.
+
 ## Read a live evaluation
 
 1. Check `status`, `simulated`, `truncated` and `usage` first. Partial results, unfinished work, measurement errors and the 800-event cap can limit interpretation. Concurrent worker times overlap.
@@ -101,7 +110,9 @@ PYTHON
 
 ## Run a new Exa evaluation
 
-Follow [provider setup](setup.md). Select **New research → Deep Research**, choose **Exa**, set the buyer scope, model and limits, then **Run live research**. The following Python example starts a **billable** run from the project root using the configured model. The recorded study used OpenRouter with `openai/gpt-4.1-mini`. The example uses no evidence cache and leaves the trace in memory. It allows up to 25 searches including follow-ups, 36 model requests and 48 tool calls, with a 300-second deadline. Request limits do not set a dollar cap. Use the [spending controls](../README.md#time-and-spending-limits) for a monetary limit.
+Follow [provider setup](setup.md). To reproduce the example’s settings in the app, open **New research** and keep **Who are my competitors?**. Enter the scope below, including the capability in **Refine your research (optional)** and team size under its **Advanced settings**. Set **Research depth → Deep Research**. Choose **Exa** and the model under **Advanced research settings**. Under **Research limits → Edit limits**, change the default 120 seconds to 300 and enable **Search once more for gaps**. Review the limits before choosing **Run live research**.
+
+The following Python example starts a **billable** run from the project root using the configured model. The recorded study used OpenRouter with `openai/gpt-4.1-mini`. The example uses no evidence cache and leaves the trace in memory. It allows up to 25 searches including follow-ups, 36 model requests and 48 tool calls, with a 300-second deadline. The example has no dollar cap. It builds its own `RunPolicy` independently of [rates and limits in the app](setup.md#research-limits-and-billing-settings).
 
 ```python
 from marketlens.models import ResearchRequest, RunPolicy
@@ -109,10 +120,15 @@ from marketlens.runtime import RunControl
 from marketlens.workflow import run_research
 
 request = ResearchRequest(
-    company="Asana", industry="project management software",
-    audience="small project teams", region="United States",
-    seats=10, capability="Gantt charts", news_days=30,
-    max_depth="deepagents", follow_up=True,
+    company="Asana",
+    industry="project management software",
+    audience="small project teams",
+    region="United States",
+    seats=10,
+    capability="Gantt charts",
+    news_days=30,
+    max_depth="deepagents",
+    follow_up=True,
 )
 control = RunControl(RunPolicy(search_provider="exa", search_limit=25, deadline_seconds=300))
 try:
@@ -203,8 +219,8 @@ The historical comparison ran these same test files and the fixture against a co
 
 | Evaluator | How to collect and interpret the result |
 |---|---|
-| User | Choose **Rate this briefing** before reading the judge. Record usefulness from 1–5, decision support, optional issue flags and a comment. Only the latest response per briefing and session counts. Sessions can repeat for one person. |
-| LLM judge | **Run LLM judge** can incur one separate model charge. It reads the briefing and saved excerpts without new retrieval, feedback or trace data. Check reasons, valid citation IDs and critical findings. A saved result is reused for the same briefing, provider, model and rubric. |
+| User | Answer **Did this help you decide what to do next?** below the evidence. Optionally add a usefulness score from 1–5, issue flags and a comment. Choose **Save feedback**. Only the latest response per briefing and session counts. Sessions can repeat for one person. |
+| LLM as judge | Open **Developer workspace → Evaluations → LLM as judge**. Selecting **Run LLM judge** can incur one separate model charge. The judge reads the briefing and saved excerpts without new retrieval, feedback or trace data. Check reasons, valid citation IDs and critical findings. A saved result is reused for the same briefing, provider, model and rubric. |
 | Independent human | Give the reviewer the [blank workbook](../review/MarketLens-review.xlsx) alone. Freeze answers before revealing reports, score a second copy and preserve disagreements. [Independent review](../reports/human-evaluation.md) remains pending. |
 
 The [seven criteria and weights](briefing-evaluations.md#run-an-llm-judge) cover competition, price, features, positioning, news, citations and actionability. Sum each 1–5 rating times its percentage weight and divide by five. Proposed human review thresholds are 85% weighted, 95% supported factual claims, actionability at least 4/5 and no critical finding. They are separate from the runtime checks and judge score.
@@ -213,6 +229,6 @@ Run `.venv/bin/python -m benchmarks.feedback` to summarize local ratings and jud
 
 ## Records and privacy
 
-- The Streamlit session holds the trace by default. **Save new traces on this computer** opts into [private local archives](../marketlens/trace_store.py) under `.marketlens/traces/<run_id>.json`. A reused briefing retains its original trace. Historical exports do not acquire reconstructed events.
+- The Streamlit session holds the trace by default. Before submitting, use **Developer workspace → New research → Advanced research settings → Save new traces on this computer** to opt into [private local archives](../marketlens/trace_store.py) under `.marketlens/traces/<run_id>.json`. A reused briefing retains its original trace. Historical exports do not acquire reconstructed events.
 - The app adds a `briefing_id` fingerprint to the trace when a report exists. Use it to join reviews in `.marketlens/evaluations.sqlite3`. The run ID identifies one execution. The fingerprint identifies the full briefing before display filters. [Review storage and exports](briefing-evaluations.md) are separate from the research exports.
 - Use public research terms only. Traces contain validated scope, queries, selected arguments and IDs. They omit prompts, private notes, source bodies and credentials. Comments and judgment reasons may contain sensitive text. Local records are unencrypted and persist until removed. Keep `.marketlens/` and unreviewed downloads out of shared archives.

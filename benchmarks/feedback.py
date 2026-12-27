@@ -26,9 +26,11 @@ class _Record(BaseModel):
 def _ratings(items: list[Feedback]) -> dict:
     decisions: Counter[str] = Counter(item.decision for item in items)
     issues = Counter(issue for item in items for issue in item.issues)
+    scores = [item.usefulness for item in items if item.usefulness is not None]
     return {
         "responses": len(items),
-        "mean_usefulness": round(fmean(item.usefulness for item in items), 2) if items else None,
+        "usefulness_count": len(scores),
+        "mean_usefulness": round(fmean(scores), 2) if scores else None,
         "decision_counts": {label: decisions[label] for label in ("Yes", "Partly", "No")},
         "issue_counts": dict(issues.most_common()),
     }
@@ -96,9 +98,11 @@ def display(groups: list[dict]) -> None:
         print(f"{label} · {status} · briefings {group['briefings']}")
         ratings = group["feedback"]
         if ratings["responses"]:
-            print(
-                f"  User feedback · responses {ratings['responses']} · usefulness {ratings['mean_usefulness']}/5"
-            )
+            summary = f"  User feedback · responses {ratings['responses']}"
+            if count := ratings["usefulness_count"]:
+                unit = "rating" if count == 1 else "ratings"
+                summary += f" · usefulness {ratings['mean_usefulness']}/5 ({count} {unit})"
+            print(summary)
             counts = ratings["decision_counts"]
             print("    Decision support ·", " · ".join(f"{label} {count}" for label, count in counts.items()))
             for issue, count in ratings["issue_counts"].items():

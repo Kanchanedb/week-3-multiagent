@@ -9,6 +9,7 @@ from unittest.mock import patch
 from streamlit.testing.v1 import AppTest
 
 from marketlens.models import AgentUsage, Briefing, Candidate, Profile
+from tests.test_controls import save_billing_settings
 
 APP = Path(__file__).resolve().parents[1] / "app.py"
 SCRAPE = "Scrape up to 2 relevant public pages"
@@ -55,7 +56,7 @@ class ContextControlTests(unittest.TestCase):
         return " ".join(c.value for c in self.app.caption)
 
     def submit(self, label="Run live research"):
-        next(b for b in self.app.form_submit_button if b.label == label).click().run()
+        next(b for b in self.app.button if b.label == label).click().run()
         self.assertFalse(self.app.exception)
         self.assertFalse(self.app.error)
         return self.live.call_args.kwargs["control"]
@@ -78,13 +79,16 @@ class ContextControlTests(unittest.TestCase):
         self.live.assert_not_called()
 
     def test_opt_in_and_refresh_share_one_cap_but_do_not_reuse_search_only_results(self):
-        self.field("Research mode").select("tavily").run()
+        billing = save_billing_settings(self.app, {RATE: 0.015})
+        for text in ("2 credits", "basic page scrape uses 1 credit", "Burst pricing can double"):
+            self.assertIn(text, billing)
+        self.field("Research depth").select("tavily").run()
         self.field("Search provider").select("context").run()
         self.assertEqual(self.app.slider[0].label, "Maximum Context.dev requests")
         self.app.slider[0].set_value(4).run()
         self.app.text_input[0].set_value("Northwind")
         self.field("Maximum estimated spend (USD)").set_value(1.0)
-        self.field(RATE).set_value(0.015)
+        self.assertNotIn(RATE, [f.label for f in self.app.number_input])
         self.live.assert_not_called()
         first = self.submit()
         self.assertFalse(first.policy.context_scrape)
@@ -96,9 +100,6 @@ class ContextControlTests(unittest.TestCase):
         for text in (
             "approved public result URLs",
             "up to 2 page scrapes share a limit of 4 requests",
-            "2 credits",
-            "basic page scrape uses 1 credit",
-            "Burst pricing can double",
             "0 model calls",
         ):
             self.assertIn(text, self.caption())
@@ -116,19 +117,21 @@ class ContextControlTests(unittest.TestCase):
         self.assertEqual(self.live.call_count, 5)
 
     def test_scraping_and_credit_rate_do_not_transfer_to_other_providers_or_copied_scope(self):
+        save_billing_settings(self.app, {RATE: 0.002})
         self.field("Search provider").select("context").run()
         self.field(SCRAPE).check().run()
         next(b for b in self.app.button if b.label == "Use this scope").click().run()
         self.assertFalse(self.field(SCRAPE).value)
-        self.field("Research mode").select("tavily").run()
+        self.field("Research depth").select("tavily").run()
         self.field(SCRAPE).check().run()
-        self.field(RATE).set_value(0.002)
         self.live.assert_not_called()
-        self.assertTrue(self.submit().policy.context_scrape)
+        context = self.submit().policy
+        self.assertTrue(context.context_scrape)
+        self.assertEqual(context.search_usd, Decimal("0.002"))
         for provider, rate in (("exa", "USD per Exa search"), ("tavily", "USD per basic search")):
             self.field("Search provider").select(provider).run()
             self.assertNotIn(SCRAPE, [box.label for box in self.app.checkbox])
-            self.assertIsNone(self.field(rate).value)
+            self.assertNotIn(rate, [f.label for f in self.app.number_input])
             policy = self.submit().policy
             self.assertEqual(policy.search_provider, provider)
             self.assertFalse(policy.context_scrape)

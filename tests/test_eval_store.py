@@ -33,7 +33,7 @@ class EvaluationTests(TestCase):
         )
 
     def test_feedback_rejects_invalid_fields_and_likely_secrets(self):
-        for invalid in [
+        invalid_fields: list[dict[str, object]] = [
             {"usefulness": 0},
             {"usefulness": 6},
             {"usefulness": True},
@@ -46,7 +46,8 @@ class EvaluationTests(TestCase):
             {"comment": "I have sk-proj-testing-12345"},
             {"comment": "API key = secret"},
             {"email": "someone"},
-        ]:
+        ]
+        for invalid in invalid_fields:
             with self.subTest(invalid=invalid), self.assertRaises(ValidationError):
                 Feedback.model_validate({**self.rating.model_dump(), **invalid})
         self.rating.issues.append("unknown")
@@ -69,6 +70,15 @@ class EvaluationTests(TestCase):
             with self.assertRaises(StoreError):
                 self.store.prepare()
 
+    def test_decision_only_feedback_can_coexist_with_previous_ratings(self):
+        self.store.save_feedback(self.brief, "older", self.rating)
+        self.store.save_feedback(self.brief, "new", Feedback(decision="Yes"))
+        self.assertEqual(self.store.get_feedback(self.brief, "new"), Feedback(decision="Yes"))
+        self.assertEqual(self.store.get_feedback(self.brief, "older"), self.rating)
+        self.assertEqual([row["payload"]["usefulness"] for row in self.store.records()], [4, None])
+        with self.assertRaises(ValidationError):
+            Feedback.model_validate({"usefulness": 5})
+
     def test_update_once_per_report_and_reviewer_without_storing_identity_or_sources(self):
         report = self.brief
         before = report.model_dump_json()
@@ -80,7 +90,9 @@ class EvaluationTests(TestCase):
         reopened = EvalStore(self.path)
         self.assertIsNone(reopened.get_feedback(other, reviewer))
         self.assertIsNone(reopened.get_feedback(report, "B"))
-        self.assertEqual(reopened.get_feedback(report, reviewer).comment, "Clearer 👍")
+        previous = reopened.get_feedback(report, reviewer)
+        assert previous is not None
+        self.assertEqual(previous.comment, "Clearer 👍")
         updated = Feedback(usefulness=5, decision="Yes")
         reopened.save_feedback(report, reviewer, updated)
         reopened.save_feedback(report, "B", self.rating)

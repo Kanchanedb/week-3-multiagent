@@ -256,12 +256,15 @@ class RouterTests(TestCase):
         app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=15)
         app.session_state.model_defaults = (configured(self.config), None)
         app.run()
+        self.assertFalse(app.exception)
+        app.button(key="switch_workspace").click().run()
+        self.assertFalse(app.exception)
 
         def choice(label):
             return next(s for s in app.selectbox if s.label == label)
 
         choice("Maximum allowed depth").select("deepagents").run()
-        self.assertEqual(choice("Research mode").value, "auto")
+        self.assertEqual(choice("Research depth").value, "auto")
         self.assertEqual(choice("AI provider").value, "openrouter")
         self.assertEqual(choice("AI model").value, DEFAULT_ROUTER)
         self.assertEqual(choice("Search provider").value, "tavily")
@@ -361,7 +364,7 @@ class RouterTests(TestCase):
         self.assertEqual(select("AI provider").value, "openrouter")
         self.assertEqual(select("AI model").value, DEFAULT_ROUTER)
         self.assertTrue(any("OpenRouter and its upstream" in s.value for s in app.caption))
-        select("Research mode").select("openai").run()
+        select("Research depth").select("openai").run()
         self.http.assert_not_called()
         scope = ("Asana", "project management software", "small teams", "United States")
         for field_input, value in zip(app.text_input, scope, strict=False):

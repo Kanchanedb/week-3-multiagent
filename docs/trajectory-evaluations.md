@@ -6,8 +6,8 @@ A trajectory records how MarketLens reached a briefing. Every new research run s
 
 ## Walk through the Asana example
 
-1. Choose **Examples → Replay Deep Agents**. This uses archived excerpts and scripted decisions. It exercises the installed agent framework without keys or charges.
-2. Open **Evaluate this briefing → Agent trajectory**. The header identifies the run and whether it used replay data. An old sample or saved report has no reconstructed trace.
+1. In the [developer workspace](../README.md#developer-workspace), choose **Offline runs · Asana → Replay Deep Agents**. This uses archived excerpts and scripted decisions. It exercises the installed agent framework without keys or charges.
+2. Open **Evaluations → Agent evals**. The header identifies the run and whether it used replay data. An old sample or saved report has no reconstructed trace.
 3. In **Trajectory checks**, inspect scope, routing, worker coverage, tool permissions, evidence handoffs, citation ownership and budgets. A warning warrants inspection. A failed check leaves the original research outcome intact.
 4. In **Retrieval quality**, compare the discovery specialist and company workers. Review each company separately. A worker that only reads supplied evidence has no retrieval denominator.
 5. In **Event timeline**, select the input event to see validated scope. Select **tool** and inspect ClickUp's **search_features** call, including the topic “workflow dependencies”. Select the corresponding **retrieval** step to see the returned IDs, its parent tool ID and the final briefing IDs for retained passages. Review **submit_comparison** for the chosen rival and cited references.
@@ -15,11 +15,13 @@ A trajectory records how MarketLens reached a briefing. Every new research run s
 
 ## Live runs and storage
 
-Start a new run as usual. While research proceeds the workspace shows the active stage, tool and lookup counts and latest recorded step. The completed timeline lists events by start time. Parallel workers overlap. A child event references its parent within that run. Individual tool receipts also identify the approving actor and model turn. The graph checks a whole batch before dispatch, so a refused batch can appear as one guard event with no dispatched tools.
+Open **New research** in either view and check the [research limits](setup.md#research-limits-and-billing-settings) before submitting. Both views show time remaining, request counts and estimated spend when available. The developer workspace also shows the stage history, tool and lookup counts and latest recorded step. Once research ends, use **Developer workspace → Evaluations → Agent evals** to inspect the trace. **Back to briefing** returns to the same report.
+
+The completed timeline lists events by start time. Parallel workers overlap. A child event references its parent within that run. Individual tool receipts also identify the approving actor and model turn. The graph checks a whole batch before dispatch, so a refused batch can appear as one guard event with no dispatched tools. For a missing shortlist, [inspect the discovery and screening events](evaluation-pipeline.md#check-a-partial-briefing) before drawing conclusions from the final depth.
 
 A reused briefing displays its original trace. A refresh starts a new run. New runs can reuse individual cached lookups, which are marked separately. A failed run that reached the graph has its own trace on the stopped screen. If the deadline expires during a request, unfinished steps are marked at the cutoff. Late callbacks cannot rewrite the captured result. The recorder flags truncation at 800 events.
 
-Traces stay in the Streamlit session by default. To archive future live submissions on this machine, enable **New research → Save new traces on this computer** before submitting. This writes one private JSON file per run to `.marketlens/traces/<run_id>.json`. A run with a report also carries the briefing fingerprint used by the feedback store. Trace IDs and timestamps stay outside the report fingerprint. The archive uses local POSIX file permissions. If a private file cannot be created, the session download remains available.
+Traces stay in the Streamlit session by default. To archive future live submissions on this machine, enable **Developer workspace → New research → Advanced research settings → Save new traces on this computer** before submitting. This writes one private JSON file per run to `.marketlens/traces/<run_id>.json`. A run with a report also carries the briefing fingerprint used by the feedback store. Trace IDs and timestamps stay outside the report fingerprint. The archive uses local POSIX file permissions. If a private file cannot be created, the session download remains available.
 
 **Treat trace files as private research data.** They contain validated inputs, company names, query terms, tool arguments selected by the recorder and evidence IDs. The recorder omits raw prompts, private notes, source bodies, provider diagnostics and credentials. Input rejected at scope validation contributes a status without the original text. Only submit public research terms. The local archive is unencrypted and persists until removed by the owner. Keep `.marketlens/` out of shared packages. Traces are not sent to a remote tracing service.
 

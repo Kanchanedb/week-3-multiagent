@@ -30,8 +30,11 @@ class ResearchDraftTests(unittest.TestCase):
         self.live.assert_not_called()
 
     def submit(self, label="Run live research"):
-        next(b for b in self.app.form_submit_button if b.label == label).click().run()
+        next(b for b in self.app.button if b.label == label).click().run()
         self.assertFalse(self.app.exception)
+
+    def amount(self, label):
+        return next(field for field in self.app.number_input if field.label == label)
 
     def test_renaming_a_copied_sample_clears_its_filters_in_request_and_retry(self):
         self.copy_scope()
@@ -40,7 +43,7 @@ class ResearchDraftTests(unittest.TestCase):
         expected = ResearchRequest(company="Baker Hughes")
         self.assertEqual(self.live.call_args.args[0], expected)
         self.assertEqual([f.value for f in self.app.text_input[:5]], ["Baker Hughes", "", "", "", ""])
-        self.assertEqual(self.app.number_input[0].value, 0)
+        self.assertIsNone(self.amount("Team size (optional)").value)
         self.assertFalse(self.app.warning)
         self.submit("Refresh")
         self.assertEqual(self.live.call_args.args[0], expected)
@@ -57,9 +60,9 @@ class ResearchDraftTests(unittest.TestCase):
         self.app.text_input[1].set_value("Freight")
         self.app.text_input[3].set_value("India")
         self.app.text_input[4].set_value("Route planning")
-        self.app.number_input[0].set_value(8)
-        self.app.number_input[1].set_value(35)
-        self.app.toggle[0].set_value(True)
+        self.amount("Team size (optional)").set_value(8)
+        self.amount("Deadline in seconds").set_value(35)
+        next(t for t in self.app.toggle if t.label == "Search once more for gaps").set_value(True)
         self.submit("Update news")
         request = self.live.call_args.args[0]
         self.assertEqual(

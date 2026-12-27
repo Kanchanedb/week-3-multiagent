@@ -1,0 +1,180 @@
+{
+  "questions": [
+    "Who are we really competing against?",
+    "Why would customers choose them over us?",
+    "What is changing, and what should we do about it?"
+  ],
+  "request": {
+    "objective": "landscape",
+    "max_depth": "openai",
+    "emerging_market": false,
+    "complex_pricing": false,
+    "multiple_markets": false,
+    "detailed_recommendations": false,
+    "company": "The Gen Academy",
+    "industry": "AI training",
+    "audience": "",
+    "region": "",
+    "seats": 0,
+    "capability": "",
+    "follow_up": false,
+    "news_days": 30
+  },
+  "as_of": "2026-12-27",
+  "mode": "tavily",
+  "usage": {
+    "metrics": {
+      "policy": {
+        "model_route": {
+          "provider": "openrouter",
+          "model": "openai/gpt-4.1-mini"
+        },
+        "search_provider": "exa",
+        "search_limit": 15,
+        "deadline_seconds": 120,
+        "limit_usd": null,
+        "search_usd": null,
+        "input_per_million": "0.40",
+        "output_per_million": "1.60",
+        "context_tokens": 1050000
+      },
+      "elapsed_ms": 11164,
+      "stage_ms": {
+        "Discovery": 10379,
+        "Research": 780,
+        "Analysis and verification": 5,
+        "Briefing": 0
+      },
+      "cache_hits": 0,
+      "oldest_hit_seconds": 0,
+      "reuse_seconds": 588,
+      "input_tokens": 5169,
+      "output_tokens": 239,
+      "reported_calls": 1,
+      "router_cost_usd": "0.00245",
+      "exa_cost_usd": "0.049",
+      "keyless_searches": 0,
+      "search_receipts": 7,
+      "search_credits": 0,
+      "estimated_usd": "0.05145",
+      "accounted_usd": "0.05145",
+      "held_usd": "0.00000",
+      "stopped": "",
+      "before_fields": 2,
+      "after_fields": 2,
+      "added_fields": 0,
+      "lost_fields": 0,
+      "extra_searches": 0,
+      "extra_model_calls": 0
+    },
+    "simulated": false,
+    "partial": true,
+    "model_calls": 1,
+    "model_limit": 2,
+    "searches": 7,
+    "search_limit": 15,
+    "tool_calls": 0,
+    "tool_limit": 0,
+    "delegations": {},
+    "notes": 0
+  },
+  "routing": {
+    "requested": "auto",
+    "ceiling": "openai",
+    "suggested": "tavily",
+    "executed": "tavily",
+    "score": 3,
+    "signals": [
+      "Conflicting or insufficient evidence (+3)"
+    ],
+    "reasons": [
+      "Auto stayed within your Standard Research limit. Try a more specific product category or buyer group. To let Auto retry the competitor search, set Maximum allowed depth to Deep Research.",
+      "A model cannot supply missing source evidence. Preserve the verified findings and gaps.",
+      "A supported product comparison needs target features and a credible rival’s features."
+    ],
+    "gaps": [
+      "Discovery supported 0 of three requested competitors.",
+      "The Gen Academy — no verified official price or fee."
+    ],
+    "conflict_ids": {}
+  },
+  "headline": "Which alternatives to The Gen Academy matter most to prospective customers?",
+  "summary": "This search found no verified competitors for The Gen Academy.",
+  "counterpoint": "Other providers may describe the same offering in different terms.",
+  "action": "Narrow the product category to the task buyers need to complete, then search again.",
+  "baseline": {
+    "candidate": {
+      "name": "The Gen Academy",
+      "domain": "",
+      "reason": "Unranked target specified in the research request.",
+      "confidence": "unrated",
+      "source_ids": []
+    },
+    "pricing": null,
+    "terms": {
+      "plan": "",
+      "unit": "",
+      "currency": "",
+      "region": "",
+      "cadence": "",
+      "quantity": "",
+      "promotion": "",
+      "capability": ""
+    },
+    "comparability": "No verified reference price. Cost comparison unavailable.",
+    "advantage": null,
+    "limitation": null,
+    "features": [
+      {
+        "text": "The Gen Academy delivers tailored AI training and workshops for teams at every level of technical expertise",
+        "source_ids": [
+          "profile_dd7d6e134ec3197"
+        ]
+      }
+    ],
+    "positioning": {
+      "text": "The Gen Academy delivers tailored AI training and workshops for teams at every level of technical expertise",
+      "source_ids": [
+        "profile_dd7d6e134ec3197"
+      ]
+    },
+    "news": []
+  },
+  "summary_ids": [],
+  "counterpoint_ids": [],
+  "action_ids": [],
+  "change_trigger": "Compare providers once sources show another company meets the same buyer need.",
+  "change_ids": [],
+  "methodology": "Ranked by direct use-case evidence, requested capabilities, buyer and market fit, then corroboration and head-to-head comparisons. Related hosts and identical excerpts count once. Known vendors and copies of their claims provide no independent corroboration. Confidence describes evidence coverage. A recommended replacement must have verified support for the required capability. Prices require an official pricing or fee page for the product. Disputed rates are withheld. News dates are publication metadata. The target is unranked. The conclusion uses rules applied to verified evidence.",
+  "discovery_notes": [
+    "Checked the company's product evidence before selecting competitors.",
+    "Model-assisted discovery grounded 1 proposed name in source excerpts. Each still had to pass the comparison checks.",
+    "Semantic verification skipped. None of the proposed companies had its own attributable task description.",
+    "The target website could not be corroborated. Pricing remains unverified.",
+    "Used 3 additional discovery searches within the selected cap.",
+    "Auto stayed within your Standard Research limit. Try a more specific product category or buyer group. To let Auto retry the competitor search, set Maximum allowed depth to Deep Research."
+  ],
+  "assumptions": [
+    "Unspecified buyer groups and markets remain open. Confirm fit and local availability.",
+    "Switching arguments are hypotheses to test. A missing mention does not prove a feature is absent.",
+    "No live totals or savings are inferred from partial plan terms."
+  ],
+  "profiles": [],
+  "sources": [
+    {
+      "id": "profile_dd7d6e134ec3197",
+      "title": "the gen academy",
+      "url": "https://linkedin.com/company/the-gen-academy",
+      "excerpt": "The Gen Academy delivers tailored AI training and workshops for teams at every level of technical expertise.",
+      "kind": "features",
+      "published": null
+    }
+  ],
+  "warnings": [
+    "Discovery found results, but none mentioned both the target and a comparison.",
+    "The Gen Academy — The offering is self-reported on the company’s LinkedIn profile.",
+    "The Gen Academy — pricing search skipped. Official domain unverified.",
+    "The Gen Academy — unverified: canonical price or fee terms, dated news in the last 30 days."
+  ],
+  "annual_costs": []
+}

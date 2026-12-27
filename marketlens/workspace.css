@@ -16,22 +16,37 @@
     box-shadow:0 1px var(--line), 0 0 0 100vw var(--paper);
     clip-path:inset(0 -100vw -1px);
 }
-.st-key-masthead [data-testid="stPopover"] button {min-height:2.4rem; border-radius:.55rem;}
+.st-key-masthead button {min-height:2.4rem; border-radius:.55rem;}
 .st-key-masthead button p {font-size:.91rem; font-weight:600; white-space:nowrap;}
 .st-key-masthead [data-testid="stPopover"] button[kind="primary"] {padding:0 1rem;}
 .ml-brand, .workspace, .ml {font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--ink);}
 .ml-brand {display:flex; align-items:center; font-size:1.4rem; font-weight:685; letter-spacing:-.042em; gap:.54rem; white-space:nowrap;}
+.ml-wordmark {display:inline-flex; align-items:center; column-gap:inherit;}
+.ml-version {font-size:.78rem; font-weight:600; letter-spacing:0; color:var(--key);}
 .ml-brand .brandmark {width:1.78rem;height:1.78rem;}
-.ml-date {border-left:1px solid var(--line); margin-left:.68rem; padding-left:1.15rem; font-size:.82rem; font-weight:450; letter-spacing:0; color:var(--muted);}
+.ml-date {border-left:1px solid var(--line); margin-left:.68rem; padding-left:1.15rem; font-size:.82rem; font-weight:450; letter-spacing:0; color:var(--muted); white-space:normal;}
 .ml-date .date-stamp {white-space:nowrap;}
 .ml-date .date-stamp::before {content:"·  ";}
 .st-key-evidence {margin-top:.6rem;}
 .st-key-evidence [data-testid="stExpander"] {background:var(--paper); border-radius:.6rem;}
 .st-key-evidence [data-testid="stExpander"] details {border-color:var(--line);}
 .st-key-evidence [data-testid="stExpander"] summary p {font-weight:550;}
-.st-key-research_form, .st-key-example_choices {max-width:calc(100vw - 4.25rem);}
-.st-key-research_form [data-testid="stVerticalBlock"] {gap:.65rem;}
-.st-key-research_form [data-testid="stHorizontalBlock"] {gap:.65rem;}
+.st-key-research_form {max-width:calc(100vw - 4.25rem);}
+/* Keep limits and actions in sight while the research questions scroll. */
+.st-key-research_form > :is(.st-key-research_footer, :has(.st-key-research_footer)) {
+    position:sticky; bottom:0; z-index:2; background:var(--st-background-color,#fff);
+    padding-top:.45rem; box-shadow:0 -.45rem .45rem -.2rem var(--st-background-color,#fff);
+}
+.st-key-research_form :is(input,summary,button) {scroll-margin-bottom:12rem;}
+.st-key-research_limits {font-variant-numeric:tabular-nums;}
+.st-key-research_limits p {font-size:.9rem;}
+.st-key-research_form:has(.st-key-edit_limits details[open]) > :is(.st-key-research_footer, :has(.st-key-research_footer)) {
+    position:static;
+}
+@media(max-height:520px) {
+    .st-key-research_form > :is(.st-key-research_footer, :has(.st-key-research_footer)) {position:static;}
+    .st-key-research_form :is(input,summary,button) {scroll-margin-bottom:1rem;}
+}
 
 /* The workspace receives only escaped text, validated links and local artwork. */
 .workspace {
@@ -40,8 +55,8 @@
     font-size:.94rem; line-height:1.5; overflow-wrap:anywhere;
 }
 .workspace :is(h1,h2,h3,h4,p) {font-family:inherit; color:inherit; margin:0; padding:0; line-height:1.2; text-wrap:pretty;}
-.workspace h1 {font-weight:670; font-size:clamp(1.85rem,3.3vw,2.45rem); letter-spacing:-.044em;}
-.workspace h2 {font-weight:700; font-size:clamp(1.4rem,2.4vw,1.75rem); letter-spacing:-.043em; padding-bottom:.9rem;}
+.workspace h1 {font-weight:670; font-size:clamp(1.75rem,3.1vw,2.25rem); letter-spacing:-.044em;}
+.workspace h2 {font-weight:700; font-size:clamp(1.25rem,2vw,1.45rem); letter-spacing:-.035em; padding-bottom:.65rem;}
 .workspace :is(button,select,label,summary) {color:inherit; font:inherit; line-height:inherit; cursor:pointer;}
 .workspace button {border:0; background:none; padding:0; text-align:left;}
 .workspace :is(button,select,input,summary,a):focus-visible,
@@ -49,19 +64,18 @@
 .workspace small {font-size:.83rem; color:var(--muted); display:block; line-height:1.38; font-weight:450;}
 .workspace .symbol {height:1.08em; width:1.08em; margin-right:.42em; vertical-align:-.16em;}
 .workspace .company-mark {width:1.38rem; height:1.38rem; flex:none;}
-.workspace-heading,.workspace .filters,.workspace .diff,.workspace .executive,.workspace .segments,
+.workspace .comparison-heading,.workspace .filters,.workspace .diff,.workspace .rates,.workspace .segments,
 .workspace .overline,.workspace .matrix button,.workspace .sheet-bar,.workspace .challengers b {display:flex; align-items:center;}
-.workspace-heading>div:first-child {min-width:0;}
-.workspace-heading {justify-content:space-between; gap:.8rem; margin:.52rem 0 1.15rem;}
-.workspace .scope {font-size:.93rem; color:var(--muted); margin-top:.25rem;}
-.workspace .book {display:inline-block; margin-left:.52rem; padding-left:.82rem; border-left:1px solid var(--line); font-size:.9rem; font-weight:590; color:var(--key);}
-.workspace .book:hover, .workspace .sheet a:hover {text-decoration:underline;}
-.workspace .filters .book, .workspace .compact-date, .workspace .mobile-pair {display:none;}
-.workspace .note-link {color:#874400; font-weight:600; margin:0 .4rem; padding:0 .35rem;}
-.workspace .note-link:hover {text-decoration:underline;}
-.workspace .sheet ul li {margin:.5rem 0;}
-.workspace .signals {margin:-.45rem 0 .95rem; color:var(--muted); font-size:.85rem;}
-.workspace .filters {gap:1.2rem; flex:none; font-size:.89rem; font-weight:575;}
+.workspace-heading {margin:.4rem 0 1.12rem;}
+.workspace .scope {font-size:.97rem; color:var(--muted); margin-top:.3rem;}
+.workspace .sheet a:hover {text-decoration:underline;}
+.workspace .compact-date, .workspace .mobile-pair, .workspace .filters:empty {display:none;}
+.workspace .signals {margin:0 0 .75rem; color:var(--muted); font-size:.89rem;}
+.workspace .comparison-heading {justify-content:space-between; gap:.55rem 1rem; flex-wrap:wrap; margin-bottom:.68rem;}
+.workspace .comparison-heading h2 {padding:0;}
+.workspace .filters {gap:.65rem 1rem; flex-wrap:wrap; font-size:.86rem; font-weight:575;}
+.workspace .rates {gap:.55rem;}
+.workspace .rates small {font-weight:550;}
 .workspace .diff {gap:.52rem; color:var(--muted);}
 .workspace .diff input {cursor:pointer; width:1.1rem; height:1.1rem; accent-color:var(--key); margin:0;}
 .workspace .picker {appearance:auto; background:var(--paper); border:1px solid var(--control); border-radius:.56rem; min-width:8.4rem; max-width:14rem; padding:.52rem .78rem;}
@@ -69,39 +83,43 @@
 .workspace input[type="radio"] {position:absolute; width:1px; height:1px; opacity:0;}
 .workspace .segments {border-radius:.65rem; padding:.2rem; background:var(--paper); border:1px solid var(--control); font-size:.88rem; font-weight:620; color:var(--muted);}
 .workspace .segments label {flex:auto; text-align:center;}
-.workspace .segments label>span {border-radius:.45rem; display:block; padding:.48rem .78rem;}
+.workspace .segments label>span {border-radius:.45rem; display:block; padding:.37rem .64rem;}
 .workspace .segments label:hover>span {background:var(--selected);}
 .workspace .segments input:checked+span {color:var(--paper); background:var(--key);}
-.workspace .executive {gap:2rem; justify-content:space-between; background:var(--forest); padding:1.1rem 1.45rem 1.18rem; border-radius:var(--curve); margin-bottom:1.08rem;}
-.workspace .overline {font-size:.73rem; letter-spacing:.145em; text-transform:uppercase; color:var(--mint); font-weight:680;}
-.workspace .overline .symbol {width:1.03rem; height:1.03rem; margin-right:.55rem;}
-.workspace .story {min-width:0; font-size:.96rem; color:var(--on-forest); max-width:83ch;}
-.workspace .finding-title {display:block; color:var(--chalk); font:500 clamp(1.6rem,2.6vw,2.1rem)/1.2 Georgia,serif; letter-spacing:-.032em; margin:.24rem 0 .35rem;}
-.workspace .finding-title em,.workspace .story b {color:var(--mint);}
-.workspace .rates {flex:none; text-align:center;}
-.workspace .rates small {font-weight:550; margin-bottom:.32rem; color:var(--on-forest);}
+/* Read the decision and the proposed test together, ahead of the comparison controls. */
+.workspace .executive {
+    display:grid; grid-template-columns:minmax(0,1.28fr) minmax(0,1fr); gap:1.45rem;
+    background:var(--forest); color:var(--on-forest); padding:1.25rem 1.5rem;
+    border-radius:var(--curve); margin-bottom:1.25rem; font-size:.94rem;
+}
+.workspace .overline {font-size:.74rem; letter-spacing:.1em; text-transform:uppercase; color:var(--mint); font-weight:680; margin-bottom:.35rem; padding:0; line-height:1.5;}
+.workspace .finding-title {color:var(--chalk); font:normal clamp(1.5rem,2.42vw,1.9rem)/1.13 Georgia,serif; letter-spacing:-.025em; padding:0 0 .52rem; text-wrap:balance;}
+.workspace .counterpoint {margin-top:.65rem;}
+.workspace .counterpoint strong {display:block; color:var(--mint); font-size:.87rem;}
+.workspace .story b {color:var(--mint);}
+.workspace .next-step {border-left:1px solid #ffffff40; padding-left:1.45rem;}
+.workspace .next-step details {margin-top:.45rem;}
+.workspace .next-step summary {color:var(--mint); font-size:.87rem;}
 .workspace .refs {display:inline; white-space:normal;}
 .workspace button.cite {display:inline-flex; min-width:1.5rem; height:1.5rem; align-items:center; justify-content:center; font-size:.71rem; font-weight:550; padding:0 .2rem; color:var(--key); margin-left:.23rem; border-radius:.32rem; background:var(--tint); vertical-align:.09em; line-height:1;}
 .workspace .executive button.cite {background:#ffffff1c; color:var(--mint);}
 .workspace .executive button.cite:hover {background:var(--mint); color:var(--forest);}
-.workspace .executive button:focus-visible {outline-color:var(--mint);}
-.workspace .executive .segments {background:var(--paper); border-color:var(--paper);}
-.workspace .executive label:has(input:focus-visible) {outline:2px solid var(--forest); outline-offset:0;}
+.workspace .executive :is(button,summary):focus-visible {outline-color:var(--mint);}
 .workspace button.cite:hover {color:var(--paper); background:var(--key);}
 
 /* Compare like terms in the same row. The first product always stays visible. */
 .workspace .matrix {background:var(--paper); border-radius:var(--curve); border:1px solid var(--line); overflow:hidden;}
-.workspace table {margin:0; width:100%; table-layout:fixed; border-collapse:collapse; border:none;}
-.workspace .matrix :is(td,th) {border:0; border-top:1px solid var(--line); padding:.73rem .88rem; vertical-align:middle; line-height:1.48; text-align:left; font-size:.9rem; font-variant-numeric:tabular-nums;}
+.workspace .matrix table {margin:0; width:100%; table-layout:fixed; border-collapse:collapse; border:none;}
+.workspace .matrix :is(td,th) {border:0; border-top:1px solid var(--line); padding:.56rem .88rem; vertical-align:middle; line-height:1.48; text-align:left; font-size:.9rem; font-variant-numeric:tabular-nums;}
 .workspace .matrix th {font-weight:580; color:var(--muted);}
 .workspace .matrix th:first-child {width:17.6%;}
-.workspace .matrix thead th {border-top:none; padding-block:1.04rem .95rem;}
+.workspace .matrix thead th {border-top:none; padding-block:.85rem;}
 .workspace .matrix th small {margin-top:.13rem;}
 .workspace .matrix .col-0 {background:var(--baseline);}
 .workspace .matrix th button {font-size:1.06rem; letter-spacing:-.025em; font-weight:665; line-height:1.38; gap:.46rem; max-width:100%; color:var(--ink);}
 .workspace .matrix th button:hover {color:var(--key);}
 .workspace .matrix th button .symbol {width:1rem; margin:0;}
-.workspace .matrix th button+small {margin-top:.48rem;}
+.workspace .matrix th button+small {margin-top:.32rem;}
 .workspace .matrix th small b {font-size:.75rem; color:var(--key); margin-left:.23rem;}
 .workspace .matrix td {font-weight:425;}
 .workspace .matrix .r-cost td b {font-size:clamp(1.25rem,1.85vw,1.6rem); letter-spacing:-.025em; font-weight:615; line-height:1.25; display:block;}
@@ -109,13 +127,22 @@
 .workspace .good {color:var(--key);}
 .workspace .bad {color:#a33d09;}
 .workspace .r-eye td, .workspace .muted {font-size:.87rem; color:var(--muted);}
-.workspace .matrix-foot {font-size:.8rem; color:var(--muted); margin:.52rem .1rem 0; display:flex; flex-wrap:wrap; gap:.3rem 1rem; justify-content:space-between;}
+.workspace .caution, .workspace.curated .matrix span.muted {color:#865016;}
+.workspace .matrix-foot {
+    display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1rem; justify-content:space-between;
+    padding:.66rem .88rem; border-top:1px solid var(--line); font-size:.85rem; color:var(--muted);
+}
+.workspace .coverage {margin:0;}
+.workspace .coverage summary {font-size:.85rem;}
+.workspace .coverage[open] {flex-basis:100%;}
 .workspace .on-filter {display:none;}
 .workspace:has(.diff input:checked) .on-filter {display:inline;}
 .workspace:has(.diff input:checked) .match {display:none;}
 
 /* A small decision brief accompanies each rival. */
-.workspace .advisor {margin:1.88rem 0 .75rem; color:var(--ink);}
+.workspace :is(.advisor,.plan-terms) {margin:.64rem .08rem 0;}
+.workspace :is(.advisor,.plan-terms)>summary {font-size:.9rem; width:fit-content;}
+.workspace .advisor[open]>summary {margin-bottom:.75rem;}
 .workspace .advice-grid {display:flex; align-items:flex-start; gap:1.6rem;}
 .workspace .challengers {flex:0 0 24%; display:var(--only-all);}
 .workspace .challengers label {display:block; margin-bottom:.75rem;}
@@ -127,17 +154,15 @@
 .workspace .challengers small {color:var(--muted); margin-top:.12rem; font-size:.89rem;}
 .workspace .responses {flex:1; min-width:0; --test-1:block;--test-2:none;--test-3:none;}
 .workspace .response {background:var(--paper); border:1px solid var(--line); border-radius:var(--curve); overflow:hidden; color:var(--muted); line-height:1.55;}
-.workspace .decision {background:var(--forest); color:var(--chalk); padding:1.45rem 1.8rem; position:relative; overflow:hidden;}
-.workspace .decision::after {content:""; position:absolute; right:-4rem; top:-10rem; width:16rem; height:19rem; border-radius:50%; transform:rotate(-30deg); background:repeating-radial-gradient(ellipse at 65% 55%,transparent 0 4px,#acedd52e 4.5px 5px); pointer-events:none;}
-.workspace .decision .overline { position:relative; z-index:1;}
-.workspace .decision h3 {font-size:clamp(1.45rem,2.35vw,2rem); font-weight:610; letter-spacing:-.03em; margin-top:.62rem; position:relative; z-index:1;}
-.workspace .argument,.workspace .trial {padding:1.4rem 0; margin:0 1.8rem;}
-.workspace .argument {display:grid; grid-template-columns:1fr 1fr; gap:1.7rem;}
-.workspace .trial {border-top:1px solid var(--line);}
-.workspace h4 {font-size:1rem; letter-spacing:-.01em; margin-bottom:.5rem; color:var(--ink); font-weight:650;}
-.workspace details {margin-top:.9rem;}
+.workspace .argument,.workspace .trial {padding:1rem 0; margin:0 1.2rem;}
+.workspace .argument {display:grid; grid-template-columns:1fr 1fr; gap:1.4rem;}
+.workspace .argument+.trial {border-top:1px solid var(--line);}
+.workspace .trial h4:not(:first-child) {margin-top:.75rem;}
+.workspace .advisor :is(h3,h4) {font-size:1rem; letter-spacing:-.01em; margin-bottom:.5rem; color:var(--ink); font-weight:650;}
+.workspace .trial details {margin-top:.9rem;}
 .workspace summary {font-weight:600; color:var(--key); font-size:.93rem; list-style-position:inside;}
-.workspace details[open] summary {margin-bottom:.52rem;}
+.workspace summary:hover {text-decoration:underline; text-underline-offset:.18em;}
+.workspace details[open]>summary {margin-bottom:.52rem;}
 
 /* Native escape-to-dismiss panels. No third-party viewer or API requests. */
 .workspace .sheet {background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:1rem; position:fixed; inset:0; margin:auto; width:min(32rem,92vw); box-sizing:border-box; max-height:80vh; max-height:80dvh; padding:0 1.55rem 1.6rem; line-height:1.55; box-shadow:0 16px 70px #102e2a40;}
@@ -149,8 +174,6 @@
 .workspace .sheet p {margin:.5rem 0 .9rem; line-height:1.55;}
 .workspace .sheet h3 {margin:1.28rem 0 .45rem; font-size:1.05rem; letter-spacing:-.015em; font-weight:660;}
 .workspace .sheet small {margin:.24rem 0 1rem;}
-.workspace .sheet ol {padding-left:1.35rem;}
-.workspace .sheet ol li {padding-left:.4rem;}
 
 /* Every state is local to one briefing. CSS never changes the stored report. */
 .workspace .regular,.workspace:has(.rates input[value="1"]:checked) .offer {display:none;}
@@ -170,8 +193,8 @@
     .workspace:has(.picker option[value="3"]:checked) {--only-all:none;--three:block;}
     .workspace:has(.picker option:not([value="0"]):checked) .responses {--test-1:var(--one);--test-2:var(--two);--test-3:var(--three);}
     .workspace:has(.picker option[value="1"]:checked) :is(.col-2,.col-3),
-    .workspace:has(.picker option[value="2"]:checked) :is(.col-1,.col-3,.rates),
-    .workspace:has(.picker option[value="3"]:checked) :is(.col-1,.col-2,.rates),
+    .workspace:has(.picker option[value="2"]:checked) :is(.col-1,.col-3,.rates,.lead),
+    .workspace:has(.picker option[value="3"]:checked) :is(.col-1,.col-2,.rates,.lead),
     .workspace:has(.diff input:checked):has(.picker option[value="1"]:checked) .match-1,
     .workspace:has(.diff input:checked):has(.picker option[value="2"]:checked) .match-2,
     .workspace:has(.diff input:checked):has(.picker option[value="3"]:checked) .match-3 {display:none;}
@@ -179,7 +202,7 @@
 @media(max-width:1050px) {
     .stMainBlockContainer {padding-inline:1.8rem;}
     .workspace .picker {max-width:10.5rem;}
-    .workspace .matrix :is(th, td) {padding:.76rem .74rem;}
+    .workspace .matrix :is(th, td) {padding:.57rem .74rem;}
     .workspace .matrix th button {font-size:.95rem; gap:.3rem;}
     .workspace .matrix thead th {padding-block:.84rem;}
     .workspace .matrix th .symbol {margin-right:.25rem;}
@@ -199,7 +222,9 @@
     .workspace .mobile-pair {display:flex; width:100%;}
     .workspace .mobile-pair label {flex:1; min-width:0;}
     .workspace-heading {display:block; margin:.38rem 0 .9rem;}
-    .workspace .filters {flex-direction:row-reverse; margin-top:.85rem;}
+    .workspace .filters {width:100%; justify-content:space-between;}
+    .workspace .mobile-pair {order:-1;}
+    .workspace .next-step {padding-left:1rem;}
     .workspace .diff {flex:none;}
     .workspace .matrix th:first-child {width:24%;}
     .workspace .executive {padding:1rem 1.1rem;}
@@ -209,35 +234,39 @@
     .workspace:has(.mobile-pair input[value="3"]:checked) {--only-all:none;--three:block;}
     .workspace:has(.mobile-pair input) .responses {--test-1:var(--one);--test-2:var(--two);--test-3:var(--three);}
     .workspace:has(.mobile-pair input[value="1"]:checked) :is(.col-2,.col-3),
-    .workspace:has(.mobile-pair input[value="2"]:checked) :is(.col-1,.col-3,.rates),
-    .workspace:has(.mobile-pair input[value="3"]:checked) :is(.col-1,.col-2,.rates),
+    .workspace:has(.mobile-pair input[value="2"]:checked) :is(.col-1,.col-3,.rates,.lead),
+    .workspace:has(.mobile-pair input[value="3"]:checked) :is(.col-1,.col-2,.rates,.lead),
     .workspace:has(.diff input:checked):has(.mobile-pair input[value="1"]:checked) .match-1,
     .workspace:has(.diff input:checked):has(.mobile-pair input[value="2"]:checked) .match-2,
     .workspace:has(.diff input:checked):has(.mobile-pair input[value="3"]:checked) .match-3 {display:none;}
 }
+/* On narrow screens, keep the workspace and research actions together below the brand and export. */
+@media(max-width:710px) {
+    .st-key-masthead {padding-block:.65rem; row-gap:.56rem;}
+    .st-key-masthead > :first-child {flex-basis:calc(100% - 8rem);}
+    .ml-brand {flex-wrap:wrap; row-gap:.12rem;}
+    .ml-date {display:block; width:100%; border:0; margin:0; padding:0; font-size:.74rem; line-height:1.35;}
+    .workspace .compact-date {display:none;}
+}
 @media(max-width:620px) {
     .stMainBlockContainer {padding-inline:1rem;}
-    .st-key-masthead {gap:.35rem; flex-wrap:wrap; padding-block:.65rem; min-height:3.6rem;}
+    .st-key-workspace_actions {gap:.35rem;}
     .st-key-masthead button p {font-size:.81rem;}
-    .st-key-masthead [data-testid="stPopover"] button {padding:.42rem; gap:.22rem; min-height:2.2rem;}
-    .ml-brand {font-size:1.27rem; gap:.38rem;}
+    .st-key-masthead button {padding:.42rem; gap:.22rem; min-height:2.2rem;}
+    .ml-brand {font-size:1.27rem; column-gap:.38rem;}
     .ml-brand .brandmark {width:1.56rem; height:1.56rem;}
     .workspace h1 {font-size:1.75rem;}
-    .workspace .filters {gap:.5rem; flex-direction:row; flex-wrap:wrap; justify-content:space-between;}
-    .workspace .mobile-pair {order:-1;}
-    .workspace .scope .book {display:none;}
-    .workspace .filters .book {display:inline-block; padding:.2rem 0; border:none; margin:0;}
-    .workspace .filters:empty {margin:0;}
+    .workspace .filters {gap:.5rem;}
     .workspace .scope {font-size:.83rem;}
     .workspace .diff {font-size:.81rem; min-height:1.6rem;}
-    .workspace .book {font-size:.81rem; margin-left:.3rem; padding-left:.5rem;}
     .workspace .segments label>span {padding:.48rem .2rem;}
     .workspace .segments {font-size:.84rem;}
-    .workspace .executive {display:block; padding:1rem; margin-bottom:.85rem;}
+    .workspace .executive {display:block; padding:1rem; margin-bottom:.85rem; font-size:.89rem;}
     .workspace .finding-title {font-size:1.46rem; margin:.38rem 0;}
-    .workspace .story {font-size:.875rem;}
-    .workspace .rates {margin-top:.75rem;}
-    .workspace .rates small {display:none;}
+    .workspace .next-step {padding:.82rem 0 0; margin-top:.82rem; border-top:1px solid #ffffff40; border-left:none;}
+    .workspace .rates {gap:.35rem;}
+    .workspace .rates .segments label>span {padding:.38rem .55rem;}
+    .workspace .matrix-foot {padding:.6rem; font-size:.82rem;}
     .workspace .matrix :is(td,th) {padding:.7rem .48rem; font-size:.82rem;}
     .workspace .matrix .symbol {display:none;}
     .workspace .matrix th button {color:var(--key);}
@@ -248,8 +277,6 @@
     .workspace .matrix th small b {display:block; margin-left:0; font-size:.72rem;}
     .workspace .matrix small, .workspace .r-eye td,.workspace .matrix .muted {font-size:.765rem;}
     .workspace .matrix .r-cost td b {font-size:clamp(.87rem,4.1vw,1.18rem);}
-    .workspace .advisor {margin-top:1.35rem;}
-    .workspace .decision {padding:1.15rem;}
     .workspace .overline {font-size:.67rem; letter-spacing:.11em;}
     .workspace .argument,.workspace .trial {margin:0 1.15rem; padding:1.05rem 0;}
     .workspace .argument {grid-template-columns:1fr; gap:1rem;}
@@ -261,21 +288,15 @@
     .workspace .matrix th:first-child {width:28.5%;}
 }
 @media(max-width:535px) {
-    .st-key-masthead {justify-content:space-between; padding:.65rem 0 .75rem; row-gap:.56rem;}
-    .st-key-masthead > :first-child {flex-basis:100%; width:100%;}
     .st-key-masthead [data-testid="stPopover"] button[kind="primary"] {padding:0 .6rem;}
-    .ml-date {display:block; border:0; text-align:right; margin:0 0 0 auto; padding:0; white-space:normal; font-size:.74rem; max-width:58%; line-height:1.35;}
-    .ml-date .date-stamp {display:block;}
-    .ml-date .date-stamp::before {content:none;}
-    .workspace .compact-date {display:none;}
     .st-key-research_form [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]) {flex-direction:column;}
     .st-key-research_form [data-testid="stColumn"] {width:100%; flex:auto;}
 }
 @media(max-width:365px) {
     .ml-brand {font-size:1.08rem;}
-    .st-key-masthead {gap:.5rem .2rem;}
+    .st-key-workspace_actions {gap:.2rem;}
     .st-key-masthead button p {font-size:.77rem;}
-    .st-key-masthead [data-testid="stPopover"] button,
+    .st-key-masthead button,
     .st-key-masthead [data-testid="stPopover"] button[kind="primary"] {padding:.24rem; gap:.05rem;}
     .workspace .matrix .company-mark {display:none;}
     .workspace .matrix th:first-child {font-size:.724rem;}

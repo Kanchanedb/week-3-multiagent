@@ -1,0 +1,248 @@
+{
+  "source": "MarketLens local run ledgers and trace extracts",
+  "version_at_test": "1.15.2",
+  "requested": "auto",
+  "scope": {
+    "objective": "landscape",
+    "max_depth": "openai",
+    "emerging_market": false,
+    "complex_pricing": false,
+    "multiple_markets": false,
+    "detailed_recommendations": false,
+    "company": "The Gen Academy",
+    "industry": "AI training",
+    "audience": "",
+    "region": "",
+    "seats": 0,
+    "capability": "",
+    "follow_up": false,
+    "news_days": 30
+  },
+  "provider": "exa",
+  "model_route": {
+    "provider": "openrouter",
+    "model": "openai/gpt-4.1-mini"
+  },
+  "combined_limits": {
+    "searches": 15,
+    "model_calls": 2
+  },
+  "attempts": [
+    {
+      "code": "original",
+      "started_at": "2026-12-27T20:05:02.822655+00:00",
+      "run_id": "e173c5eee396465ebec4045039831b25",
+      "status": "failed",
+      "briefing": false,
+      "sources": 0,
+      "competitors": 0,
+      "searches": 7,
+      "model_calls": 1,
+      "error": "No usable evidence for the target or rivals. Discovery found results, but none mentioned both the target and a comparison. Auto stayed within your Standard Research limit. Try a more specific product category or buyer group. To let Auto retry the competitor search, set Maximum allowed depth to Deep Research. Model-assisted discovery grounded 1 proposed name in source excerpts. Each still had to pass the comparison checks. Semantic verification skipped. None of the proposed companies had its own attributable task description. The Gen Academy — pricing search skipped. Official domain unverified.",
+      "search_receipts": 7,
+      "cache_hits": 0,
+      "reported_calls": 1,
+      "input_tokens": 5767,
+      "output_tokens": 298,
+      "elapsed_ms": 9244,
+      "exa_cost_usd": "0.049",
+      "router_cost_usd": "0.0027836",
+      "estimated_usd": "0.0517836",
+      "profile_lookup_triggered": false,
+      "profile_sentence_reused": false,
+      "lookups": [
+        {
+          "event": 3,
+          "query": "best alternatives to The Gen Academy AI training",
+          "status": "ok",
+          "results": 10
+        },
+        {
+          "event": 4,
+          "query": "\"The Gen Academy\" vs competitors AI training comparison",
+          "status": "ok",
+          "results": 10
+        },
+        {
+          "event": 5,
+          "query": "\"The Gen Academy\" AI training official website product company about pricing",
+          "status": "ok",
+          "results": 6
+        },
+        {
+          "event": 6,
+          "query": "\"The Gen Academy\" AI training product features built",
+          "status": "ok",
+          "results": 5
+        },
+        {
+          "event": 7,
+          "query": "\"The Gen Academy\" competitors AI training free expert-led AI sessions alternative comparison",
+          "status": "ok",
+          "results": 10
+        },
+        {
+          "event": 9,
+          "query": "\"The Gen Academy\" competitors AI training practical AI system building alternative comparison",
+          "status": "ok",
+          "results": 10
+        },
+        {
+          "event": 11,
+          "query": "\"The Gen Academy\" AI training launch product updates announcement",
+          "status": "ok",
+          "results": 5
+        }
+      ]
+    },
+    {
+      "code": "revised",
+      "started_at": "2026-12-27T20:08:25.639868+00:00",
+      "run_id": "0f31bcad68cc4097a45b78525fad25c4",
+      "status": "partial",
+      "briefing": true,
+      "sources": 1,
+      "competitors": 0,
+      "searches": 7,
+      "model_calls": 1,
+      "error": "",
+      "search_receipts": 7,
+      "cache_hits": 0,
+      "reported_calls": 1,
+      "input_tokens": 5169,
+      "output_tokens": 239,
+      "elapsed_ms": 11164,
+      "exa_cost_usd": "0.049",
+      "router_cost_usd": "0.00245",
+      "estimated_usd": "0.05145",
+      "profile_lookup_triggered": false,
+      "profile_sentence_reused": true,
+      "lookups": [
+        {
+          "event": 3,
+          "query": "best alternatives to The Gen Academy AI training",
+          "status": "ok",
+          "results": 10
+        },
+        {
+          "event": 4,
+          "query": "\"The Gen Academy\" vs competitors AI training comparison",
+          "status": "ok",
+          "results": 10
+        },
+        {
+          "event": 5,
+          "query": "\"The Gen Academy\" AI training official website product company about pricing",
+          "status": "ok",
+          "results": 6
+        },
+        {
+          "event": 6,
+          "query": "\"The Gen Academy\" AI training product features built",
+          "status": "ok",
+          "results": 5
+        },
+        {
+          "event": 7,
+          "query": "\"The Gen Academy\" competitors AI training free expert-led AI sessions alternative comparison",
+          "status": "ok",
+          "results": 10
+        },
+        {
+          "event": 9,
+          "query": "\"The Gen Academy\" competitors AI training agentic AI certification courses alternative comparison",
+          "status": "ok",
+          "results": 10
+        },
+        {
+          "event": 11,
+          "query": "\"The Gen Academy\" AI training launch product updates announcement",
+          "status": "ok",
+          "results": 5
+        }
+      ],
+      "checks": [
+        {
+          "name": "Input scope",
+          "status": "pass",
+          "detail": "Submitted scope preserved."
+        },
+        {
+          "name": "Tool permissions",
+          "status": "skip",
+          "detail": "No agent tools requested."
+        },
+        {
+          "name": "Completion",
+          "status": "warn",
+          "detail": "Partial briefing."
+        },
+        {
+          "name": "Graph order",
+          "status": "pass",
+          "detail": "discover → research → screen → analysis → verify → route → compile"
+        },
+        {
+          "name": "Routing",
+          "status": "pass",
+          "detail": "Quick Scan · 0 planned follow-ups · Standard Research ceiling."
+        },
+        {
+          "name": "Worker coverage",
+          "status": "pass",
+          "detail": "1 workers for 1 expected subjects."
+        },
+        {
+          "name": "Evidence handoffs",
+          "status": "pass",
+          "detail": "1 analysis packets match screened inputs."
+        },
+        {
+          "name": "Screened evidence",
+          "status": "pass",
+          "detail": "1/1 initial analysis packets contain evidence."
+        },
+        {
+          "name": "Citation ownership",
+          "status": "pass",
+          "detail": "0 product claims outside assigned evidence · 0 unresolved decision references."
+        },
+        {
+          "name": "Request limits",
+          "status": "pass",
+          "detail": "7/15 search requests · 1/2 model calls · 0/0 tools."
+        }
+      ],
+      "contributing_queries": [
+        {
+          "event_id": 5,
+          "subject": "The Gen Academy",
+          "agent": "discover",
+          "topic": "discovery",
+          "briefing_source_ids": [
+            "profile_dd7d6e134ec3197"
+          ],
+          "queries": 1,
+          "attempted": 1,
+          "contributing_attempts": 1,
+          "contribution_pct": 100.0,
+          "page_reads": 0,
+          "cache_hits": 0,
+          "empty": 0,
+          "failed": 0,
+          "blocked": 0,
+          "unfinished": 0,
+          "capture_errors": 0,
+          "returned": 6,
+          "subject_assessed": 6,
+          "subject_matches": 6,
+          "subject_match_pct": 100.0,
+          "unique": 6,
+          "used": 1,
+          "retention_pct": 16.7
+        }
+      ]
+    }
+  ],
+  "total_estimated_usd": "0.1032336"
+}

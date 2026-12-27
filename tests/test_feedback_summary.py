@@ -4,6 +4,7 @@ import json
 from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from typing import Literal
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -44,7 +45,12 @@ class SummaryTests(TestCase):
         self.assertIn("No evaluations", self.cli())
         brief = Briefing.model_validate_json((Path(__file__).parents[1] / "samples/asana.json").read_bytes())
         store = EvalStore()
-        for person, score, decision in [("a", 1, "No"), ("a", 3, "Partly"), ("b", 5, "Yes")]:
+        responses: list[tuple[str, int, Literal["Yes", "Partly", "No"]]] = [
+            ("a", 1, "No"),
+            ("a", 3, "Partly"),
+            ("b", 5, "Yes"),
+        ]
+        for person, score, decision in responses:
             rating = Feedback(
                 usefulness=score, decision=decision, issues=[ISSUE_TYPES[0]], comment="Private comment"
             )
@@ -61,6 +67,7 @@ class SummaryTests(TestCase):
             sample["feedback"],
             {
                 "responses": 2,
+                "usefulness_count": 2,
                 "mean_usefulness": 4,
                 "decision_counts": {"Yes": 1, "Partly": 1, "No": 0},
                 "issue_counts": {ISSUE_TYPES[0]: 2},
@@ -68,6 +75,23 @@ class SummaryTests(TestCase):
         )
         self.assertIn("usefulness 4.0/5", text)
         self.assertIn("mean 80.0%", text)
+
+    def test_optional_usefulness_counts_only_supplied_ratings(self):
+        brief = Briefing.model_validate_json((Path(__file__).parents[1] / "samples/asana.json").read_bytes())
+        store = EvalStore()
+        store.save_feedback(brief, "a", Feedback(decision="No"))
+        feedback = json.loads(self.cli("--json"))[0]["feedback"]
+        self.assertEqual(feedback["usefulness_count"], 0)
+        self.assertIsNone(feedback["mean_usefulness"])
+        self.assertIn("responses 1", self.cli())
+        self.assertNotIn("None/5", self.cli())
+        store.save_feedback(brief, "b", Feedback(usefulness=4, decision="Yes"))
+        feedback = json.loads(self.cli("--json"))[0]["feedback"]
+        self.assertEqual(feedback["responses"], 2)
+        self.assertEqual(feedback["decision_counts"], {"Yes": 1, "Partly": 0, "No": 1})
+        self.assertEqual(feedback["usefulness_count"], 1)
+        self.assertEqual(feedback["mean_usefulness"], 4)
+        self.assertIn("usefulness 4.0/5 (1 rating)", self.cli())
 
     def test_separate_sources_completeness_models_and_rubrics(self):
         def row(key, payload, origin="live", search="exa", partial=False):

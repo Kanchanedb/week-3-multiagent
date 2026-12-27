@@ -64,10 +64,27 @@ class EvaluationPanelTests(TestCase):
             },
         )
 
-    def open_panel(self, panel):
-        key = panel + "_" + briefing_id(self.app.session_state["briefing"])
-        self.app.session_state[key] = True
+    def open_judge(self):
+        self.click("Developer workspace")
+        group = self.app.container(key="evaluations")
+        self.assertIn("LLM as judge", group.expander[1].label)
+        self.assertNotIn(
+            "Did this help you decide what to do next?", [s.label for s in self.app.segmented_control]
+        )
+        self.app.session_state["judge_" + briefing_id(self.app.session_state["briefing"])] = True
         self.app.run()
+        self.assertFalse(self.app.exception)
+
+    def view_snapshot(self):
+        self.click("Developer workspace")
+        self.click("View saved Tavily run")
+        self.click("Back to briefing")
+
+    def field(self, name):
+        return self.app.get_by_key(name + "_" + briefing_id(self.app.session_state["briefing"]))
+
+    def choose(self, decision):
+        self.field("decision").set_value(decision).run()
         self.assertFalse(self.app.exception)
 
     def click(self, label):
@@ -81,57 +98,100 @@ class EvaluationPanelTests(TestCase):
     def html(self):
         return "\n".join(block.value for block in self.app.html)
 
-    def test_feedback_requires_two_answers_and_updates_only_this_session_and_report(self):
+    def test_optional_feedback_has_one_question_and_saves_only_on_request(self):
         self.assertFalse(self.store.path.exists())
-        self.open_panel("rate")
+        self.assertNotIn("Evaluate this briefing", self.html())
+        labels = [panel.label for panel in self.app.expander]
+        self.assertNotIn("Rate this briefing", labels)
+        self.assertFalse(any("LLM as judge" in label or "Agent evals" in label for label in labels))
+        self.assertNotIn(briefing_id(self.brief)[:12], str(self.app.caption))
+        decision = self.field("decision")
+        self.assertEqual(decision.label, "Did this help you decide what to do next?")
+        self.assertEqual(decision.options, ["Yes", "Partly", "No"])
+        self.assertIsNone(decision.value)
+        self.assertNotIn("Save feedback", [button.label for button in self.app.form_submit_button])
+        self.assertTrue(any("full original briefing" in caption.value for caption in self.app.caption))
+        self.assertTrue(any("stays on the computer running MarketLens" in c.value for c in self.app.caption))
+        self.choose("Yes")
+        self.assertFalse(self.store.path.exists())
+        self.assertIsNone(self.field("usefulness").value)
+        self.save()
+        self.assertTrue(self.app.success)
+        self.assertEqual(
+            [row["payload"] for row in self.store.records()],
+            [{"decision": "Yes", "usefulness": None, "issues": [], "comment": ""}],
+        )
+        self.choose("No")
+        self.assertIn("What was missing? (optional)", [panel.label for panel in self.app.expander])
+        self.assertEqual(self.store.records()[0]["payload"]["decision"], "Yes")
+        self.save()
+        self.assertEqual(self.store.records()[0]["payload"]["decision"], "No")
+        self.http.assert_not_called()
+        self.settings.assert_not_called()
+
+    def test_feedback_checks_privacy_and_updates_only_this_session_and_report(self):
+        self.choose("Partly")
+        self.assertIn("What was missing? (optional)", [panel.label for panel in self.app.expander])
+        self.field("usefulness").set_value(2)
+        self.field("issues").select("Pricing error")
+        self.field("comment").set_value("private@example.test")
         self.save()
         self.assertTrue(self.app.warning)
         self.assertFalse(self.store.path.exists())
-        self.app.radio[0].set_value(2)
-        self.app.radio[1].set_value("Partly")
-        self.app.multiselect[-1].select("Pricing error")
-        self.app.text_area[-1].set_value("private@example.test")
-        self.save()
-        self.assertFalse(self.store.records())
-        self.app.text_area[-1].set_value("Show monthly billing.")
+        self.field("comment").set_value("Show monthly billing.")
         self.save()
         self.assertTrue(self.app.success)
-        self.app.radio[0].set_value(3)
+        self.field("usefulness").set_value(3)
+        self.save()
+        self.choose("Yes")
         self.save()
         self.assertEqual(
             [r["payload"] for r in self.store.records()],
             [
                 {
                     "usefulness": 3,
-                    "decision": "Partly",
+                    "decision": "Yes",
                     "issues": ["Pricing error"],
                     "comment": "Show monthly billing.",
                 }
             ],
         )
-        self.click("View saved Tavily run")
-        self.open_panel("rate")
-        self.assertIsNone(self.app.radio[0].value)
-        self.assertEqual(self.app.text_area[-1].value, "")
+        self.view_snapshot()
+        self.assertIsNone(self.field("decision").value)
+        self.choose("No")
+        self.assertIsNone(self.field("usefulness").value)
+        self.assertEqual(self.field("comment").value, "")
         self.click("View offline sample")
-        self.open_panel("rate")
-        self.assertEqual(self.app.radio[0].value, 3)
+        self.assertEqual(self.field("decision").value, "Yes")
+        self.assertEqual(self.field("usefulness").value, 3)
+        self.assertEqual(self.field("comment").value, "Show monthly billing.")
         self.app = AppTest.from_file(str(APP), default_timeout=15).run()
-        self.open_panel("rate")
-        self.assertIsNone(self.app.radio[0].value)
-        self.assertEqual(self.app.text_area[-1].value, "")
+        self.assertIsNone(self.field("decision").value)
+        self.choose("Yes")
+        self.assertIsNone(self.field("usefulness").value)
+        self.assertEqual(self.field("comment").value, "")
         self.http.assert_not_called()
         self.settings.assert_not_called()
+
+    def test_storage_failure_reports_an_error_without_success(self):
+        self.choose("Yes")
+        with patch.object(EvalStore, "save_feedback", side_effect=StoreError()):
+            self.save()
+        self.assertTrue(self.app.error)
+        self.assertFalse(self.app.success)
+        self.assertFalse(self.store.path.exists())
+        self.save()
+        self.assertTrue(self.app.success)
+        self.assertEqual(len(self.store.records()), 1)
 
     def test_explicit_judgment_and_feedback_are_separate_from_research_and_downloads(self):
         original = self.brief.model_dump_json()
         markdown = render_markdown(self.brief)
-        self.open_panel("rate")
-        self.app.radio[0].set_value(4)
-        self.app.radio[1].set_value("Yes")
-        self.app.text_area[-1].set_value("Never send this comment.")
+        self.choose("Yes")
+        self.field("usefulness").set_value(4)
+        self.field("comment").set_value("Never send this comment.")
         self.save()
-        self.open_panel("judge")
+        self.open_judge()
         self.http.assert_not_called()
         self.assertTrue(any("separate from the research budget" in c.value for c in self.app.caption))
         self.click("Run LLM judge")
@@ -139,7 +199,9 @@ class EvaluationPanelTests(TestCase):
         req = self.http.call_args.args[0]
         self.assertEqual(str(req.url), ROUTER.endpoint)
         self.assertNotIn(b"Never send this comment", req.content)
-        self.assertEqual(self.store.get_judge(self.brief, ROUTER, RUBRIC_VERSION)["overall_pct"], 80)
+        result = self.store.get_judge(self.brief, ROUTER, RUBRIC_VERSION)
+        assert result is not None
+        self.assertEqual(result["overall_pct"], 80)
         self.assertIn("80% weighted score", self.html())
         self.assertIn("Critical issues to review", self.html())
         self.assertIn("&lt;script&gt;invalid()", self.html())
@@ -151,7 +213,7 @@ class EvaluationPanelTests(TestCase):
         self.assertEqual(render_markdown(self.app.session_state["briefing"]), markdown)
         self.app = AppTest.from_file(str(APP), default_timeout=15).run()
         self.assertEqual(len(self.app.download_button), 2)
-        self.open_panel("judge")
+        self.open_judge()
         self.assertIn("80% weighted score", self.html())
         self.assertNotIn("Run LLM judge", [b.label for b in self.app.button])
         self.app.selectbox[-1].select("OpenAI · " + ModelRoute().model).run()
@@ -160,24 +222,25 @@ class EvaluationPanelTests(TestCase):
         self.http.assert_called_once()
 
     def test_missing_excerpts_disable_the_judge_but_allow_feedback(self):
-        self.click("View saved Tavily run")
-        self.open_panel("judge")
+        self.view_snapshot()
+        self.choose("Partly")
+        self.save()
+        self.assertTrue(self.app.success)
+        self.open_judge()
         self.assertTrue(any("no saved source excerpts" in i.value for i in self.app.info))
         self.assertNotIn("Run LLM judge", [b.label for b in self.app.button])
-        self.open_panel("rate")
-        self.assertTrue(self.app.radio)
         self.settings.assert_not_called()
         self.http.assert_not_called()
 
     def test_unused_invalid_direct_model_cannot_block_the_configured_router(self):
         with patch.dict(os.environ, {"OPENAI_MODEL": "invalid model"}):
-            self.open_panel("judge")
+            self.open_judge()
             self.assertEqual(self.app.selectbox[-1].value, "OpenRouter · " + DEFAULT_ROUTER)
             self.assertIn("Run LLM judge", [b.label for b in self.app.button])
         self.http.assert_not_called()
 
     def test_storage_failure_never_resubmits_a_paid_request(self):
-        self.open_panel("judge")
+        self.open_judge()
         with patch.object(EvalStore, "prepare", side_effect=StoreError()):
             self.click("Run LLM judge")
         self.http.assert_not_called()
@@ -193,7 +256,7 @@ class EvaluationPanelTests(TestCase):
         self.http.assert_called_once()
 
     def test_provider_failure_never_discloses_diagnostics_or_automatically_retries(self):
-        self.open_panel("judge")
+        self.open_judge()
         self.http.side_effect = RuntimeError("private diagnostics")
         self.click("Run LLM judge")
         self.assertTrue(self.app.error)

@@ -1,4 +1,10 @@
-# V1.13.1 implementation and validation notes
+# V1.16.0 implementation and validation notes
+
+## From the question to the briefing
+
+[New research](../marketlens/research_scope.py) asks what the reader needs to understand. Each question maps to an existing objective and brings related settings forward. Switching questions keeps the draft. A new draft defaults to the competitive landscape, the past 30 days, unspecified team size and no required capability or complexity flags. Only the company is required. The [form tests](../tests/test_research_form.py) cover the five questions, preserved edits and displayed limits.
+
+The reader sees a recommendation, its rationale and a next step before the comparison. **Supporting evidence** groups the competitive landscape and ranking, news for the selected period, methods and assumptions, and the source register. Usage and optional feedback follow. **Developer workspace** beside **New research** opens evaluations and run details for the same briefing. **Back to briefing** returns to the reader. Both views export the original Markdown and JSON.
 
 ## What changes a discovery or follow-up decision
 
@@ -6,7 +12,7 @@ A manual Deep run with Exa can close discovery after one lookup when the ranked 
 
 ## Four roles
 
-[ADR 002](ADR-002-auto-research.md) makes Auto the default for new research. [ADR 001](ADR-001-deep-agents-and-langgraph.md) describes the Deep Agents boundaries. LangGraph coordinates the research roles. Only a manually pinned Deep run delegates initial discovery. Auto starts with two comparison searches, can request help with discovery before ranking and can delegate targeted follow-up to the SDK.
+[ADR 002](ADR-002-auto-research.md) makes Auto the default for new research. [ADR 001](ADR-001-deep-agents-and-langgraph.md) describes the Deep Agents boundaries. LangGraph coordinates the research roles. Only a manually pinned Deep run delegates initial discovery. Auto starts with up to two lookups for company identity and comparisons. It can request planning or verification help before the final ranking.
 
 | Role | Responsibility | Where to inspect |
 |---|---|---|
@@ -25,8 +31,12 @@ flowchart TD
     Check -->|Yes, model allowed| Review[Compare buyer tasks and verify returned citations]
     Check -->|No| Discover
     Review --> Discover
-    Discover --> Target[Unranked target]
-    Discover --> Rivals[Up to three ranked rivals]
+    Discover --> Retry{Empty shortlist and Deep retry allowed?}
+    Retry -->|Yes| Rerank[Delegate discovery once and recheck all evidence]
+    Retry -->|No| Assign[Assign company workers]
+    Rerank --> Assign
+    Assign --> Target[Unranked target]
+    Assign --> Rivals[Up to three ranked rivals]
     Target --> Research[Parallel research workers]
     Rivals --> Research
     Research --> Filter[Screen sources]
@@ -49,11 +59,16 @@ flowchart TD
 
 The diagram shows Auto. The [evidence assessment](../marketlens/routing.py) checks the first verified profiles once per decision. An explicit emerging-market flag, pricing complexity and multiple markets or segments each add two points. A material evidence gap adds three once. Market entry or a strategic decision adds three. Detailed recommendations add two. Verified mixed offer terms can support the pricing signal. Punctuation in a region or buyer name never adds points.
 
-The provisional bands are 0–3 Quick, 4–7 Standard and 8–14 Deep. The [dispatch rules](../marketlens/dispatch.py) also require a useful next action. The default ceiling is Standard. Auto Standard shares two requests across planning, semantic verification and the final comparison. Manual Standard shares six requests across those steps and up to four profile calls. Auto Deep counts discovery against its 36 model requests. The Quick ceiling prohibits model clients. A user must enable both Deep and follow-up before Auto delegates an investigation.
+The provisional bands are 0–3 Quick, 4–7 Standard and 8–14 Deep. The [dispatch rules](../marketlens/dispatch.py) also require a useful next action. The default ceiling is Standard. Auto Standard shares two requests across planning, semantic verification and the final comparison. Manual Standard shares six requests across those steps and up to four profile calls. Auto Deep counts discovery against its 36 model requests. The Quick ceiling prohibits model clients.
+
+Two decisions can authorize extra searches at different stages.
+
+1. **Discovery before scoring.** If the shortlist is empty after verification and supplier checks, Auto with a **Deep Research** ceiling can delegate discovery once. It needs room for two queries plus the remaining product reservations and an available provider and model. The graph rechecks identity, citations and independence across the combined evidence. This can happen with product follow-up off. The [live and offline checks](../reports/auto-discovery-1.14.1.md) explain how a run can record Deep Research with a final score of 3/14.
+2. **Product gaps after verification.** **Search once more for gaps** defaults to off. Enabling it permits one additional search per affected company within the shared cap. Auto can delegate this work only with a Deep ceiling.
 
 - A simple landscape scan can end after verification. For monitoring, a missing dated update takes priority. A pricing comparison does not spend a follow-up on incidental news.
 - With a remaining request, Auto Standard can ask once for a lead rival and evidence IDs from verified profiles. It skips model extraction. Unverified facts cannot be supplied by synthesis. Missing features on either side or a weak-only shortlist prevents this call.
-- Auto Deep needs a material, actionable gap and a credible rival. The same search adapter and one Deep session serve all selected subjects and the optional comparison. The supervisor gives each investigator one subject, one approved search kind and scoped source previews. The comparison specialist runs only if the updated evidence still warrants interpretation. Delegation reuses the checked shortlist and any earlier discovery counts against the same budget.
+- A delegated product investigation needs a material, actionable gap and a credible rival. The same search adapter and one Deep session serve all selected subjects and the optional comparison. The supervisor gives each investigator one subject, one approved search kind and scoped source previews. The comparison specialist runs only if the updated evidence still warrants interpretation. Delegation reuses the checked shortlist and any earlier discovery counts against the same budget.
 - A fixed follow-up can still run when a model is unavailable or prohibited, within the same opt-in allowance. The graph retains the original score and refreshes remaining gaps. A failed provider call is counted even when the final report falls back to Quick. The activity table shows the active path limit. The decision retains the user's maximum.
 - Distinct official passages with conflicting single rates for the same offer and matching context trigger a hold. The report links the disputed evidence. A follow-up may surface additional terms, but the system never resolves a dispute by majority vote. Differently worded offers or bundles require human review.
 - Manual overrides use the original V1 identifiers. The graph applies the same objective-specific gap priorities before the manual workers finish and reports their score for context. The score cannot upgrade a pinned mode.
@@ -102,6 +117,10 @@ The ledger keeps Exa’s estimated USD totals separate from Context.dev and Tavi
 
 An explicit company name starts with blank scope fields unless the user supplies them. An empty category triggers one search for a company description and another for comparisons. [Target resolution](../marketlens/target.py) checks credible identities against the supplied scope. If multiple confirmed businesses remain and the category is unspecified, the workflow stops before product research and suggests adding detail. A branded title, an attributed description or matching descriptions from two independent publishers can establish a category. The original request remains the cache key. The briefing records a separate inferred category that must appear in a cited target source.
 
+For an unfamiliar company, [discovery](../marketlens/intelligence.py) can bring the target’s scheduled product search forward. Only the target worker receives those pages. It rechecks the company identity and skips repeating the same lookup. A supplied category takes priority. See the [offline cross-industry cases](../reports/cross-industry-1.14.0.md) for the limits of this approach.
+
+When the website is unknown, [two independent publishers](../tests/test_scoped_offering.py) can substantiate an offering in the requested category. If no rival, target domain, corroborating references or usable target claims remain, the [screening step](../marketlens/workflow.py) can recover one matching seller statement from the company’s own LinkedIn page already found during discovery. This requires a supplied category, matching company URL and title, and a complete sentence describing the offering. It supports a partial, self-reported baseline only. The website, pricing and rivals still require separate evidence. See [The Gen Academy live check and controlled replay](../reports/gen-academy-exa-standard-2026-12-27.md).
+
 [Issuer matching](../marketlens/entities.py) checks legal forms, short names, stock symbols and exchange labels across the available sources. It screens model proposals, comparison results and category peers before ranking. An unexplained uppercase name can receive an identity check within the existing discovery allowance. New evidence can remove a provisional rival before product research or analysis. The briefing links alias evidence separately so a ticker alone cannot establish product fit. A known website hint that conflicts with a corroborated identity requires a distinguishing category.
 
 The [category search](../marketlens/peers.py) can also find suppliers on pages that omit the target. Each potential competitor needs a named offering in two independent sources and stays outside replacement recommendations. The same [market phrases](../marketlens/vocabulary.py) help recognize concrete product and service descriptions during feature extraction and verification.
@@ -146,20 +165,24 @@ The local vocabulary covers project management, online stores, vacation rentals,
 
 ## Cost and failure handling
 
+The [run controls](../marketlens/controls.py) show the submitted limits above all three live actions. Initial Auto settings allow 120 seconds, 15 search requests and two model calls with no spending cap. A zero cap permits cached results only. For a positive cap, the app checks [session billing settings](../marketlens/billing.py) for the selected search provider and direct OpenAI model, if applicable. OpenRouter uses built-in price ceilings. See [setup](setup.md#research-limits-and-billing-settings) for rate units and the [billing tests](../tests/test_billing.py) for provider changes.
+
+The [usage display](../marketlens/usage_display.py) reports time remaining, requests and estimated cost while work runs. Missing cost data leaves the total unavailable. Known amounts and temporary reservations appear separately. Completed reports use their original usage records, even after the draft changes. [Offline checks](../tests/test_usage_display.py) cover missing receipts, cancellation, concurrency and replay labels.
+
 The default research path shares a four-worker pool across all companies. One worker owns one HTTP session. Simultaneous identical requests share a future for the duration of the run. Failed requests never enter the successful result cache. A terminal account error stops queued work. Searches that already reached the provider can still consume credits.
 
 Deep Agents uses completion hooks after tool results are recorded. The supervisor finishes after its delegation. A specialist can finish when its allowed discovery queries are exhausted, when a comparison is accepted, or when it has completed the required searches and left a note with no remaining proposal to consider. The hooks leave search decisions and evidence review with the assigned specialist.
 
-Only the current Streamlit session can reuse the last successful report for up to ten minutes. The comparison includes all inputs including objective, explicit flags, depth ceiling, follow-up permission, requested mode and date. Reloading the page can end the session. A forced refresh or new run evicts the previous cache entry. Cited facts are independent of that cache.
+Only the current Streamlit session can reuse the last successful report for up to ten minutes. Reuse requires a matching scope, mode, policy and date. Partial results and empty shortlists are excluded. **Update news** refreshes news and can reuse fresh evidence for other topics. **Refresh** bypasses the evidence cache. Both actions start a new run and can incur charges.
 
 ## Validation record
 
-The offline tests include twelve industry and mode combinations. The [scripted replay](../samples/asana-deep-replay.md) is the expected report for a fresh installation. The companion [JSON](../samples/asana-deep-replay.json) records simulation status, usage, source IDs, the unranked target and the three competitors.
+The offline tests include twelve industry and mode combinations. A fresh installation opens the [curated Asana sample](../samples/asana.md). **Developer workspace → Offline runs · Asana → Replay Deep Agents** produces the [scripted replay](../samples/asana-deep-replay.md). The companion [JSON](../samples/asana-deep-replay.json) records simulation status, usage, source IDs, the unranked target and the three competitors.
 
 | Scope | Evidence | Limit |
 |---|---|---|
 | Auto replay | Archived Asana excerpts, three ranked rivals and the original baseline | 14 simulated searches, no models |
-| Auto escalation | [Offline graph tests](../tests/test_auto.py) verify a single delegated gap, model ceilings, no-repeat discovery, provider failure, pricing conflicts and retained evidence | Simulated HTTP and SDK responses |
+| Auto escalation | [Offline graph tests](../tests/test_auto.py) verify a single delegated gap, model ceilings, provider failure, pricing conflicts and retained evidence. [Discovery tests](../tests/test_auto_discovery.py) check when an empty shortlist permits a second pass. | Simulated HTTP and SDK responses |
 | Deep Agents replay | Real SDK and tool delegation using scripted responses and curated summaries. One discovery, four research and one comparison assignment | 14 simulated searches, 17 model turns, 30 tools and four private notes. No live model output |
 | Asana | Curated offer comparison and replay of real Tavily results for the target and three rivals | The saved run is reconstructed from 14 responses. It is not a new model-generated analysis. |
 | Shopify | Simulated product overlap, Canadian market, conflicting subscription currencies | No live Shopify claims |
@@ -181,13 +204,13 @@ The application reads one completed briefing through `BriefView`. `marketlens/wo
 
 The reviewed Asana edition has an additional price scenario and three editorial experiments. A fingerprint of the complete normalized briefing and a separate annual cost check gate these additions. Review any edits to the archived evidence and its terms before updating the fingerprint. A changed, reordered, historical or live briefing uses the general presentation. Model and search calls are never needed to construct these views.
 
-Native HTML controls and CSS handle all comparisons and source previews locally. The original register is also available in Research details. The export buttons serialize the original briefing. Changing the scenario never overwrites prices, ranking, action or evidence. Only a submission through `marketlens/controls.py` can start live research. Opening a popover, copying a scope or running an offline example cannot authorize provider use.
+Native HTML controls and CSS handle all comparisons and source previews locally. The full register is under Supporting evidence. The export buttons serialize the original briefing. Changing the scenario never overwrites prices, ranking, action or evidence. Only a submission through `marketlens/controls.py` can start live research. Opening a popover, copying a scope or running an offline example cannot authorize provider use.
 
 ## Briefing evaluations
 
 The [evaluation pipeline](evaluation-pipeline.md) maps each stage to its runtime checks, offline tests and optional reviews. The [live Asana study](../reports/asana-exa-deep-2026-12-26.md) shows how to interpret a partial run.
 
-The [evaluation panel](../marketlens/eval_panel.py) offers two independent actions after the report is complete. The [local store](../marketlens/eval_store.py) ties both to a fingerprint of the original JSON. User feedback stays on the host. A separate [judge](../marketlens/judge.py) receives the report and its evidence on explicit submission. It has no search tools or access to feedback. The [offline summary](../benchmarks/feedback.py) separates user responses and judge scores. See the [evaluation guide](briefing-evaluations.md) for the rubric and limitations.
+The [evaluation panel](../marketlens/eval_panel.py) places optional feedback below the evidence and the model review in the [developer workspace](../README.md#developer-workspace). The [local store](../marketlens/eval_store.py) ties both to a fingerprint of the original JSON. User feedback stays on the host. A separate [judge](../marketlens/judge.py) receives the report and its evidence on explicit submission. It has no search tools or access to feedback. The [offline summary](../benchmarks/feedback.py) separates user responses and judge scores. See the [evaluation guide](briefing-evaluations.md) for the rubric and limitations.
 
 ## Trajectory evaluations
 
