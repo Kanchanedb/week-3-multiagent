@@ -19,7 +19,9 @@ uv run --locked --cache-dir .uv-cache --with jupyterlab jupyter lab notebooks/ma
 From the project root, run the command above and select **Run All** in JupyterLab. The first launch may download dependencies. The exercises use saved evidence and scripted providers. They need no keys and make no live research or judge requests.
 
 - **For readers**, start with the price comparison, original exports and research limits. Section 6 shows how changing just the question changes the evidence checks.
-- **For developers**, replay Auto and Deep Research in sections 1–4. In sections 5–7, find a deliberately wrong query, change the search budget and inspect a partial briefing from a recorded run.
+- **For developers**, build the supervisor and specialists in section 1. In section 2, compare the measured timelines for four workers and one worker, then trace a ClickUp citation from a search to the final recommendation. Section 6 shows how the graph rechecks an extra price quote in a synthetic example.
+
+Keep the full checkout when running the notebook. Its [diagrams](notebooks/images/parallel-work.png), [timeline code](notebooks/agent_timeline.py), archived evidence and research modules are local to this repository.
 
 ## V1.16.0 · Choose the question and check the limits
 

@@ -144,7 +144,11 @@ Tracing and retrieval scoring add no provider calls. Exa receives search terms. 
 
 ## Reproduce the offline checks
 
-The [walkthrough notebook](../notebooks/marketlens.ipynb) includes saved outputs and [local launch instructions](../README.md#try-the-offline-walkthrough). Section 4 compares worker traces with evidence and briefing scores. Section 5 deliberately sends an unrelated query to a scripted provider. Section 6 holds the evidence fixed while varying the objective, then varies the remaining search count. Section 7 separates synthetic checks from recorded live results.
+The [walkthrough notebook](../notebooks/marketlens.ipynb) includes saved outputs and [local launch instructions](../README.md#try-the-offline-walkthrough).
+
+- **Sections 1–2** inspect the actual supervisor configuration and merged graph state. Compare the [execution plan](../notebooks/images/parallel-work.png) with the measured node intervals. The one-worker control checks whether the recommendation and its citation IDs stay the same. The [handoff example](../notebooks/images/source-handoff.png) follows two distinct ClickUp claims.
+- **Sections 3–5** remove evidence, compare worker traces with briefing scores and send a deliberately unrelated query to a scripted provider.
+- **Sections 6–7** vary the objective and remaining search count. A separate synthetic run exercises investigation and reconciliation. The final comparisons keep synthetic checks and recorded live results separate.
 
 Run from the project root with the locked environment installed. These commands require no API keys. They are separate from the checks that run automatically during research.
 
