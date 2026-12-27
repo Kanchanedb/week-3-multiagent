@@ -923,12 +923,13 @@ class ReaderTests(unittest.TestCase):
             self.assertNotIn("Stale claim hidden", output)
             self.assertNotIn("<script>", output)
 
-    def test_saved_tavily_run_is_offline(self):
+    def test_saved_tavily_run_opens_the_briefing_in_one_click_offline(self):
         self._developer()
         next(b for b in self.app.button if b.label == "View saved Tavily run").click().run()
         self.assertFalse(self.app.exception)
-        self.assertIn("Saved Tavily run", self.html())
-        self.app.button(key="switch_workspace").click().run()
+        self.assertIn("Archive · Saved Tavily run · No API usage", self.html())
+        self.assertIn('aria-label="Side-by-side comparison"', self.html())
+        self.assertIn("Supporting evidence", self.html())
         brief = self.app.session_state.briefing
         self.assertEqual(brief.mode, "tavily")
         self.assertTrue(brief.profiles)

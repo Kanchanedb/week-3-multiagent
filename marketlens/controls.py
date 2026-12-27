@@ -533,9 +533,12 @@ def research(*, opened: bool = False, developer: bool = False) -> Submission | N
         return Submission(request, mode, refresh, news_only, policy, archive_trace)
 
 
-def _sample() -> None:
+def _open_saved_briefing(*, snapshot: bool = False) -> None:
+    """Select the report and reader before the workspace header is rendered."""
+    brief = workflow.load_snapshot() if snapshot else workflow.load_sample()
     _close_panel()
-    _show(workflow.load_sample())
+    _show(brief, snapshot=snapshot)
+    st.session_state.developer_workspace = False
 
 
 def sample_button() -> None:
@@ -544,23 +547,29 @@ def sample_button() -> None:
         "View offline sample",
         key="offline_sample",
         type="tertiary",
-        on_click=_sample,
+        on_click=_open_saved_briefing,
         help="Open the saved Asana comparison without using search or model credits.",
         disabled=bool(st.session_state.get("live_job")),
     )
 
 
 def offline_runs() -> Replay | None:
-    """Keep archived provider output and workflow simulations in the developer view."""
+    """Open saved briefings in the reader and keep replay diagnostics here."""
     with st.expander("Offline runs · Asana"):
         st.caption(
-            "Load a prepared briefing or replay the workflow on saved evidence. No API calls. "
-            "Choose Back to briefing to read the selected report."
+            "Saved reports open directly in the briefing. Replays show the steps here. "
+            "After a replay, choose Back to briefing to read the report. No API calls."
         )
         with st.container(horizontal=True, vertical_alignment="center"):
             sample_button()
-            if st.button("View saved Tavily run", help="Inspect a previously saved search result."):
-                _show(workflow.load_snapshot(), snapshot=True)
+            st.button(
+                "View saved Tavily run",
+                key="saved_tavily",
+                on_click=_open_saved_briefing,
+                kwargs={"snapshot": True},
+                help="Open the archived Asana briefing and its sources without running a new search.",
+                disabled=bool(st.session_state.get("live_job")),
+            )
             auto = st.button("Replay Auto", help=AUTO_REPLAY_NOTE)
             deep = st.button("Replay Deep Agents", help=REPLAY_NOTE)
     if auto:

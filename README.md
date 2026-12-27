@@ -233,7 +233,7 @@ Under **Evaluations**, choose the part of the work you want to check.
 - **[Agent evals](docs/trajectory-evaluations.md)** includes **Trajectory checks**, **Retrieval quality** and **Event timeline**. If the briefing has no recorded trace, choose an offline replay to inspect an example.
 - **[LLM as judge](docs/briefing-evaluations.md)** checks the original briefing against saved excerpts. Only **Run LLM judge** starts a new paid review.
 
-**Offline runs · Asana** loads the curated sample, an archived Tavily report or an offline Auto or Deep Agents replay. Each selection replaces the displayed report. Only the replays run the workflow. Choose **Back to briefing** to read the result. These controls make no provider requests.
+Under **Offline runs · Asana**, choose **View saved Tavily run** or **View offline sample** to open the selected briefing immediately in the same tab. **Replay Auto** and **Replay Deep Agents** run the workflow on saved evidence and keep the steps visible in Developer workspace. After a replay, choose **Back to briefing** to read the result. All four options work offline.
 
 ### Try Auto without API keys
 

@@ -198,11 +198,19 @@ class WorkspaceControlTests(unittest.TestCase):
         self.assertFalse(self.app.exception)
         self.button("View saved Tavily run").click().run()
         self.assertFalse(self.app.exception)
-        self.button("Back to briefing").click().run()
-        self.assertFalse(self.app.exception)
+        self.assertEqual(self.app.button(key="switch_workspace").label, "Developer workspace")
         self.assertTrue(self.app.session_state.snapshot)
         self.assertEqual(self.team_size().value, self.sample.request.seats)
         self.assertEqual(self.app.text_input[4].value, self.sample.request.capability)
+        self.live.assert_not_called()
+
+    def test_view_offline_sample_opens_the_reader_from_the_developer_workspace(self):
+        self.button("Developer workspace").click().run()
+        self.button("View offline sample").click().run()
+        self.assertFalse(self.app.exception)
+        self.assertEqual(self.app.button(key="switch_workspace").label, "Developer workspace")
+        self.assertEqual(self.app.session_state.briefing, self.sample)
+        self.assertFalse(self.app.session_state.snapshot)
         self.live.assert_not_called()
 
     def test_required_fields_are_validated_on_the_server(self):

@@ -78,7 +78,6 @@ class EvaluationPanelTests(TestCase):
     def view_snapshot(self):
         self.click("Developer workspace")
         self.click("View saved Tavily run")
-        self.click("Back to briefing")
 
     def field(self, name):
         return self.app.get_by_key(name + "_" + briefing_id(self.app.session_state["briefing"]))

@@ -43,6 +43,8 @@ MarketLens started with a request to find three competitors. The harder question
 
 ### Where we stand
 
+**Saved briefings open in one click.** Under [Developer workspace](../../README.md#developer-workspace) → Offline runs · Asana, both View buttons open the selected report in the same tab. Replays keep their steps visible for inspection.
+
 **V1.16.0 makes research limits visible before a run.** [New research](../../README.md#run-new-research) gives each of the five objectives a question and brings the relevant settings forward. The reader can review time, requests and estimated spend before, during and after research. A missing rate on a positive cap links to the [billing settings](../../marketlens/billing.py) in the same session. The [offline notebook](../../notebooks/marketlens.ipynb) shows how the question changes the evidence checks, how workers share results and how citations reach the final briefing.
 
 **The [live Gen Academy check](../../reports/gen-academy-exa-standard-2026-12-27.md) recovered a cited company description.** Both runs stayed within a combined 15 searches and two model calls. The company’s own account supports a partial briefing only.
@@ -101,7 +103,7 @@ MarketLens started with a request to find three competitors. The harder question
 
 **Public web scans are complete.** The [second pass](../../reports/public-web.md) filled seven of nine rival slots across three markets. The separately funded Asana pilot remains on hold. Its proposed $0.42 cap is an estimate only.
 
-> **How to use this record.** Each decision has an ID from D01 to D70. The two architecture records, dated 24 December 2026, describe the original plans. Where the shipped behavior differs, this history follows the implementation. Test counts come from separate reviews.
+> **How to use this record.** Each decision has an ID from D01 to D71. The two architecture records, dated 24 December 2026, describe the original plans. Where the shipped behavior differs, this history follows the implementation. Test counts come from separate reviews.
 
 **Evidence** · [Project overview](../../README.md) · [Architecture decisions](../ADR-001-deep-agents-and-langgraph.md) · [Quality review](../review.md) · [Offline results](../../reports/evaluation.md)
 
@@ -768,3 +770,13 @@ The expanded walkthrough ran all 37 code cells in Jupyter. The archived Deep rep
 **Still open.** Account rates last for the current Streamlit session. Estimates depend on the entered rates and provider receipts. The visual check covered desktop Chrome. Narrow screens and the clarity of the limits for first-time users still need review.
 
 **Evidence** · [Question and scope](../../marketlens/research_scope.py) · [Limits and actions](../../marketlens/controls.py) · [Billing](../../marketlens/billing.py) · [Run counters](../../marketlens/runtime.py) · [Usage summary](../../marketlens/usage_display.py) · [Form tests](../../tests/test_research_form.py) · [Billing tests](../../tests/test_billing.py) · [Usage tests](../../tests/test_usage_display.py) · [Reader and export tests](../../tests/test_app.py) · [Offline graph checks](../../tests/test_runtime.py) · [Setup](../setup.md) · [Executed notebook](../../notebooks/marketlens.ipynb) · [Assessment rules](../../marketlens/routing.py) · [Worker timelines](../../notebooks/agent_timeline.py) · [Assignment setup](../../marketlens/autonomous.py) · [Synthetic follow-up](../../benchmarks/offline.py)
+
+### Why did the saved Tavily run appear to do nothing?
+
+**D71. Open saved reports directly in the reader.** The archive loaded, but Developer workspace kept showing diagnostics until the reader selected Back to briefing. Extend D66 so View saved Tavily run and View offline sample switch to the selected briefing in the same tab. Opening Developer workspace again shows its diagnostics. Auto and Deep Agents replays stay in Developer workspace so the steps are available immediately.
+
+**Verified.** On 27 December 2026 the one-click checks reproduced the missing comparison before the fix. All 737 offline tests passed afterward. Desktop Chrome showed the archived Asana comparison and its 28-source register after one click. A separate Streamlit session retained the draft company when opening both saved reports. No live research ran.
+
+**Still open.** The browser check covered desktop Chrome. Verify that both actions remain easy to find on narrow screens if the offline controls change.
+
+**Evidence** · [Offline buttons](../../marketlens/controls.py) · [Reader and diagnostics](../../app.py) · [Archived Tavily briefing](../../samples/asana-tavily.md) · [Reader tests](../../tests/test_app.py) · [Draft and navigation tests](../../tests/test_controls.py) · [Feedback tests](../../tests/test_eval_panel.py)
