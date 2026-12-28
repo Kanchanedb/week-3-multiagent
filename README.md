@@ -10,11 +10,11 @@ MarketLens compares one target with up to three competitors. The Competitive Wor
 
 ## Week 4 evaluation
 
-[Local build compared with v1.16.0](reports/week4/working-tree/README.md) · [Paired results and traces](reports/week4/working-tree/results.json)
+[Week 4 evaluation report](reports/week4/working-tree/README.md) · [Paired results and traces](reports/week4/working-tree/results.json)
 
-The unreleased build passed 29 of 30 reviewed cases, up from 8. The same offline inputs and scoring criteria produced 21 improvements and no regressions. All three required Deep Research retries succeeded. W4-03 still expects an extra search when the saved request disables follow-ups. A [separate permission test](tests/test_qualification.py) verifies that the last available search goes to the conflicting cancellation filter when enabled.
+The Week 4 improvements ([`fe89af9`](https://github.com/Kanchanedb/week-3-multiagent/commit/fe89af97df233ef30ca312de3789de1d8dd5ed07)) passed 29 of 30 reviewed cases, up from 8 for the v1.16.0 baseline ([`fc66274`](https://github.com/Kanchanedb/week-3-multiagent/commit/fc66274491ef0d9142c991db9c4bd0fa90dfd6db)). The same offline inputs and scoring criteria produced 21 improvements and no regressions. All three required Deep Research retries succeeded. W4-03 still expects an extra search when the saved request disables follow-ups. A [separate permission test](tests/test_qualification.py) verifies that the last available search goes to the conflicting cancellation filter when enabled.
 
-Run `python -m benchmarks.week4.working_tree` to compare local changes with v1.16.0 in `dist/week4-working-tree/`. The comparison preserves the historical reports and leaves live cost and latency unmeasured.
+To reproduce the published comparison, follow the [report instructions](reports/week4/working-tree/README.md#reproduction). To evaluate the current checkout against v1.16.0, run `python -m benchmarks.week4.working_tree`. This offline replay writes to `dist/week4-working-tree/` and leaves live cost and latency unmeasured.
 
 For a fresh, billable run of specific reviewed cases, use `python -m benchmarks.week4.live --live W4-13 W4-16`. Each case uses its saved scope, provider, depth ceiling and search cap, with Auto, a cold cache and a 120-second deadline. The runner measures elapsed time through the final response, including partial and failed attempts. A live briefing count measures delivery. The offline pass count evaluates the reviewed expectations against fixed evidence.
 

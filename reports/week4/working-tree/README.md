@@ -1,10 +1,10 @@
-# MarketLens Week 4 · Product changes
+# MarketLens Week 4 evaluation
 
-**29/30 passed** after the changes, up from **8/30**. 21 cases improved and 0 regressed.
+The **Week 4 improvements** ([`fe89af9`](https://github.com/Kanchanedb/week-3-multiagent/commit/fe89af97df233ef30ca312de3789de1d8dd5ed07)) raised the pass rate from **8/30 (26.7%)** on the v1.16.0 baseline ([`fc66274`](https://github.com/Kanchanedb/week-3-multiagent/commit/fc66274491ef0d9142c991db9c4bd0fa90dfd6db)) to **29/30 (96.7%)**. That’s a gain of **70 percentage points**, with 21 cases recovered and no regressions.
 
 Both builds ran offline against the same 30 reviewed requests, saved or synthetic evidence, and original limits. The worker blocked network connections. Counts include simulated calls.
 
-| Measure | Target | v1.16.0 | Local build | Result |
+| Measure | Target | Baseline (v1.16.0) | Improved (Week 4) | Result |
 |---|---:|---:|---:|---|
 | Research correctness | ≥ 85% | 8/30 (26.7%) | 29/30 (96.7%) | Pass |
 | Citation accuracy | ≥ 95% | 171/172 (99.4%) | 173/173 (100.0%) | Pass |
@@ -69,9 +69,10 @@ Select a verdict to inspect its trace, findings and scoring checks.
 
 ## Reproduction
 
-Run `python -m benchmarks.week4.working_tree` from the project root with the project dependencies and full Git history. The output goes to dist/week4-working-tree. The two workers load separate product snapshots and the same evaluator.
+To reproduce these results, use a clean checkout of the Week 4 commit [`fe89af9`](https://github.com/Kanchanedb/week-3-multiagent/commit/fe89af97df233ef30ca312de3789de1d8dd5ed07) with the project dependencies and full Git history. Run `python -m benchmarks.week4.working_tree` from the project root. The command compares that checkout with the v1.16.0 baseline and writes the results to `dist/week4-working-tree/`.
 
-- The baseline commit is fc66274491ef0d9142c991db9c4bd0fa90dfd6db.
-- The working snapshot SHA-256 is 58d8c3d77ac92bda692305375a8029e3d44ca607c61f316f4135e560106f62d4.
-- The reviewed v1.1.0 dataset SHA-256 is b9ce69267c7b3c1c79ee61c52e8d77a34a60d77b838b59de102bc776f088c745.
+- Baseline (v1.16.0) — [`fc66274`](https://github.com/Kanchanedb/week-3-multiagent/commit/fc66274491ef0d9142c991db9c4bd0fa90dfd6db)
+- Improved (Week 4) — [`fe89af9`](https://github.com/Kanchanedb/week-3-multiagent/commit/fe89af97df233ef30ca312de3789de1d8dd5ed07)
+- Improved product snapshot SHA-256 — `58d8c3d77ac92bda692305375a8029e3d44ca607c61f316f4135e560106f62d4`
+- Reviewed dataset v1.1.0 SHA-256 — `b9ce69267c7b3c1c79ee61c52e8d77a34a60d77b838b59de102bc776f088c745`
 - [Paired outcomes](results.json) and [summary](summary.json) include machine-readable results.
