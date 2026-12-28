@@ -22,9 +22,9 @@ from .models import (
     ResearchRequest,
     Source,
 )
-from .peers import seller_task
+from .peers import seller_task, training_session_topic
 from .pricing import MONEY, PERIOD, amount_supported, fee_matches_buyer, official, primary_price
-from .products import attributed, product_pattern
+from .products import attributed, brand_name, product_pattern
 from .providers import ModelRoute, chat_model
 from .semantic import ReviewRequest, SemanticReview, review_competitors
 from .vocabulary import branded_predicate
@@ -111,8 +111,12 @@ def _has_feature(line: str, req: ResearchRequest, candidate: Candidate, source: 
         if match := subject.match(line):
             predicate = line[match.end() :].lstrip(" :–—-")
         elif official(candidate, source):
-            predicate = re.sub(r"^we +", "", line, flags=re.I)
-    return bool(seller_task(req.industry, predicate))
+            short = product_pattern(brand_name(candidate.name)).match(line)
+            predicate = line[short.end() :].lstrip() if short else re.sub(r"^we +", "", line, flags=re.I)
+    return bool(
+        seller_task(req.industry, predicate)
+        or (source.id.startswith("profile_") and training_session_topic(req.industry, predicate))
+    )
 
 
 def _positioning(line: str, req: ResearchRequest) -> bool:

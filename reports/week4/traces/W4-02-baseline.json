@@ -1,0 +1,1567 @@
+{
+  "schema": 1,
+  "run_id": "a5ce2b40475e45e79b1b925556113231",
+  "started_at": "2026-12-27T23:51:49.678109+00:00",
+  "status": "complete",
+  "truncated": false,
+  "checks": [
+    {
+      "name": "Input scope",
+      "status": "pass",
+      "detail": "Submitted scope preserved."
+    },
+    {
+      "name": "Tool permissions",
+      "status": "skip",
+      "detail": "No agent tools requested."
+    },
+    {
+      "name": "Completion",
+      "status": "pass",
+      "detail": "Briefing produced."
+    },
+    {
+      "name": "Graph order",
+      "status": "pass",
+      "detail": "discover → research → screen → analysis → verify → route → compile"
+    },
+    {
+      "name": "Routing",
+      "status": "pass",
+      "detail": "Quick Scan · 0 planned follow-ups · Standard Research ceiling."
+    },
+    {
+      "name": "Worker coverage",
+      "status": "pass",
+      "detail": "4 workers for 4 expected subjects."
+    },
+    {
+      "name": "Evidence handoffs",
+      "status": "pass",
+      "detail": "4 analysis packets match screened inputs."
+    },
+    {
+      "name": "Screened evidence",
+      "status": "pass",
+      "detail": "4/4 initial analysis packets contain evidence."
+    },
+    {
+      "name": "Citation ownership",
+      "status": "pass",
+      "detail": "0 product claims outside assigned evidence · 0 unresolved decision references."
+    },
+    {
+      "name": "Request limits",
+      "status": "pass",
+      "detail": "14/14 search requests · 0/0 model calls · 0/0 tools."
+    }
+  ],
+  "retrieval": {
+    "queries": 14,
+    "attempted": 0,
+    "contributing_attempts": 0,
+    "contribution_pct": null,
+    "page_reads": 0,
+    "cache_hits": 0,
+    "empty": 0,
+    "failed": 0,
+    "blocked": 0,
+    "unfinished": 0,
+    "capture_errors": 0,
+    "returned": 15,
+    "subject_assessed": 15,
+    "subject_matches": 15,
+    "subject_match_pct": 100.0,
+    "unique": 15,
+    "used": 12,
+    "retention_pct": 80.0,
+    "workers": [
+      {
+        "actor": "discover",
+        "subject": "Shopify",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 2,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "research",
+        "subject": "BigCommerce",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 3,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 4,
+        "subject_assessed": 4,
+        "subject_matches": 4,
+        "subject_match_pct": 100.0,
+        "unique": 4,
+        "used": 3,
+        "retention_pct": 75.0
+      },
+      {
+        "actor": "research",
+        "subject": "Shopify",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 3,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 3,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "research",
+        "subject": "Wix",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 3,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 3,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "research",
+        "subject": "WooCommerce",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 3,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 1,
+        "retention_pct": 33.3
+      }
+    ],
+    "by_subject": {
+      "BigCommerce": {
+        "queries": 3,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 4,
+        "subject_assessed": 4,
+        "subject_matches": 4,
+        "subject_match_pct": 100.0,
+        "unique": 4,
+        "used": 3,
+        "retention_pct": 75.0
+      },
+      "Shopify": {
+        "queries": 5,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 5,
+        "subject_assessed": 5,
+        "subject_matches": 5,
+        "subject_match_pct": 100.0,
+        "unique": 5,
+        "used": 5,
+        "retention_pct": 100.0
+      },
+      "Wix": {
+        "queries": 3,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 3,
+        "retention_pct": 100.0
+      },
+      "WooCommerce": {
+        "queries": 3,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 1,
+        "retention_pct": 33.3
+      }
+    },
+    "by_agent": {
+      "discover": {
+        "queries": 2,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      },
+      "research": {
+        "queries": 12,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 13,
+        "subject_assessed": 13,
+        "subject_matches": 13,
+        "subject_match_pct": 100.0,
+        "unique": 13,
+        "used": 10,
+        "retention_pct": 76.9
+      }
+    },
+    "by_query": [
+      {
+        "event_id": 3,
+        "subject": "Shopify",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "alternatives"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 4,
+        "subject": "Shopify",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "comparison"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 6,
+        "subject": "Shopify",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [
+          "c0_0_p0"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 7,
+        "subject": "Shopify",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [
+          "c0_1_f0"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 8,
+        "subject": "Shopify",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [
+          "c0_2_n0"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 10,
+        "subject": "BigCommerce",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [
+          "c2_0_p2",
+          "c2_1_conflict"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 11,
+        "subject": "BigCommerce",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [
+          "c2_2_f2"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 12,
+        "subject": "BigCommerce",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 0,
+        "retention_pct": 0.0
+      },
+      {
+        "event_id": 14,
+        "subject": "Wix",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [
+          "c1_0_p1"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 15,
+        "subject": "Wix",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [
+          "c1_1_f1"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 16,
+        "subject": "Wix",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [
+          "c1_2_n1"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 18,
+        "subject": "WooCommerce",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 0,
+        "retention_pct": 0.0
+      },
+      {
+        "event_id": 19,
+        "subject": "WooCommerce",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [
+          "c3_1_f3"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 20,
+        "subject": "WooCommerce",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 0,
+        "retention_pct": 0.0
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": 1,
+      "parent": null,
+      "kind": "input",
+      "name": "scope",
+      "subject": "",
+      "start_ms": 0.052,
+      "duration_ms": 0.005,
+      "status": "ok",
+      "details": {
+        "request": {
+          "objective": "landscape",
+          "max_depth": "openai",
+          "emerging_market": false,
+          "complex_pricing": false,
+          "multiple_markets": false,
+          "detailed_recommendations": false,
+          "company": "Shopify",
+          "industry": "ecommerce platforms",
+          "audience": "small merchants",
+          "region": "Canada",
+          "seats": 0,
+          "capability": "inventory tracking",
+          "follow_up": false,
+          "news_days": 30
+        },
+        "mode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "parent": null,
+      "kind": "node",
+      "name": "discover",
+      "subject": "Shopify",
+      "start_ms": 10.102,
+      "duration_ms": 8.096,
+      "status": "ok",
+      "details": {
+        "rivals": [
+          "Wix",
+          "BigCommerce",
+          "WooCommerce"
+        ],
+        "source_ids": [
+          "alternatives",
+          "comparison"
+        ],
+        "inferred_category": false
+      }
+    },
+    {
+      "id": 3,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Shopify",
+      "start_ms": 10.119,
+      "duration_ms": 0.012,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "alternatives",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "alternatives"
+        ],
+        "passage_ids": [
+          "23079afaafe6d7345025f636"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 4,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Shopify",
+      "start_ms": 10.139,
+      "duration_ms": 0.006,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "comparisons",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "comparison"
+        ],
+        "passage_ids": [
+          "ea30a15818274927e3fc7a89"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 5,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Shopify",
+      "start_ms": 18.553,
+      "duration_ms": 0.048,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c0_0_p0",
+          "c0_1_f0",
+          "c0_2_n0"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 6,
+      "parent": 5,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "Shopify",
+      "start_ms": 18.559,
+      "duration_ms": 0.014,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "p0"
+        ],
+        "passage_ids": [
+          "8a0a2a317946638f74b64887"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 7,
+      "parent": 5,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Shopify",
+      "start_ms": 18.577,
+      "duration_ms": 0.006,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "f0"
+        ],
+        "passage_ids": [
+          "44ebc61f131758cb231911ff"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 8,
+      "parent": 5,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "Shopify",
+      "start_ms": 18.586,
+      "duration_ms": 0.005,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "n0"
+        ],
+        "passage_ids": [
+          "8dc302623aef59b879cd74b1"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 9,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "BigCommerce",
+      "start_ms": 18.722,
+      "duration_ms": 0.04,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c2_0_p2",
+          "c2_1_conflict",
+          "c2_2_f2",
+          "c2_3_n2"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 10,
+      "parent": 9,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "BigCommerce",
+      "start_ms": 18.727,
+      "duration_ms": 0.012,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "p2",
+          "conflict"
+        ],
+        "passage_ids": [
+          "4a49df26addc66897b027ce7",
+          "47b80e8e04e18cecb409f2e8"
+        ],
+        "subject_matches": 2
+      }
+    },
+    {
+      "id": 11,
+      "parent": 9,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "BigCommerce",
+      "start_ms": 18.742,
+      "duration_ms": 0.004,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "f2"
+        ],
+        "passage_ids": [
+          "93441fd7d87ea972230df887"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 12,
+      "parent": 9,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "BigCommerce",
+      "start_ms": 18.749,
+      "duration_ms": 0.005,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "n2"
+        ],
+        "passage_ids": [
+          "519f444ae4e45e9517b31f29"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 13,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Wix",
+      "start_ms": 18.798,
+      "duration_ms": 0.026,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c1_0_p1",
+          "c1_1_f1",
+          "c1_2_n1"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 14,
+      "parent": 13,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "Wix",
+      "start_ms": 18.8,
+      "duration_ms": 0.005,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "p1"
+        ],
+        "passage_ids": [
+          "080418f1c6d82f4973cb5eea"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 15,
+      "parent": 13,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Wix",
+      "start_ms": 18.808,
+      "duration_ms": 0.004,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "f1"
+        ],
+        "passage_ids": [
+          "15cc92a4af7fdb6ee1f92d26"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 16,
+      "parent": 13,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "Wix",
+      "start_ms": 18.814,
+      "duration_ms": 0.004,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "n1"
+        ],
+        "passage_ids": [
+          "537b67cc10728001881a9470"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 17,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "WooCommerce",
+      "start_ms": 18.91,
+      "duration_ms": 0.03,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c3_0_p3",
+          "c3_1_f3",
+          "c3_2_n3"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 18,
+      "parent": 17,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "WooCommerce",
+      "start_ms": 18.913,
+      "duration_ms": 0.007,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "p3"
+        ],
+        "passage_ids": [
+          "e43c0cfd5158657a05eba1d1"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 19,
+      "parent": 17,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "WooCommerce",
+      "start_ms": 18.922,
+      "duration_ms": 0.005,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "f3"
+        ],
+        "passage_ids": [
+          "3dc9a5b254e818b43e6140a2"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 20,
+      "parent": 17,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "WooCommerce",
+      "start_ms": 18.929,
+      "duration_ms": 0.004,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "n3"
+        ],
+        "passage_ids": [
+          "612ea146a922f2c73e8c5862"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 21,
+      "parent": null,
+      "kind": "node",
+      "name": "screen",
+      "subject": "Shopify",
+      "start_ms": 19.074,
+      "duration_ms": 0.282,
+      "status": "ok",
+      "details": {
+        "kept": {
+          "Shopify": [
+            "c0_0_p0",
+            "c0_1_f0",
+            "c0_2_n0"
+          ],
+          "Wix": [
+            "c1_0_p1",
+            "c1_1_f1",
+            "c1_2_n1"
+          ],
+          "BigCommerce": [
+            "c2_0_p2",
+            "c2_1_conflict",
+            "c2_2_f2"
+          ],
+          "WooCommerce": [
+            "c3_1_f3"
+          ]
+        }
+      }
+    },
+    {
+      "id": 22,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "BigCommerce",
+      "start_ms": 19.61,
+      "duration_ms": 0.449,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c2_0_p2",
+          "c2_1_conflict",
+          "c2_2_f2"
+        ],
+        "profile": "BigCommerce",
+        "fallback": false
+      }
+    },
+    {
+      "id": 23,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Wix",
+      "start_ms": 20.103,
+      "duration_ms": 0.164,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c1_0_p1",
+          "c1_1_f1",
+          "c1_2_n1"
+        ],
+        "profile": "Wix",
+        "fallback": false
+      }
+    },
+    {
+      "id": 24,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Shopify",
+      "start_ms": 20.336,
+      "duration_ms": 0.19,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c0_0_p0",
+          "c0_1_f0",
+          "c0_2_n0"
+        ],
+        "profile": "Shopify",
+        "fallback": false
+      }
+    },
+    {
+      "id": 25,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "WooCommerce",
+      "start_ms": 20.638,
+      "duration_ms": 0.059,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c3_1_f3"
+        ],
+        "profile": "WooCommerce",
+        "fallback": false
+      }
+    },
+    {
+      "id": 26,
+      "parent": null,
+      "kind": "node",
+      "name": "verify",
+      "subject": "Shopify",
+      "start_ms": 20.856,
+      "duration_ms": 1.445,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "alternatives",
+          "comparison",
+          "c0_0_p0",
+          "c0_1_f0",
+          "c0_2_n0",
+          "c1_0_p1",
+          "c1_1_f1",
+          "c1_2_n1",
+          "c2_0_p2",
+          "c2_1_conflict",
+          "c2_2_f2",
+          "c3_1_f3"
+        ],
+        "gaps": 5
+      }
+    },
+    {
+      "id": 27,
+      "parent": 26,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Shopify",
+      "start_ms": 20.86,
+      "duration_ms": 0.247,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 5
+      }
+    },
+    {
+      "id": 28,
+      "parent": 26,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Wix",
+      "start_ms": 21.111,
+      "duration_ms": 0.219,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 5
+      }
+    },
+    {
+      "id": 29,
+      "parent": 26,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "BigCommerce",
+      "start_ms": 21.334,
+      "duration_ms": 0.16,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 4
+      }
+    },
+    {
+      "id": 30,
+      "parent": 26,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "WooCommerce",
+      "start_ms": 21.497,
+      "duration_ms": 0.04,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 1
+      }
+    },
+    {
+      "id": 31,
+      "parent": null,
+      "kind": "node",
+      "name": "route",
+      "subject": "Shopify",
+      "start_ms": 22.423,
+      "duration_ms": 0.012,
+      "status": "ok",
+      "details": {
+        "selected": "tavily",
+        "ceiling": "openai",
+        "suggested": "tavily",
+        "targets": {}
+      }
+    },
+    {
+      "id": 32,
+      "parent": null,
+      "kind": "node",
+      "name": "compile",
+      "subject": "Shopify",
+      "start_ms": 22.571,
+      "duration_ms": 0.288,
+      "status": "ok",
+      "details": {
+        "executed": "tavily",
+        "summary_ids": [
+          "alternatives",
+          "c1_1_f1",
+          "c0_1_f0"
+        ],
+        "action_ids": [
+          "c1_1_f1",
+          "c0_1_f0",
+          "c1_2_n1"
+        ],
+        "source_ids": [
+          "alternatives",
+          "comparison",
+          "c0_0_p0",
+          "c0_1_f0",
+          "c0_2_n0",
+          "c1_0_p1",
+          "c1_1_f1",
+          "c1_2_n1",
+          "c2_0_p2",
+          "c2_1_conflict",
+          "c2_2_f2",
+          "c3_1_f3"
+        ],
+        "warnings": 2
+      }
+    }
+  ],
+  "elapsed_ms": 23.023,
+  "requested": "auto",
+  "simulated": true,
+  "executed": "tavily",
+  "usage": {
+    "simulated": true,
+    "partial": false,
+    "model_calls": 0,
+    "model_limit": 0,
+    "searches": 14,
+    "search_limit": 14,
+    "tool_calls": 0,
+    "tool_limit": 0,
+    "delegations": {},
+    "notes": 0
+  },
+  "case_id": "W4-02",
+  "version": "75ae658cff43d1922d3de9f34bdb069b38952592",
+  "dataset_sha256": "2e2c646daeb27c09e51fdd7e9069725038772a81368b50d89bb87c296b6aaec8",
+  "evaluation": {
+    "passed": true,
+    "actual": "briefing · Wix, BigCommerce, WooCommerce",
+    "outcome": "briefing",
+    "rivals": [
+      "Wix",
+      "BigCommerce",
+      "WooCommerce"
+    ],
+    "errors": [],
+    "failure": "",
+    "citations_correct": 12,
+    "citations_total": 12,
+    "retry": false,
+    "expected_retry": false,
+    "searches": 14,
+    "model_calls": 0,
+    "elapsed_ms": 23.023,
+    "trace": "reports/week4/traces/W4-02-baseline.json"
+  },
+  "reference": {
+    "outcome": "briefing",
+    "rivals": [
+      "Wix",
+      "BigCommerce",
+      "WooCommerce"
+    ],
+    "deep_retry": false,
+    "category": null,
+    "evidence": [
+      "https://shopify.com/product",
+      "https://wix.com/product",
+      "https://bigcommerce.com/product",
+      "https://woocommerce.com/product"
+    ],
+    "no_price": false,
+    "forbidden": [],
+    "reason": "Wix, BigCommerce and WooCommerce serve Canadian merchants. Withhold the conflicting BigCommerce price and flag the inventory limitation."
+  },
+  "claim_checks": [
+    {
+      "company": "Shopify",
+      "claim": "Shopify supports inventory tracking across sales channels",
+      "id": "c0_1_f0",
+      "url": "https://shopify.com/product",
+      "matched": true
+    },
+    {
+      "company": "Shopify",
+      "claim": "Shopify is designed for small merchants",
+      "id": "c0_1_f0",
+      "url": "https://shopify.com/product",
+      "matched": true
+    },
+    {
+      "company": "Shopify",
+      "claim": "Shopify introduces stock alerts across warehouses",
+      "id": "c0_2_n0",
+      "url": "https://shopify.com/updates/dashboards",
+      "matched": true
+    },
+    {
+      "company": "Shopify",
+      "claim": "Core CAD 49 per store per month billed monthly",
+      "id": "c0_0_p0",
+      "url": "https://shopify.com/pricing",
+      "matched": true
+    },
+    {
+      "company": "Wix",
+      "claim": "Wix offers inventory tracking with stock alerts",
+      "id": "c1_1_f1",
+      "url": "https://wix.com/product",
+      "matched": true
+    },
+    {
+      "company": "Wix",
+      "claim": "Wix is built for independent retailers",
+      "id": "c1_1_f1",
+      "url": "https://wix.com/product",
+      "matched": true
+    },
+    {
+      "company": "Wix",
+      "claim": "Wix introduces inventory alerts for low stock",
+      "id": "c1_2_n1",
+      "url": "https://wix.com/updates/dashboards",
+      "matched": true
+    },
+    {
+      "company": "Wix",
+      "claim": "Pro USD 40 per store per month billed monthly",
+      "id": "c1_0_p1",
+      "url": "https://wix.com/pricing",
+      "matched": true
+    },
+    {
+      "company": "BigCommerce",
+      "claim": "BigCommerce supports online checkout with local payments",
+      "id": "c2_2_f2",
+      "url": "https://bigcommerce.com/product",
+      "matched": true
+    },
+    {
+      "company": "BigCommerce",
+      "claim": "BigCommerce is designed for growing businesses",
+      "id": "c2_2_f2",
+      "url": "https://bigcommerce.com/product",
+      "matched": true
+    },
+    {
+      "company": "BigCommerce",
+      "claim": "BigCommerce does not support inventory tracking",
+      "id": "c2_2_f2",
+      "url": "https://bigcommerce.com/product",
+      "matched": true
+    },
+    {
+      "company": "WooCommerce",
+      "claim": "WooCommerce connects shipping and checkout tools",
+      "id": "c3_1_f3",
+      "url": "https://woocommerce.com/product",
+      "matched": true
+    }
+  ],
+  "error": ""
+}

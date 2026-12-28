@@ -372,6 +372,7 @@ class Briefing(Record):
     change_trigger: str = ""
     change_ids: list[str] = Field(default_factory=list)
     methodology: str = ""
+    comparison_notes: list[Claim] = Field(default_factory=list, exclude_if=lambda v: not v)
     discovery_notes: list[str] = Field(default_factory=list, exclude_if=lambda v: not v)
     alias_refs: list[str] = Field(default_factory=list, exclude_if=lambda v: not v)
     inferred_category: str = Field(default="", exclude_if=lambda v: not v)
@@ -427,6 +428,7 @@ class Briefing(Record):
             *self.action_ids,
             *self.change_ids,
             *self.alias_refs,
+            *(ref for note in self.comparison_notes for ref in note.source_ids),
         ]
         for p in [self.baseline, *self.profiles]:
             if p is None:

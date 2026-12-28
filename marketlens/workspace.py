@@ -392,9 +392,16 @@ class Reader:
         return f"""<details class="advisor"><summary>{heading}</summary>
             <div class="advice-grid">{select}<div class="responses">{"".join(panels)}</div></div></details>"""
 
+    def _comparison_notes(self) -> str:
+        notes = self.view.brief.comparison_notes
+        if not notes:
+            return ""
+        items = "".join(f"<li>{escape(note.text)}{self.refs(note.source_ids)}</li>" for note in notes)
+        return f"<section><h2>What the evidence supports</h2><ul>{items}</ul></section>"
+
     def render(self, label: str) -> str:
         profiles = "".join(self._profile(i, name) for i, name in enumerate(self.names))
         return f"""<div class="workspace {"curated" if self.edition.curated else "reported"}">
             <div class="compact-date">{escape(label)} · {self.view.brief.as_of:%d %b %Y}</div>
-            {self._heading()}{self.executive()}{self.matrix()}{plan_terms(self.view, self.refs)}
+            {self._heading()}{self.executive()}{self._comparison_notes()}{self.matrix()}{plan_terms(self.view, self.refs)}
             {self.advisor()}{profiles}{_excerpts(self.view)}</div>"""

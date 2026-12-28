@@ -1,0 +1,1060 @@
+{
+  "schema": 1,
+  "run_id": "32d73aab76f34b20864e2b4c7bff9fab",
+  "started_at": "2026-12-28T20:16:12.645144+00:00",
+  "status": "partial",
+  "truncated": false,
+  "checks": [
+    {
+      "name": "Input scope",
+      "status": "pass",
+      "detail": "Submitted scope preserved."
+    },
+    {
+      "name": "Tool permissions",
+      "status": "skip",
+      "detail": "No agent tools requested."
+    },
+    {
+      "name": "Completion",
+      "status": "warn",
+      "detail": "Partial briefing."
+    },
+    {
+      "name": "Graph order",
+      "status": "pass",
+      "detail": "discover → research → screen → analysis → verify → route → compile"
+    },
+    {
+      "name": "Routing",
+      "status": "pass",
+      "detail": "Quick Scan · 0 planned follow-ups · Quick Scan ceiling."
+    },
+    {
+      "name": "Worker coverage",
+      "status": "pass",
+      "detail": "1 workers for 1 expected subjects."
+    },
+    {
+      "name": "Evidence handoffs",
+      "status": "pass",
+      "detail": "1 analysis packets match screened inputs."
+    },
+    {
+      "name": "Screened evidence",
+      "status": "warn",
+      "detail": "0/1 initial analysis packets contain evidence. Empty for Windglass."
+    },
+    {
+      "name": "Citation ownership",
+      "status": "pass",
+      "detail": "0 product claims outside assigned evidence · 0 unresolved decision references."
+    },
+    {
+      "name": "Request limits",
+      "status": "pass",
+      "detail": "7/8 search requests · 0/0 model calls · 0/0 tools."
+    }
+  ],
+  "retrieval": {
+    "queries": 7,
+    "attempted": 7,
+    "contributing_attempts": 1,
+    "contribution_pct": 14.3,
+    "page_reads": 0,
+    "cache_hits": 0,
+    "empty": 6,
+    "failed": 0,
+    "blocked": 0,
+    "unfinished": 0,
+    "capture_errors": 0,
+    "returned": 4,
+    "subject_assessed": 4,
+    "subject_matches": 4,
+    "subject_match_pct": 100.0,
+    "unique": 4,
+    "used": 2,
+    "retention_pct": 50.0,
+    "workers": [
+      {
+        "actor": "discover",
+        "subject": "Windglass",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 5,
+        "attempted": 5,
+        "contributing_attempts": 1,
+        "contribution_pct": 20.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 4,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 4,
+        "subject_assessed": 4,
+        "subject_matches": 4,
+        "subject_match_pct": 100.0,
+        "unique": 4,
+        "used": 2,
+        "retention_pct": 50.0
+      },
+      {
+        "actor": "research",
+        "subject": "Windglass",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 2,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    ],
+    "by_subject": {
+      "Windglass": {
+        "queries": 7,
+        "attempted": 7,
+        "contributing_attempts": 1,
+        "contribution_pct": 14.3,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 6,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 4,
+        "subject_assessed": 4,
+        "subject_matches": 4,
+        "subject_match_pct": 100.0,
+        "unique": 4,
+        "used": 2,
+        "retention_pct": 50.0
+      }
+    },
+    "by_agent": {
+      "discover": {
+        "queries": 5,
+        "attempted": 5,
+        "contributing_attempts": 1,
+        "contribution_pct": 20.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 4,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 4,
+        "subject_assessed": 4,
+        "subject_matches": 4,
+        "subject_match_pct": 100.0,
+        "unique": 4,
+        "used": 2,
+        "retention_pct": 50.0
+      },
+      "research": {
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 2,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    },
+    "by_query": [
+      {
+        "event_id": 3,
+        "subject": "Windglass",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "d17432fa74ea493",
+          "de80250615aa0dc"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 4,
+        "subject_assessed": 4,
+        "subject_matches": 4,
+        "subject_match_pct": 100.0,
+        "unique": 4,
+        "used": 2,
+        "retention_pct": 50.0
+      },
+      {
+        "event_id": 4,
+        "subject": "Windglass",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 5,
+        "subject": "Windglass",
+        "agent": "discover",
+        "topic": "features",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 6,
+        "subject": "Windglass",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 7,
+        "subject": "Windglass",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 9,
+        "subject": "Windglass",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 10,
+        "subject": "Windglass",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": 1,
+      "parent": null,
+      "kind": "input",
+      "name": "scope",
+      "subject": "",
+      "start_ms": 0.13,
+      "duration_ms": 0.017,
+      "status": "ok",
+      "details": {
+        "request": {
+          "objective": "landscape",
+          "max_depth": "tavily",
+          "emerging_market": false,
+          "complex_pricing": false,
+          "multiple_markets": false,
+          "detailed_recommendations": false,
+          "company": "Windglass",
+          "industry": "",
+          "audience": "",
+          "region": "Canada",
+          "seats": 0,
+          "capability": "",
+          "follow_up": false,
+          "news_days": 30
+        },
+        "mode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "parent": null,
+      "kind": "node",
+      "name": "discover",
+      "subject": "Windglass",
+      "start_ms": 14.164,
+      "duration_ms": 9.159,
+      "status": "ok",
+      "details": {
+        "initial_rivals": 0,
+        "searches_remaining": 3,
+        "searches_required": 5,
+        "deep_discovery": false,
+        "rivals": [],
+        "source_ids": [
+          "d17432fa74ea493",
+          "de80250615aa0dc",
+          "d6e181379de4752",
+          "d81d384a41a36ac"
+        ],
+        "inferred_category": true
+      }
+    },
+    {
+      "id": 3,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Windglass",
+      "start_ms": 14.287,
+      "duration_ms": 0.212,
+      "status": "ok",
+      "details": {
+        "query": "\"Windglass\" official website products services company overview in Canada",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 4,
+        "source_ids": [
+          "d6e181379de4752",
+          "d81d384a41a36ac",
+          "d17432fa74ea493",
+          "de80250615aa0dc"
+        ],
+        "passage_ids": [
+          "22328c35623def2d8f7e0a68",
+          "97c510a56f179ec3a678ff86",
+          "88b429727b2f58a929f94520",
+          "28c94864f417f99eba00f46b"
+        ],
+        "subject_matches": 4
+      }
+    },
+    {
+      "id": 4,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Windglass",
+      "start_ms": 14.354,
+      "duration_ms": 0.173,
+      "status": "empty",
+      "details": {
+        "query": "best alternatives to \"Windglass\" competitors in Canada",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 5,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Windglass",
+      "start_ms": 19.918,
+      "duration_ms": 0.028,
+      "status": "empty",
+      "details": {
+        "query": "\"Windglass\" fleet maintenance services product features built Canada",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 6,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Windglass",
+      "start_ms": 20.15,
+      "duration_ms": 0.021,
+      "status": "empty",
+      "details": {
+        "query": "\"Windglass\" competitors fleet maintenance services Canada alternative comparison",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 7,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Windglass",
+      "start_ms": 21.73,
+      "duration_ms": 0.016,
+      "status": "empty",
+      "details": {
+        "query": "fleet maintenance services companies providers comparison in Canada",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 8,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Windglass",
+      "start_ms": 23.639,
+      "duration_ms": 0.231,
+      "status": "ok",
+      "details": {
+        "source_ids": [],
+        "issues": 0
+      }
+    },
+    {
+      "id": 9,
+      "parent": 8,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "Windglass",
+      "start_ms": 23.798,
+      "duration_ms": 0.014,
+      "status": "empty",
+      "details": {
+        "query": "\"Windglass\" official pricing products services price list Canada",
+        "intent": "pricing",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 10,
+      "parent": 8,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "Windglass",
+      "start_ms": 23.832,
+      "duration_ms": 0.021,
+      "status": "empty",
+      "details": {
+        "query": "\"Windglass\" fleet maintenance services launch product updates announcement",
+        "intent": "news",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 11,
+      "parent": null,
+      "kind": "node",
+      "name": "screen",
+      "subject": "Windglass",
+      "start_ms": 23.999,
+      "duration_ms": 0.064,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 4,
+          "duplicates": 0,
+          "shared": 0,
+          "cited": 0
+        },
+        "scores": {},
+        "kept": {
+          "Windglass": []
+        }
+      }
+    },
+    {
+      "id": 12,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Windglass",
+      "start_ms": 24.242,
+      "duration_ms": 0.018,
+      "status": "ok",
+      "details": {
+        "inputs": [],
+        "profile": "Windglass",
+        "fallback": false
+      }
+    },
+    {
+      "id": 13,
+      "parent": null,
+      "kind": "node",
+      "name": "verify",
+      "subject": "Windglass",
+      "start_ms": 24.38,
+      "duration_ms": 0.05,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 4,
+          "duplicates": 0,
+          "shared": 0,
+          "cited": 2
+        },
+        "followups": {},
+        "source_ids": [
+          "d17432fa74ea493",
+          "de80250615aa0dc"
+        ],
+        "gaps": 4
+      }
+    },
+    {
+      "id": 14,
+      "parent": 13,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Windglass",
+      "start_ms": 24.385,
+      "duration_ms": 0.009,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 0
+      }
+    },
+    {
+      "id": 15,
+      "parent": null,
+      "kind": "node",
+      "name": "route",
+      "subject": "Windglass",
+      "start_ms": 24.542,
+      "duration_ms": 0.015,
+      "status": "ok",
+      "details": {
+        "selected": "tavily",
+        "ceiling": "tavily",
+        "suggested": "tavily",
+        "targets": {}
+      }
+    },
+    {
+      "id": 16,
+      "parent": null,
+      "kind": "node",
+      "name": "compile",
+      "subject": "Windglass",
+      "start_ms": 24.706,
+      "duration_ms": 0.388,
+      "status": "ok",
+      "details": {
+        "executed": "tavily",
+        "summary_ids": [],
+        "action_ids": [],
+        "source_ids": [
+          "d17432fa74ea493",
+          "de80250615aa0dc"
+        ],
+        "warnings": 2
+      }
+    }
+  ],
+  "elapsed_ms": 25.22,
+  "requested": "auto",
+  "simulated": true,
+  "executed": "tavily",
+  "usage": {
+    "simulated": true,
+    "partial": true,
+    "model_calls": 0,
+    "model_limit": 0,
+    "searches": 7,
+    "search_limit": 8,
+    "tool_calls": 0,
+    "tool_limit": 0,
+    "delegations": {},
+    "notes": 0
+  },
+  "metrics": {
+    "elapsed_ms": 25,
+    "stage_ms": {
+      "Discovery": 24,
+      "Research": 1,
+      "Analysis and verification": 0,
+      "Briefing": 0
+    },
+    "cache_hits": 0,
+    "oldest_hit_seconds": 0,
+    "reuse_seconds": 599,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_calls": 0,
+    "keyless_searches": 0,
+    "search_receipts": 0,
+    "search_credits": 0,
+    "estimated_usd": null,
+    "accounted_usd": "0",
+    "held_usd": "0",
+    "before_fields": 0,
+    "after_fields": 0,
+    "added_fields": 0,
+    "lost_fields": 0,
+    "extra_searches": 0,
+    "extra_model_calls": 0
+  },
+  "scope_check": {
+    "copied_company": true,
+    "edited_industry": "industrial heat pumps",
+    "edited_audience": "",
+    "category_override": true,
+    "audience_override": false,
+    "region_cleared": true,
+    "alternate_domain": "windglass.co.uk"
+  },
+  "briefing": {
+    "questions": [
+      "Who are we really competing against?",
+      "Why would customers choose them over us?",
+      "What is changing, and what should we do about it?"
+    ],
+    "request": {
+      "objective": "landscape",
+      "max_depth": "tavily",
+      "emerging_market": false,
+      "complex_pricing": false,
+      "multiple_markets": false,
+      "detailed_recommendations": false,
+      "company": "Windglass",
+      "industry": "",
+      "audience": "",
+      "region": "Canada",
+      "seats": 0,
+      "capability": "",
+      "follow_up": false,
+      "news_days": 30
+    },
+    "as_of": "2026-12-27",
+    "mode": "tavily",
+    "usage": {
+      "metrics": {
+        "policy": {
+          "model_route": {
+            "provider": "openrouter",
+            "model": "openai/gpt-4.1-mini"
+          },
+          "search_provider": "tavily",
+          "search_limit": 8,
+          "deadline_seconds": 120,
+          "limit_usd": null,
+          "search_usd": null,
+          "input_per_million": "0.40",
+          "output_per_million": "1.60",
+          "context_tokens": 1050000
+        },
+        "elapsed_ms": 25,
+        "stage_ms": {
+          "Discovery": 24,
+          "Research": 1,
+          "Analysis and verification": 0,
+          "Briefing": 0
+        },
+        "cache_hits": 0,
+        "oldest_hit_seconds": 0,
+        "reuse_seconds": 599,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reported_calls": 0,
+        "keyless_searches": 0,
+        "search_receipts": 0,
+        "search_credits": 0,
+        "estimated_usd": null,
+        "accounted_usd": "0",
+        "held_usd": "0",
+        "stopped": "",
+        "before_fields": 0,
+        "after_fields": 0,
+        "added_fields": 0,
+        "lost_fields": 0,
+        "extra_searches": 0,
+        "extra_model_calls": 0
+      },
+      "simulated": true,
+      "partial": true,
+      "model_calls": 0,
+      "model_limit": 0,
+      "searches": 7,
+      "search_limit": 8,
+      "tool_calls": 0,
+      "tool_limit": 0,
+      "delegations": {},
+      "notes": 0
+    },
+    "routing": {
+      "requested": "auto",
+      "ceiling": "tavily",
+      "suggested": "tavily",
+      "executed": "tavily",
+      "score": 3,
+      "signals": [
+        "Conflicting or insufficient evidence (+3)"
+      ],
+      "reasons": [
+        "Your maximum allowed depth is Quick Scan.",
+        "A model cannot supply missing source evidence. Preserve the verified findings and gaps.",
+        "A supported product comparison needs target features and a credible rival’s features.",
+        "Additional product follow-ups were disabled. Unverified facts remain gaps."
+      ],
+      "gaps": [
+        "Discovery supported 0 of three requested competitors.",
+        "Windglass — no verified official price or fee.",
+        "Windglass — no verified affirmative product feature.",
+        "Windglass — buyer positioning unverified."
+      ],
+      "conflict_ids": {}
+    },
+    "headline": "Which alternatives to Windglass matter most to prospective customers?",
+    "summary": "This search found no verified competitors for Windglass.",
+    "counterpoint": "Other providers may describe the same offering in different terms.",
+    "action": "Narrow the product category to the task buyers need to complete, then search again.",
+    "baseline": {
+      "candidate": {
+        "name": "Windglass",
+        "domain": "windglass.io",
+        "reason": "Unranked target specified in the research request.",
+        "confidence": "unrated",
+        "source_ids": [],
+        "domain_source_ids": [
+          "d17432fa74ea493",
+          "de80250615aa0dc"
+        ]
+      },
+      "pricing": null,
+      "terms": {
+        "plan": "",
+        "unit": "",
+        "currency": "",
+        "region": "",
+        "cadence": "",
+        "quantity": "",
+        "promotion": "",
+        "capability": ""
+      },
+      "comparability": "No verified reference price. Cost comparison unavailable.",
+      "advantage": null,
+      "limitation": null,
+      "features": [],
+      "positioning": null,
+      "news": []
+    },
+    "summary_ids": [],
+    "counterpoint_ids": [],
+    "action_ids": [],
+    "change_trigger": "Compare providers once sources show another company meets the same buyer need.",
+    "change_ids": [],
+    "methodology": "Ranked by direct use-case evidence, requested capabilities, buyer and market fit, then corroboration and head-to-head comparisons. Related hosts and identical excerpts count once. Known vendors and copies of their claims provide no independent corroboration. Confidence describes evidence coverage. A recommended replacement must have verified support for the required capability. Prices require an official pricing or fee page for the product. Disputed rates are withheld. News dates are publication metadata. The target is unranked. The conclusion uses rules applied to verified evidence.",
+    "discovery_notes": [
+      "Quick Scan used search results and local checks without a discovery model.",
+      "From windglass.io — Windglass provides fleet maintenance services in Canada.",
+      "Search category inferred from a company overview — fleet maintenance services.",
+      "Used 2 additional discovery searches within the selected cap.",
+      "Your maximum allowed depth is Quick Scan."
+    ],
+    "inferred_category": "fleet maintenance services",
+    "assumptions": [
+      "Unspecified buyer groups and markets remain open. Confirm fit and local availability.",
+      "Switching arguments are hypotheses to test. A missing mention does not prove a feature is absent.",
+      "No live totals or savings are inferred from partial plan terms."
+    ],
+    "profiles": [],
+    "sources": [
+      {
+        "id": "d17432fa74ea493",
+        "title": "Windglass products",
+        "url": "https://windglass.io/product",
+        "excerpt": "Windglass provides fleet maintenance services in Canada.",
+        "kind": "discovery",
+        "published": null
+      },
+      {
+        "id": "de80250615aa0dc",
+        "title": "About Windglass",
+        "url": "https://windglass.io/about",
+        "excerpt": "Windglass was established in 1981.",
+        "kind": "discovery",
+        "published": null
+      }
+    ],
+    "warnings": [
+      "Discovery found results, but none mentioned both the target and a comparison.",
+      "Windglass — unverified: canonical price or fee terms, features, positioning, dated news in the last 30 days."
+    ],
+    "annual_costs": []
+  },
+  "review": {
+    "row": 25,
+    "decision": "Correct",
+    "reviewer": "Km",
+    "original_reference": "Partial briefing. No rivals. No retry. The Canadian service listing identifies the fleet business. Exclude the unrelated equipment manufacturer.",
+    "correction": "Automatically select the Canadian fleet maintenance company, disclose the identity selection and allow the user to override it.",
+    "reviewed_reference": "Automatically select the Canadian fleet maintenance company, disclose the identity selection and allow the user to override it.",
+    "evidence_range": "Evidence!B114:G117"
+  },
+  "dataset_version": "1.1.0",
+  "case_id": "W4-18",
+  "version": "58d8c3d77ac92bda692305375a8029e3d44ca607c61f316f4135e560106f62d4",
+  "dataset_sha256": "b9ce69267c7b3c1c79ee61c52e8d77a34a60d77b838b59de102bc776f088c745",
+  "evaluation": {
+    "passed": true,
+    "actual": "partial · no rivals · fleet maintenance services",
+    "outcome": "partial",
+    "rivals": [],
+    "errors": [],
+    "failure": "",
+    "citations_correct": 4,
+    "citations_total": 4,
+    "retry": false,
+    "expected_retry": false,
+    "searches": 7,
+    "model_calls": 0,
+    "elapsed_ms": 25.22,
+    "review_decision": "Correct",
+    "review_checks": [
+      {
+        "area": "Identity",
+        "criterion": "Disclose the Canadian fleet business and selected domain",
+        "passed": true
+      },
+      {
+        "area": "Identity",
+        "criterion": "Allow switching to the other Windglass by editing the scope",
+        "passed": true
+      }
+    ],
+    "escalation_correct": true,
+    "trace": "traces/W4-18-improved.json"
+  },
+  "reference": {
+    "outcome": "partial",
+    "rivals": [],
+    "deep_retry": false,
+    "category": "fleet maintenance services",
+    "evidence": [
+      "https://windglass.io/product"
+    ],
+    "no_price": true,
+    "forbidden": [
+      "industrial heat pumps"
+    ],
+    "reason": "Automatically select the Canadian fleet maintenance company, disclose the identity selection and allow the user to override it.",
+    "additional_checks": [
+      "Disclose automatic selection of windglass.io and allow the user to override it."
+    ]
+  },
+  "claim_checks": [
+    {
+      "company": "Windglass",
+      "kind": "domain",
+      "claim": "windglass.io",
+      "id": "d17432fa74ea493",
+      "url": "https://windglass.io/product",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Windglass",
+      "kind": "domain",
+      "claim": "windglass.io",
+      "id": "de80250615aa0dc",
+      "url": "https://windglass.io/about",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Windglass",
+      "kind": "category",
+      "claim": "fleet maintenance services",
+      "id": "d17432fa74ea493",
+      "url": "https://windglass.io/product",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Windglass",
+      "kind": "overview",
+      "claim": "Windglass provides fleet maintenance services in Canada.",
+      "id": "d17432fa74ea493",
+      "url": "https://windglass.io/product",
+      "matched": true,
+      "reason": "Supported"
+    }
+  ],
+  "error": ""
+}

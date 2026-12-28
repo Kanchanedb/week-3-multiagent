@@ -1,0 +1,1270 @@
+{
+  "schema": 1,
+  "run_id": "749bf0daa98840328f0d564b2ddf846e",
+  "started_at": "2026-12-27T23:51:51.033819+00:00",
+  "status": "complete",
+  "truncated": false,
+  "checks": [
+    {
+      "name": "Input scope",
+      "status": "pass",
+      "detail": "Submitted scope preserved."
+    },
+    {
+      "name": "Tool permissions",
+      "status": "skip",
+      "detail": "No agent tools requested."
+    },
+    {
+      "name": "Completion",
+      "status": "pass",
+      "detail": "Briefing produced."
+    },
+    {
+      "name": "Graph order",
+      "status": "pass",
+      "detail": "discover → research → screen → analysis → verify → route → compile"
+    },
+    {
+      "name": "Routing",
+      "status": "pass",
+      "detail": "Quick Scan · 0 planned follow-ups · Quick Scan ceiling."
+    },
+    {
+      "name": "Worker coverage",
+      "status": "pass",
+      "detail": "4 workers for 4 expected subjects."
+    },
+    {
+      "name": "Evidence handoffs",
+      "status": "pass",
+      "detail": "4 analysis packets match screened inputs."
+    },
+    {
+      "name": "Screened evidence",
+      "status": "pass",
+      "detail": "4/4 initial analysis packets contain evidence."
+    },
+    {
+      "name": "Citation ownership",
+      "status": "pass",
+      "detail": "0 product claims outside assigned evidence · 0 unresolved decision references."
+    },
+    {
+      "name": "Request limits",
+      "status": "pass",
+      "detail": "8/8 search requests · 0/0 model calls · 0/0 tools."
+    }
+  ],
+  "retrieval": {
+    "queries": 8,
+    "attempted": 8,
+    "contributing_attempts": 8,
+    "contribution_pct": 100.0,
+    "page_reads": 0,
+    "cache_hits": 0,
+    "empty": 0,
+    "failed": 0,
+    "blocked": 0,
+    "unfinished": 0,
+    "capture_errors": 0,
+    "returned": 8,
+    "subject_assessed": 8,
+    "subject_matches": 8,
+    "subject_match_pct": 100.0,
+    "unique": 8,
+    "used": 8,
+    "retention_pct": 100.0,
+    "workers": [
+      {
+        "actor": "discover",
+        "subject": "Databricks",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 2,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "research",
+        "subject": "Databricks",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 2,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "research",
+        "subject": "Google BigQuery",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 2,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "research",
+        "subject": "Microsoft Fabric",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "research",
+        "subject": "Snowflake",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      }
+    ],
+    "by_subject": {
+      "Databricks": {
+        "queries": 4,
+        "attempted": 4,
+        "contributing_attempts": 4,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 4,
+        "subject_assessed": 4,
+        "subject_matches": 4,
+        "subject_match_pct": 100.0,
+        "unique": 4,
+        "used": 4,
+        "retention_pct": 100.0
+      },
+      "Google BigQuery": {
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 2,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      },
+      "Microsoft Fabric": {
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      "Snowflake": {
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      }
+    },
+    "by_agent": {
+      "discover": {
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 2,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      },
+      "research": {
+        "queries": 6,
+        "attempted": 6,
+        "contributing_attempts": 6,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 6,
+        "subject_assessed": 6,
+        "subject_matches": 6,
+        "subject_match_pct": 100.0,
+        "unique": 6,
+        "used": 6,
+        "retention_pct": 100.0
+      }
+    },
+    "by_query": [
+      {
+        "event_id": 3,
+        "subject": "Databricks",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "d7da2fb822c66e2"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 4,
+        "subject": "Databricks",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "d3b70fbf9dd2c13"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 9,
+        "subject": "Google BigQuery",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [
+          "c1_0_f931900977f720b"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 10,
+        "subject": "Databricks",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [
+          "c0_1_p7e89c433940db6"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 11,
+        "subject": "Databricks",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [
+          "c0_0_f0fdc85d22ccef6"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 12,
+        "subject": "Google BigQuery",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [
+          "c1_1_p0f02d216a9013a"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 13,
+        "subject": "Microsoft Fabric",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [
+          "c2_0_f00e34e85c14f9b"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 14,
+        "subject": "Snowflake",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [
+          "c3_0_f892983ce12546e"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": 1,
+      "parent": null,
+      "kind": "input",
+      "name": "scope",
+      "subject": "",
+      "start_ms": 0.109,
+      "duration_ms": 0.014,
+      "status": "ok",
+      "details": {
+        "request": {
+          "objective": "landscape",
+          "max_depth": "tavily",
+          "emerging_market": false,
+          "complex_pricing": false,
+          "multiple_markets": false,
+          "detailed_recommendations": false,
+          "company": "Databricks",
+          "industry": "Data and AI platform",
+          "audience": "Enterprises",
+          "region": "",
+          "seats": 0,
+          "capability": "",
+          "follow_up": false,
+          "news_days": 30
+        },
+        "mode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "parent": null,
+      "kind": "node",
+      "name": "discover",
+      "subject": "Databricks",
+      "start_ms": 11.215,
+      "duration_ms": 10.462,
+      "status": "ok",
+      "details": {
+        "rivals": [
+          "Google BigQuery",
+          "Microsoft Fabric",
+          "Snowflake"
+        ],
+        "source_ids": [
+          "d7da2fb822c66e2",
+          "d3b70fbf9dd2c13"
+        ],
+        "inferred_category": false
+      }
+    },
+    {
+      "id": 3,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Databricks",
+      "start_ms": 11.293,
+      "duration_ms": 0.154,
+      "status": "ok",
+      "details": {
+        "query": "best alternatives to Databricks Data and AI platform for Enterprises",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "d7da2fb822c66e2"
+        ],
+        "passage_ids": [
+          "bb78da1a5b74e2f77edef87e"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 4,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Databricks",
+      "start_ms": 11.335,
+      "duration_ms": 0.071,
+      "status": "ok",
+      "details": {
+        "query": "\"Databricks\" vs competitors data lakehouse cloud data warehouse comparison",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "d3b70fbf9dd2c13"
+        ],
+        "passage_ids": [
+          "89cfb996625518ddec82e15d"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 5,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Databricks",
+      "start_ms": 21.947,
+      "duration_ms": 1.001,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c0_0_f0fdc85d22ccef6",
+          "c0_1_p7e89c433940db6"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 6,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Google BigQuery",
+      "start_ms": 22.135,
+      "duration_ms": 1.677,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c1_0_f931900977f720b",
+          "c1_1_p0f02d216a9013a"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 7,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Microsoft Fabric",
+      "start_ms": 22.283,
+      "duration_ms": 1.053,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c2_0_f00e34e85c14f9b"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 8,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Snowflake",
+      "start_ms": 22.425,
+      "duration_ms": 1.086,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c3_0_f892983ce12546e"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 9,
+      "parent": 6,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Google BigQuery",
+      "start_ms": 22.585,
+      "duration_ms": 0.146,
+      "status": "ok",
+      "details": {
+        "query": "\"Google BigQuery\" data warehouse lakehouse analytics product features built for Enterprises",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "f931900977f720b"
+        ],
+        "passage_ids": [
+          "eada903e5e05836e3d15cb99"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 10,
+      "parent": 5,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "Databricks",
+      "start_ms": 22.595,
+      "duration_ms": 0.206,
+      "status": "ok",
+      "details": {
+        "query": "\"Databricks\" official pricing compute and storage",
+        "intent": "pricing",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "p7e89c433940db6"
+        ],
+        "passage_ids": [
+          "83bac0f59fd3f0b1a6cfb7ab"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 11,
+      "parent": 5,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Databricks",
+      "start_ms": 22.61,
+      "duration_ms": 0.306,
+      "status": "ok",
+      "details": {
+        "query": "\"Databricks\" data warehouse lakehouse analytics product features built for Enterprises",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "f0fdc85d22ccef6"
+        ],
+        "passage_ids": [
+          "2bb7b5584d0b8564ff676f0e"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 12,
+      "parent": 6,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "Google BigQuery",
+      "start_ms": 22.658,
+      "duration_ms": 0.759,
+      "status": "ok",
+      "details": {
+        "query": "\"Google BigQuery\" official pricing compute and storage",
+        "intent": "pricing",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "p0f02d216a9013a"
+        ],
+        "passage_ids": [
+          "1a80370c5553fdf31617c966"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 13,
+      "parent": 7,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Microsoft Fabric",
+      "start_ms": 22.832,
+      "duration_ms": 0.046,
+      "status": "ok",
+      "details": {
+        "query": "\"Microsoft Fabric\" data warehouse lakehouse analytics product features built for Enterprises",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "f00e34e85c14f9b"
+        ],
+        "passage_ids": [
+          "a9aa6524651f73c4a0048b9c"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 14,
+      "parent": 8,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Snowflake",
+      "start_ms": 23.452,
+      "duration_ms": 0.035,
+      "status": "ok",
+      "details": {
+        "query": "\"Snowflake\" data warehouse lakehouse analytics product features built for Enterprises",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "f892983ce12546e"
+        ],
+        "passage_ids": [
+          "354e827c526563ea6b7b4561"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 15,
+      "parent": null,
+      "kind": "node",
+      "name": "screen",
+      "subject": "Databricks",
+      "start_ms": 23.956,
+      "duration_ms": 0.43,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 8,
+          "duplicates": 0,
+          "shared": 0,
+          "cited": 0
+        },
+        "scores": {
+          "c0_0_f0fdc85d22ccef6": 80,
+          "c0_1_p7e89c433940db6": 80,
+          "c1_0_f931900977f720b": 80,
+          "c1_1_p0f02d216a9013a": 80,
+          "c2_0_f00e34e85c14f9b": 80,
+          "c3_0_f892983ce12546e": 80
+        },
+        "kept": {
+          "Databricks": [
+            "c0_0_f0fdc85d22ccef6",
+            "c0_1_p7e89c433940db6"
+          ],
+          "Google BigQuery": [
+            "c1_0_f931900977f720b",
+            "c1_1_p0f02d216a9013a"
+          ],
+          "Microsoft Fabric": [
+            "c2_0_f00e34e85c14f9b"
+          ],
+          "Snowflake": [
+            "c3_0_f892983ce12546e"
+          ]
+        }
+      }
+    },
+    {
+      "id": 16,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Databricks",
+      "start_ms": 24.643,
+      "duration_ms": 0.109,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c0_0_f0fdc85d22ccef6",
+          "c0_1_p7e89c433940db6"
+        ],
+        "profile": "Databricks",
+        "fallback": false
+      }
+    },
+    {
+      "id": 17,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Google BigQuery",
+      "start_ms": 24.813,
+      "duration_ms": 0.148,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c1_0_f931900977f720b",
+          "c1_1_p0f02d216a9013a"
+        ],
+        "profile": "Google BigQuery",
+        "fallback": false
+      }
+    },
+    {
+      "id": 18,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Microsoft Fabric",
+      "start_ms": 25.013,
+      "duration_ms": 0.079,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c2_0_f00e34e85c14f9b"
+        ],
+        "profile": "Microsoft Fabric",
+        "fallback": false
+      }
+    },
+    {
+      "id": 19,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Snowflake",
+      "start_ms": 25.141,
+      "duration_ms": 0.057,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c3_0_f892983ce12546e"
+        ],
+        "profile": "Snowflake",
+        "fallback": false
+      }
+    },
+    {
+      "id": 20,
+      "parent": null,
+      "kind": "node",
+      "name": "verify",
+      "subject": "Databricks",
+      "start_ms": 25.339,
+      "duration_ms": 0.47,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 8,
+          "duplicates": 0,
+          "shared": 0,
+          "cited": 8
+        },
+        "followups": {},
+        "source_ids": [
+          "d7da2fb822c66e2",
+          "d3b70fbf9dd2c13",
+          "c0_0_f0fdc85d22ccef6",
+          "c0_1_p7e89c433940db6",
+          "c1_0_f931900977f720b",
+          "c1_1_p0f02d216a9013a",
+          "c2_0_f00e34e85c14f9b",
+          "c3_0_f892983ce12546e"
+        ],
+        "gaps": 2
+      }
+    },
+    {
+      "id": 21,
+      "parent": 20,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Databricks",
+      "start_ms": 25.342,
+      "duration_ms": 0.091,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 3
+      }
+    },
+    {
+      "id": 22,
+      "parent": 20,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Google BigQuery",
+      "start_ms": 25.436,
+      "duration_ms": 0.129,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 3
+      }
+    },
+    {
+      "id": 23,
+      "parent": 20,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Microsoft Fabric",
+      "start_ms": 25.568,
+      "duration_ms": 0.07,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 2
+      }
+    },
+    {
+      "id": 24,
+      "parent": 20,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Snowflake",
+      "start_ms": 25.64,
+      "duration_ms": 0.046,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 2
+      }
+    },
+    {
+      "id": 25,
+      "parent": null,
+      "kind": "node",
+      "name": "route",
+      "subject": "Databricks",
+      "start_ms": 25.909,
+      "duration_ms": 0.01,
+      "status": "ok",
+      "details": {
+        "selected": "tavily",
+        "ceiling": "tavily",
+        "suggested": "tavily",
+        "targets": {}
+      }
+    },
+    {
+      "id": 26,
+      "parent": null,
+      "kind": "node",
+      "name": "compile",
+      "subject": "Databricks",
+      "start_ms": 26.048,
+      "duration_ms": 0.225,
+      "status": "ok",
+      "details": {
+        "executed": "tavily",
+        "summary_ids": [
+          "d7da2fb822c66e2",
+          "c1_0_f931900977f720b",
+          "c0_0_f0fdc85d22ccef6"
+        ],
+        "action_ids": [
+          "c1_0_f931900977f720b",
+          "c0_0_f0fdc85d22ccef6"
+        ],
+        "source_ids": [
+          "d7da2fb822c66e2",
+          "d3b70fbf9dd2c13",
+          "c0_0_f0fdc85d22ccef6",
+          "c0_1_p7e89c433940db6",
+          "c1_0_f931900977f720b",
+          "c1_1_p0f02d216a9013a",
+          "c2_0_f00e34e85c14f9b",
+          "c3_0_f892983ce12546e"
+        ],
+        "warnings": 4
+      }
+    }
+  ],
+  "elapsed_ms": 26.431,
+  "requested": "auto",
+  "simulated": true,
+  "executed": "tavily",
+  "usage": {
+    "simulated": true,
+    "partial": false,
+    "model_calls": 0,
+    "model_limit": 0,
+    "searches": 8,
+    "search_limit": 8,
+    "tool_calls": 0,
+    "tool_limit": 0,
+    "delegations": {},
+    "notes": 0
+  },
+  "metrics": {
+    "elapsed_ms": 26,
+    "stage_ms": {
+      "Discovery": 22,
+      "Research": 3,
+      "Analysis and verification": 1,
+      "Briefing": 0
+    },
+    "cache_hits": 0,
+    "oldest_hit_seconds": 0,
+    "reuse_seconds": 599,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_calls": 0,
+    "keyless_searches": 0,
+    "search_receipts": 0,
+    "search_credits": 0,
+    "estimated_usd": null,
+    "accounted_usd": "0",
+    "held_usd": "0",
+    "before_fields": 10,
+    "after_fields": 10,
+    "added_fields": 0,
+    "lost_fields": 0,
+    "extra_searches": 0,
+    "extra_model_calls": 0
+  },
+  "case_id": "W4-11",
+  "version": "fc66274491ef0d9142c991db9c4bd0fa90dfd6db",
+  "dataset_sha256": "2e2c646daeb27c09e51fdd7e9069725038772a81368b50d89bb87c296b6aaec8",
+  "evaluation": {
+    "passed": true,
+    "actual": "briefing · Google BigQuery, Microsoft Fabric, Snowflake",
+    "outcome": "briefing",
+    "rivals": [
+      "Google BigQuery",
+      "Microsoft Fabric",
+      "Snowflake"
+    ],
+    "errors": [],
+    "failure": "",
+    "citations_correct": 6,
+    "citations_total": 6,
+    "retry": false,
+    "expected_retry": false,
+    "searches": 8,
+    "model_calls": 0,
+    "elapsed_ms": 26.431,
+    "trace": "reports/week4/traces/W4-11-improved.json"
+  },
+  "reference": {
+    "outcome": "briefing",
+    "rivals": [
+      "Snowflake",
+      "Google BigQuery",
+      "Microsoft Fabric"
+    ],
+    "deep_retry": false,
+    "category": null,
+    "evidence": [
+      "https://review.test/compare",
+      "https://guide.test/compare",
+      "https://databricks.com/overview",
+      "https://databricks.com/pricing"
+    ],
+    "no_price": false,
+    "forbidden": [],
+    "reason": "Both independent comparisons list these 3 suppliers of data warehouse. The target vendor provides a monthly rate."
+  },
+  "claim_checks": [
+    {
+      "company": "Databricks",
+      "claim": "Databricks offers data warehouse for enterprise workloads",
+      "id": "c0_0_f0fdc85d22ccef6",
+      "url": "https://databricks.com/overview",
+      "matched": true
+    },
+    {
+      "company": "Databricks",
+      "claim": "Databricks Starter USD 90 per month billed monthly",
+      "id": "c0_1_p7e89c433940db6",
+      "url": "https://databricks.com/pricing",
+      "matched": true
+    },
+    {
+      "company": "Google BigQuery",
+      "claim": "Google BigQuery offers data warehouse for enterprise workloads",
+      "id": "c1_0_f931900977f720b",
+      "url": "https://cloud.google.com/overview",
+      "matched": true
+    },
+    {
+      "company": "Google BigQuery",
+      "claim": "Google BigQuery Starter USD 90 per month billed monthly",
+      "id": "c1_1_p0f02d216a9013a",
+      "url": "https://cloud.google.com/pricing",
+      "matched": true
+    },
+    {
+      "company": "Microsoft Fabric",
+      "claim": "Microsoft Fabric offers data warehouse for enterprise workloads",
+      "id": "c2_0_f00e34e85c14f9b",
+      "url": "https://microsoft.com/overview",
+      "matched": true
+    },
+    {
+      "company": "Snowflake",
+      "claim": "Snowflake offers data warehouse for enterprise workloads",
+      "id": "c3_0_f892983ce12546e",
+      "url": "https://snowflake.com/overview",
+      "matched": true
+    }
+  ],
+  "error": ""
+}

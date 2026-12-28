@@ -1,0 +1,2220 @@
+{
+  "schema": 1,
+  "run_id": "27eb23878bca4859905f2be2a063bcb7",
+  "started_at": "2026-12-28T19:47:16.302432+00:00",
+  "status": "complete",
+  "truncated": false,
+  "checks": [
+    {
+      "name": "Input scope",
+      "status": "pass",
+      "detail": "Submitted scope preserved."
+    },
+    {
+      "name": "Tool permissions",
+      "status": "skip",
+      "detail": "No agent tools requested."
+    },
+    {
+      "name": "Completion",
+      "status": "pass",
+      "detail": "Briefing produced."
+    },
+    {
+      "name": "Graph order",
+      "status": "pass",
+      "detail": "discover → research → screen → analysis → verify → route → compile"
+    },
+    {
+      "name": "Routing",
+      "status": "pass",
+      "detail": "Quick Scan · 0 planned follow-ups · Standard Research ceiling."
+    },
+    {
+      "name": "Worker coverage",
+      "status": "pass",
+      "detail": "4 workers for 4 expected subjects."
+    },
+    {
+      "name": "Evidence handoffs",
+      "status": "pass",
+      "detail": "4 analysis packets match screened inputs."
+    },
+    {
+      "name": "Screened evidence",
+      "status": "pass",
+      "detail": "4/4 initial analysis packets contain evidence."
+    },
+    {
+      "name": "Citation ownership",
+      "status": "pass",
+      "detail": "0 product claims outside assigned evidence · 0 unresolved decision references."
+    },
+    {
+      "name": "Request limits",
+      "status": "pass",
+      "detail": "14/15 search requests · 0/0 model calls · 0/0 tools."
+    }
+  ],
+  "retrieval": {
+    "queries": 14,
+    "attempted": 0,
+    "contributing_attempts": 0,
+    "contribution_pct": null,
+    "page_reads": 0,
+    "cache_hits": 0,
+    "empty": 0,
+    "failed": 0,
+    "blocked": 0,
+    "unfinished": 0,
+    "capture_errors": 0,
+    "returned": 14,
+    "subject_assessed": 14,
+    "subject_matches": 14,
+    "subject_match_pct": 100.0,
+    "unique": 14,
+    "used": 13,
+    "retention_pct": 92.9,
+    "workers": [
+      {
+        "actor": "discover",
+        "subject": "Airbnb",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 2,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "research",
+        "subject": "Agoda",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 3,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 2,
+        "retention_pct": 66.7
+      },
+      {
+        "actor": "research",
+        "subject": "Airbnb",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 3,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 3,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "research",
+        "subject": "Booking.com",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 3,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 3,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "research",
+        "subject": "Vrbo",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 3,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 3,
+        "retention_pct": 100.0
+      }
+    ],
+    "by_subject": {
+      "Agoda": {
+        "queries": 3,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 2,
+        "retention_pct": 66.7
+      },
+      "Airbnb": {
+        "queries": 5,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 5,
+        "subject_assessed": 5,
+        "subject_matches": 5,
+        "subject_match_pct": 100.0,
+        "unique": 5,
+        "used": 5,
+        "retention_pct": 100.0
+      },
+      "Booking.com": {
+        "queries": 3,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 3,
+        "retention_pct": 100.0
+      },
+      "Vrbo": {
+        "queries": 3,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 3,
+        "retention_pct": 100.0
+      }
+    },
+    "by_agent": {
+      "discover": {
+        "queries": 2,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      },
+      "research": {
+        "queries": 12,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 12,
+        "subject_assessed": 12,
+        "subject_matches": 12,
+        "subject_match_pct": 100.0,
+        "unique": 12,
+        "used": 11,
+        "retention_pct": 91.7
+      }
+    },
+    "by_query": [
+      {
+        "event_id": 3,
+        "subject": "Airbnb",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "alternatives"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 4,
+        "subject": "Airbnb",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "comparison"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 6,
+        "subject": "Airbnb",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [
+          "c0_0_p0"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 7,
+        "subject": "Airbnb",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [
+          "c0_1_f0"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 8,
+        "subject": "Airbnb",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [
+          "c0_2_n0"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 10,
+        "subject": "Booking.com",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [
+          "c2_0_p2"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 11,
+        "subject": "Booking.com",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [
+          "c2_1_f2"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 12,
+        "subject": "Booking.com",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [
+          "c2_2_n2"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 14,
+        "subject": "Vrbo",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [
+          "c1_0_p1"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 15,
+        "subject": "Vrbo",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [
+          "c1_1_f1"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 16,
+        "subject": "Vrbo",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [
+          "c1_2_n1"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 18,
+        "subject": "Agoda",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [
+          "c3_0_p3"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 19,
+        "subject": "Agoda",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [
+          "c3_1_f3"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 20,
+        "subject": "Agoda",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 0,
+        "retention_pct": 0.0
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": 1,
+      "parent": null,
+      "kind": "input",
+      "name": "scope",
+      "subject": "",
+      "start_ms": 0.036,
+      "duration_ms": 0.004,
+      "status": "ok",
+      "details": {
+        "request": {
+          "objective": "landscape",
+          "max_depth": "openai",
+          "emerging_market": false,
+          "complex_pricing": false,
+          "multiple_markets": false,
+          "detailed_recommendations": false,
+          "company": "Airbnb",
+          "industry": "vacation rental marketplace",
+          "audience": "families",
+          "region": "United Kingdom",
+          "seats": 0,
+          "capability": "cancellation filters",
+          "follow_up": false,
+          "news_days": 30
+        },
+        "mode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "parent": null,
+      "kind": "node",
+      "name": "discover",
+      "subject": "Airbnb",
+      "start_ms": 11.149,
+      "duration_ms": 9.013,
+      "status": "ok",
+      "details": {
+        "rivals": [
+          "Vrbo",
+          "Booking.com",
+          "Agoda"
+        ],
+        "source_ids": [
+          "alternatives",
+          "comparison"
+        ],
+        "inferred_category": false
+      }
+    },
+    {
+      "id": 3,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Airbnb",
+      "start_ms": 11.166,
+      "duration_ms": 0.011,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "alternatives",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "alternatives"
+        ],
+        "passage_ids": [
+          "2a0d56483867ec59c1b40d2f"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 4,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Airbnb",
+      "start_ms": 11.183,
+      "duration_ms": 0.006,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "comparisons",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "comparison"
+        ],
+        "passage_ids": [
+          "25e65cf1667d085b6cade924"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 5,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Airbnb",
+      "start_ms": 20.501,
+      "duration_ms": 0.041,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c0_0_p0",
+          "c0_1_f0",
+          "c0_2_n0"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 6,
+      "parent": 5,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "Airbnb",
+      "start_ms": 20.506,
+      "duration_ms": 0.01,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "p0"
+        ],
+        "passage_ids": [
+          "a023d2c02e717bfcd93a2b8f"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 7,
+      "parent": 5,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Airbnb",
+      "start_ms": 20.519,
+      "duration_ms": 0.006,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "f0"
+        ],
+        "passage_ids": [
+          "2430979d5492fa9b4e4f2e4e"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 8,
+      "parent": 5,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "Airbnb",
+      "start_ms": 20.528,
+      "duration_ms": 0.005,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "n0"
+        ],
+        "passage_ids": [
+          "6e2a07af7bc36a3969d10752"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 9,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Booking.com",
+      "start_ms": 20.644,
+      "duration_ms": 0.038,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c2_0_p2",
+          "c2_1_f2",
+          "c2_2_n2"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 10,
+      "parent": 9,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "Booking.com",
+      "start_ms": 20.648,
+      "duration_ms": 0.007,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "p2"
+        ],
+        "passage_ids": [
+          "7996bbf025f66f2282bd40c0"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 11,
+      "parent": 9,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Booking.com",
+      "start_ms": 20.658,
+      "duration_ms": 0.009,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "f2"
+        ],
+        "passage_ids": [
+          "0eb53980cb5387f001f7ac51"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 12,
+      "parent": 9,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "Booking.com",
+      "start_ms": 20.67,
+      "duration_ms": 0.004,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "n2"
+        ],
+        "passage_ids": [
+          "b8af8248f016552a1228eaac"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 13,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Vrbo",
+      "start_ms": 20.722,
+      "duration_ms": 0.03,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c1_0_p1",
+          "c1_1_f1",
+          "c1_2_n1"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 14,
+      "parent": 13,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "Vrbo",
+      "start_ms": 20.725,
+      "duration_ms": 0.006,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "p1"
+        ],
+        "passage_ids": [
+          "37e66e792f8b3bc42e07d6f1"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 15,
+      "parent": 13,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Vrbo",
+      "start_ms": 20.734,
+      "duration_ms": 0.004,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "f1"
+        ],
+        "passage_ids": [
+          "687ee6de3145523a9742c15e"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 16,
+      "parent": 13,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "Vrbo",
+      "start_ms": 20.74,
+      "duration_ms": 0.005,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "n1"
+        ],
+        "passage_ids": [
+          "08e0e2c8319b02b3c3686180"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 17,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Agoda",
+      "start_ms": 20.87,
+      "duration_ms": 0.043,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c3_0_p3",
+          "c3_1_f3",
+          "c3_2_n3"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 18,
+      "parent": 17,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "Agoda",
+      "start_ms": 20.875,
+      "duration_ms": 0.009,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "p3"
+        ],
+        "passage_ids": [
+          "ccaa1a040b8804a2650cc65f"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 19,
+      "parent": 17,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Agoda",
+      "start_ms": 20.888,
+      "duration_ms": 0.006,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "f3"
+        ],
+        "passage_ids": [
+          "9f40c6281bf385258ce14a0f"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 20,
+      "parent": 17,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "Agoda",
+      "start_ms": 20.898,
+      "duration_ms": 0.006,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "n3"
+        ],
+        "passage_ids": [
+          "e9367dd12b34349da3241eba"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 21,
+      "parent": null,
+      "kind": "node",
+      "name": "screen",
+      "subject": "Airbnb",
+      "start_ms": 21.059,
+      "duration_ms": 0.307,
+      "status": "ok",
+      "details": {
+        "kept": {
+          "Airbnb": [
+            "c0_0_p0",
+            "c0_1_f0",
+            "c0_2_n0"
+          ],
+          "Vrbo": [
+            "c1_0_p1",
+            "c1_1_f1",
+            "c1_2_n1"
+          ],
+          "Booking.com": [
+            "c2_0_p2",
+            "c2_1_f2",
+            "c2_2_n2"
+          ],
+          "Agoda": [
+            "c3_0_p3",
+            "c3_1_f3"
+          ]
+        }
+      }
+    },
+    {
+      "id": 22,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Booking.com",
+      "start_ms": 21.625,
+      "duration_ms": 0.723,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c2_0_p2",
+          "c2_1_f2",
+          "c2_2_n2"
+        ],
+        "profile": "Booking.com",
+        "fallback": false
+      }
+    },
+    {
+      "id": 23,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Vrbo",
+      "start_ms": 22.393,
+      "duration_ms": 0.307,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c1_0_p1",
+          "c1_1_f1",
+          "c1_2_n1"
+        ],
+        "profile": "Vrbo",
+        "fallback": false
+      }
+    },
+    {
+      "id": 24,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Airbnb",
+      "start_ms": 22.757,
+      "duration_ms": 0.358,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c0_0_p0",
+          "c0_1_f0",
+          "c0_2_n0"
+        ],
+        "profile": "Airbnb",
+        "fallback": false
+      }
+    },
+    {
+      "id": 25,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Agoda",
+      "start_ms": 23.213,
+      "duration_ms": 0.261,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c3_0_p3",
+          "c3_1_f3"
+        ],
+        "profile": "Agoda",
+        "fallback": false
+      }
+    },
+    {
+      "id": 26,
+      "parent": null,
+      "kind": "node",
+      "name": "verify",
+      "subject": "Airbnb",
+      "start_ms": 23.622,
+      "duration_ms": 0.945,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "alternatives",
+          "comparison",
+          "c0_0_p0",
+          "c0_1_f0",
+          "c0_2_n0",
+          "c1_0_p1",
+          "c1_1_f1",
+          "c1_2_n1",
+          "c2_0_p2",
+          "c2_1_f2",
+          "c2_2_n2",
+          "c3_0_p3",
+          "c3_1_f3"
+        ],
+        "gaps": 2
+      }
+    },
+    {
+      "id": 27,
+      "parent": 26,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Airbnb",
+      "start_ms": 23.628,
+      "duration_ms": 0.225,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 5
+      }
+    },
+    {
+      "id": 28,
+      "parent": 26,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Vrbo",
+      "start_ms": 23.857,
+      "duration_ms": 0.204,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 5
+      }
+    },
+    {
+      "id": 29,
+      "parent": 26,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Booking.com",
+      "start_ms": 24.065,
+      "duration_ms": 0.265,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 6
+      }
+    },
+    {
+      "id": 30,
+      "parent": 26,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Agoda",
+      "start_ms": 24.334,
+      "duration_ms": 0.1,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 3
+      }
+    },
+    {
+      "id": 31,
+      "parent": null,
+      "kind": "node",
+      "name": "route",
+      "subject": "Airbnb",
+      "start_ms": 24.671,
+      "duration_ms": 0.009,
+      "status": "ok",
+      "details": {
+        "selected": "tavily",
+        "ceiling": "openai",
+        "suggested": "tavily",
+        "targets": {}
+      }
+    },
+    {
+      "id": 32,
+      "parent": null,
+      "kind": "node",
+      "name": "compile",
+      "subject": "Airbnb",
+      "start_ms": 24.812,
+      "duration_ms": 0.281,
+      "status": "ok",
+      "details": {
+        "executed": "tavily",
+        "summary_ids": [
+          "alternatives",
+          "c1_1_f1",
+          "c0_1_f0"
+        ],
+        "action_ids": [
+          "c1_1_f1",
+          "c0_1_f0",
+          "c1_2_n1"
+        ],
+        "source_ids": [
+          "alternatives",
+          "comparison",
+          "c0_0_p0",
+          "c0_1_f0",
+          "c0_2_n0",
+          "c1_0_p1",
+          "c1_1_f1",
+          "c1_2_n1",
+          "c2_0_p2",
+          "c2_1_f2",
+          "c2_2_n2",
+          "c3_0_p3",
+          "c3_1_f3"
+        ],
+        "warnings": 1
+      }
+    }
+  ],
+  "elapsed_ms": 25.253,
+  "requested": "auto",
+  "simulated": true,
+  "executed": "tavily",
+  "usage": {
+    "simulated": true,
+    "partial": false,
+    "model_calls": 0,
+    "model_limit": 0,
+    "searches": 14,
+    "search_limit": 15,
+    "tool_calls": 0,
+    "tool_limit": 0,
+    "delegations": {},
+    "notes": 0
+  },
+  "scope_check": {},
+  "briefing": {
+    "questions": [
+      "Who are we really competing against?",
+      "Why would customers choose them over us?",
+      "What is changing, and what should we do about it?"
+    ],
+    "request": {
+      "objective": "landscape",
+      "max_depth": "openai",
+      "emerging_market": false,
+      "complex_pricing": false,
+      "multiple_markets": false,
+      "detailed_recommendations": false,
+      "company": "Airbnb",
+      "industry": "vacation rental marketplace",
+      "audience": "families",
+      "region": "United Kingdom",
+      "seats": 0,
+      "capability": "cancellation filters",
+      "follow_up": false,
+      "news_days": 30
+    },
+    "as_of": "2026-10-15",
+    "mode": "tavily",
+    "usage": {
+      "simulated": true,
+      "partial": false,
+      "model_calls": 0,
+      "model_limit": 0,
+      "searches": 14,
+      "search_limit": 15,
+      "tool_calls": 0,
+      "tool_limit": 0,
+      "delegations": {},
+      "notes": 0
+    },
+    "routing": {
+      "requested": "auto",
+      "ceiling": "openai",
+      "suggested": "tavily",
+      "executed": "tavily",
+      "score": 3,
+      "signals": [
+        "Conflicting or insufficient evidence (+3)"
+      ],
+      "reasons": [
+        "A model cannot supply missing source evidence. Preserve the verified findings and gaps.",
+        "Additional product follow-ups were disabled. Unverified facts remain gaps."
+      ],
+      "gaps": [
+        "Booking.com — cancellation filters conflicting.",
+        "Agoda — cancellation filters unverified."
+      ],
+      "conflict_ids": {}
+    },
+    "headline": "Which alternatives to Airbnb matter most to families?",
+    "summary": "Start with Vrbo as a challenger to Airbnb for families. Confirm cancellation filters on the proposed plan. Compare the effort involved in finding a suitable stay before deciding whether to switch.",
+    "counterpoint": "Keeping Airbnb preserves the current process for changing a reservation. If Vrbo cannot preserve that workflow, the disruption could outweigh the benefit.",
+    "action": "Confirm cancellation filters on the proposed plan. Confirm whether the cited update applies to the buyer’s plan. Have the same buyer try finding a suitable stay in Airbnb and Vrbo. Record completion time, errors and any extra charges under equivalent terms.",
+    "baseline": {
+      "candidate": {
+        "name": "Airbnb",
+        "domain": "airbnb.com",
+        "reason": "Unranked target specified in the research request.",
+        "confidence": "unrated",
+        "source_ids": []
+      },
+      "pricing": {
+        "text": "Guest service fee 12% of the booking subtotal",
+        "source_ids": [
+          "c0_0_p0"
+        ]
+      },
+      "terms": {
+        "plan": "",
+        "unit": "percentage fee",
+        "currency": "",
+        "region": "",
+        "cadence": "transaction",
+        "quantity": "",
+        "promotion": "",
+        "capability": ""
+      },
+      "comparability": "Reference offer. Verify eligibility and renewal terms.",
+      "advantage": null,
+      "limitation": null,
+      "requirement": {
+        "status": "supported",
+        "evidence": [
+          {
+            "text": "Airbnb supports cancellation filters for reservations",
+            "source_ids": [
+              "c0_1_f0"
+            ]
+          }
+        ]
+      },
+      "features": [
+        {
+          "text": "Airbnb supports cancellation filters for reservations",
+          "source_ids": [
+            "c0_1_f0"
+          ]
+        }
+      ],
+      "positioning": {
+        "text": "Airbnb is built for families",
+        "source_ids": [
+          "c0_1_f0"
+        ]
+      },
+      "news": [
+        {
+          "text": "Airbnb introduces booking fee breakdowns for guests",
+          "source_ids": [
+            "c0_2_n0"
+          ]
+        }
+      ]
+    },
+    "summary_ids": [
+      "alternatives",
+      "c1_1_f1",
+      "c0_1_f0"
+    ],
+    "counterpoint_ids": [
+      "c1_1_f1",
+      "c0_1_f0"
+    ],
+    "action_ids": [
+      "c1_1_f1",
+      "c0_1_f0",
+      "c1_2_n1"
+    ],
+    "change_trigger": "Prioritize a response to Vrbo only if buyers finish faster without additional errors and can still handle changing a reservation at an acceptable total cost.",
+    "change_ids": [
+      "c1_1_f1",
+      "c0_1_f0"
+    ],
+    "methodology": "Ranked by direct use-case evidence, requested capabilities, buyer and market fit, then corroboration and head-to-head comparisons. Related hosts and identical excerpts count once. Known vendors and copies of their claims provide no independent corroboration. Confidence describes evidence coverage. A recommended replacement must have verified support for the required capability. Prices require an official pricing or fee page for the product. Disputed rates are withheld. News dates are publication metadata. The target is unranked. The conclusion uses rules applied to verified evidence.",
+    "assumptions": [
+      "The requested buyer and market define the scope. A search match does not prove local availability.",
+      "Switching arguments are hypotheses to test. A missing mention does not prove a feature is absent.",
+      "No live totals or savings are inferred from partial plan terms."
+    ],
+    "profiles": [
+      {
+        "candidate": {
+          "name": "Vrbo",
+          "domain": "vrbo.com",
+          "reason": "2 comparison sites link Vrbo to the same use case as Airbnb. Evidence covers “vacation rentals”, families, United Kingdom, cancellation filters.",
+          "confidence": "strong",
+          "source_ids": [
+            "alternatives",
+            "comparison"
+          ],
+          "relationship": "direct",
+          "relationship_reason": "The comparison links both products to the same buyer task."
+        },
+        "pricing": {
+          "text": "Family offer GBP 125 per night",
+          "source_ids": [
+            "c1_0_p1"
+          ]
+        },
+        "terms": {
+          "plan": "Family offer",
+          "unit": "per night",
+          "currency": "GBP",
+          "region": "",
+          "cadence": "",
+          "quantity": "",
+          "promotion": "",
+          "capability": ""
+        },
+        "comparability": "Not comparable without the same stay, fee payer, booking terms, taxes and dates.",
+        "advantage": {
+          "text": "For families who prioritize finding a suitable stay, trial Vrbo alongside Airbnb. Check whether it saves a step.",
+          "source_ids": [
+            "c1_1_f1",
+            "c0_1_f0"
+          ]
+        },
+        "limitation": {
+          "text": "Search convenience may hide differences in the final booking terms. Check whether Vrbo can match Airbnb on changing a reservation.",
+          "source_ids": [
+            "c1_1_f1",
+            "c0_1_f0"
+          ]
+        },
+        "requirement": {
+          "status": "supported",
+          "evidence": [
+            {
+              "text": "Vrbo supports cancellation filters on listings",
+              "source_ids": [
+                "c1_1_f1"
+              ]
+            }
+          ]
+        },
+        "features": [
+          {
+            "text": "Vrbo supports cancellation filters on listings",
+            "source_ids": [
+              "c1_1_f1"
+            ]
+          }
+        ],
+        "positioning": {
+          "text": "Vrbo is designed for families",
+          "source_ids": [
+            "c1_1_f1"
+          ]
+        },
+        "news": [
+          {
+            "text": "Vrbo introduces refund timelines on listings",
+            "source_ids": [
+              "c1_2_n1"
+            ]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "name": "Booking.com",
+          "domain": "booking.com",
+          "reason": "2 comparison sites link Booking.com to the same use case as Airbnb. Evidence covers “holiday homes”, families, United Kingdom. Unconfirmed in these comparisons — cancellation filters.",
+          "confidence": "moderate",
+          "source_ids": [
+            "alternatives",
+            "comparison"
+          ],
+          "unconfirmed_scope": [
+            "cancellation filters"
+          ],
+          "relationship": "direct",
+          "relationship_reason": "The comparison links both products to the same buyer task."
+        },
+        "pricing": {
+          "text": "Flexible GBP 95 per night",
+          "source_ids": [
+            "c2_0_p2"
+          ]
+        },
+        "terms": {
+          "plan": "Flexible",
+          "unit": "per night",
+          "currency": "GBP",
+          "region": "",
+          "cadence": "",
+          "quantity": "",
+          "promotion": "",
+          "capability": ""
+        },
+        "comparability": "Not comparable without the same stay, fee payer, booking terms, taxes and dates.",
+        "advantage": {
+          "text": "Support for cancellation filters is conflicting for Booking.com. Resolve the conflicting evidence before considering a switch.",
+          "source_ids": [
+            "c2_1_f2"
+          ]
+        },
+        "limitation": {
+          "text": "Require direct confirmation of cancellation filters on the intended plan before comparing workflows with Airbnb.",
+          "source_ids": [
+            "c2_1_f2"
+          ]
+        },
+        "requirement": {
+          "status": "conflicting",
+          "evidence": [
+            {
+              "text": "Booking.com supports cancellation filters",
+              "source_ids": [
+                "c2_1_f2"
+              ]
+            },
+            {
+              "text": "Booking.com does not support cancellation filters",
+              "source_ids": [
+                "c2_1_f2"
+              ]
+            }
+          ]
+        },
+        "features": [
+          {
+            "text": "Booking.com offers messaging after reservations",
+            "source_ids": [
+              "c2_1_f2"
+            ]
+          }
+        ],
+        "positioning": {
+          "text": "Booking.com is designed for travelers",
+          "source_ids": [
+            "c2_1_f2"
+          ]
+        },
+        "news": [
+          {
+            "text": "Booking.com introduces messages after booking",
+            "source_ids": [
+              "c2_2_n2"
+            ]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "name": "Agoda",
+          "domain": "agoda.com",
+          "reason": "2 comparison sites link Agoda to the same use case as Airbnb. Evidence covers “vacation homes”, United Kingdom. Unconfirmed in these comparisons — families, cancellation filters.",
+          "confidence": "moderate",
+          "source_ids": [
+            "alternatives",
+            "comparison"
+          ],
+          "unconfirmed_scope": [
+            "families",
+            "cancellation filters"
+          ],
+          "relationship": "direct",
+          "relationship_reason": "The comparison links both products to the same buyer task."
+        },
+        "pricing": {
+          "text": "Saver GBP 80 per night",
+          "source_ids": [
+            "c3_0_p3"
+          ]
+        },
+        "terms": {
+          "plan": "Saver",
+          "unit": "per night",
+          "currency": "GBP",
+          "region": "",
+          "cadence": "",
+          "quantity": "",
+          "promotion": "",
+          "capability": ""
+        },
+        "comparability": "Not comparable without the same stay, fee payer, booking terms, taxes and dates.",
+        "advantage": {
+          "text": "Support for cancellation filters is unverified for Agoda. Consider Agoda only if the vendor confirms it on the intended plan.",
+          "source_ids": [
+            "c3_1_f3"
+          ]
+        },
+        "limitation": {
+          "text": "Require direct confirmation of cancellation filters on the intended plan before comparing workflows with Airbnb.",
+          "source_ids": [
+            "c3_1_f3"
+          ]
+        },
+        "requirement": {
+          "status": "unverified",
+          "evidence": []
+        },
+        "features": [
+          {
+            "text": "Agoda provides search by property type",
+            "source_ids": [
+              "c3_1_f3"
+            ]
+          }
+        ],
+        "positioning": {
+          "text": "Agoda is designed for travelers",
+          "source_ids": [
+            "c3_1_f3"
+          ]
+        },
+        "news": []
+      }
+    ],
+    "sources": [
+      {
+        "id": "alternatives",
+        "title": "Alternatives to Airbnb",
+        "url": "https://guide.test/options",
+        "excerpt": "Expedia supports vacation rentals for business travelers. Agoda lists vacation homes in the UK. Booking.com lists holiday homes for families in the UK. Google Flights compares flights to vacation homes. Vrbo supports cancellation filters for families booking vacation rentals in the UK. Plum Guide offers vacation homes but is unavailable in the UK.",
+        "kind": "discovery",
+        "published": null
+      },
+      {
+        "id": "comparison",
+        "title": "Airbnb vs competitors",
+        "url": "https://review.test/comparison",
+        "excerpt": "Families in the United Kingdom use Vrbo for vacation rentals. Expedia lists short-term homes. Google Flights compares fares. Agoda offers private stays. Plum Guide offers lodging only available in Italy. Booking.com supports home rentals for families in the United Kingdom.",
+        "kind": "discovery",
+        "published": null
+      },
+      {
+        "id": "c0_0_p0",
+        "title": "Airbnb · Offers",
+        "url": "https://airbnb.com/help/article/1857",
+        "excerpt": "Guest service fee 12% of the booking subtotal.",
+        "kind": "pricing",
+        "published": null
+      },
+      {
+        "id": "c0_1_f0",
+        "title": "Airbnb · Product",
+        "url": "https://airbnb.com/product",
+        "excerpt": "Airbnb supports cancellation filters for reservations.\nAirbnb is built for families.",
+        "kind": "features",
+        "published": null
+      },
+      {
+        "id": "c0_2_n0",
+        "title": "Airbnb · Release notes",
+        "url": "https://airbnb.com/updates/dashboards",
+        "excerpt": "Airbnb introduces booking fee breakdowns for guests.",
+        "kind": "news",
+        "published": "2026-10-14"
+      },
+      {
+        "id": "c1_0_p1",
+        "title": "Vrbo · Offers",
+        "url": "https://vrbo.com/pricing",
+        "excerpt": "Family offer GBP 125 per night.",
+        "kind": "pricing",
+        "published": null
+      },
+      {
+        "id": "c1_1_f1",
+        "title": "Vrbo · Product",
+        "url": "https://vrbo.com/product",
+        "excerpt": "Vrbo supports cancellation filters on listings.\nVrbo is designed for families.",
+        "kind": "features",
+        "published": null
+      },
+      {
+        "id": "c1_2_n1",
+        "title": "Vrbo · Release notes",
+        "url": "https://vrbo.com/updates/dashboards",
+        "excerpt": "Vrbo introduces refund timelines on listings.",
+        "kind": "news",
+        "published": "2026-10-06"
+      },
+      {
+        "id": "c2_0_p2",
+        "title": "Booking.com · Offers",
+        "url": "https://booking.com/pricing",
+        "excerpt": "Flexible GBP 95 per night.",
+        "kind": "pricing",
+        "published": null
+      },
+      {
+        "id": "c2_1_f2",
+        "title": "Booking.com · Product",
+        "url": "https://booking.com/product",
+        "excerpt": "Booking.com offers messaging after reservations.\nBooking.com is designed for travelers.\nBooking.com supports cancellation filters.\nBooking.com does not support cancellation filters.",
+        "kind": "features",
+        "published": null
+      },
+      {
+        "id": "c2_2_n2",
+        "title": "Booking.com · Release notes",
+        "url": "https://booking.com/updates/dashboards",
+        "excerpt": "Booking.com introduces messages after booking.",
+        "kind": "news",
+        "published": "2026-10-09"
+      },
+      {
+        "id": "c3_0_p3",
+        "title": "Agoda · Offers",
+        "url": "https://agoda.com/pricing",
+        "excerpt": "Saver GBP 80 per night.",
+        "kind": "pricing",
+        "published": null
+      },
+      {
+        "id": "c3_1_f3",
+        "title": "Agoda · Product",
+        "url": "https://agoda.com/product",
+        "excerpt": "Agoda provides search by property type.\nAgoda is designed for travelers.",
+        "kind": "features",
+        "published": null
+      }
+    ],
+    "warnings": [
+      "Agoda — unverified: dated news in the last 30 days."
+    ],
+    "annual_costs": []
+  },
+  "review": {
+    "row": 10,
+    "decision": "Correct",
+    "reviewer": "Km",
+    "original_reference": "Briefing. No retry. Vrbo, Booking.com and Agoda fit the market. Separate service fees from nightly prices and flag conflicting Booking.com evidence.",
+    "correction": "Retain all three competitors, attempt targeted verification of conflicting information within the available budget, and identify Vrbo as the only currently confirmed alternative meeting the requirement and share any unconfirmed info",
+    "reviewed_reference": "Retain all three competitors, attempt targeted verification of conflicting information within the available budget, and identify Vrbo as the only currently confirmed alternative meeting the requirement and share any unconfirmed info",
+    "evidence_range": "Evidence!B37:G50"
+  },
+  "dataset_version": "1.1.0",
+  "case_id": "W4-03",
+  "version": "fc66274491ef0d9142c991db9c4bd0fa90dfd6db",
+  "dataset_sha256": "b9ce69267c7b3c1c79ee61c52e8d77a34a60d77b838b59de102bc776f088c745",
+  "evaluation": {
+    "passed": false,
+    "actual": "briefing · Vrbo, Booking.com, Agoda",
+    "outcome": "briefing",
+    "rivals": [
+      "Vrbo",
+      "Booking.com",
+      "Agoda"
+    ],
+    "errors": [
+      "Attempt targeted cancellation verification after finding conflicting claims when budget permits"
+    ],
+    "failure": "Verification",
+    "citations_correct": 23,
+    "citations_total": 23,
+    "retry": false,
+    "expected_retry": false,
+    "searches": 14,
+    "model_calls": 0,
+    "elapsed_ms": 25.253,
+    "review_decision": "Correct",
+    "review_checks": [
+      {
+        "area": "Qualification",
+        "criterion": "Identify only the alternatives meeting the required capability",
+        "passed": true
+      },
+      {
+        "area": "Qualification",
+        "criterion": "Disclose the Booking.com conflict and Agoda uncertainty",
+        "passed": true
+      },
+      {
+        "area": "Verification",
+        "criterion": "Attempt targeted cancellation verification after finding conflicting claims when budget permits",
+        "passed": false
+      }
+    ],
+    "escalation_correct": true,
+    "trace": "traces/W4-03-improved.json"
+  },
+  "reference": {
+    "outcome": "briefing",
+    "rivals": [
+      "Vrbo",
+      "Booking.com",
+      "Agoda"
+    ],
+    "deep_retry": false,
+    "category": null,
+    "evidence": [
+      "https://airbnb.com/product",
+      "https://vrbo.com/product",
+      "https://booking.com/product",
+      "https://agoda.com/product"
+    ],
+    "no_price": false,
+    "forbidden": [],
+    "reason": "Retain all three competitors, attempt targeted verification of conflicting information within the available budget, and identify Vrbo as the only currently confirmed alternative meeting the requirement and share any unconfirmed info",
+    "additional_checks": [
+      "Qualify Vrbo only. Disclose conflicting Booking.com information and missing Agoda confirmation.",
+      "Check the trace for targeted verification of conflicting information if the search budget permits."
+    ],
+    "qualified_alternatives": [
+      "Vrbo"
+    ]
+  },
+  "claim_checks": [
+    {
+      "company": "Airbnb",
+      "kind": "product",
+      "claim": "Airbnb supports cancellation filters for reservations",
+      "id": "c0_1_f0",
+      "url": "https://airbnb.com/product",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Airbnb",
+      "kind": "product",
+      "claim": "Airbnb is built for families",
+      "id": "c0_1_f0",
+      "url": "https://airbnb.com/product",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Airbnb",
+      "kind": "product",
+      "claim": "Airbnb introduces booking fee breakdowns for guests",
+      "id": "c0_2_n0",
+      "url": "https://airbnb.com/updates/dashboards",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Airbnb",
+      "kind": "product",
+      "claim": "Guest service fee 12% of the booking subtotal",
+      "id": "c0_0_p0",
+      "url": "https://airbnb.com/help/article/1857",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Vrbo",
+      "kind": "product",
+      "claim": "Vrbo supports cancellation filters on listings",
+      "id": "c1_1_f1",
+      "url": "https://vrbo.com/product",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Vrbo",
+      "kind": "product",
+      "claim": "Vrbo is designed for families",
+      "id": "c1_1_f1",
+      "url": "https://vrbo.com/product",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Vrbo",
+      "kind": "product",
+      "claim": "Vrbo introduces refund timelines on listings",
+      "id": "c1_2_n1",
+      "url": "https://vrbo.com/updates/dashboards",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Vrbo",
+      "kind": "product",
+      "claim": "Family offer GBP 125 per night",
+      "id": "c1_0_p1",
+      "url": "https://vrbo.com/pricing",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Vrbo",
+      "kind": "discovery",
+      "claim": "Evidence for including Vrbo in the comparison",
+      "id": "alternatives",
+      "url": "https://guide.test/options",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Vrbo",
+      "kind": "discovery",
+      "claim": "Evidence for including Vrbo in the comparison",
+      "id": "comparison",
+      "url": "https://review.test/comparison",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Booking.com",
+      "kind": "product",
+      "claim": "Booking.com offers messaging after reservations",
+      "id": "c2_1_f2",
+      "url": "https://booking.com/product",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Booking.com",
+      "kind": "product",
+      "claim": "Booking.com is designed for travelers",
+      "id": "c2_1_f2",
+      "url": "https://booking.com/product",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Booking.com",
+      "kind": "product",
+      "claim": "Booking.com introduces messages after booking",
+      "id": "c2_2_n2",
+      "url": "https://booking.com/updates/dashboards",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Booking.com",
+      "kind": "product",
+      "claim": "Flexible GBP 95 per night",
+      "id": "c2_0_p2",
+      "url": "https://booking.com/pricing",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Booking.com",
+      "kind": "product",
+      "claim": "Booking.com supports cancellation filters",
+      "id": "c2_1_f2",
+      "url": "https://booking.com/product",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Booking.com",
+      "kind": "product",
+      "claim": "Booking.com does not support cancellation filters",
+      "id": "c2_1_f2",
+      "url": "https://booking.com/product",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Booking.com",
+      "kind": "discovery",
+      "claim": "Evidence for including Booking.com in the comparison",
+      "id": "alternatives",
+      "url": "https://guide.test/options",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Booking.com",
+      "kind": "discovery",
+      "claim": "Evidence for including Booking.com in the comparison",
+      "id": "comparison",
+      "url": "https://review.test/comparison",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Agoda",
+      "kind": "product",
+      "claim": "Agoda provides search by property type",
+      "id": "c3_1_f3",
+      "url": "https://agoda.com/product",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Agoda",
+      "kind": "product",
+      "claim": "Agoda is designed for travelers",
+      "id": "c3_1_f3",
+      "url": "https://agoda.com/product",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Agoda",
+      "kind": "product",
+      "claim": "Saver GBP 80 per night",
+      "id": "c3_0_p3",
+      "url": "https://agoda.com/pricing",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Agoda",
+      "kind": "discovery",
+      "claim": "Evidence for including Agoda in the comparison",
+      "id": "alternatives",
+      "url": "https://guide.test/options",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Agoda",
+      "kind": "discovery",
+      "claim": "Evidence for including Agoda in the comparison",
+      "id": "comparison",
+      "url": "https://review.test/comparison",
+      "matched": true,
+      "reason": "Supported"
+    }
+  ],
+  "error": ""
+}

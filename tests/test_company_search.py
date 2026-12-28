@@ -217,6 +217,31 @@ class CompanySearchTests(TestCase):
             self.execute()
         self.assertLessEqual(self.search.call_count, 8)
 
+    def test_select_namesake_updates_draft_and_waits_for_submission(self):
+        self.overviews = FACTORY + SERVICE
+        self.market = []
+        app = AppTest.from_file("../app.py", default_timeout=12).run()
+        next(s for s in app.selectbox if s.label == "Maximum allowed depth").select("tavily").run()
+        app.text_input[0].set_value("Windglass")
+        app.button(key="run_research").click().run()
+        self.assertFalse(app.exception)
+        before = self.search.call_count
+        buttons = [b for b in app.button if b.label.startswith("Use windglass.")]
+        self.assertEqual(len(buttons), 2)
+        next(b for b in buttons if "windglass.io" in b.label).click().run()
+        self.assertFalse(app.exception)
+        self.assertEqual(self.search.call_count, before)
+        self.assertEqual(
+            next(x for x in app.text_input if x.label == "Product category").value,
+            "fleet maintenance services",
+        )
+        self.overviews = SERVICE + FACTORY
+        app.button(key="run_research").click().run()
+        self.assertFalse(app.exception)
+        self.assertGreater(self.search.call_count, before)
+        self.assertEqual(app.session_state.briefing.baseline.candidate.domain, "windglass.io")
+        self.model.assert_not_called()
+
     def test_real_streamlit_form_and_export_keep_market_context_separate(self):
         app = AppTest.from_file("../app.py", default_timeout=12).run()
         next(s for s in app.selectbox if s.label == "Maximum allowed depth").select("tavily").run()

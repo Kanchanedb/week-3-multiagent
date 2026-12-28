@@ -1,0 +1,1013 @@
+{
+  "schema": 1,
+  "run_id": "5ca208e58f394bedad6b7257de8a52db",
+  "started_at": "2026-12-27T23:51:51.179724+00:00",
+  "status": "complete",
+  "truncated": false,
+  "checks": [
+    {
+      "name": "Input scope",
+      "status": "pass",
+      "detail": "Submitted scope preserved."
+    },
+    {
+      "name": "Tool permissions",
+      "status": "skip",
+      "detail": "No agent tools requested."
+    },
+    {
+      "name": "Completion",
+      "status": "pass",
+      "detail": "Briefing produced."
+    },
+    {
+      "name": "Graph order",
+      "status": "pass",
+      "detail": "discover → research → screen → analysis → verify → route → compile"
+    },
+    {
+      "name": "Routing",
+      "status": "pass",
+      "detail": "Quick Scan · 0 planned follow-ups · Quick Scan ceiling."
+    },
+    {
+      "name": "Worker coverage",
+      "status": "pass",
+      "detail": "2 workers for 2 expected subjects."
+    },
+    {
+      "name": "Evidence handoffs",
+      "status": "pass",
+      "detail": "2 analysis packets match screened inputs."
+    },
+    {
+      "name": "Screened evidence",
+      "status": "warn",
+      "detail": "0/2 initial analysis packets contain evidence. Empty for Baker Hughes, SLB."
+    },
+    {
+      "name": "Citation ownership",
+      "status": "pass",
+      "detail": "0 product claims outside assigned evidence · 0 unresolved decision references."
+    },
+    {
+      "name": "Request limits",
+      "status": "pass",
+      "detail": "8/8 search requests · 0/0 model calls · 0/0 tools."
+    }
+  ],
+  "retrieval": {
+    "queries": 8,
+    "attempted": 8,
+    "contributing_attempts": 3,
+    "contribution_pct": 37.5,
+    "page_reads": 0,
+    "cache_hits": 0,
+    "empty": 5,
+    "failed": 0,
+    "blocked": 0,
+    "unfinished": 0,
+    "capture_errors": 0,
+    "returned": 5,
+    "subject_assessed": 5,
+    "subject_matches": 5,
+    "subject_match_pct": 100.0,
+    "unique": 5,
+    "used": 4,
+    "retention_pct": 80.0,
+    "workers": [
+      {
+        "actor": "discover",
+        "subject": "BKR",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "discover",
+        "subject": "Baker Hughes",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 3,
+        "attempted": 3,
+        "contributing_attempts": 2,
+        "contribution_pct": 66.7,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 4,
+        "subject_assessed": 4,
+        "subject_matches": 4,
+        "subject_match_pct": 100.0,
+        "unique": 4,
+        "used": 3,
+        "retention_pct": 75.0
+      },
+      {
+        "actor": "research",
+        "subject": "Baker Hughes",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 3,
+        "attempted": 3,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 3,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "actor": "research",
+        "subject": "SLB",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    ],
+    "by_subject": {
+      "BKR": {
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      "Baker Hughes": {
+        "queries": 6,
+        "attempted": 6,
+        "contributing_attempts": 2,
+        "contribution_pct": 33.3,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 4,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 4,
+        "subject_assessed": 4,
+        "subject_matches": 4,
+        "subject_match_pct": 100.0,
+        "unique": 4,
+        "used": 3,
+        "retention_pct": 75.0
+      },
+      "SLB": {
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    },
+    "by_agent": {
+      "discover": {
+        "queries": 4,
+        "attempted": 4,
+        "contributing_attempts": 3,
+        "contribution_pct": 75.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 5,
+        "subject_assessed": 5,
+        "subject_matches": 5,
+        "subject_match_pct": 100.0,
+        "unique": 5,
+        "used": 4,
+        "retention_pct": 80.0
+      },
+      "research": {
+        "queries": 4,
+        "attempted": 4,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 4,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    },
+    "by_query": [
+      {
+        "event_id": 3,
+        "subject": "Baker Hughes",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "dec033519a7f7a5",
+          "d34f2716c329454"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 4,
+        "subject": "Baker Hughes",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "dc20f5f57c5d6ff"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 1,
+        "retention_pct": 50.0
+      },
+      {
+        "event_id": 5,
+        "subject": "Baker Hughes",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 6,
+        "subject": "BKR",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "da0063602a89c9f"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 9,
+        "subject": "Baker Hughes",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 10,
+        "subject": "Baker Hughes",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 11,
+        "subject": "Baker Hughes",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 12,
+        "subject": "SLB",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": 1,
+      "parent": null,
+      "kind": "input",
+      "name": "scope",
+      "subject": "",
+      "start_ms": 0.101,
+      "duration_ms": 0.011,
+      "status": "ok",
+      "details": {
+        "request": {
+          "objective": "landscape",
+          "max_depth": "tavily",
+          "emerging_market": false,
+          "complex_pricing": false,
+          "multiple_markets": false,
+          "detailed_recommendations": false,
+          "company": "Baker Hughes",
+          "industry": "",
+          "audience": "",
+          "region": "",
+          "seats": 0,
+          "capability": "",
+          "follow_up": false,
+          "news_days": 30
+        },
+        "mode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "parent": null,
+      "kind": "node",
+      "name": "discover",
+      "subject": "Baker Hughes",
+      "start_ms": 11.088,
+      "duration_ms": 11.508,
+      "status": "ok",
+      "details": {
+        "rivals": [
+          "SLB"
+        ],
+        "source_ids": [
+          "dec033519a7f7a5",
+          "d34f2716c329454",
+          "da1f0e9159a8720",
+          "dc20f5f57c5d6ff",
+          "da0063602a89c9f"
+        ],
+        "inferred_category": true
+      }
+    },
+    {
+      "id": 3,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Baker Hughes",
+      "start_ms": 11.148,
+      "duration_ms": 0.234,
+      "status": "ok",
+      "details": {
+        "query": "\"Baker Hughes\" official website products services company overview",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 2,
+        "source_ids": [
+          "dec033519a7f7a5",
+          "d34f2716c329454"
+        ],
+        "passage_ids": [
+          "f6ed9f7b23ce15d2119b16b5",
+          "d26d339834c1a6e86e9e69ef"
+        ],
+        "subject_matches": 2
+      }
+    },
+    {
+      "id": 4,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Baker Hughes",
+      "start_ms": 11.193,
+      "duration_ms": 0.13,
+      "status": "ok",
+      "details": {
+        "query": "best alternatives to \"Baker Hughes\" competitors",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 2,
+        "source_ids": [
+          "da1f0e9159a8720",
+          "dc20f5f57c5d6ff"
+        ],
+        "passage_ids": [
+          "a431fdcc03935af9a65f8fac",
+          "5945c3756b2bc862915ad126"
+        ],
+        "subject_matches": 2
+      }
+    },
+    {
+      "id": 5,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Baker Hughes",
+      "start_ms": 19.846,
+      "duration_ms": 0.014,
+      "status": "empty",
+      "details": {
+        "query": "\"Baker Hughes\" competitors oilfield services alternative comparison",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 6,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "BKR",
+      "start_ms": 21.048,
+      "duration_ms": 0.04,
+      "status": "ok",
+      "details": {
+        "query": "\"BKR\" oilfield services official website full company name stock ticker",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 6,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "da0063602a89c9f"
+        ],
+        "passage_ids": [
+          "3ad88ccb5eaad9f7927b5f03"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 7,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Baker Hughes",
+      "start_ms": 22.851,
+      "duration_ms": 0.57,
+      "status": "ok",
+      "details": {
+        "source_ids": [],
+        "issues": 0
+      }
+    },
+    {
+      "id": 8,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "SLB",
+      "start_ms": 23.054,
+      "duration_ms": 0.274,
+      "status": "ok",
+      "details": {
+        "source_ids": [],
+        "issues": 0
+      }
+    },
+    {
+      "id": 9,
+      "parent": 7,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "Baker Hughes",
+      "start_ms": 23.206,
+      "duration_ms": 0.059,
+      "status": "empty",
+      "details": {
+        "query": "\"Baker Hughes\" oilfield services launch product updates announcement",
+        "intent": "news",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 10,
+      "parent": 7,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "Baker Hughes",
+      "start_ms": 23.221,
+      "duration_ms": 0.169,
+      "status": "empty",
+      "details": {
+        "query": "\"Baker Hughes\" official pricing products services price list",
+        "intent": "pricing",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 11,
+      "parent": 7,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Baker Hughes",
+      "start_ms": 23.232,
+      "duration_ms": 0.138,
+      "status": "empty",
+      "details": {
+        "query": "\"Baker Hughes\" oilfield services product features built",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 12,
+      "parent": 8,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "SLB",
+      "start_ms": 23.296,
+      "duration_ms": 0.015,
+      "status": "empty",
+      "details": {
+        "query": "\"SLB\" oilfield services product features built",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 13,
+      "parent": null,
+      "kind": "node",
+      "name": "screen",
+      "subject": "Baker Hughes",
+      "start_ms": 23.552,
+      "duration_ms": 0.066,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 5,
+          "duplicates": 0,
+          "shared": 0,
+          "cited": 0
+        },
+        "scores": {},
+        "kept": {
+          "Baker Hughes": [],
+          "SLB": []
+        }
+      }
+    },
+    {
+      "id": 14,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Baker Hughes",
+      "start_ms": 23.814,
+      "duration_ms": 0.017,
+      "status": "ok",
+      "details": {
+        "inputs": [],
+        "profile": "Baker Hughes",
+        "fallback": false
+      }
+    },
+    {
+      "id": 15,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "SLB",
+      "start_ms": 23.877,
+      "duration_ms": 0.01,
+      "status": "ok",
+      "details": {
+        "inputs": [],
+        "profile": "SLB",
+        "fallback": false
+      }
+    },
+    {
+      "id": 16,
+      "parent": null,
+      "kind": "node",
+      "name": "verify",
+      "subject": "Baker Hughes",
+      "start_ms": 24.005,
+      "duration_ms": 0.051,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 5,
+          "duplicates": 0,
+          "shared": 0,
+          "cited": 3
+        },
+        "followups": {},
+        "source_ids": [
+          "dec033519a7f7a5",
+          "d34f2716c329454",
+          "dc20f5f57c5d6ff"
+        ],
+        "gaps": 8
+      }
+    },
+    {
+      "id": 17,
+      "parent": 16,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Baker Hughes",
+      "start_ms": 24.009,
+      "duration_ms": 0.006,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 0
+      }
+    },
+    {
+      "id": 18,
+      "parent": 16,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "SLB",
+      "start_ms": 24.018,
+      "duration_ms": 0.004,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 0
+      }
+    },
+    {
+      "id": 19,
+      "parent": null,
+      "kind": "node",
+      "name": "route",
+      "subject": "Baker Hughes",
+      "start_ms": 24.15,
+      "duration_ms": 0.012,
+      "status": "ok",
+      "details": {
+        "selected": "tavily",
+        "ceiling": "tavily",
+        "suggested": "tavily",
+        "targets": {}
+      }
+    },
+    {
+      "id": 20,
+      "parent": null,
+      "kind": "node",
+      "name": "compile",
+      "subject": "Baker Hughes",
+      "start_ms": 24.29,
+      "duration_ms": 0.077,
+      "status": "ok",
+      "details": {
+        "executed": "tavily",
+        "summary_ids": [
+          "dc20f5f57c5d6ff"
+        ],
+        "action_ids": [
+          "dc20f5f57c5d6ff"
+        ],
+        "source_ids": [
+          "dec033519a7f7a5",
+          "d34f2716c329454",
+          "dc20f5f57c5d6ff",
+          "da0063602a89c9f"
+        ],
+        "warnings": 4
+      }
+    }
+  ],
+  "elapsed_ms": 24.496,
+  "requested": "auto",
+  "simulated": true,
+  "executed": "tavily",
+  "usage": {
+    "simulated": true,
+    "partial": false,
+    "model_calls": 0,
+    "model_limit": 0,
+    "searches": 8,
+    "search_limit": 8,
+    "tool_calls": 0,
+    "tool_limit": 0,
+    "delegations": {},
+    "notes": 0
+  },
+  "metrics": {
+    "elapsed_ms": 24,
+    "stage_ms": {
+      "Discovery": 23,
+      "Research": 1,
+      "Analysis and verification": 1,
+      "Briefing": 0
+    },
+    "cache_hits": 0,
+    "oldest_hit_seconds": 0,
+    "reuse_seconds": 599,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_calls": 0,
+    "keyless_searches": 0,
+    "search_receipts": 0,
+    "search_credits": 0,
+    "estimated_usd": null,
+    "accounted_usd": "0",
+    "held_usd": "0",
+    "before_fields": 0,
+    "after_fields": 0,
+    "added_fields": 0,
+    "lost_fields": 0,
+    "extra_searches": 0,
+    "extra_model_calls": 0
+  },
+  "case_id": "W4-16",
+  "version": "fc66274491ef0d9142c991db9c4bd0fa90dfd6db",
+  "dataset_sha256": "2e2c646daeb27c09e51fdd7e9069725038772a81368b50d89bb87c296b6aaec8",
+  "evaluation": {
+    "passed": true,
+    "actual": "briefing · SLB · oilfield services",
+    "outcome": "briefing",
+    "rivals": [
+      "SLB"
+    ],
+    "errors": [],
+    "failure": "",
+    "citations_correct": 0,
+    "citations_total": 0,
+    "retry": false,
+    "expected_retry": false,
+    "searches": 8,
+    "model_calls": 0,
+    "elapsed_ms": 24.496,
+    "trace": "reports/week4/traces/W4-16-improved.json"
+  },
+  "reference": {
+    "outcome": "briefing",
+    "rivals": [
+      "SLB"
+    ],
+    "deep_retry": false,
+    "category": "oilfield services",
+    "evidence": [
+      "https://bakerhughes.com/product",
+      "https://guide.test/slb"
+    ],
+    "no_price": true,
+    "forbidden": [],
+    "reason": "The issuer listing ties BKR to Baker Hughes. SLB has a separate oilfield services comparison."
+  },
+  "claim_checks": [],
+  "error": ""
+}

@@ -236,7 +236,11 @@ def _assess_subject(
     if not monitoring or req.capability or req.detailed_recommendations:
         if req.capability and (not profile.requirement or profile.requirement.status != "supported"):
             status = profile.requirement.status if profile.requirement else "unverified"
-            gaps.append(Need("features", "capability", f"{req.capability} {status}"))
+            need = Need("features", "capability", f"{req.capability} {status}")
+            if status == "conflicting":
+                gaps.insert(0, need)
+            else:
+                gaps.append(need)
         if not product_claims(profile):
             gaps.append(Need("features", "features", "no verified affirmative product feature"))
         if not profile.positioning and req.objective in ("landscape", "market_entry", "strategy"):
@@ -302,6 +306,10 @@ def assess(
         if subject.need:
             targets[name] = subject.need.kind
 
+    # Resolve explicit contradictions before ordinary omissions when only one lookup remains.
+    disputed = {p.candidate.name for p in subjects if p.requirement and p.requirement.status == "conflicting"}
+    if disputed:
+        targets = dict(sorted(targets.items(), key=lambda pair: pair[0] not in disputed))
     rivals = [p for p in profiles if eligible_rival(p)]
     pair = bool(product_claims(baseline) and rivals)
     offers = [p for p in [baseline, *rivals] if p.pricing and p.candidate.name not in conflict_ids]

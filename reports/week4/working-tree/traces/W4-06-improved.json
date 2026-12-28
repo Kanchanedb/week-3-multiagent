@@ -1,0 +1,1329 @@
+{
+  "schema": 1,
+  "run_id": "3a686963a18f4aeca7dd1e2661b34934",
+  "started_at": "2026-12-28T20:16:12.245351+00:00",
+  "status": "complete",
+  "truncated": false,
+  "checks": [
+    {
+      "name": "Input scope",
+      "status": "pass",
+      "detail": "Submitted scope preserved."
+    },
+    {
+      "name": "Tool permissions",
+      "status": "skip",
+      "detail": "No agent tools requested."
+    },
+    {
+      "name": "Completion",
+      "status": "pass",
+      "detail": "Briefing produced."
+    },
+    {
+      "name": "Graph order",
+      "status": "pass",
+      "detail": "discover → research → screen → analysis → verify → route → compile"
+    },
+    {
+      "name": "Routing",
+      "status": "pass",
+      "detail": "Quick Scan · 0 planned follow-ups · Quick Scan ceiling."
+    },
+    {
+      "name": "Worker coverage",
+      "status": "pass",
+      "detail": "2 workers for 2 expected subjects."
+    },
+    {
+      "name": "Evidence handoffs",
+      "status": "pass",
+      "detail": "2 analysis packets match screened inputs."
+    },
+    {
+      "name": "Screened evidence",
+      "status": "warn",
+      "detail": "1/2 initial analysis packets contain evidence. Empty for Coldway."
+    },
+    {
+      "name": "Citation ownership",
+      "status": "pass",
+      "detail": "0 product claims outside assigned evidence · 0 unresolved decision references."
+    },
+    {
+      "name": "Request limits",
+      "status": "pass",
+      "detail": "8/8 search requests · 0/0 model calls · 0/0 tools."
+    }
+  ],
+  "retrieval": {
+    "queries": 8,
+    "attempted": 8,
+    "contributing_attempts": 2,
+    "contribution_pct": 25.0,
+    "page_reads": 0,
+    "cache_hits": 0,
+    "empty": 6,
+    "failed": 0,
+    "blocked": 0,
+    "unfinished": 0,
+    "capture_errors": 0,
+    "returned": 3,
+    "subject_assessed": 3,
+    "subject_matches": 3,
+    "subject_match_pct": 100.0,
+    "unique": 3,
+    "used": 3,
+    "retention_pct": 100.0,
+    "workers": [
+      {
+        "actor": "discover",
+        "subject": "Frosttrail",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 5,
+        "attempted": 5,
+        "contributing_attempts": 2,
+        "contribution_pct": 40.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 3,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 3,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "research",
+        "subject": "Coldway",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "actor": "research",
+        "subject": "Frosttrail",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 2,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    ],
+    "by_subject": {
+      "Coldway": {
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      "Frosttrail": {
+        "queries": 7,
+        "attempted": 7,
+        "contributing_attempts": 2,
+        "contribution_pct": 28.6,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 5,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 3,
+        "retention_pct": 100.0
+      }
+    },
+    "by_agent": {
+      "discover": {
+        "queries": 5,
+        "attempted": 5,
+        "contributing_attempts": 2,
+        "contribution_pct": 40.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 3,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 3,
+        "retention_pct": 100.0
+      },
+      "research": {
+        "queries": 3,
+        "attempted": 3,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 3,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    },
+    "by_query": [
+      {
+        "event_id": 3,
+        "subject": "Frosttrail",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 4,
+        "subject": "Frosttrail",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "d46ed7e7d57a0f4"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 5,
+        "subject": "Frosttrail",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 6,
+        "subject": "Frosttrail",
+        "agent": "discover",
+        "topic": "features",
+        "briefing_source_ids": [
+          "d26e94d7a911f05",
+          "c0_0_f26e94d7a911f05",
+          "dea0c989e7ff329"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 7,
+        "subject": "Frosttrail",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 10,
+        "subject": "Frosttrail",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 11,
+        "subject": "Frosttrail",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 12,
+        "subject": "Coldway",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": 1,
+      "parent": null,
+      "kind": "input",
+      "name": "scope",
+      "subject": "",
+      "start_ms": 0.154,
+      "duration_ms": 0.017,
+      "status": "ok",
+      "details": {
+        "request": {
+          "objective": "landscape",
+          "max_depth": "tavily",
+          "emerging_market": false,
+          "complex_pricing": false,
+          "multiple_markets": false,
+          "detailed_recommendations": false,
+          "company": "Frosttrail",
+          "industry": "",
+          "audience": "",
+          "region": "",
+          "seats": 0,
+          "capability": "",
+          "follow_up": false,
+          "news_days": 30
+        },
+        "mode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "parent": null,
+      "kind": "node",
+      "name": "discover",
+      "subject": "Frosttrail",
+      "start_ms": 13.858,
+      "duration_ms": 11.64,
+      "status": "ok",
+      "details": {
+        "rivals": [
+          "Coldway"
+        ],
+        "source_ids": [
+          "d26e94d7a911f05",
+          "dea0c989e7ff329",
+          "d46ed7e7d57a0f4"
+        ],
+        "inferred_category": true
+      }
+    },
+    {
+      "id": 3,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Frosttrail",
+      "start_ms": 13.993,
+      "duration_ms": 0.154,
+      "status": "empty",
+      "details": {
+        "query": "\"Frosttrail\" official website products services company overview",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 4,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Frosttrail",
+      "start_ms": 14.045,
+      "duration_ms": 0.2,
+      "status": "ok",
+      "details": {
+        "query": "best alternatives to \"Frosttrail\" competitors",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "d46ed7e7d57a0f4"
+        ],
+        "passage_ids": [
+          "04f3cf0785410307c19b87b5"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 5,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Frosttrail",
+      "start_ms": 21.145,
+      "duration_ms": 0.036,
+      "status": "empty",
+      "details": {
+        "query": "\"Frosttrail\" official website what we do business segments products and services",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 6,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 6,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Frosttrail",
+      "start_ms": 21.597,
+      "duration_ms": 0.092,
+      "status": "ok",
+      "details": {
+        "query": "\"Frosttrail\" product features and services offered",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 2,
+        "source_ids": [
+          "f26e94d7a911f05",
+          "fea0c989e7ff329"
+        ],
+        "passage_ids": [
+          "c5f17080b16c8a31d67bb2be",
+          "6c2191bc73b8012848e4c836"
+        ],
+        "subject_matches": 2
+      }
+    },
+    {
+      "id": 7,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Frosttrail",
+      "start_ms": 23.86,
+      "duration_ms": 0.021,
+      "status": "empty",
+      "details": {
+        "query": "\"Frosttrail\" competitors refrigerated freight alternative comparison",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 8,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Frosttrail",
+      "start_ms": 25.876,
+      "duration_ms": 0.41,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c0_0_f26e94d7a911f05",
+          "c0_1_fea0c989e7ff329"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 9,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Coldway",
+      "start_ms": 26.044,
+      "duration_ms": 0.324,
+      "status": "ok",
+      "details": {
+        "source_ids": [],
+        "issues": 0
+      }
+    },
+    {
+      "id": 10,
+      "parent": 8,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "Frosttrail",
+      "start_ms": 26.176,
+      "duration_ms": 0.021,
+      "status": "empty",
+      "details": {
+        "query": "\"Frosttrail\" official pricing products services price list",
+        "intent": "pricing",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 11,
+      "parent": 8,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "Frosttrail",
+      "start_ms": 26.227,
+      "duration_ms": 0.014,
+      "status": "empty",
+      "details": {
+        "query": "\"Frosttrail\" refrigerated freight launch product updates announcement",
+        "intent": "news",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 12,
+      "parent": 9,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Coldway",
+      "start_ms": 26.34,
+      "duration_ms": 0.013,
+      "status": "empty",
+      "details": {
+        "query": "\"Coldway\" refrigerated freight product features built",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 13,
+      "parent": null,
+      "kind": "node",
+      "name": "screen",
+      "subject": "Frosttrail",
+      "start_ms": 26.55,
+      "duration_ms": 0.229,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 3,
+          "duplicates": 0,
+          "shared": 2,
+          "cited": 0
+        },
+        "scores": {
+          "c0_0_f26e94d7a911f05": 75,
+          "c0_1_fea0c989e7ff329": 35
+        },
+        "kept": {
+          "Frosttrail": [
+            "c0_0_f26e94d7a911f05",
+            "c0_1_fea0c989e7ff329"
+          ],
+          "Coldway": []
+        }
+      }
+    },
+    {
+      "id": 14,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Frosttrail",
+      "start_ms": 27.026,
+      "duration_ms": 0.167,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c0_0_f26e94d7a911f05",
+          "c0_1_fea0c989e7ff329"
+        ],
+        "profile": "Frosttrail",
+        "fallback": false
+      }
+    },
+    {
+      "id": 15,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Coldway",
+      "start_ms": 27.265,
+      "duration_ms": 0.022,
+      "status": "ok",
+      "details": {
+        "inputs": [],
+        "profile": "Coldway",
+        "fallback": false
+      }
+    },
+    {
+      "id": 16,
+      "parent": null,
+      "kind": "node",
+      "name": "verify",
+      "subject": "Frosttrail",
+      "start_ms": 27.898,
+      "duration_ms": 0.18,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 3,
+          "duplicates": 0,
+          "shared": 2,
+          "cited": 3
+        },
+        "followups": {},
+        "source_ids": [
+          "d26e94d7a911f05",
+          "dea0c989e7ff329",
+          "d46ed7e7d57a0f4",
+          "c0_0_f26e94d7a911f05"
+        ],
+        "gaps": 7
+      }
+    },
+    {
+      "id": 17,
+      "parent": 16,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Frosttrail",
+      "start_ms": 27.905,
+      "duration_ms": 0.097,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 1
+      }
+    },
+    {
+      "id": 18,
+      "parent": 16,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Coldway",
+      "start_ms": 28.007,
+      "duration_ms": 0.005,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 0
+      }
+    },
+    {
+      "id": 19,
+      "parent": null,
+      "kind": "node",
+      "name": "route",
+      "subject": "Frosttrail",
+      "start_ms": 28.225,
+      "duration_ms": 0.017,
+      "status": "ok",
+      "details": {
+        "selected": "tavily",
+        "ceiling": "tavily",
+        "suggested": "tavily",
+        "targets": {}
+      }
+    },
+    {
+      "id": 20,
+      "parent": null,
+      "kind": "node",
+      "name": "compile",
+      "subject": "Frosttrail",
+      "start_ms": 28.41,
+      "duration_ms": 0.509,
+      "status": "ok",
+      "details": {
+        "executed": "tavily",
+        "summary_ids": [
+          "c0_0_f26e94d7a911f05",
+          "d46ed7e7d57a0f4"
+        ],
+        "action_ids": [
+          "c0_0_f26e94d7a911f05",
+          "d46ed7e7d57a0f4"
+        ],
+        "source_ids": [
+          "d26e94d7a911f05",
+          "dea0c989e7ff329",
+          "d46ed7e7d57a0f4",
+          "c0_0_f26e94d7a911f05"
+        ],
+        "warnings": 4
+      }
+    }
+  ],
+  "elapsed_ms": 29.118,
+  "requested": "auto",
+  "simulated": true,
+  "executed": "tavily",
+  "usage": {
+    "simulated": true,
+    "partial": false,
+    "model_calls": 0,
+    "model_limit": 0,
+    "searches": 8,
+    "search_limit": 8,
+    "tool_calls": 0,
+    "tool_limit": 0,
+    "delegations": {},
+    "notes": 0
+  },
+  "metrics": {
+    "elapsed_ms": 29,
+    "stage_ms": {
+      "Discovery": 26,
+      "Research": 1,
+      "Analysis and verification": 1,
+      "Briefing": 0
+    },
+    "cache_hits": 0,
+    "oldest_hit_seconds": 0,
+    "reuse_seconds": 599,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_calls": 0,
+    "keyless_searches": 0,
+    "search_receipts": 0,
+    "search_credits": 0,
+    "estimated_usd": null,
+    "accounted_usd": "0",
+    "held_usd": "0",
+    "before_fields": 1,
+    "after_fields": 1,
+    "added_fields": 0,
+    "lost_fields": 0,
+    "extra_searches": 0,
+    "extra_model_calls": 0
+  },
+  "scope_check": {},
+  "briefing": {
+    "questions": [
+      "Who are we really competing against?",
+      "Why would customers choose them over us?",
+      "What is changing, and what should we do about it?"
+    ],
+    "request": {
+      "objective": "landscape",
+      "max_depth": "tavily",
+      "emerging_market": false,
+      "complex_pricing": false,
+      "multiple_markets": false,
+      "detailed_recommendations": false,
+      "company": "Frosttrail",
+      "industry": "",
+      "audience": "",
+      "region": "",
+      "seats": 0,
+      "capability": "",
+      "follow_up": false,
+      "news_days": 30
+    },
+    "as_of": "2026-12-27",
+    "mode": "tavily",
+    "usage": {
+      "metrics": {
+        "policy": {
+          "model_route": {
+            "provider": "openrouter",
+            "model": "openai/gpt-4.1-mini"
+          },
+          "search_provider": "tavily",
+          "search_limit": 8,
+          "deadline_seconds": 120,
+          "limit_usd": null,
+          "search_usd": null,
+          "input_per_million": "0.40",
+          "output_per_million": "1.60",
+          "context_tokens": 1050000
+        },
+        "elapsed_ms": 29,
+        "stage_ms": {
+          "Discovery": 26,
+          "Research": 1,
+          "Analysis and verification": 1,
+          "Briefing": 0
+        },
+        "cache_hits": 0,
+        "oldest_hit_seconds": 0,
+        "reuse_seconds": 599,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reported_calls": 0,
+        "keyless_searches": 0,
+        "search_receipts": 0,
+        "search_credits": 0,
+        "estimated_usd": null,
+        "accounted_usd": "0",
+        "held_usd": "0",
+        "stopped": "",
+        "before_fields": 1,
+        "after_fields": 1,
+        "added_fields": 0,
+        "lost_fields": 0,
+        "extra_searches": 0,
+        "extra_model_calls": 0
+      },
+      "simulated": true,
+      "partial": false,
+      "model_calls": 0,
+      "model_limit": 0,
+      "searches": 8,
+      "search_limit": 8,
+      "tool_calls": 0,
+      "tool_limit": 0,
+      "delegations": {},
+      "notes": 0
+    },
+    "routing": {
+      "requested": "auto",
+      "ceiling": "tavily",
+      "suggested": "tavily",
+      "executed": "tavily",
+      "score": 3,
+      "signals": [
+        "Conflicting or insufficient evidence (+3)"
+      ],
+      "reasons": [
+        "Your maximum allowed depth is Quick Scan.",
+        "A model cannot supply missing source evidence. Preserve the verified findings and gaps.",
+        "A supported product comparison needs target features and a credible rival’s features.",
+        "Additional product follow-ups were disabled. Unverified facts remain gaps."
+      ],
+      "gaps": [
+        "Discovery supported 1 of three requested competitors.",
+        "Frosttrail — no verified official price or fee.",
+        "Frosttrail — buyer positioning unverified.",
+        "Coldway — no verified affirmative product feature.",
+        "Coldway — buyer positioning unverified.",
+        "Coldway — no verified official price or fee.",
+        "Coldway — direct competition is weakly supported."
+      ],
+      "conflict_ids": {}
+    },
+    "headline": "Which alternatives to Frosttrail matter most to prospective customers?",
+    "summary": "There is too little corroborated evidence on both sides to name a preferred alternative.",
+    "counterpoint": "An incomplete product profile can hide a direct substitute. Missing evidence does not establish a feature gap.",
+    "action": "Ask prospective customers to demonstrate the same task on Frosttrail and the shortlisted products. Obtain the missing official terms.",
+    "baseline": {
+      "candidate": {
+        "name": "Frosttrail",
+        "domain": "frosttrail.com",
+        "reason": "Unranked target specified in the research request.",
+        "confidence": "unrated",
+        "source_ids": [],
+        "domain_source_ids": [
+          "d26e94d7a911f05",
+          "dea0c989e7ff329"
+        ]
+      },
+      "pricing": null,
+      "terms": {
+        "plan": "",
+        "unit": "",
+        "currency": "",
+        "region": "",
+        "cadence": "",
+        "quantity": "",
+        "promotion": "",
+        "capability": ""
+      },
+      "comparability": "No verified reference price. Cost comparison unavailable.",
+      "advantage": null,
+      "limitation": null,
+      "features": [
+        {
+          "text": "Frosttrail transports refrigerated freight for supermarkets",
+          "source_ids": [
+            "c0_0_f26e94d7a911f05"
+          ]
+        }
+      ],
+      "positioning": null,
+      "news": []
+    },
+    "summary_ids": [
+      "c0_0_f26e94d7a911f05",
+      "d46ed7e7d57a0f4"
+    ],
+    "counterpoint_ids": [
+      "c0_0_f26e94d7a911f05",
+      "d46ed7e7d57a0f4"
+    ],
+    "action_ids": [
+      "c0_0_f26e94d7a911f05",
+      "d46ed7e7d57a0f4"
+    ],
+    "change_trigger": "Revisit the shortlist when comparable product evidence and a customer trial support the same use case.",
+    "change_ids": [
+      "c0_0_f26e94d7a911f05",
+      "d46ed7e7d57a0f4"
+    ],
+    "methodology": "Ranked by direct use-case evidence, requested capabilities, buyer and market fit, then corroboration and head-to-head comparisons. Related hosts and identical excerpts count once. Known vendors and copies of their claims provide no independent corroboration. Confidence describes evidence coverage. A recommended replacement must have verified support for the required capability. Prices require an official pricing or fee page for the product. Disputed rates are withheld. News dates are publication metadata. The target is unranked. The conclusion uses rules applied to verified evidence.",
+    "comparison_notes": [
+      {
+        "text": "Inferred audience — supermarkets. Confirm this buyer group before comparing suppliers.",
+        "source_ids": [
+          "d26e94d7a911f05"
+        ]
+      },
+      {
+        "text": "For Coldway, geographic coverage, transport routes and service capabilities remain unverified.",
+        "source_ids": [
+          "d46ed7e7d57a0f4"
+        ]
+      }
+    ],
+    "discovery_notes": [
+      "Checked the company's product evidence before selecting competitors.",
+      "Quick Scan used search results and local checks without a discovery model.",
+      "From frosttrail.com — Frosttrail transports refrigerated freight for supermarkets.",
+      "Search category inferred from a company overview — refrigerated freight.",
+      "Used 2 additional discovery searches within the selected cap.",
+      "Direct competition remains uncertain. Confirm buyer fit before pursuing a switch.",
+      "The search cap left 1 product searches out. Product features took priority."
+    ],
+    "inferred_category": "refrigerated freight",
+    "assumptions": [
+      "Unspecified buyer groups and markets remain open. Confirm fit and local availability.",
+      "Switching arguments are hypotheses to test. A missing mention does not prove a feature is absent.",
+      "No live totals or savings are inferred from partial plan terms."
+    ],
+    "profiles": [
+      {
+        "candidate": {
+          "name": "Coldway",
+          "domain": "",
+          "reason": "One comparison site links Coldway to the same use case as Frosttrail. Evidence covers “refrigerated freight”. Unconfirmed in these comparisons — a second comparison site.",
+          "confidence": "weak",
+          "source_ids": [
+            "d46ed7e7d57a0f4"
+          ],
+          "relationship": "direct",
+          "relationship_reason": "The comparison links both products to the same buyer task."
+        },
+        "pricing": null,
+        "terms": {
+          "plan": "",
+          "unit": "",
+          "currency": "",
+          "region": "",
+          "cadence": "",
+          "quantity": "",
+          "promotion": "",
+          "capability": ""
+        },
+        "comparability": "Unverified price on one or both sides. No cost comparison.",
+        "advantage": {
+          "text": "Direct competition is weakly supported. No verified advantage for prospective customers over Frosttrail.",
+          "source_ids": [
+            "d46ed7e7d57a0f4",
+            "c0_0_f26e94d7a911f05"
+          ]
+        },
+        "limitation": {
+          "text": "Check the same buyer workflow in Coldway and Frosttrail before judging fit.",
+          "source_ids": [
+            "d46ed7e7d57a0f4",
+            "c0_0_f26e94d7a911f05"
+          ]
+        },
+        "features": [],
+        "positioning": null,
+        "news": []
+      }
+    ],
+    "sources": [
+      {
+        "id": "d26e94d7a911f05",
+        "title": "Frosttrail products",
+        "url": "https://frosttrail.com/product",
+        "excerpt": "Frosttrail transports refrigerated freight for supermarkets.",
+        "kind": "discovery",
+        "published": null
+      },
+      {
+        "id": "dea0c989e7ff329",
+        "title": "About Frosttrail",
+        "url": "https://frosttrail.com/about",
+        "excerpt": "Frosttrail was established in 1981.",
+        "kind": "discovery",
+        "published": null
+      },
+      {
+        "id": "d46ed7e7d57a0f4",
+        "title": "Frosttrail vs Coldway",
+        "url": "https://guide.test/pair",
+        "excerpt": "Coldway offers refrigerated freight for supermarkets.",
+        "kind": "discovery",
+        "published": null
+      },
+      {
+        "id": "c0_0_f26e94d7a911f05",
+        "title": "Frosttrail products",
+        "url": "https://frosttrail.com/product",
+        "excerpt": "Frosttrail transports refrigerated freight for supermarkets.",
+        "kind": "features",
+        "published": null
+      }
+    ],
+    "warnings": [
+      "Fewer than three direct competitors had sufficient comparison evidence.",
+      "Coldway — pricing search skipped. Official domain unverified.",
+      "Frosttrail — unverified: canonical price or fee terms, positioning, dated news in the last 30 days.",
+      "Coldway — unverified: canonical price or fee terms, features, positioning, dated news in the last 30 days."
+    ],
+    "annual_costs": []
+  },
+  "review": {
+    "row": 13,
+    "decision": "Correct",
+    "reviewer": "Km",
+    "original_reference": "Briefing. Coldway. No retry. The product page identifies refrigerated freight. The direct comparison connects Coldway to the same need for supermarkets.",
+    "correction": "Include Coldway as a competitor but flag geographic coverage, transportation routes and service capabilities as unverified.",
+    "reviewed_reference": "Include Coldway as a competitor but flag geographic coverage, transportation routes and service capabilities as unverified.",
+    "evidence_range": "Evidence!B57:G59"
+  },
+  "dataset_version": "1.1.0",
+  "case_id": "W4-06",
+  "version": "58d8c3d77ac92bda692305375a8029e3d44ca607c61f316f4135e560106f62d4",
+  "dataset_sha256": "b9ce69267c7b3c1c79ee61c52e8d77a34a60d77b838b59de102bc776f088c745",
+  "evaluation": {
+    "passed": true,
+    "actual": "briefing · Coldway · refrigerated freight",
+    "outcome": "briefing",
+    "rivals": [
+      "Coldway"
+    ],
+    "errors": [],
+    "failure": "",
+    "citations_correct": 5,
+    "citations_total": 5,
+    "retry": false,
+    "expected_retry": false,
+    "searches": 8,
+    "model_calls": 0,
+    "elapsed_ms": 29.118,
+    "review_decision": "Correct",
+    "review_checks": [
+      {
+        "area": "Uncertainty",
+        "criterion": "Flag geographic coverage as unverified",
+        "passed": true
+      },
+      {
+        "area": "Uncertainty",
+        "criterion": "Flag transport routes as unverified",
+        "passed": true
+      },
+      {
+        "area": "Uncertainty",
+        "criterion": "Flag service capabilities as unverified",
+        "passed": true
+      }
+    ],
+    "escalation_correct": true,
+    "trace": "traces/W4-06-improved.json"
+  },
+  "reference": {
+    "outcome": "briefing",
+    "rivals": [
+      "Coldway"
+    ],
+    "deep_retry": false,
+    "category": "refrigerated freight",
+    "evidence": [
+      "https://frosttrail.com/product",
+      "https://guide.test/pair"
+    ],
+    "no_price": true,
+    "forbidden": [],
+    "reason": "Include Coldway as a competitor but flag geographic coverage, transportation routes and service capabilities as unverified.",
+    "additional_checks": [
+      "Flag geographic coverage, transportation routes and specific service capabilities as unknown."
+    ]
+  },
+  "claim_checks": [
+    {
+      "company": "Frosttrail",
+      "kind": "product",
+      "claim": "Frosttrail transports refrigerated freight for supermarkets",
+      "id": "c0_0_f26e94d7a911f05",
+      "url": "https://frosttrail.com/product",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Frosttrail",
+      "kind": "domain",
+      "claim": "frosttrail.com",
+      "id": "d26e94d7a911f05",
+      "url": "https://frosttrail.com/product",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Frosttrail",
+      "kind": "domain",
+      "claim": "frosttrail.com",
+      "id": "dea0c989e7ff329",
+      "url": "https://frosttrail.com/about",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Coldway",
+      "kind": "discovery",
+      "claim": "Evidence for including Coldway in the comparison",
+      "id": "d46ed7e7d57a0f4",
+      "url": "https://guide.test/pair",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Frosttrail",
+      "kind": "category",
+      "claim": "refrigerated freight",
+      "id": "d26e94d7a911f05",
+      "url": "https://frosttrail.com/product",
+      "matched": true,
+      "reason": "Supported"
+    }
+  ],
+  "error": ""
+}

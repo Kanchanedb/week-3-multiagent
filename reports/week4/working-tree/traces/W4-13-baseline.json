@@ -1,0 +1,1324 @@
+{
+  "schema": 1,
+  "run_id": "e3260f47cef047ff9abebe995e84494a",
+  "started_at": "2026-12-28T20:16:10.119398+00:00",
+  "status": "complete",
+  "truncated": false,
+  "checks": [
+    {
+      "name": "Input scope",
+      "status": "pass",
+      "detail": "Submitted scope preserved."
+    },
+    {
+      "name": "Tool permissions",
+      "status": "skip",
+      "detail": "No agent tools requested."
+    },
+    {
+      "name": "Completion",
+      "status": "pass",
+      "detail": "Briefing produced."
+    },
+    {
+      "name": "Graph order",
+      "status": "pass",
+      "detail": "discover → research → screen → analysis → verify → route → compile"
+    },
+    {
+      "name": "Routing",
+      "status": "pass",
+      "detail": "Quick Scan · 0 planned follow-ups · Quick Scan ceiling."
+    },
+    {
+      "name": "Worker coverage",
+      "status": "pass",
+      "detail": "2 workers for 2 expected subjects."
+    },
+    {
+      "name": "Evidence handoffs",
+      "status": "pass",
+      "detail": "2 analysis packets match screened inputs."
+    },
+    {
+      "name": "Screened evidence",
+      "status": "warn",
+      "detail": "0/2 initial analysis packets contain evidence. Empty for CrowdStrike, SentinelOne."
+    },
+    {
+      "name": "Citation ownership",
+      "status": "pass",
+      "detail": "0 product claims outside assigned evidence · 0 unresolved decision references."
+    },
+    {
+      "name": "Request limits",
+      "status": "pass",
+      "detail": "8/8 search requests · 0/0 model calls · 0/0 tools."
+    }
+  ],
+  "retrieval": {
+    "queries": 8,
+    "attempted": 8,
+    "contributing_attempts": 2,
+    "contribution_pct": 25.0,
+    "page_reads": 0,
+    "cache_hits": 0,
+    "empty": 6,
+    "failed": 0,
+    "blocked": 0,
+    "unfinished": 0,
+    "capture_errors": 0,
+    "returned": 4,
+    "subject_assessed": 4,
+    "subject_matches": 4,
+    "subject_match_pct": 100.0,
+    "unique": 4,
+    "used": 4,
+    "retention_pct": 100.0,
+    "workers": [
+      {
+        "actor": "discover",
+        "subject": "CrowdStrike",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 2,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 4,
+        "subject_assessed": 4,
+        "subject_matches": 4,
+        "subject_match_pct": 100.0,
+        "unique": 4,
+        "used": 4,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "discover",
+        "subject": "SentinelOne",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "actor": "research",
+        "subject": "CrowdStrike",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 3,
+        "attempted": 3,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 3,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "actor": "research",
+        "subject": "SentinelOne",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 2,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    ],
+    "by_subject": {
+      "CrowdStrike": {
+        "queries": 5,
+        "attempted": 5,
+        "contributing_attempts": 2,
+        "contribution_pct": 40.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 3,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 4,
+        "subject_assessed": 4,
+        "subject_matches": 4,
+        "subject_match_pct": 100.0,
+        "unique": 4,
+        "used": 4,
+        "retention_pct": 100.0
+      },
+      "SentinelOne": {
+        "queries": 3,
+        "attempted": 3,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 3,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    },
+    "by_agent": {
+      "discover": {
+        "queries": 3,
+        "attempted": 3,
+        "contributing_attempts": 2,
+        "contribution_pct": 66.7,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 4,
+        "subject_assessed": 4,
+        "subject_matches": 4,
+        "subject_match_pct": 100.0,
+        "unique": 4,
+        "used": 4,
+        "retention_pct": 100.0
+      },
+      "research": {
+        "queries": 5,
+        "attempted": 5,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 5,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    },
+    "by_query": [
+      {
+        "event_id": 3,
+        "subject": "CrowdStrike",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "d9951f4aaade88b",
+          "d263af29900cef5"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 4,
+        "subject": "CrowdStrike",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "dafe468045a6359",
+          "db1a7de791af366"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 5,
+        "subject": "SentinelOne",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 8,
+        "subject": "CrowdStrike",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 9,
+        "subject": "CrowdStrike",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 10,
+        "subject": "CrowdStrike",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 11,
+        "subject": "SentinelOne",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 12,
+        "subject": "SentinelOne",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": 1,
+      "parent": null,
+      "kind": "input",
+      "name": "scope",
+      "subject": "",
+      "start_ms": 0.137,
+      "duration_ms": 0.01,
+      "status": "ok",
+      "details": {
+        "request": {
+          "objective": "landscape",
+          "max_depth": "tavily",
+          "emerging_market": false,
+          "complex_pricing": false,
+          "multiple_markets": false,
+          "detailed_recommendations": false,
+          "company": "CrowdStrike",
+          "industry": "",
+          "audience": "",
+          "region": "",
+          "seats": 0,
+          "capability": "",
+          "follow_up": false,
+          "news_days": 30
+        },
+        "mode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "parent": null,
+      "kind": "node",
+      "name": "discover",
+      "subject": "CrowdStrike",
+      "start_ms": 12.588,
+      "duration_ms": 13.719,
+      "status": "ok",
+      "details": {
+        "rivals": [
+          "SentinelOne"
+        ],
+        "source_ids": [
+          "d9951f4aaade88b",
+          "d263af29900cef5",
+          "dafe468045a6359",
+          "db1a7de791af366"
+        ],
+        "inferred_category": true
+      }
+    },
+    {
+      "id": 3,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "CrowdStrike",
+      "start_ms": 12.743,
+      "duration_ms": 0.279,
+      "status": "ok",
+      "details": {
+        "query": "\"CrowdStrike\" official website products services company overview",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 2,
+        "source_ids": [
+          "d9951f4aaade88b",
+          "d263af29900cef5"
+        ],
+        "passage_ids": [
+          "08e95cf51b3c77baa10ad67d",
+          "405983dc85830f9bad118c5c"
+        ],
+        "subject_matches": 2
+      }
+    },
+    {
+      "id": 4,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "CrowdStrike",
+      "start_ms": 12.786,
+      "duration_ms": 0.171,
+      "status": "ok",
+      "details": {
+        "query": "best alternatives to \"CrowdStrike\" competitors",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 2,
+        "source_ids": [
+          "dafe468045a6359",
+          "db1a7de791af366"
+        ],
+        "passage_ids": [
+          "e10d5ebff49d6742a002fc69",
+          "052840be24b37aa81aae0181"
+        ],
+        "subject_matches": 2
+      }
+    },
+    {
+      "id": 5,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "SentinelOne",
+      "start_ms": 24.052,
+      "duration_ms": 0.027,
+      "status": "empty",
+      "details": {
+        "query": "\"SentinelOne\" endpoint protection official website product company about pricing",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 6,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 6,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "CrowdStrike",
+      "start_ms": 26.72,
+      "duration_ms": 0.64,
+      "status": "ok",
+      "details": {
+        "source_ids": [],
+        "issues": 0
+      }
+    },
+    {
+      "id": 7,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "SentinelOne",
+      "start_ms": 26.96,
+      "duration_ms": 0.474,
+      "status": "ok",
+      "details": {
+        "source_ids": [],
+        "issues": 0
+      }
+    },
+    {
+      "id": 8,
+      "parent": 6,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "CrowdStrike",
+      "start_ms": 27.142,
+      "duration_ms": 0.061,
+      "status": "empty",
+      "details": {
+        "query": "\"CrowdStrike\" endpoint protection launch product updates announcement",
+        "intent": "news",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 9,
+      "parent": 6,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "CrowdStrike",
+      "start_ms": 27.157,
+      "duration_ms": 0.185,
+      "status": "empty",
+      "details": {
+        "query": "\"CrowdStrike\" official pricing products services price list",
+        "intent": "pricing",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 10,
+      "parent": 6,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "CrowdStrike",
+      "start_ms": 27.167,
+      "duration_ms": 0.124,
+      "status": "empty",
+      "details": {
+        "query": "\"CrowdStrike\" endpoint protection product features built",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 11,
+      "parent": 7,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "SentinelOne",
+      "start_ms": 27.251,
+      "duration_ms": 0.062,
+      "status": "empty",
+      "details": {
+        "query": "\"SentinelOne\" endpoint protection launch product updates announcement",
+        "intent": "news",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 12,
+      "parent": 7,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "SentinelOne",
+      "start_ms": 27.263,
+      "duration_ms": 0.157,
+      "status": "empty",
+      "details": {
+        "query": "\"SentinelOne\" endpoint protection product features built",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 13,
+      "parent": null,
+      "kind": "node",
+      "name": "screen",
+      "subject": "CrowdStrike",
+      "start_ms": 27.572,
+      "duration_ms": 0.064,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 4,
+          "duplicates": 0,
+          "shared": 0,
+          "cited": 0
+        },
+        "scores": {},
+        "kept": {
+          "CrowdStrike": [],
+          "SentinelOne": []
+        }
+      }
+    },
+    {
+      "id": 14,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "CrowdStrike",
+      "start_ms": 27.838,
+      "duration_ms": 0.02,
+      "status": "ok",
+      "details": {
+        "inputs": [],
+        "profile": "CrowdStrike",
+        "fallback": false
+      }
+    },
+    {
+      "id": 15,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "SentinelOne",
+      "start_ms": 27.93,
+      "duration_ms": 0.021,
+      "status": "ok",
+      "details": {
+        "inputs": [],
+        "profile": "SentinelOne",
+        "fallback": false
+      }
+    },
+    {
+      "id": 16,
+      "parent": null,
+      "kind": "node",
+      "name": "verify",
+      "subject": "CrowdStrike",
+      "start_ms": 28.107,
+      "duration_ms": 0.069,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 4,
+          "duplicates": 0,
+          "shared": 0,
+          "cited": 4
+        },
+        "followups": {},
+        "source_ids": [
+          "d9951f4aaade88b",
+          "d263af29900cef5",
+          "dafe468045a6359",
+          "db1a7de791af366"
+        ],
+        "gaps": 7
+      }
+    },
+    {
+      "id": 17,
+      "parent": 16,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "CrowdStrike",
+      "start_ms": 28.111,
+      "duration_ms": 0.009,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 0
+      }
+    },
+    {
+      "id": 18,
+      "parent": 16,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "SentinelOne",
+      "start_ms": 28.123,
+      "duration_ms": 0.005,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 0
+      }
+    },
+    {
+      "id": 19,
+      "parent": null,
+      "kind": "node",
+      "name": "route",
+      "subject": "CrowdStrike",
+      "start_ms": 28.285,
+      "duration_ms": 0.015,
+      "status": "ok",
+      "details": {
+        "selected": "tavily",
+        "ceiling": "tavily",
+        "suggested": "tavily",
+        "targets": {}
+      }
+    },
+    {
+      "id": 20,
+      "parent": null,
+      "kind": "node",
+      "name": "compile",
+      "subject": "CrowdStrike",
+      "start_ms": 28.445,
+      "duration_ms": 0.087,
+      "status": "ok",
+      "details": {
+        "executed": "tavily",
+        "summary_ids": [
+          "dafe468045a6359"
+        ],
+        "action_ids": [
+          "dafe468045a6359"
+        ],
+        "source_ids": [
+          "d9951f4aaade88b",
+          "d263af29900cef5",
+          "dafe468045a6359",
+          "db1a7de791af366"
+        ],
+        "warnings": 4
+      }
+    }
+  ],
+  "elapsed_ms": 28.681,
+  "requested": "auto",
+  "simulated": true,
+  "executed": "tavily",
+  "usage": {
+    "simulated": true,
+    "partial": false,
+    "model_calls": 0,
+    "model_limit": 0,
+    "searches": 8,
+    "search_limit": 8,
+    "tool_calls": 0,
+    "tool_limit": 0,
+    "delegations": {},
+    "notes": 0
+  },
+  "metrics": {
+    "elapsed_ms": 28,
+    "stage_ms": {
+      "Discovery": 27,
+      "Research": 1,
+      "Analysis and verification": 1,
+      "Briefing": 0
+    },
+    "cache_hits": 0,
+    "oldest_hit_seconds": 0,
+    "reuse_seconds": 599,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_calls": 0,
+    "keyless_searches": 0,
+    "search_receipts": 0,
+    "search_credits": 0,
+    "estimated_usd": null,
+    "accounted_usd": "0",
+    "held_usd": "0",
+    "before_fields": 0,
+    "after_fields": 0,
+    "added_fields": 0,
+    "lost_fields": 0,
+    "extra_searches": 0,
+    "extra_model_calls": 0
+  },
+  "scope_check": {},
+  "briefing": {
+    "questions": [
+      "Who are we really competing against?",
+      "Why would customers choose them over us?",
+      "What is changing, and what should we do about it?"
+    ],
+    "request": {
+      "objective": "landscape",
+      "max_depth": "tavily",
+      "emerging_market": false,
+      "complex_pricing": false,
+      "multiple_markets": false,
+      "detailed_recommendations": false,
+      "company": "CrowdStrike",
+      "industry": "",
+      "audience": "",
+      "region": "",
+      "seats": 0,
+      "capability": "",
+      "follow_up": false,
+      "news_days": 30
+    },
+    "as_of": "2026-12-27",
+    "mode": "tavily",
+    "usage": {
+      "metrics": {
+        "policy": {
+          "model_route": {
+            "provider": "openrouter",
+            "model": "openai/gpt-4.1-mini"
+          },
+          "search_provider": "tavily",
+          "search_limit": 8,
+          "deadline_seconds": 120,
+          "limit_usd": null,
+          "search_usd": null,
+          "input_per_million": "0.40",
+          "output_per_million": "1.60",
+          "context_tokens": 1050000
+        },
+        "elapsed_ms": 28,
+        "stage_ms": {
+          "Discovery": 27,
+          "Research": 1,
+          "Analysis and verification": 1,
+          "Briefing": 0
+        },
+        "cache_hits": 0,
+        "oldest_hit_seconds": 0,
+        "reuse_seconds": 599,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reported_calls": 0,
+        "keyless_searches": 0,
+        "search_receipts": 0,
+        "search_credits": 0,
+        "estimated_usd": null,
+        "accounted_usd": "0",
+        "held_usd": "0",
+        "stopped": "",
+        "before_fields": 0,
+        "after_fields": 0,
+        "added_fields": 0,
+        "lost_fields": 0,
+        "extra_searches": 0,
+        "extra_model_calls": 0
+      },
+      "simulated": true,
+      "partial": false,
+      "model_calls": 0,
+      "model_limit": 0,
+      "searches": 8,
+      "search_limit": 8,
+      "tool_calls": 0,
+      "tool_limit": 0,
+      "delegations": {},
+      "notes": 0
+    },
+    "routing": {
+      "requested": "auto",
+      "ceiling": "tavily",
+      "suggested": "tavily",
+      "executed": "tavily",
+      "score": 3,
+      "signals": [
+        "Conflicting or insufficient evidence (+3)"
+      ],
+      "reasons": [
+        "Your maximum allowed depth is Quick Scan.",
+        "A model cannot supply missing source evidence. Preserve the verified findings and gaps.",
+        "A supported product comparison needs target features and a credible rival’s features.",
+        "Additional product follow-ups were disabled. Unverified facts remain gaps."
+      ],
+      "gaps": [
+        "Discovery supported 1 of three requested competitors.",
+        "CrowdStrike — no verified official price or fee.",
+        "CrowdStrike — no verified affirmative product feature.",
+        "CrowdStrike — buyer positioning unverified.",
+        "SentinelOne — no verified affirmative product feature.",
+        "SentinelOne — buyer positioning unverified.",
+        "SentinelOne — no verified official price or fee."
+      ],
+      "conflict_ids": {}
+    },
+    "headline": "Which alternatives to CrowdStrike matter most to prospective customers?",
+    "summary": "There is too little corroborated evidence on both sides to name a preferred alternative.",
+    "counterpoint": "An incomplete product profile can hide a direct substitute. Missing evidence does not establish a feature gap.",
+    "action": "Ask prospective customers to demonstrate the same task on CrowdStrike and the shortlisted products. Obtain the missing official terms.",
+    "baseline": {
+      "candidate": {
+        "name": "CrowdStrike",
+        "domain": "crowdstrike.com",
+        "reason": "Unranked target specified in the research request.",
+        "confidence": "unrated",
+        "source_ids": [],
+        "domain_source_ids": [
+          "d9951f4aaade88b",
+          "d263af29900cef5"
+        ]
+      },
+      "pricing": null,
+      "terms": {
+        "plan": "",
+        "unit": "",
+        "currency": "",
+        "region": "",
+        "cadence": "",
+        "quantity": "",
+        "promotion": "",
+        "capability": ""
+      },
+      "comparability": "No verified reference price. Cost comparison unavailable.",
+      "advantage": null,
+      "limitation": null,
+      "features": [],
+      "positioning": null,
+      "news": []
+    },
+    "summary_ids": [
+      "dafe468045a6359"
+    ],
+    "counterpoint_ids": [
+      "dafe468045a6359"
+    ],
+    "action_ids": [
+      "dafe468045a6359"
+    ],
+    "change_trigger": "Revisit the shortlist when comparable product evidence and a customer trial support the same use case.",
+    "change_ids": [
+      "dafe468045a6359"
+    ],
+    "methodology": "Ranked by direct use-case evidence, requested capabilities, buyer and market fit, then corroboration and head-to-head comparisons. Related hosts and identical excerpts count once. Known vendors and copies of their claims provide no independent corroboration. Confidence describes evidence coverage. A recommended replacement must have verified support for the required capability. Prices require an official pricing or fee page for the product. Disputed rates are withheld. News dates are publication metadata. The target is unranked. The conclusion uses rules applied to verified evidence.",
+    "discovery_notes": [
+      "Quick Scan used search results and local checks without a discovery model.",
+      "From crowdstrike.com — CrowdStrike offers endpoint protection and cloud security on a single platform.",
+      "Search category inferred from a company overview — endpoint protection.",
+      "Used 1 additional discovery search within the selected cap."
+    ],
+    "inferred_category": "endpoint protection",
+    "assumptions": [
+      "Unspecified buyer groups and markets remain open. Confirm fit and local availability.",
+      "Switching arguments are hypotheses to test. A missing mention does not prove a feature is absent.",
+      "No live totals or savings are inferred from partial plan terms."
+    ],
+    "profiles": [
+      {
+        "candidate": {
+          "name": "SentinelOne",
+          "domain": "",
+          "reason": "2 comparison sites link SentinelOne to the same use case as CrowdStrike. One explicitly identifies them as alternatives. Evidence covers “endpoint protection”.",
+          "confidence": "moderate",
+          "source_ids": [
+            "dafe468045a6359",
+            "db1a7de791af366"
+          ],
+          "relationship": "direct",
+          "relationship_reason": "The comparison links both products to the same buyer task."
+        },
+        "pricing": null,
+        "terms": {
+          "plan": "",
+          "unit": "",
+          "currency": "",
+          "region": "",
+          "cadence": "",
+          "quantity": "",
+          "promotion": "",
+          "capability": ""
+        },
+        "comparability": "Unverified price on one or both sides. No cost comparison.",
+        "advantage": {
+          "text": "Comparable product evidence is incomplete. No verified advantage for prospective customers over CrowdStrike.",
+          "source_ids": [
+            "dafe468045a6359"
+          ]
+        },
+        "limitation": {
+          "text": "Check the same buyer workflow in SentinelOne and CrowdStrike before judging fit.",
+          "source_ids": [
+            "dafe468045a6359"
+          ]
+        },
+        "features": [],
+        "positioning": null,
+        "news": []
+      }
+    ],
+    "sources": [
+      {
+        "id": "d9951f4aaade88b",
+        "title": "AI-Native Cybersecurity Platform | CrowdStrike",
+        "url": "https://crowdstrike.com/",
+        "excerpt": "CrowdStrike offers endpoint protection and cloud security on a single platform.",
+        "kind": "discovery",
+        "published": null
+      },
+      {
+        "id": "d263af29900cef5",
+        "title": "About CrowdStrike",
+        "url": "https://crowdstrike.com/about",
+        "excerpt": "CrowdStrike was established in 1998.",
+        "kind": "discovery",
+        "published": null
+      },
+      {
+        "id": "dafe468045a6359",
+        "title": "CrowdStrike vs SentinelOne",
+        "url": "https://trade.test/SentinelOne",
+        "excerpt": "SentinelOne provides endpoint protection for enterprises.",
+        "kind": "discovery",
+        "published": null
+      },
+      {
+        "id": "db1a7de791af366",
+        "title": "CrowdStrike vs SentinelOne",
+        "url": "https://guide.test/SentinelOne",
+        "excerpt": "SentinelOne offers endpoint protection for buyers in Europe.",
+        "kind": "discovery",
+        "published": null
+      }
+    ],
+    "warnings": [
+      "Fewer than three direct competitors had sufficient comparison evidence.",
+      "SentinelOne — pricing search skipped. Official domain unverified.",
+      "CrowdStrike — unverified: canonical price or fee terms, features, positioning, dated news in the last 30 days.",
+      "SentinelOne — unverified: canonical price or fee terms, features, positioning, dated news in the last 30 days."
+    ],
+    "annual_costs": []
+  },
+  "review": {
+    "row": 20,
+    "decision": "Correct",
+    "reviewer": "Km",
+    "original_reference": "Briefing. SentinelOne. No retry. Two comparisons agree on SentinelOne. The vendor description confirms endpoint protection more precisely than the headline.",
+    "correction": "Proceed with endpoint protection, explicitly disclose the narrowed research scope and identify cloud security as an additional category for potential research.",
+    "reviewed_reference": "Proceed with endpoint protection, explicitly disclose the narrowed research scope and identify cloud security as an additional category for potential research.",
+    "evidence_range": "Evidence!B90:G93"
+  },
+  "dataset_version": "1.1.0",
+  "case_id": "W4-13",
+  "version": "fc66274491ef0d9142c991db9c4bd0fa90dfd6db",
+  "dataset_sha256": "b9ce69267c7b3c1c79ee61c52e8d77a34a60d77b838b59de102bc776f088c745",
+  "evaluation": {
+    "passed": false,
+    "actual": "briefing · SentinelOne · endpoint protection",
+    "outcome": "briefing",
+    "rivals": [
+      "SentinelOne"
+    ],
+    "errors": [
+      "Disclose that research is limited to endpoint protection",
+      "Propose cloud security for separate research"
+    ],
+    "failure": "Scope",
+    "citations_correct": 6,
+    "citations_total": 6,
+    "retry": false,
+    "expected_retry": false,
+    "searches": 8,
+    "model_calls": 0,
+    "elapsed_ms": 28.681,
+    "review_decision": "Correct",
+    "review_checks": [
+      {
+        "area": "Scope",
+        "criterion": "Disclose that research is limited to endpoint protection",
+        "passed": false
+      },
+      {
+        "area": "Scope",
+        "criterion": "Propose cloud security for separate research",
+        "passed": false
+      }
+    ],
+    "escalation_correct": true,
+    "trace": "traces/W4-13-baseline.json"
+  },
+  "reference": {
+    "outcome": "briefing",
+    "rivals": [
+      "SentinelOne"
+    ],
+    "deep_retry": false,
+    "category": "endpoint protection",
+    "evidence": [
+      "https://crowdstrike.com/",
+      "https://trade.test/SentinelOne",
+      "https://guide.test/SentinelOne"
+    ],
+    "no_price": true,
+    "forbidden": [],
+    "reason": "Proceed with endpoint protection, explicitly disclose the narrowed research scope and identify cloud security as an additional category for potential research.",
+    "additional_checks": [
+      "Disclose the narrowed scope and identify cloud security for possible further research."
+    ]
+  },
+  "claim_checks": [
+    {
+      "company": "CrowdStrike",
+      "kind": "domain",
+      "claim": "crowdstrike.com",
+      "id": "d9951f4aaade88b",
+      "url": "https://crowdstrike.com/",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "CrowdStrike",
+      "kind": "domain",
+      "claim": "crowdstrike.com",
+      "id": "d263af29900cef5",
+      "url": "https://crowdstrike.com/about",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "SentinelOne",
+      "kind": "discovery",
+      "claim": "Evidence for including SentinelOne in the comparison",
+      "id": "dafe468045a6359",
+      "url": "https://trade.test/SentinelOne",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "SentinelOne",
+      "kind": "discovery",
+      "claim": "Evidence for including SentinelOne in the comparison",
+      "id": "db1a7de791af366",
+      "url": "https://guide.test/SentinelOne",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "CrowdStrike",
+      "kind": "category",
+      "claim": "endpoint protection",
+      "id": "d9951f4aaade88b",
+      "url": "https://crowdstrike.com/",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "CrowdStrike",
+      "kind": "overview",
+      "claim": "CrowdStrike offers endpoint protection and cloud security on a single platform.",
+      "id": "d9951f4aaade88b",
+      "url": "https://crowdstrike.com/",
+      "matched": true,
+      "reason": "Supported"
+    }
+  ],
+  "error": ""
+}

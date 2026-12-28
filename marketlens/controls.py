@@ -68,12 +68,24 @@ class FailedResearch:
     reason: str
     attempts: str
     trace: dict | None = field(default=None, repr=False)
+    choices: tuple[tuple[str, str], ...] = ()
+
+
+def select_company(company: str, category: str) -> None:
+    """Prepare the editable draft without submitting it or changing any permissions."""
+    failure = st.session_state.get("failed_research")
+    if not failure or failure.company != company or st.session_state.get("live_job"):
+        return
+    if category not in {topic for _, topic in failure.choices}:
+        return
+    st.session_state[draft_key("company")] = company
+    st.session_state[draft_key("industry")] = category
 
 
 def initialize() -> None:
     if "briefing" not in st.session_state:
         _show(workflow.load_sample())
-    elif not hasattr(st.session_state.briefing, "alias_refs") or any(
+    elif not hasattr(st.session_state.briefing, "comparison_notes") or any(
         not hasattr(p.candidate, "semantic_evidence")
         for p in [st.session_state.briefing.baseline, *st.session_state.briefing.profiles]
         if p
@@ -728,6 +740,7 @@ def run(action: Submission | Replay | None, *, developer: bool = False) -> None:
                 if isinstance(exc, workflow.ResearchError)
                 else "Check the local API configuration and provider availability.",
                 attempts=job.control.attempted() if job else "",
+                choices=exc.choices if isinstance(exc, workflow.ResearchError) else (),
             )
         else:
             st.error("Replay failed. Check the local example files and Deep Agents installation.")

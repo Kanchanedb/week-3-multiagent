@@ -122,6 +122,8 @@ def _timeline(snapshot: dict) -> None:
     for event in selected:
         info = event["details"]
         result = event["status"]
+        if blocked := info.get("suspicious_source_ids"):
+            result += f" · Suspicious results blocked ({len(blocked)})"
         if entry := index.get(event["id"]):
             result += f" · {entry['returned']} results · {_pct(entry['subject_match_pct'])} match · {_pct(entry['retention_pct'])} retained"
         summary = info.get("query") or info.get("reason") or info.get("args") or ""

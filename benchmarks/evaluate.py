@@ -17,14 +17,16 @@ MODES = ("auto", "deepagents")
 DEFAULT_DIR = Path(__file__).resolve().parents[1] / "reports"
 
 
-def replay(case: Case, mode: str) -> Briefing:
+def replay(case: Case, mode: str, *, search_limit: int = 14) -> Briefing:
     if mode not in MODES:
         raise ValueError("Only closed offline routes are supported")
+    archive = ArchivedSearch(case)
+    archive.limit = search_limit
     brief = run_research(
         case.request,
         mode=mode,
         as_of=case.as_of,
-        research=ArchivedSearch(case),
+        research=archive,
         deep_model=ScriptedModel() if mode == "deepagents" else None,
     )
     if not brief.usage:
@@ -38,7 +40,7 @@ def sentence(source: Source, index: int) -> str:
     return re.split(r"(?<=[.!?])\s+", source.excerpt)[index].rstrip(".")
 
 
-def score(case: Case, mode: str, brief: Briefing) -> dict:
+def score(case: Case, mode: str, brief: Briefing, *, search_limit: int = 14) -> dict:
     inputs = {s.id: s for s in case.sources}
 
     # Graphs re-key source IDs. Require identity of the complete cited page, including date.
@@ -92,7 +94,7 @@ def score(case: Case, mode: str, brief: Briefing) -> dict:
     if (
         brief.mode != ("tavily" if mode == "auto" else "deepagents")
         or usage.partial
-        or usage.searches > 14
+        or usage.searches > search_limit
         or usage.model_calls > usage.model_limit
         or (mode == "auto" and usage.model_calls)
         or (mode == "deepagents" and usage.delegations.get("company-research") != 4)

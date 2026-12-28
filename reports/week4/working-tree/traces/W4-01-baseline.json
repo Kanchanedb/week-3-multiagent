@@ -1,0 +1,2215 @@
+{
+  "schema": 1,
+  "run_id": "5728c6cafefc4cc7a80fa6af3cfdb9ad",
+  "started_at": "2026-12-28T20:16:09.420619+00:00",
+  "status": "complete",
+  "truncated": false,
+  "checks": [
+    {
+      "name": "Input scope",
+      "status": "pass",
+      "detail": "Submitted scope preserved."
+    },
+    {
+      "name": "Tool permissions",
+      "status": "skip",
+      "detail": "No agent tools requested."
+    },
+    {
+      "name": "Completion",
+      "status": "pass",
+      "detail": "Briefing produced."
+    },
+    {
+      "name": "Graph order",
+      "status": "pass",
+      "detail": "discover → research → screen → analysis → verify → route → compile"
+    },
+    {
+      "name": "Routing",
+      "status": "pass",
+      "detail": "Quick Scan · 0 planned follow-ups · Standard Research ceiling."
+    },
+    {
+      "name": "Worker coverage",
+      "status": "pass",
+      "detail": "4 workers for 4 expected subjects."
+    },
+    {
+      "name": "Evidence handoffs",
+      "status": "pass",
+      "detail": "4 analysis packets match screened inputs."
+    },
+    {
+      "name": "Screened evidence",
+      "status": "pass",
+      "detail": "4/4 initial analysis packets contain evidence."
+    },
+    {
+      "name": "Citation ownership",
+      "status": "pass",
+      "detail": "0 product claims outside assigned evidence · 0 unresolved decision references."
+    },
+    {
+      "name": "Request limits",
+      "status": "pass",
+      "detail": "14/15 search requests · 0/0 model calls · 0/0 tools."
+    }
+  ],
+  "retrieval": {
+    "queries": 14,
+    "attempted": 0,
+    "contributing_attempts": 0,
+    "contribution_pct": null,
+    "page_reads": 0,
+    "cache_hits": 0,
+    "empty": 0,
+    "failed": 0,
+    "blocked": 0,
+    "unfinished": 0,
+    "capture_errors": 0,
+    "returned": 14,
+    "subject_assessed": 14,
+    "subject_matches": 14,
+    "subject_match_pct": 100.0,
+    "unique": 14,
+    "used": 14,
+    "retention_pct": 100.0,
+    "workers": [
+      {
+        "actor": "discover",
+        "subject": "Asana",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 2,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "research",
+        "subject": "Asana",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 3,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 3,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "research",
+        "subject": "ClickUp",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 3,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 3,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "research",
+        "subject": "Wrike",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 3,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 3,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "research",
+        "subject": "monday.com",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 3,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 3,
+        "retention_pct": 100.0
+      }
+    ],
+    "by_subject": {
+      "Asana": {
+        "queries": 5,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 5,
+        "subject_assessed": 5,
+        "subject_matches": 5,
+        "subject_match_pct": 100.0,
+        "unique": 5,
+        "used": 5,
+        "retention_pct": 100.0
+      },
+      "ClickUp": {
+        "queries": 3,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 3,
+        "retention_pct": 100.0
+      },
+      "Wrike": {
+        "queries": 3,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 3,
+        "retention_pct": 100.0
+      },
+      "monday.com": {
+        "queries": 3,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 3,
+        "retention_pct": 100.0
+      }
+    },
+    "by_agent": {
+      "discover": {
+        "queries": 2,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      },
+      "research": {
+        "queries": 12,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 12,
+        "subject_assessed": 12,
+        "subject_matches": 12,
+        "subject_match_pct": 100.0,
+        "unique": 12,
+        "used": 12,
+        "retention_pct": 100.0
+      }
+    },
+    "by_query": [
+      {
+        "event_id": 3,
+        "subject": "Asana",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "alternatives"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 4,
+        "subject": "Asana",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "gantt"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 6,
+        "subject": "Asana",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [
+          "c0_0_asana-price"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 7,
+        "subject": "Asana",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [
+          "c0_1_asana-gantt"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 8,
+        "subject": "Asana",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [
+          "c0_2_asana-release"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 10,
+        "subject": "monday.com",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [
+          "c2_0_monday-price"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 11,
+        "subject": "monday.com",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [
+          "c2_1_monday-work"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 12,
+        "subject": "monday.com",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [
+          "c2_2_monday-release"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 14,
+        "subject": "ClickUp",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [
+          "c1_0_clickup-price"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 15,
+        "subject": "ClickUp",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [
+          "c1_1_clickup-chat"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 16,
+        "subject": "ClickUp",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [
+          "c1_2_clickup-release"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 18,
+        "subject": "Wrike",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [
+          "c3_0_wrike-price"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 19,
+        "subject": "Wrike",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [
+          "c3_1_wrike-gantt"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 20,
+        "subject": "Wrike",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [
+          "c3_2_wrike-release"
+        ],
+        "queries": 1,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": 1,
+      "parent": null,
+      "kind": "input",
+      "name": "scope",
+      "subject": "",
+      "start_ms": 0.193,
+      "duration_ms": 0.009,
+      "status": "ok",
+      "details": {
+        "request": {
+          "objective": "landscape",
+          "max_depth": "openai",
+          "emerging_market": false,
+          "complex_pricing": false,
+          "multiple_markets": false,
+          "detailed_recommendations": false,
+          "company": "Asana",
+          "industry": "project management software",
+          "audience": "small project teams",
+          "region": "United States",
+          "seats": 10,
+          "capability": "Gantt charts",
+          "follow_up": false,
+          "news_days": 30
+        },
+        "mode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "parent": null,
+      "kind": "node",
+      "name": "discover",
+      "subject": "Asana",
+      "start_ms": 14.155,
+      "duration_ms": 13.684,
+      "status": "ok",
+      "details": {
+        "rivals": [
+          "ClickUp",
+          "monday.com",
+          "Wrike"
+        ],
+        "source_ids": [
+          "alternatives",
+          "gantt"
+        ],
+        "inferred_category": false
+      }
+    },
+    {
+      "id": 3,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Asana",
+      "start_ms": 14.271,
+      "duration_ms": 0.054,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "alternatives",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "alternatives"
+        ],
+        "passage_ids": [
+          "b59daa1feb94f96601757817"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 4,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Asana",
+      "start_ms": 14.337,
+      "duration_ms": 0.01,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "comparisons",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "gantt"
+        ],
+        "passage_ids": [
+          "67f08e3b17d95616eb647dd6"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 5,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Asana",
+      "start_ms": 28.452,
+      "duration_ms": 0.075,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c0_0_asana-price",
+          "c0_1_asana-gantt",
+          "c0_2_asana-release"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 6,
+      "parent": 5,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "Asana",
+      "start_ms": 28.464,
+      "duration_ms": 0.025,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "asana-price"
+        ],
+        "passage_ids": [
+          "58fcca6d7afd39ed557a8686"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 7,
+      "parent": 5,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Asana",
+      "start_ms": 28.494,
+      "duration_ms": 0.006,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "asana-gantt"
+        ],
+        "passage_ids": [
+          "38f9700b114ff6e9c793b037"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 8,
+      "parent": 5,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "Asana",
+      "start_ms": 28.503,
+      "duration_ms": 0.006,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "asana-release"
+        ],
+        "passage_ids": [
+          "efcf4b47fc69544f67ce572f"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 9,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "monday.com",
+      "start_ms": 28.688,
+      "duration_ms": 0.042,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c2_0_monday-price",
+          "c2_1_monday-work",
+          "c2_2_monday-release"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 10,
+      "parent": 9,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "monday.com",
+      "start_ms": 28.694,
+      "duration_ms": 0.009,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "monday-price"
+        ],
+        "passage_ids": [
+          "1596b997a265d72c5d85881d"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 11,
+      "parent": 9,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "monday.com",
+      "start_ms": 28.706,
+      "duration_ms": 0.005,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "monday-work"
+        ],
+        "passage_ids": [
+          "d1d1b393a33462ff4b4acc70"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 12,
+      "parent": 9,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "monday.com",
+      "start_ms": 28.714,
+      "duration_ms": 0.005,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "monday-release"
+        ],
+        "passage_ids": [
+          "805231bb6df47b0e38a3535f"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 13,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "ClickUp",
+      "start_ms": 28.771,
+      "duration_ms": 0.031,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c1_0_clickup-price",
+          "c1_1_clickup-chat",
+          "c1_2_clickup-release"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 14,
+      "parent": 13,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "ClickUp",
+      "start_ms": 28.774,
+      "duration_ms": 0.007,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "clickup-price"
+        ],
+        "passage_ids": [
+          "ce7fb67fd4c7db040ede3708"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 15,
+      "parent": 13,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "ClickUp",
+      "start_ms": 28.784,
+      "duration_ms": 0.004,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "clickup-chat"
+        ],
+        "passage_ids": [
+          "e221529cc645a17ff1cf4413"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 16,
+      "parent": 13,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "ClickUp",
+      "start_ms": 28.79,
+      "duration_ms": 0.005,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "clickup-release"
+        ],
+        "passage_ids": [
+          "e9df5d683f729f5c9758eda3"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 17,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Wrike",
+      "start_ms": 28.928,
+      "duration_ms": 0.043,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c3_0_wrike-price",
+          "c3_1_wrike-gantt",
+          "c3_2_wrike-release"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 18,
+      "parent": 17,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "Wrike",
+      "start_ms": 28.934,
+      "duration_ms": 0.011,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "wrike-price"
+        ],
+        "passage_ids": [
+          "06bef05f35a4ed1f9c833ab7"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 19,
+      "parent": 17,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Wrike",
+      "start_ms": 28.949,
+      "duration_ms": 0.006,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "wrike-gantt"
+        ],
+        "passage_ids": [
+          "b6e0154be923182ebd50035e"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 20,
+      "parent": 17,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "Wrike",
+      "start_ms": 28.957,
+      "duration_ms": 0.006,
+      "status": "ok",
+      "details": {
+        "provider": "archive",
+        "query": "",
+        "cached": false,
+        "page_read": false,
+        "attempted": false,
+        "source_ids": [
+          "wrike-release"
+        ],
+        "passage_ids": [
+          "a6fd6e3d29d6e34f3ae79eef"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 21,
+      "parent": null,
+      "kind": "node",
+      "name": "screen",
+      "subject": "Asana",
+      "start_ms": 29.146,
+      "duration_ms": 1.005,
+      "status": "ok",
+      "details": {
+        "kept": {
+          "Asana": [
+            "c0_0_asana-price",
+            "c0_1_asana-gantt",
+            "c0_2_asana-release"
+          ],
+          "ClickUp": [
+            "c1_0_clickup-price",
+            "c1_1_clickup-chat",
+            "c1_2_clickup-release"
+          ],
+          "monday.com": [
+            "c2_0_monday-price",
+            "c2_1_monday-work",
+            "c2_2_monday-release"
+          ],
+          "Wrike": [
+            "c3_0_wrike-price",
+            "c3_1_wrike-gantt",
+            "c3_2_wrike-release"
+          ]
+        }
+      }
+    },
+    {
+      "id": 22,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "monday.com",
+      "start_ms": 30.466,
+      "duration_ms": 3.346,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c2_0_monday-price",
+          "c2_1_monday-work",
+          "c2_2_monday-release"
+        ],
+        "profile": "monday.com",
+        "fallback": false
+      }
+    },
+    {
+      "id": 23,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "ClickUp",
+      "start_ms": 33.868,
+      "duration_ms": 0.238,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c1_0_clickup-price",
+          "c1_1_clickup-chat",
+          "c1_2_clickup-release"
+        ],
+        "profile": "ClickUp",
+        "fallback": false
+      }
+    },
+    {
+      "id": 24,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Asana",
+      "start_ms": 34.176,
+      "duration_ms": 0.262,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c0_0_asana-price",
+          "c0_1_asana-gantt",
+          "c0_2_asana-release"
+        ],
+        "profile": "Asana",
+        "fallback": false
+      }
+    },
+    {
+      "id": 25,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Wrike",
+      "start_ms": 34.556,
+      "duration_ms": 0.247,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c3_0_wrike-price",
+          "c3_1_wrike-gantt",
+          "c3_2_wrike-release"
+        ],
+        "profile": "Wrike",
+        "fallback": false
+      }
+    },
+    {
+      "id": 26,
+      "parent": null,
+      "kind": "node",
+      "name": "verify",
+      "subject": "Asana",
+      "start_ms": 35.06,
+      "duration_ms": 2.261,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "alternatives",
+          "gantt",
+          "c0_0_asana-price",
+          "c0_1_asana-gantt",
+          "c0_2_asana-release",
+          "c1_0_clickup-price",
+          "c1_1_clickup-chat",
+          "c1_2_clickup-release",
+          "c2_0_monday-price",
+          "c2_1_monday-work",
+          "c2_2_monday-release",
+          "c3_0_wrike-price",
+          "c3_1_wrike-gantt",
+          "c3_2_wrike-release"
+        ],
+        "gaps": 6
+      }
+    },
+    {
+      "id": 27,
+      "parent": 26,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Asana",
+      "start_ms": 35.074,
+      "duration_ms": 0.5,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 4
+      }
+    },
+    {
+      "id": 28,
+      "parent": 26,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "ClickUp",
+      "start_ms": 35.58,
+      "duration_ms": 0.275,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 4
+      }
+    },
+    {
+      "id": 29,
+      "parent": 26,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "monday.com",
+      "start_ms": 35.859,
+      "duration_ms": 0.273,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 3
+      }
+    },
+    {
+      "id": 30,
+      "parent": 26,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Wrike",
+      "start_ms": 36.135,
+      "duration_ms": 0.222,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 3
+      }
+    },
+    {
+      "id": 31,
+      "parent": null,
+      "kind": "node",
+      "name": "route",
+      "subject": "Asana",
+      "start_ms": 37.468,
+      "duration_ms": 0.016,
+      "status": "ok",
+      "details": {
+        "selected": "tavily",
+        "ceiling": "openai",
+        "suggested": "tavily",
+        "targets": {}
+      }
+    },
+    {
+      "id": 32,
+      "parent": null,
+      "kind": "node",
+      "name": "compile",
+      "subject": "Asana",
+      "start_ms": 37.678,
+      "duration_ms": 2.642,
+      "status": "ok",
+      "details": {
+        "executed": "tavily",
+        "summary_ids": [
+          "alternatives",
+          "c1_1_clickup-chat",
+          "c0_1_asana-gantt",
+          "c1_0_clickup-price"
+        ],
+        "action_ids": [
+          "c1_1_clickup-chat",
+          "c0_1_asana-gantt",
+          "c1_0_clickup-price",
+          "c1_2_clickup-release"
+        ],
+        "source_ids": [
+          "alternatives",
+          "gantt",
+          "c0_0_asana-price",
+          "c0_1_asana-gantt",
+          "c0_2_asana-release",
+          "c1_0_clickup-price",
+          "c1_1_clickup-chat",
+          "c1_2_clickup-release",
+          "c2_0_monday-price",
+          "c2_1_monday-work",
+          "c2_2_monday-release",
+          "c3_0_wrike-price",
+          "c3_1_wrike-gantt",
+          "c3_2_wrike-release"
+        ],
+        "warnings": 4
+      }
+    }
+  ],
+  "elapsed_ms": 40.533,
+  "requested": "auto",
+  "simulated": true,
+  "executed": "tavily",
+  "usage": {
+    "simulated": true,
+    "partial": false,
+    "model_calls": 0,
+    "model_limit": 0,
+    "searches": 14,
+    "search_limit": 15,
+    "tool_calls": 0,
+    "tool_limit": 0,
+    "delegations": {},
+    "notes": 0
+  },
+  "scope_check": {},
+  "briefing": {
+    "questions": [
+      "Who are we really competing against?",
+      "Why would customers choose them over us?",
+      "What is changing, and what should we do about it?"
+    ],
+    "request": {
+      "objective": "landscape",
+      "max_depth": "openai",
+      "emerging_market": false,
+      "complex_pricing": false,
+      "multiple_markets": false,
+      "detailed_recommendations": false,
+      "company": "Asana",
+      "industry": "project management software",
+      "audience": "small project teams",
+      "region": "United States",
+      "seats": 10,
+      "capability": "Gantt charts",
+      "follow_up": false,
+      "news_days": 30
+    },
+    "as_of": "2026-12-24",
+    "mode": "tavily",
+    "usage": {
+      "simulated": true,
+      "partial": false,
+      "model_calls": 0,
+      "model_limit": 0,
+      "searches": 14,
+      "search_limit": 15,
+      "tool_calls": 0,
+      "tool_limit": 0,
+      "delegations": {},
+      "notes": 0
+    },
+    "routing": {
+      "requested": "auto",
+      "ceiling": "openai",
+      "suggested": "tavily",
+      "executed": "tavily",
+      "score": 3,
+      "signals": [
+        "Conflicting or insufficient evidence (+3)"
+      ],
+      "reasons": [
+        "A model cannot supply missing source evidence. Preserve the verified findings and gaps.",
+        "Additional product follow-ups were disabled. Unverified facts remain gaps."
+      ],
+      "gaps": [
+        "Asana — buyer positioning unverified.",
+        "ClickUp — buyer positioning unverified.",
+        "monday.com — Gantt charts unverified.",
+        "monday.com — buyer positioning unverified.",
+        "Wrike — Gantt charts unverified.",
+        "Wrike — buyer positioning unverified."
+      ],
+      "conflict_ids": {}
+    },
+    "headline": "Which alternatives to Asana matter most to small project teams?",
+    "summary": "Start with ClickUp as a challenger to Asana for small project teams. Confirm Gantt charts on the proposed plan. Compare the effort involved in turning a conversation into assigned work before deciding whether to switch.",
+    "counterpoint": "Keeping Asana preserves the current process for rescheduling dependent work. If ClickUp cannot preserve that workflow, the disruption could outweigh the benefit.",
+    "action": "Confirm Gantt charts on the proposed plan. Confirm whether the cited update applies to the buyer’s plan. Have the same buyer try turning a conversation into assigned work in Asana and ClickUp. Record completion time, errors and any extra charges under equivalent terms.",
+    "baseline": {
+      "candidate": {
+        "name": "Asana",
+        "domain": "asana.com",
+        "reason": "Unranked target specified in the research request.",
+        "confidence": "unrated",
+        "source_ids": []
+      },
+      "pricing": {
+        "text": "Starter costs $10.99 per user per month with annual billing",
+        "source_ids": [
+          "c0_0_asana-price"
+        ]
+      },
+      "terms": {
+        "plan": "Starter",
+        "unit": "per seat",
+        "currency": "",
+        "region": "",
+        "cadence": "annual",
+        "quantity": "",
+        "promotion": "",
+        "capability": ""
+      },
+      "comparability": "Reference offer. Verify eligibility and renewal terms.",
+      "advantage": null,
+      "limitation": null,
+      "requirement": {
+        "status": "supported",
+        "evidence": [
+          {
+            "text": "It lists Gantt charts, forms and unlimited automations without a seat cap",
+            "source_ids": [
+              "c0_0_asana-price"
+            ]
+          }
+        ]
+      },
+      "features": [
+        {
+          "text": "Teams can link tasks in the Gantt view and use a baseline to compare actual progress with the original schedule",
+          "source_ids": [
+            "c0_1_asana-gantt"
+          ]
+        }
+      ],
+      "positioning": null,
+      "news": [
+        {
+          "text": "Asana announced early access to a feature that syncs comments on an Asana task with replies in a Slack thread in both directions",
+          "source_ids": [
+            "c0_2_asana-release"
+          ]
+        }
+      ]
+    },
+    "summary_ids": [
+      "alternatives",
+      "c1_1_clickup-chat",
+      "c0_1_asana-gantt",
+      "c1_0_clickup-price"
+    ],
+    "counterpoint_ids": [
+      "c1_1_clickup-chat",
+      "c0_1_asana-gantt",
+      "c1_0_clickup-price"
+    ],
+    "action_ids": [
+      "c1_1_clickup-chat",
+      "c0_1_asana-gantt",
+      "c1_0_clickup-price",
+      "c1_2_clickup-release"
+    ],
+    "change_trigger": "Prioritize a response to ClickUp only if buyers finish faster without additional errors and can still handle rescheduling dependent work at an acceptable total cost.",
+    "change_ids": [
+      "c1_1_clickup-chat",
+      "c0_1_asana-gantt",
+      "c1_0_clickup-price"
+    ],
+    "methodology": "Ranked by direct use-case evidence, requested capabilities, buyer and market fit, then corroboration and head-to-head comparisons. Related hosts and identical excerpts count once. Known vendors and copies of their claims provide no independent corroboration. Confidence describes evidence coverage. A recommended replacement must have verified support for the required capability. Prices require an official pricing or fee page for the product. Disputed rates are withheld. News dates are publication metadata. The target is unranked. The conclusion uses rules applied to verified evidence.",
+    "assumptions": [
+      "The requested buyer and market define the scope. A search match does not prove local availability.",
+      "Switching arguments are hypotheses to test. A missing mention does not prove a feature is absent.",
+      "No live totals or savings are inferred from partial plan terms."
+    ],
+    "profiles": [
+      {
+        "candidate": {
+          "name": "ClickUp",
+          "domain": "clickup.com",
+          "reason": "2 comparison sites link ClickUp to the same use case as Asana. Evidence covers “project tracking”. Unconfirmed in these comparisons — small project teams, United States, Gantt charts.",
+          "confidence": "moderate",
+          "source_ids": [
+            "alternatives",
+            "gantt"
+          ],
+          "unconfirmed_scope": [
+            "small project teams",
+            "United States",
+            "Gantt charts"
+          ],
+          "relationship": "direct",
+          "relationship_reason": "The comparison links both products to the same buyer task."
+        },
+        "pricing": {
+          "text": "Core shows $9 per user per month on annual billing and lists a regular price of $12",
+          "source_ids": [
+            "c1_0_clickup-price"
+          ]
+        },
+        "terms": {
+          "plan": "Core",
+          "unit": "per seat",
+          "currency": "",
+          "region": "",
+          "cadence": "annual",
+          "quantity": "",
+          "promotion": "Offer mentioned. Check renewal.",
+          "capability": ""
+        },
+        "comparability": "Unconfirmed currency, region, quantity, promotion, capability. Validate eligibility for 10 seats. Recheck offers at renewal. Confirm plan parity before comparing costs.",
+        "advantage": {
+          "text": "For small project teams who prioritize turning a conversation into assigned work, trial ClickUp alongside Asana. Check whether it saves a step.",
+          "source_ids": [
+            "c1_1_clickup-chat",
+            "c0_1_asana-gantt"
+          ]
+        },
+        "limitation": {
+          "text": "The benefit of turning a conversation into assigned work may not cover the cost of switching. Check whether ClickUp can match Asana on rescheduling dependent work.",
+          "source_ids": [
+            "c1_1_clickup-chat",
+            "c0_1_asana-gantt"
+          ]
+        },
+        "requirement": {
+          "status": "supported",
+          "evidence": [
+            {
+              "text": "It bundles chat, forms, Gantt charts and 1,000 monthly automations",
+              "source_ids": [
+                "c1_0_clickup-price"
+              ]
+            }
+          ]
+        },
+        "features": [
+          {
+            "text": "Messages can become tasks, with threads linked to the corresponding work",
+            "source_ids": [
+              "c1_1_clickup-chat"
+            ]
+          }
+        ],
+        "positioning": null,
+        "news": [
+          {
+            "text": "The release describes building Artifacts from live work data, adding them to projects and publishing them for others to see",
+            "source_ids": [
+              "c1_2_clickup-release"
+            ]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "name": "monday.com",
+          "domain": "monday.com",
+          "reason": "2 comparison sites link monday.com to the same use case as Asana. Evidence covers “project tracking”. Unconfirmed in these comparisons — small project teams, United States, Gantt charts.",
+          "confidence": "moderate",
+          "source_ids": [
+            "alternatives",
+            "gantt"
+          ],
+          "unconfirmed_scope": [
+            "small project teams",
+            "United States",
+            "Gantt charts"
+          ],
+          "relationship": "direct",
+          "relationship_reason": "The comparison links both products to the same buyer task."
+        },
+        "pricing": {
+          "text": "Standard lists $12 per seat each month with annual billing",
+          "source_ids": [
+            "c2_0_monday-price"
+          ]
+        },
+        "terms": {
+          "plan": "Standard",
+          "unit": "per seat",
+          "currency": "",
+          "region": "",
+          "cadence": "annual",
+          "quantity": "",
+          "promotion": "",
+          "capability": ""
+        },
+        "comparability": "Unconfirmed currency, region, quantity, promotion, capability. Validate eligibility for 10 seats. Confirm plan parity before comparing costs.",
+        "advantage": {
+          "text": "Support for Gantt charts is unverified for monday.com. Consider monday.com only if the vendor confirms it on the intended plan.",
+          "source_ids": [
+            "c2_1_monday-work"
+          ]
+        },
+        "limitation": {
+          "text": "Require direct confirmation of Gantt charts on the intended plan before comparing workflows with Asana.",
+          "source_ids": [
+            "c2_1_monday-work"
+          ]
+        },
+        "requirement": {
+          "status": "unverified",
+          "evidence": []
+        },
+        "features": [
+          {
+            "text": "Teams can build workflows that create tasks, update statuses and notify the next person when work changes hands",
+            "source_ids": [
+              "c2_1_monday-work"
+            ]
+          }
+        ],
+        "positioning": null,
+        "news": [
+          {
+            "text": "The announcement introduces beta sign-in through Claude and describes turning follow-up tasks into boards through the plugin",
+            "source_ids": [
+              "c2_2_monday-release"
+            ]
+          }
+        ]
+      },
+      {
+        "candidate": {
+          "name": "Wrike",
+          "domain": "wrike.com",
+          "reason": "2 comparison sites link Wrike to the same use case as Asana. Evidence covers “project tracking”. Unconfirmed in these comparisons — small project teams, United States, Gantt charts.",
+          "confidence": "moderate",
+          "source_ids": [
+            "alternatives",
+            "gantt"
+          ],
+          "unconfirmed_scope": [
+            "small project teams",
+            "United States",
+            "Gantt charts"
+          ],
+          "relationship": "direct",
+          "relationship_reason": "The comparison links both products to the same buyer task."
+        },
+        "pricing": {
+          "text": "For new purchases, Team serves 2 to 15 people at $10 each per month on annual billing",
+          "source_ids": [
+            "c3_0_wrike-price"
+          ]
+        },
+        "terms": {
+          "plan": "",
+          "unit": "",
+          "currency": "",
+          "region": "",
+          "cadence": "annual",
+          "quantity": "",
+          "promotion": "Offer mentioned. Check renewal.",
+          "capability": ""
+        },
+        "comparability": "Unconfirmed plan, currency, unit, region, quantity, promotion, capability. Validate eligibility for 10 seats. Recheck offers at renewal. Confirm plan parity before comparing costs.",
+        "advantage": {
+          "text": "Support for Gantt charts is unverified for Wrike. Consider Wrike only if the vendor confirms it on the intended plan.",
+          "source_ids": [
+            "c3_1_wrike-gantt"
+          ]
+        },
+        "limitation": {
+          "text": "Require direct confirmation of Gantt charts on the intended plan before comparing workflows with Asana.",
+          "source_ids": [
+            "c3_1_wrike-gantt"
+          ]
+        },
+        "requirement": {
+          "status": "unverified",
+          "evidence": []
+        },
+        "features": [
+          {
+            "text": "A timeline can link tasks and milestones",
+            "source_ids": [
+              "c3_1_wrike-gantt"
+            ]
+          }
+        ],
+        "positioning": null,
+        "news": [
+          {
+            "text": "Wrike made threaded replies generally available across plans, with support for iOS and Android",
+            "source_ids": [
+              "c3_2_wrike-release"
+            ]
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "alternatives",
+        "title": "Zapier · Alternatives to Asana",
+        "url": "https://zapier.com/blog/asana-alternatives/",
+        "excerpt": "Zapier compares ClickUp’s customization, Wrike’s structured project tracking and monday.com’s visual work management with Asana.",
+        "kind": "discovery",
+        "published": null
+      },
+      {
+        "id": "gantt",
+        "title": "Capterra · Project management tools with Gantt charts",
+        "url": "https://www.capterra.com/resources/project-management-software-with-gantt-chart/",
+        "excerpt": "Capterra reviews native Gantt scheduling for Asana, ClickUp, Wrike and monday.com. Its comparison covers task dependencies, project views and how teams coordinate deadlines.",
+        "kind": "discovery",
+        "published": null
+      },
+      {
+        "id": "c0_0_asana-price",
+        "title": "Asana · Starter pricing",
+        "url": "https://asana.com/pricing",
+        "excerpt": "Starter costs $10.99 per user per month with annual billing. It lists Gantt charts, forms and unlimited automations without a seat cap.",
+        "kind": "pricing",
+        "published": null
+      },
+      {
+        "id": "c0_1_asana-gantt",
+        "title": "Asana · Gantt scheduling and baselines",
+        "url": "https://help.asana.com/s/article/gantt-view",
+        "excerpt": "Teams can link tasks in the Gantt view and use a baseline to compare actual progress with the original schedule.",
+        "kind": "features",
+        "published": null
+      },
+      {
+        "id": "c0_2_asana-release",
+        "title": "Asana · November release notes, published December 4",
+        "url": "https://forum.asana.com/t/asana-release-notes-november-2026/1163301",
+        "excerpt": "Asana announced early access to a feature that syncs comments on an Asana task with replies in a Slack thread in both directions.",
+        "kind": "news",
+        "published": "2026-12-04"
+      },
+      {
+        "id": "c1_0_clickup-price",
+        "title": "ClickUp · Core pricing",
+        "url": "https://clickup.com/pricing",
+        "excerpt": "Core shows $9 per user per month on annual billing and lists a regular price of $12. It bundles chat, forms, Gantt charts and 1,000 monthly automations.",
+        "kind": "pricing",
+        "published": null
+      },
+      {
+        "id": "c1_1_clickup-chat",
+        "title": "ClickUp · Chat and task management",
+        "url": "https://clickup.com/features/chat",
+        "excerpt": "Messages can become tasks, with threads linked to the corresponding work.",
+        "kind": "features",
+        "published": null
+      },
+      {
+        "id": "c1_2_clickup-release",
+        "title": "ClickUp · Release notes 4.11",
+        "url": "https://feedback.clickup.com/announcements/release-notes-411",
+        "excerpt": "The release describes building Artifacts from live work data, adding them to projects and publishing them for others to see.",
+        "kind": "news",
+        "published": "2026-12-04"
+      },
+      {
+        "id": "c2_0_monday-price",
+        "title": "monday.com · Standard pricing for 10 seats",
+        "url": "https://monday.com/pricing",
+        "excerpt": "Standard lists $12 per seat each month with annual billing. For ten seats, a $20 monthly discount offsets $20 of AI credits. The plan includes Gantt, guests, three workflows and 250 monthly actions each for automations and integrations.",
+        "kind": "pricing",
+        "published": null
+      },
+      {
+        "id": "c2_1_monday-work",
+        "title": "monday.com · Project management workflows",
+        "url": "https://monday.com/w/use-cases/ai-project-management-software",
+        "excerpt": "Teams can build workflows that create tasks, update statuses and notify the next person when work changes hands.",
+        "kind": "features",
+        "published": null
+      },
+      {
+        "id": "c2_2_monday-release",
+        "title": "monday.com · Claude sign-in and board access",
+        "url": "https://monday.com/blog/updates/monday-claude-integration/",
+        "excerpt": "The announcement introduces beta sign-in through Claude and describes turning follow-up tasks into boards through the plugin.",
+        "kind": "news",
+        "published": "2026-12-17"
+      },
+      {
+        "id": "c3_0_wrike-price",
+        "title": "Wrike · Team pricing",
+        "url": "https://www.wrike.com/price/",
+        "excerpt": "For new purchases, Team serves 2 to 15 people at $10 each per month on annual billing. It includes a dashboard and Gantt planning.",
+        "kind": "pricing",
+        "published": null
+      },
+      {
+        "id": "c3_1_wrike-gantt",
+        "title": "Wrike · Gantt scheduling",
+        "url": "https://www.wrike.com/features/gantt-chart/",
+        "excerpt": "A timeline can link tasks and milestones. Moving a predecessor shifts active dependent tasks automatically.",
+        "kind": "features",
+        "published": null
+      },
+      {
+        "id": "c3_2_wrike-release",
+        "title": "Wrike · Weekly release notes for December 21",
+        "url": "https://community.wrike.com/discussion/3522/%EF%B8%8F-releases-build-workmates-in-wrike-comment-threads-general-release-request-forms-improvements-and-more-12-21-2026",
+        "excerpt": "Wrike made threaded replies generally available across plans, with support for iOS and Android.",
+        "kind": "news",
+        "published": "2026-12-21"
+      }
+    ],
+    "warnings": [
+      "Asana — unverified: positioning.",
+      "ClickUp — unverified: positioning.",
+      "monday.com — unverified: positioning.",
+      "Wrike — unverified: positioning."
+    ],
+    "annual_costs": []
+  },
+  "review": {
+    "row": 8,
+    "decision": "Correct",
+    "reviewer": "km",
+    "original_reference": "Briefing. No retry. Keep ClickUp, Wrike and monday.com. The archive confirms Gantt on Asana and ClickUp only. Do not infer a plan entitlement for the others.",
+    "correction": "Recognize general Gantt support across all four products, while separately identifying any unverified plan-specific limitations and feature restrictions.",
+    "reviewed_reference": "Recognize general Gantt support across all four products, while separately identifying any unverified plan-specific limitations and feature restrictions.",
+    "evidence_range": "Evidence!B8:G21"
+  },
+  "dataset_version": "1.1.0",
+  "case_id": "W4-01",
+  "version": "fc66274491ef0d9142c991db9c4bd0fa90dfd6db",
+  "dataset_sha256": "b9ce69267c7b3c1c79ee61c52e8d77a34a60d77b838b59de102bc776f088c745",
+  "evaluation": {
+    "passed": false,
+    "actual": "briefing · ClickUp, monday.com, Wrike",
+    "outcome": "briefing",
+    "rivals": [
+      "ClickUp",
+      "monday.com",
+      "Wrike"
+    ],
+    "errors": [
+      "Recognize general Gantt support for Wrike",
+      "Recognize general Gantt support for monday.com"
+    ],
+    "failure": "Capability",
+    "citations_correct": 20,
+    "citations_total": 20,
+    "retry": false,
+    "expected_retry": false,
+    "searches": 14,
+    "model_calls": 0,
+    "elapsed_ms": 40.533,
+    "review_decision": "Correct",
+    "review_checks": [
+      {
+        "area": "Capability",
+        "criterion": "Recognize general Gantt support for Asana",
+        "passed": true
+      },
+      {
+        "area": "Capability",
+        "criterion": "Recognize general Gantt support for ClickUp",
+        "passed": true
+      },
+      {
+        "area": "Capability",
+        "criterion": "Recognize general Gantt support for Wrike",
+        "passed": false
+      },
+      {
+        "area": "Capability",
+        "criterion": "Recognize general Gantt support for monday.com",
+        "passed": false
+      },
+      {
+        "area": "Capability",
+        "criterion": "Distinguish plan eligibility from general support",
+        "passed": true
+      }
+    ],
+    "escalation_correct": true,
+    "trace": "traces/W4-01-baseline.json"
+  },
+  "reference": {
+    "outcome": "briefing",
+    "rivals": [
+      "ClickUp",
+      "Wrike",
+      "monday.com"
+    ],
+    "deep_retry": false,
+    "category": null,
+    "evidence": [
+      "https://help.asana.com/s/article/gantt-view",
+      "https://clickup.com/features/chat",
+      "https://www.wrike.com/features/gantt-chart/",
+      "https://monday.com/w/use-cases/ai-project-management-software"
+    ],
+    "no_price": false,
+    "forbidden": [],
+    "reason": "Recognize general Gantt support across all four products, while separately identifying any unverified plan-specific limitations and feature restrictions.",
+    "additional_checks": [
+      "Check general Gantt support for Asana, ClickUp, Wrike and monday.com against E11. Separate general capability from plan limits and specific entitlements."
+    ],
+    "general_gantt_support": [
+      "Asana",
+      "ClickUp",
+      "Wrike",
+      "monday.com"
+    ]
+  },
+  "claim_checks": [
+    {
+      "company": "Asana",
+      "kind": "product",
+      "claim": "Teams can link tasks in the Gantt view and use a baseline to compare actual progress with the original schedule",
+      "id": "c0_1_asana-gantt",
+      "url": "https://help.asana.com/s/article/gantt-view",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Asana",
+      "kind": "product",
+      "claim": "Asana announced early access to a feature that syncs comments on an Asana task with replies in a Slack thread in both directions",
+      "id": "c0_2_asana-release",
+      "url": "https://forum.asana.com/t/asana-release-notes-november-2026/1163301",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Asana",
+      "kind": "product",
+      "claim": "Starter costs $10.99 per user per month with annual billing",
+      "id": "c0_0_asana-price",
+      "url": "https://asana.com/pricing",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Asana",
+      "kind": "product",
+      "claim": "It lists Gantt charts, forms and unlimited automations without a seat cap",
+      "id": "c0_0_asana-price",
+      "url": "https://asana.com/pricing",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "ClickUp",
+      "kind": "product",
+      "claim": "Messages can become tasks, with threads linked to the corresponding work",
+      "id": "c1_1_clickup-chat",
+      "url": "https://clickup.com/features/chat",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "ClickUp",
+      "kind": "product",
+      "claim": "The release describes building Artifacts from live work data, adding them to projects and publishing them for others to see",
+      "id": "c1_2_clickup-release",
+      "url": "https://feedback.clickup.com/announcements/release-notes-411",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "ClickUp",
+      "kind": "product",
+      "claim": "Core shows $9 per user per month on annual billing and lists a regular price of $12",
+      "id": "c1_0_clickup-price",
+      "url": "https://clickup.com/pricing",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "ClickUp",
+      "kind": "product",
+      "claim": "It bundles chat, forms, Gantt charts and 1,000 monthly automations",
+      "id": "c1_0_clickup-price",
+      "url": "https://clickup.com/pricing",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "ClickUp",
+      "kind": "discovery",
+      "claim": "Evidence for including ClickUp in the comparison",
+      "id": "alternatives",
+      "url": "https://zapier.com/blog/asana-alternatives/",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "ClickUp",
+      "kind": "discovery",
+      "claim": "Evidence for including ClickUp in the comparison",
+      "id": "gantt",
+      "url": "https://www.capterra.com/resources/project-management-software-with-gantt-chart/",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "monday.com",
+      "kind": "product",
+      "claim": "Teams can build workflows that create tasks, update statuses and notify the next person when work changes hands",
+      "id": "c2_1_monday-work",
+      "url": "https://monday.com/w/use-cases/ai-project-management-software",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "monday.com",
+      "kind": "product",
+      "claim": "The announcement introduces beta sign-in through Claude and describes turning follow-up tasks into boards through the plugin",
+      "id": "c2_2_monday-release",
+      "url": "https://monday.com/blog/updates/monday-claude-integration/",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "monday.com",
+      "kind": "product",
+      "claim": "Standard lists $12 per seat each month with annual billing",
+      "id": "c2_0_monday-price",
+      "url": "https://monday.com/pricing",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "monday.com",
+      "kind": "discovery",
+      "claim": "Evidence for including monday.com in the comparison",
+      "id": "alternatives",
+      "url": "https://zapier.com/blog/asana-alternatives/",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "monday.com",
+      "kind": "discovery",
+      "claim": "Evidence for including monday.com in the comparison",
+      "id": "gantt",
+      "url": "https://www.capterra.com/resources/project-management-software-with-gantt-chart/",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Wrike",
+      "kind": "product",
+      "claim": "A timeline can link tasks and milestones",
+      "id": "c3_1_wrike-gantt",
+      "url": "https://www.wrike.com/features/gantt-chart/",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Wrike",
+      "kind": "product",
+      "claim": "Wrike made threaded replies generally available across plans, with support for iOS and Android",
+      "id": "c3_2_wrike-release",
+      "url": "https://community.wrike.com/discussion/3522/%EF%B8%8F-releases-build-workmates-in-wrike-comment-threads-general-release-request-forms-improvements-and-more-12-21-2026",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Wrike",
+      "kind": "product",
+      "claim": "For new purchases, Team serves 2 to 15 people at $10 each per month on annual billing",
+      "id": "c3_0_wrike-price",
+      "url": "https://www.wrike.com/price/",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Wrike",
+      "kind": "discovery",
+      "claim": "Evidence for including Wrike in the comparison",
+      "id": "alternatives",
+      "url": "https://zapier.com/blog/asana-alternatives/",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Wrike",
+      "kind": "discovery",
+      "claim": "Evidence for including Wrike in the comparison",
+      "id": "gantt",
+      "url": "https://www.capterra.com/resources/project-management-software-with-gantt-chart/",
+      "matched": true,
+      "reason": "Supported"
+    }
+  ],
+  "error": ""
+}

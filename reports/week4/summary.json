@@ -1,0 +1,100 @@
+{
+  "baseline": {
+    "passed": 18,
+    "matches": 68,
+    "claims": 68,
+    "decisions": 27,
+    "searches": 217,
+    "mean_searches": 7.23,
+    "model_calls": 7,
+    "p95_ms": 31.32,
+    "outcomes": {
+      "briefing": 11,
+      "abstain": 10,
+      "partial": 9
+    }
+  },
+  "improved": {
+    "passed": 30,
+    "matches": 77,
+    "claims": 77,
+    "decisions": 30,
+    "searches": 252,
+    "mean_searches": 8.4,
+    "model_calls": 16,
+    "p95_ms": 40.32,
+    "outcomes": {
+      "briefing": 20,
+      "abstain": 3,
+      "partial": 7
+    }
+  },
+  "wins": [
+    "W4-04",
+    "W4-05",
+    "W4-06",
+    "W4-07",
+    "W4-08",
+    "W4-09",
+    "W4-20",
+    "W4-23",
+    "W4-25",
+    "W4-26",
+    "W4-27",
+    "W4-28"
+  ],
+  "regressions": [],
+  "failures": {
+    "Category recovery": {
+      "count": 7,
+      "cases": [
+        "W4-04",
+        "W4-05",
+        "W4-06",
+        "W4-07",
+        "W4-08",
+        "W4-09",
+        "W4-28"
+      ],
+      "searches": [
+        36,
+        56
+      ],
+      "models": [
+        0,
+        0
+      ]
+    },
+    "Discovery retry": {
+      "count": 3,
+      "cases": [
+        "W4-23",
+        "W4-25",
+        "W4-26"
+      ],
+      "searches": [
+        21,
+        32
+      ],
+      "models": [
+        3,
+        12
+      ]
+    },
+    "Evidence recovery": {
+      "count": 2,
+      "cases": [
+        "W4-20",
+        "W4-27"
+      ],
+      "searches": [
+        13,
+        15
+      ],
+      "models": [
+        1,
+        1
+      ]
+    }
+  }
+}

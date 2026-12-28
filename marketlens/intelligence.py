@@ -1,15 +1,16 @@
 """Pre-dispatch market research. Only source-backed products enter the shortlist."""
 
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import partial
 
 from .context_pages import enrich_discovery
 from .discovery import DiscoveryPlan, validate_plan
 from .entities import entity_key, issuer_aliases, possible_symbol, target_keys
-from .models import Candidate, Depth, ResearchRequest, Source
+from .models import Candidate, Claim, Depth, ResearchRequest, Source
 from .peers import market_peers
 from .products import brand_name, product_pattern
+from .qualification import qualify_relationships
 from .search import ContextResearch, WebResearch, _comparisons, _rank, _sector, discovery_view, keep_discovery
 from .semantic import ReviewRequest, ReviewScreen, SemanticReview, accepted_matches, prepare_review
 from .target import offering_hint, resolve_target
@@ -45,6 +46,7 @@ class DiscoveryResult:
     planner_note: str
     # None means that the target's product lookup is still to be assigned.
     target_features: list[Source] | None = None
+    leads: list[Claim] = field(default_factory=list)
 
 
 def _needs_help(rivals: list[Candidate]) -> bool:
@@ -451,10 +453,13 @@ def improve_discovery(
         notes.append(note)
         planner_note = f"{planner_note} {note}".strip()
 
+    leads: list[Claim] = []
+
     def add_suppliers() -> None:
+        leads.clear()
         # Try existing evidence before authorizing another paid discovery search.
         if (explored_market or not rivals) and len(rivals) < 3 and can_search_market():
-            options = market_peers(req, target, final_pages, rivals, reviewed=reviewed)
+            options = market_peers(req, target, final_pages, rivals, reviewed=reviewed, leads=leads)
             if options:
                 rivals.extend(options)
                 notes.append(
@@ -462,9 +467,11 @@ def improve_discovery(
                 )
 
     add_suppliers()
+    retried = False
     if not rivals and retry_discovery:
         extra = retry_discovery(req, reserved, planner_failed)
         if extra:
+            retried = True
             for source in extra:
                 if source.kind == "discovery":
                     keep_discovery(pages, source, req)
@@ -491,6 +498,7 @@ def improve_discovery(
                     "a shared product or service for the requested company."
                 )
             notes.append("The business category is unclear. Add a product or service in New research.")
+    rivals = qualify_relationships(profile.description, rivals, final_pages, retried=retried)
     rivals = [provider.confirm_company(c, final_pages) for c in rivals]
     if explored:
         noun = "search" if explored == 1 else "searches"
@@ -498,5 +506,5 @@ def improve_discovery(
     if rivals and _needs_help(rivals):
         notes.append("Direct competition remains uncertain. Confirm buyer fit before pursuing a switch.")
     return DiscoveryResult(
-        target, rivals, final_pages, notes, planner_failed, req, planner_note, target_features
+        target, rivals, final_pages, notes, planner_failed, req, planner_note, target_features, leads
     )

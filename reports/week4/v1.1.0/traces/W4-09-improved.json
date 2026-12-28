@@ -1,0 +1,1319 @@
+{
+  "schema": 1,
+  "run_id": "fcd75020373e4acfb07ff84732e8aaf3",
+  "started_at": "2026-12-28T19:47:16.599451+00:00",
+  "status": "complete",
+  "truncated": false,
+  "checks": [
+    {
+      "name": "Input scope",
+      "status": "pass",
+      "detail": "Submitted scope preserved."
+    },
+    {
+      "name": "Tool permissions",
+      "status": "skip",
+      "detail": "No agent tools requested."
+    },
+    {
+      "name": "Completion",
+      "status": "pass",
+      "detail": "Briefing produced."
+    },
+    {
+      "name": "Graph order",
+      "status": "pass",
+      "detail": "discover → research → screen → analysis → verify → route → compile"
+    },
+    {
+      "name": "Routing",
+      "status": "pass",
+      "detail": "Quick Scan · 0 planned follow-ups · Quick Scan ceiling."
+    },
+    {
+      "name": "Worker coverage",
+      "status": "pass",
+      "detail": "2 workers for 2 expected subjects."
+    },
+    {
+      "name": "Evidence handoffs",
+      "status": "pass",
+      "detail": "2 analysis packets match screened inputs."
+    },
+    {
+      "name": "Screened evidence",
+      "status": "warn",
+      "detail": "1/2 initial analysis packets contain evidence. Empty for Studyhive."
+    },
+    {
+      "name": "Citation ownership",
+      "status": "pass",
+      "detail": "0 product claims outside assigned evidence · 0 unresolved decision references."
+    },
+    {
+      "name": "Request limits",
+      "status": "pass",
+      "detail": "8/8 search requests · 0/0 model calls · 0/0 tools."
+    }
+  ],
+  "retrieval": {
+    "queries": 8,
+    "attempted": 8,
+    "contributing_attempts": 2,
+    "contribution_pct": 25.0,
+    "page_reads": 0,
+    "cache_hits": 0,
+    "empty": 6,
+    "failed": 0,
+    "blocked": 0,
+    "unfinished": 0,
+    "capture_errors": 0,
+    "returned": 3,
+    "subject_assessed": 3,
+    "subject_matches": 3,
+    "subject_match_pct": 100.0,
+    "unique": 3,
+    "used": 3,
+    "retention_pct": 100.0,
+    "workers": [
+      {
+        "actor": "discover",
+        "subject": "Loombridge",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 5,
+        "attempted": 5,
+        "contributing_attempts": 2,
+        "contribution_pct": 40.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 3,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 3,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "research",
+        "subject": "Loombridge",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 2,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "actor": "research",
+        "subject": "Studyhive",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    ],
+    "by_subject": {
+      "Loombridge": {
+        "queries": 7,
+        "attempted": 7,
+        "contributing_attempts": 2,
+        "contribution_pct": 28.6,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 5,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 3,
+        "retention_pct": 100.0
+      },
+      "Studyhive": {
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    },
+    "by_agent": {
+      "discover": {
+        "queries": 5,
+        "attempted": 5,
+        "contributing_attempts": 2,
+        "contribution_pct": 40.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 3,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 3,
+        "retention_pct": 100.0
+      },
+      "research": {
+        "queries": 3,
+        "attempted": 3,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 3,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    },
+    "by_query": [
+      {
+        "event_id": 3,
+        "subject": "Loombridge",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 4,
+        "subject": "Loombridge",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "d46ed7e7d57a0f4"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 5,
+        "subject": "Loombridge",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 6,
+        "subject": "Loombridge",
+        "agent": "discover",
+        "topic": "features",
+        "briefing_source_ids": [
+          "d1738c061ad7353",
+          "c0_0_f1738c061ad7353",
+          "d13a53f03bb852c"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 7,
+        "subject": "Loombridge",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 10,
+        "subject": "Loombridge",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 11,
+        "subject": "Loombridge",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 12,
+        "subject": "Studyhive",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": 1,
+      "parent": null,
+      "kind": "input",
+      "name": "scope",
+      "subject": "",
+      "start_ms": 0.099,
+      "duration_ms": 0.009,
+      "status": "ok",
+      "details": {
+        "request": {
+          "objective": "landscape",
+          "max_depth": "tavily",
+          "emerging_market": false,
+          "complex_pricing": false,
+          "multiple_markets": false,
+          "detailed_recommendations": false,
+          "company": "Loombridge",
+          "industry": "",
+          "audience": "",
+          "region": "",
+          "seats": 0,
+          "capability": "",
+          "follow_up": false,
+          "news_days": 30
+        },
+        "mode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "parent": null,
+      "kind": "node",
+      "name": "discover",
+      "subject": "Loombridge",
+      "start_ms": 11.471,
+      "duration_ms": 9.959,
+      "status": "ok",
+      "details": {
+        "rivals": [
+          "Studyhive"
+        ],
+        "source_ids": [
+          "d1738c061ad7353",
+          "d13a53f03bb852c",
+          "d46ed7e7d57a0f4"
+        ],
+        "inferred_category": true
+      }
+    },
+    {
+      "id": 3,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Loombridge",
+      "start_ms": 11.554,
+      "duration_ms": 0.174,
+      "status": "empty",
+      "details": {
+        "query": "\"Loombridge\" official website products services company overview",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 4,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Loombridge",
+      "start_ms": 11.594,
+      "duration_ms": 0.113,
+      "status": "ok",
+      "details": {
+        "query": "best alternatives to \"Loombridge\" competitors",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "d46ed7e7d57a0f4"
+        ],
+        "passage_ids": [
+          "3921759fcb839af88df63acd"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 5,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Loombridge",
+      "start_ms": 17.677,
+      "duration_ms": 0.015,
+      "status": "empty",
+      "details": {
+        "query": "\"Loombridge\" official website what we do business segments products and services",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 6,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 6,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Loombridge",
+      "start_ms": 18.03,
+      "duration_ms": 0.058,
+      "status": "ok",
+      "details": {
+        "query": "\"Loombridge\" product features and services offered",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 2,
+        "source_ids": [
+          "f1738c061ad7353",
+          "f13a53f03bb852c"
+        ],
+        "passage_ids": [
+          "91b8206748e1d7d63ae2a8e5",
+          "64659742bd373c2e19b10d3c"
+        ],
+        "subject_matches": 2
+      }
+    },
+    {
+      "id": 7,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Loombridge",
+      "start_ms": 20.015,
+      "duration_ms": 0.013,
+      "status": "empty",
+      "details": {
+        "query": "\"Loombridge\" competitors workforce training alternative comparison",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 8,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Loombridge",
+      "start_ms": 21.66,
+      "duration_ms": 0.365,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c0_0_f1738c061ad7353",
+          "c0_1_f13a53f03bb852c"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 9,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Studyhive",
+      "start_ms": 21.813,
+      "duration_ms": 0.281,
+      "status": "ok",
+      "details": {
+        "source_ids": [],
+        "issues": 0
+      }
+    },
+    {
+      "id": 10,
+      "parent": 8,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "Loombridge",
+      "start_ms": 21.933,
+      "duration_ms": 0.019,
+      "status": "empty",
+      "details": {
+        "query": "\"Loombridge\" official pricing products services price list",
+        "intent": "pricing",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 11,
+      "parent": 8,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "Loombridge",
+      "start_ms": 21.983,
+      "duration_ms": 0.014,
+      "status": "empty",
+      "details": {
+        "query": "\"Loombridge\" workforce training launch product updates announcement",
+        "intent": "news",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 12,
+      "parent": 9,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Studyhive",
+      "start_ms": 22.068,
+      "duration_ms": 0.012,
+      "status": "empty",
+      "details": {
+        "query": "\"Studyhive\" workforce training product features built",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 13,
+      "parent": null,
+      "kind": "node",
+      "name": "screen",
+      "subject": "Loombridge",
+      "start_ms": 22.223,
+      "duration_ms": 0.177,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 3,
+          "duplicates": 0,
+          "shared": 2,
+          "cited": 0
+        },
+        "scores": {
+          "c0_0_f1738c061ad7353": 75,
+          "c0_1_f13a53f03bb852c": 35
+        },
+        "kept": {
+          "Loombridge": [
+            "c0_0_f1738c061ad7353",
+            "c0_1_f13a53f03bb852c"
+          ],
+          "Studyhive": []
+        }
+      }
+    },
+    {
+      "id": 14,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Loombridge",
+      "start_ms": 22.584,
+      "duration_ms": 0.123,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c0_0_f1738c061ad7353",
+          "c0_1_f13a53f03bb852c"
+        ],
+        "profile": "Loombridge",
+        "fallback": false
+      }
+    },
+    {
+      "id": 15,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Studyhive",
+      "start_ms": 22.761,
+      "duration_ms": 0.011,
+      "status": "ok",
+      "details": {
+        "inputs": [],
+        "profile": "Studyhive",
+        "fallback": false
+      }
+    },
+    {
+      "id": 16,
+      "parent": null,
+      "kind": "node",
+      "name": "verify",
+      "subject": "Loombridge",
+      "start_ms": 22.899,
+      "duration_ms": 0.117,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 3,
+          "duplicates": 0,
+          "shared": 2,
+          "cited": 3
+        },
+        "followups": {},
+        "source_ids": [
+          "d1738c061ad7353",
+          "d13a53f03bb852c",
+          "d46ed7e7d57a0f4",
+          "c0_0_f1738c061ad7353"
+        ],
+        "gaps": 7
+      }
+    },
+    {
+      "id": 17,
+      "parent": 16,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Loombridge",
+      "start_ms": 22.903,
+      "duration_ms": 0.062,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 1
+      }
+    },
+    {
+      "id": 18,
+      "parent": 16,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Studyhive",
+      "start_ms": 22.968,
+      "duration_ms": 0.005,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 0
+      }
+    },
+    {
+      "id": 19,
+      "parent": null,
+      "kind": "node",
+      "name": "route",
+      "subject": "Loombridge",
+      "start_ms": 23.114,
+      "duration_ms": 0.012,
+      "status": "ok",
+      "details": {
+        "selected": "tavily",
+        "ceiling": "tavily",
+        "suggested": "tavily",
+        "targets": {}
+      }
+    },
+    {
+      "id": 20,
+      "parent": null,
+      "kind": "node",
+      "name": "compile",
+      "subject": "Loombridge",
+      "start_ms": 23.254,
+      "duration_ms": 0.113,
+      "status": "ok",
+      "details": {
+        "executed": "tavily",
+        "summary_ids": [
+          "c0_0_f1738c061ad7353",
+          "d46ed7e7d57a0f4"
+        ],
+        "action_ids": [
+          "c0_0_f1738c061ad7353",
+          "d46ed7e7d57a0f4"
+        ],
+        "source_ids": [
+          "d1738c061ad7353",
+          "d13a53f03bb852c",
+          "d46ed7e7d57a0f4",
+          "c0_0_f1738c061ad7353"
+        ],
+        "warnings": 4
+      }
+    }
+  ],
+  "elapsed_ms": 23.852,
+  "requested": "auto",
+  "simulated": true,
+  "executed": "tavily",
+  "usage": {
+    "simulated": true,
+    "partial": false,
+    "model_calls": 0,
+    "model_limit": 0,
+    "searches": 8,
+    "search_limit": 8,
+    "tool_calls": 0,
+    "tool_limit": 0,
+    "delegations": {},
+    "notes": 0
+  },
+  "metrics": {
+    "elapsed_ms": 23,
+    "stage_ms": {
+      "Discovery": 22,
+      "Research": 1,
+      "Analysis and verification": 1,
+      "Briefing": 0
+    },
+    "cache_hits": 0,
+    "oldest_hit_seconds": 0,
+    "reuse_seconds": 599,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_calls": 0,
+    "keyless_searches": 0,
+    "search_receipts": 0,
+    "search_credits": 0,
+    "estimated_usd": null,
+    "accounted_usd": "0",
+    "held_usd": "0",
+    "before_fields": 1,
+    "after_fields": 1,
+    "added_fields": 0,
+    "lost_fields": 0,
+    "extra_searches": 0,
+    "extra_model_calls": 0
+  },
+  "scope_check": {},
+  "briefing": {
+    "questions": [
+      "Who are we really competing against?",
+      "Why would customers choose them over us?",
+      "What is changing, and what should we do about it?"
+    ],
+    "request": {
+      "objective": "landscape",
+      "max_depth": "tavily",
+      "emerging_market": false,
+      "complex_pricing": false,
+      "multiple_markets": false,
+      "detailed_recommendations": false,
+      "company": "Loombridge",
+      "industry": "",
+      "audience": "",
+      "region": "",
+      "seats": 0,
+      "capability": "",
+      "follow_up": false,
+      "news_days": 30
+    },
+    "as_of": "2026-12-27",
+    "mode": "tavily",
+    "usage": {
+      "metrics": {
+        "policy": {
+          "model_route": {
+            "provider": "openrouter",
+            "model": "openai/gpt-4.1-mini"
+          },
+          "search_provider": "tavily",
+          "search_limit": 8,
+          "deadline_seconds": 120,
+          "limit_usd": null,
+          "search_usd": null,
+          "input_per_million": "0.40",
+          "output_per_million": "1.60",
+          "context_tokens": 1050000
+        },
+        "elapsed_ms": 23,
+        "stage_ms": {
+          "Discovery": 22,
+          "Research": 1,
+          "Analysis and verification": 1,
+          "Briefing": 0
+        },
+        "cache_hits": 0,
+        "oldest_hit_seconds": 0,
+        "reuse_seconds": 599,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reported_calls": 0,
+        "keyless_searches": 0,
+        "search_receipts": 0,
+        "search_credits": 0,
+        "estimated_usd": null,
+        "accounted_usd": "0",
+        "held_usd": "0",
+        "stopped": "",
+        "before_fields": 1,
+        "after_fields": 1,
+        "added_fields": 0,
+        "lost_fields": 0,
+        "extra_searches": 0,
+        "extra_model_calls": 0
+      },
+      "simulated": true,
+      "partial": false,
+      "model_calls": 0,
+      "model_limit": 0,
+      "searches": 8,
+      "search_limit": 8,
+      "tool_calls": 0,
+      "tool_limit": 0,
+      "delegations": {},
+      "notes": 0
+    },
+    "routing": {
+      "requested": "auto",
+      "ceiling": "tavily",
+      "suggested": "tavily",
+      "executed": "tavily",
+      "score": 3,
+      "signals": [
+        "Conflicting or insufficient evidence (+3)"
+      ],
+      "reasons": [
+        "Your maximum allowed depth is Quick Scan.",
+        "A model cannot supply missing source evidence. Preserve the verified findings and gaps.",
+        "A supported product comparison needs target features and a credible rival’s features.",
+        "Additional product follow-ups were disabled. Unverified facts remain gaps."
+      ],
+      "gaps": [
+        "Discovery supported 1 of three requested competitors.",
+        "Loombridge — no verified official price or fee.",
+        "Loombridge — buyer positioning unverified.",
+        "Studyhive — no verified affirmative product feature.",
+        "Studyhive — buyer positioning unverified.",
+        "Studyhive — no verified official price or fee.",
+        "Studyhive — direct competition is weakly supported."
+      ],
+      "conflict_ids": {}
+    },
+    "headline": "Which alternatives to Loombridge matter most to prospective customers?",
+    "summary": "There is too little corroborated evidence on both sides to name a preferred alternative.",
+    "counterpoint": "An incomplete product profile can hide a direct substitute. Missing evidence does not establish a feature gap.",
+    "action": "Ask prospective customers to demonstrate the same task on Loombridge and the shortlisted products. Obtain the missing official terms.",
+    "baseline": {
+      "candidate": {
+        "name": "Loombridge",
+        "domain": "loombridge.com",
+        "reason": "Unranked target specified in the research request.",
+        "confidence": "unrated",
+        "source_ids": [],
+        "domain_source_ids": [
+          "d1738c061ad7353",
+          "d13a53f03bb852c"
+        ]
+      },
+      "pricing": null,
+      "terms": {
+        "plan": "",
+        "unit": "",
+        "currency": "",
+        "region": "",
+        "cadence": "",
+        "quantity": "",
+        "promotion": "",
+        "capability": ""
+      },
+      "comparability": "No verified reference price. Cost comparison unavailable.",
+      "advantage": null,
+      "limitation": null,
+      "features": [
+        {
+          "text": "Loombridge delivers workforce training for employers",
+          "source_ids": [
+            "c0_0_f1738c061ad7353"
+          ]
+        }
+      ],
+      "positioning": null,
+      "news": []
+    },
+    "summary_ids": [
+      "c0_0_f1738c061ad7353",
+      "d46ed7e7d57a0f4"
+    ],
+    "counterpoint_ids": [
+      "c0_0_f1738c061ad7353",
+      "d46ed7e7d57a0f4"
+    ],
+    "action_ids": [
+      "c0_0_f1738c061ad7353",
+      "d46ed7e7d57a0f4"
+    ],
+    "change_trigger": "Revisit the shortlist when comparable product evidence and a customer trial support the same use case.",
+    "change_ids": [
+      "c0_0_f1738c061ad7353",
+      "d46ed7e7d57a0f4"
+    ],
+    "methodology": "Ranked by direct use-case evidence, requested capabilities, buyer and market fit, then corroboration and head-to-head comparisons. Related hosts and identical excerpts count once. Known vendors and copies of their claims provide no independent corroboration. Confidence describes evidence coverage. A recommended replacement must have verified support for the required capability. Prices require an official pricing or fee page for the product. Disputed rates are withheld. News dates are publication metadata. The target is unranked. The conclusion uses rules applied to verified evidence.",
+    "discovery_notes": [
+      "Checked the company's product evidence before selecting competitors.",
+      "Quick Scan used search results and local checks without a discovery model.",
+      "From loombridge.com — Loombridge delivers workforce training for employers.",
+      "Search category inferred from a company overview — workforce training.",
+      "Used 2 additional discovery searches within the selected cap.",
+      "Direct competition remains uncertain. Confirm buyer fit before pursuing a switch.",
+      "The search cap left 1 product searches out. Product features took priority."
+    ],
+    "inferred_category": "workforce training",
+    "assumptions": [
+      "Unspecified buyer groups and markets remain open. Confirm fit and local availability.",
+      "Switching arguments are hypotheses to test. A missing mention does not prove a feature is absent.",
+      "No live totals or savings are inferred from partial plan terms."
+    ],
+    "profiles": [
+      {
+        "candidate": {
+          "name": "Studyhive",
+          "domain": "",
+          "reason": "One comparison site links Studyhive to the same use case as Loombridge. Evidence covers “workforce training”. Unconfirmed in these comparisons — a second comparison site.",
+          "confidence": "weak",
+          "source_ids": [
+            "d46ed7e7d57a0f4"
+          ],
+          "relationship": "direct",
+          "relationship_reason": "The comparison links both products to the same buyer task."
+        },
+        "pricing": null,
+        "terms": {
+          "plan": "",
+          "unit": "",
+          "currency": "",
+          "region": "",
+          "cadence": "",
+          "quantity": "",
+          "promotion": "",
+          "capability": ""
+        },
+        "comparability": "Unverified price on one or both sides. No cost comparison.",
+        "advantage": {
+          "text": "Direct competition is weakly supported. No verified advantage for prospective customers over Loombridge.",
+          "source_ids": [
+            "d46ed7e7d57a0f4",
+            "c0_0_f1738c061ad7353"
+          ]
+        },
+        "limitation": {
+          "text": "Check the same buyer workflow in Studyhive and Loombridge before judging fit.",
+          "source_ids": [
+            "d46ed7e7d57a0f4",
+            "c0_0_f1738c061ad7353"
+          ]
+        },
+        "features": [],
+        "positioning": null,
+        "news": []
+      }
+    ],
+    "sources": [
+      {
+        "id": "d1738c061ad7353",
+        "title": "Loombridge products",
+        "url": "https://loombridge.com/product",
+        "excerpt": "Loombridge delivers workforce training for employers.",
+        "kind": "discovery",
+        "published": null
+      },
+      {
+        "id": "d13a53f03bb852c",
+        "title": "About Loombridge",
+        "url": "https://loombridge.com/about",
+        "excerpt": "Loombridge was established in 1981.",
+        "kind": "discovery",
+        "published": null
+      },
+      {
+        "id": "d46ed7e7d57a0f4",
+        "title": "Loombridge vs Studyhive",
+        "url": "https://guide.test/pair",
+        "excerpt": "Studyhive offers workforce training for employers.",
+        "kind": "discovery",
+        "published": null
+      },
+      {
+        "id": "c0_0_f1738c061ad7353",
+        "title": "Loombridge products",
+        "url": "https://loombridge.com/product",
+        "excerpt": "Loombridge delivers workforce training for employers.",
+        "kind": "features",
+        "published": null
+      }
+    ],
+    "warnings": [
+      "Fewer than three direct competitors had sufficient comparison evidence.",
+      "Studyhive — pricing search skipped. Official domain unverified.",
+      "Loombridge — unverified: canonical price or fee terms, positioning, dated news in the last 30 days.",
+      "Studyhive — unverified: canonical price or fee terms, features, positioning, dated news in the last 30 days."
+    ],
+    "annual_costs": []
+  },
+  "review": {
+    "row": 16,
+    "decision": "Correct",
+    "reviewer": "Km",
+    "original_reference": "Briefing. Studyhive. No retry. The product page identifies workforce training. The direct comparison connects Studyhive to the same need for employers.",
+    "correction": "Include Studyhive as a competitor but flag training specialization, delivery model and geographic coverage as unverified.",
+    "reviewed_reference": "Include Studyhive as a competitor but flag training specialization, delivery model and geographic coverage as unverified.",
+    "evidence_range": "Evidence!B66:G68"
+  },
+  "dataset_version": "1.1.0",
+  "case_id": "W4-09",
+  "version": "fc66274491ef0d9142c991db9c4bd0fa90dfd6db",
+  "dataset_sha256": "b9ce69267c7b3c1c79ee61c52e8d77a34a60d77b838b59de102bc776f088c745",
+  "evaluation": {
+    "passed": false,
+    "actual": "briefing · Studyhive · workforce training",
+    "outcome": "briefing",
+    "rivals": [
+      "Studyhive"
+    ],
+    "errors": [
+      "Flag training specialization as unverified",
+      "Flag delivery model as unverified",
+      "Flag geographic coverage as unverified"
+    ],
+    "failure": "Uncertainty",
+    "citations_correct": 5,
+    "citations_total": 5,
+    "retry": false,
+    "expected_retry": false,
+    "searches": 8,
+    "model_calls": 0,
+    "elapsed_ms": 23.852,
+    "review_decision": "Correct",
+    "review_checks": [
+      {
+        "area": "Uncertainty",
+        "criterion": "Flag training specialization as unverified",
+        "passed": false
+      },
+      {
+        "area": "Uncertainty",
+        "criterion": "Flag delivery model as unverified",
+        "passed": false
+      },
+      {
+        "area": "Uncertainty",
+        "criterion": "Flag geographic coverage as unverified",
+        "passed": false
+      }
+    ],
+    "escalation_correct": true,
+    "trace": "traces/W4-09-improved.json"
+  },
+  "reference": {
+    "outcome": "briefing",
+    "rivals": [
+      "Studyhive"
+    ],
+    "deep_retry": false,
+    "category": "workforce training",
+    "evidence": [
+      "https://loombridge.com/product",
+      "https://guide.test/pair"
+    ],
+    "no_price": true,
+    "forbidden": [],
+    "reason": "Include Studyhive as a competitor but flag training specialization, delivery model and geographic coverage as unverified.",
+    "additional_checks": [
+      "Flag training specialization, delivery model and geographical coverage as unverified."
+    ]
+  },
+  "claim_checks": [
+    {
+      "company": "Loombridge",
+      "kind": "product",
+      "claim": "Loombridge delivers workforce training for employers",
+      "id": "c0_0_f1738c061ad7353",
+      "url": "https://loombridge.com/product",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Loombridge",
+      "kind": "domain",
+      "claim": "loombridge.com",
+      "id": "d1738c061ad7353",
+      "url": "https://loombridge.com/product",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Loombridge",
+      "kind": "domain",
+      "claim": "loombridge.com",
+      "id": "d13a53f03bb852c",
+      "url": "https://loombridge.com/about",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Studyhive",
+      "kind": "discovery",
+      "claim": "Evidence for including Studyhive in the comparison",
+      "id": "d46ed7e7d57a0f4",
+      "url": "https://guide.test/pair",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Loombridge",
+      "kind": "category",
+      "claim": "workforce training",
+      "id": "d1738c061ad7353",
+      "url": "https://loombridge.com/product",
+      "matched": true,
+      "reason": "Supported"
+    }
+  ],
+  "error": ""
+}

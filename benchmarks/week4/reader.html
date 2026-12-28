@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarketLens | Week 4 evaluation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8f5;color:#163e35;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#123b34;color:white}main{overflow-wrap:anywhere}main,nav{width:min(1200px,92%);margin:auto}nav,.line,.tabs,.pair,.metrics,.barrow{display:flex;align-items:center;gap:16px}
+nav{height:66px}nav strong{font-size:22px;letter-spacing:-1px}nav span{font-size:15px;color:#bcd9cf}nav small{margin-left:auto;color:#c4e4d6}
+button,a{cursor:pointer;font:inherit;color:#0a6957}button{border:1px solid #cbd9d2;padding:8px 15px;background:white;border-radius:8px}button:hover{background:#eff6ee}button.active{background:#146755;border-color:#146755;color:white}
+button:focus-visible,a:focus-visible{outline:3px solid #e4a04c}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.2vw,46px);line-height:1.14;letter-spacing:-1.4px;margin:8px 0 10px}h2{font-size:24px;letter-spacing:-.5px}h3{font-size:17px}
+small,.muted,footer{color:#4d675e}small{font-size:14px}b,th,strong{font-weight:650}.eyebrow{color:#196d58;letter-spacing:1.6px;text-transform:uppercase;font-size:12px;font-weight:700}
+.tabs{gap:7px;margin:22px 0 26px}.tabs a{margin-left:auto;font-size:14px}.metrics{align-items:stretch;margin:22px 0}.metrics>div,.card{border:1px solid #d3dfd8;border-radius:14px;background:#fff;padding:20px 23px;flex:1;min-width:0}
+.metrics b{display:block;font-size:clamp(24px,2.3vw,33px);letter-spacing:-1px;margin:6px 0;color:#0a624f}.metrics small{display:block}.line{justify-content:space-between;flex-wrap:wrap}
+.pair{align-items:stretch;margin:16px 0}.pair>.card{flex:1}.barrow{width:100%;border:none;padding:9px 0;text-align:left}.barrow span{min-width:150px}.barrow i{border-radius:4px;display:block;background:#e5efe9;flex:1;overflow:hidden}.barrow em{display:block;height:18px;background:#1f8270;border-radius:4px}.barrow b{min-width:18px;text-align:right}
+.key{color:#0d6b55;background:#e2f4e9;border-radius:6px;padding:4px 8px;display:inline-block;font-weight:600;font-size:14px}.warn{color:#8d4813;background:#fff1df}
+.card h2,.card h3{margin-bottom:10px}.card p+p{margin-top:8px}.note{background:#e8f1eb;padding:14px 18px;border-radius:9px;margin-top:18px}
+footer{border-top:1px solid #d9e1db;margin:24px 0;padding-top:14px;font-size:14px}table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}td,th{padding:10px 8px;border-bottom:1px solid #e4ece6;vertical-align:top}th{color:#53675f;font-size:13px}td:first-child{padding-left:2px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px auto}.link{border:0;background:none;text-align:left;padding:0;text-decoration:underline;text-underline-offset:3px}
+select{font:inherit;max-width:100%;border:1px solid #b7cbc1;border-radius:8px;color:#183f36;padding:8px;background:white}.trace{overflow:auto;max-height:320px;font-size:14px}details{margin-top:15px}summary{cursor:pointer;color:#086753;padding:7px 0}
+.quote{font-size:15px;padding:10px 0;border-top:1px solid #e7ede9;overflow-wrap:anywhere}.card a{font-size:14px}.card .small{font-size:14px;color:#4f695e}
+@media(max-width:840px){.pair,.metrics{display:grid;grid-template-columns:minmax(0,1fr)}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs{flex-wrap:wrap}.tabs a{margin-left:0}.card,.metrics>div{padding:14px}.scroll{overflow:auto}nav span{display:none}.barrow span{min-width:120px}.tabs button{font-size:14px;padding:6px}nav small{font-size:12px}h1{letter-spacing:-.7px}}
+</style>
+<header><nav><strong>MarketLens</strong><span>Week 4 &nbsp; / &nbsp; Agent evaluation</span><small>30 cases &nbsp; • &nbsp; 60 local traces</small></nav></header>
+<main>
+<div class="tabs"><button id="overview">Overview</button><button id="cases">Case results</button><button id="detail">Trace comparison</button><button id="method">Method</button><a href="MarketLens-Week-4.xlsx">Review workbook ↗</a></div>
+<div id="panel"></div>
+<footer>Offline regression study &nbsp; · &nbsp; v1.13.1 (75ae658) vs v1.16.0 (fc66274) &nbsp; · &nbsp; <span id="release"></span></footer>
+</main>
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+const report=JSON.parse(document.querySelector('#data').textContent), rows=report.cases, s=report.summary, a=s.baseline, b=s.improved;
+const panel=document.querySelector('#panel'), $=id=>document.getElementById(id);
+const h=x=>String(x).replace(/[&<>"']/g,y=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[y]));
+const revised=report.dataset_version==='1.1.0';
+$('release').textContent='Dataset v'+report.dataset_version+(revised?' · Human-reviewed references':' · Original references');
+const badge=(ok,text)=>`<span class="key ${ok?'':'warn'}">${h(text||(ok?'Pass':'Fail'))}</span>`;
+const names={happy:'Typical',edge:'Edge case',known_failure:'Known failure',adversarial:'Adversarial'};
+let current='W4-26', filter='All';
+function page(key){document.querySelectorAll('.tabs button').forEach(btn=>{btn.classList.toggle('active',btn.id===key);btn.setAttribute('aria-pressed',String(btn.id===key))});window.scrollTo(0,0)}
+function metric(label,v,hint){return `<div><small>${label}</small><b>${v}</b><small>${hint}</small></div>`}
+function overview(){
+page('overview');
+if(revised){
+ const group=Object.entries(b.failure_groups);
+ const count=rows.length;
+ const rate=(n,d)=>d?(100*n/d).toFixed(1)+'%':'Unmeasured';
+ const issue=(id,caption)=>`<p><button class="link" data-case="${id}">${id} · ${caption}</button></p>`;
+ panel.innerHTML=`<div class="eyebrow">Human-reviewed baseline &nbsp; / &nbsp; Dataset v1.1.0</div>
+ <h1>${b.passed} of ${count} cases met every requirement</h1>
+ <p class="muted">MarketLens v1.16.0 recovered ${s.wins.length} cases and lost ${s.regressions.length}. It needs ${Math.max(0,26-b.passed)} more passes to reach the 85% target.</p>
+ <div class="metrics">
+ ${metric("Research correctness",rate(a.passed,count)+" → "+rate(b.passed,count),a.passed+"/30 → "+b.passed+"/30 · Target ≥85%")}
+ ${metric("Citation support",rate(a.matches,a.claims)+" → "+rate(b.matches,b.claims),a.matches+"/"+a.claims+" → "+b.matches+"/"+b.claims+" · Target ≥95%")}
+ ${metric("Correct escalation",a.decisions+"/30 → "+b.decisions+"/30",b.retry_correct+" of "+b.retry_required+" required retries · Target 100%")}
+ ${metric("Live latency and cost","Unmeasured","Offline replay · No paid calls")}
+ </div>
+ <div class="pair"><section class="card"><h2>Why v1.16.0 fell short</h2><small>Each case appears under its first unmet requirement. Select a group for an example.</small>
+ ${group.sort((x,y)=>y[1]-x[1]).map(([name,num])=>`<button class="barrow" data-case="${rows.find(r=>r.improved.failure===name).id}"><span>${h(name)}</span><i><em style="width:${num*100/Math.max(...group.map(x=>x[1]))}%"></em></i><b>${num}</b></button>`).join('')}
+ </section><section class="card"><h2>What the traces show</h2>
+ ${issue('W4-19','Lost product evidence')}<p>Both versions found AltaWorks. The newer one left the Windglass product claim out of the cited profile.</p>
+ ${issue('W4-26','Correct retry, incorrect classification')}<p>Auto escalated and found Studyhive. One comparison supported a potential competitor.</p>
+ ${issue('W4-30','Missing diagnostic warning')}<p>The workflow kept valid evidence and discarded the hostile text. The developer trace lacked a warning.</p>
+ <p><button class="active" data-filter="Current failures">Review all ${count-b.passed} current failures →</button></p>
+ </section></div>
+ <div class="note">The reviewer changed 26 expected outcomes and accepted four. Each case must meet every applicable check. One missed disclosure can fail an otherwise useful briefing. &nbsp; <a href="README.md">Full report ↗</a></div>`;
+ return;
+}
+panel.innerHTML=`<div class="eyebrow">Paired comparison &nbsp; / &nbsp; Auto research</div>
+<h1>What changed when we ran the same 30 cases?</h1>
+<p class="muted">${s.wins.length} cases went from fail to pass. ${s.regressions.length ? s.regressions.length+" went from pass to fail." : "All previous passes held."} The newer release used ${b.searches-a.searches} additional simulated searches.</p>
+<div class="metrics">
+${metric('Cases meeting expectations',a.passed+'/30 → '+b.passed+'/30',Math.round(100*a.passed/rows.length)+"% → "+Math.round(100*b.passed/rows.length)+"% of cases")}
+${metric('Correct retry decisions',a.decisions+'/30 → '+b.decisions+'/30',rows.filter(r=>r.improved.expected_retry && r.improved.retry).length+" of "+rows.filter(r=>r.improved.expected_retry).length+" required retries ran")}
+${metric('Quoted claims matched',a.matches+"/"+a.claims+" → "+b.matches+"/"+b.claims, "Verbatim evidence in saved passages")}
+${metric('Searches per case',a.mean_searches.toFixed(2)+' → '+b.mean_searches.toFixed(2),a.searches+" → "+b.searches+" total searches")}
+</div>
+<div class="pair"><section class="card"><h2>Why did the first version fail?</h2>
+${Object.entries(s.failures).map(([name,g])=>`<button class="barrow" data-case="${g.cases[0]}" title="Open ${g.cases[0]}"><span>${h(name)}</span><i><em style="width:${g.count*100/Math.max(...Object.values(s.failures).map(x=>x.count))}%"></em></i><b>${g.count}</b></button>`).join('')}
+<small>Select a bar to inspect an example trace.</small></section>
+<section class="card"><h2>What counts as a good answer?</h2>
+<p>The improved agent returned <b>${b.outcomes.briefing} briefings</b> and <b>${b.outcomes.partial} partial briefings</b>. In <b>${b.outcomes.abstain} cases</b> it correctly stopped because evidence was insufficient or the company name was ambiguous.</p>
+<p><button class="link" data-case="W4-26">See a successful retry →</button></p>
+<p><button class="link" data-case="W4-27">See a justified partial briefing →</button></p>
+</section></div>
+<div class="note"><b>Scope of the result</b> &nbsp; Saved and synthetic evidence, with no provider calls. Human label review is pending. Live accuracy, latency and cost remain unverified.</div>`
+}
+function list(f='All'){
+page('cases');filter=f;
+const shown=rows.filter(r=>f==='All'||(f==='Current failures'&&!r.improved.passed)||(f==='Regression'&&r.baseline.passed&&!r.improved.passed)||(f==='Recovered'? !r.baseline.passed&&r.improved.passed : names[r.scenario]===f));
+panel.innerHTML=`<div class="line"><h2>Case results</h2><small>${shown.length} of 30 cases</small></div>
+<div class="filters">${['All','Current failures','Recovered','Regression',...Object.values(names)].map(x=>`<button data-filter="${x}" class="${x===f?'active':''}">${x}</button>`).join('')}</div>
+<div class="card scroll"><table><thead><tr><th>Case</th><th>Company</th><th>Question</th><th>v1.13.1</th><th>v1.16.0</th><th>Searches</th></tr></thead><tbody>
+${shown.map(r=>`<tr><td><button class="link" data-case="${r.id}">${r.id}</button></td><td>${h(r.company)}</td><td><button class="link" data-case="${r.id}">${h(r.question)}</button></td><td>${badge(r.baseline.passed)}</td><td>${badge(r.improved.passed)}</td><td>${r.baseline.searches} → ${r.improved.searches}</td></tr>`).join('')}
+</tbody></table></div>`
+}
+function column(k,x){
+const title=k==='baseline'?'Baseline · v1.13.1':'Current · v1.16.0';
+return `<div class="card"><div class="line"><h2>${title}</h2>${badge(x.passed)}</div>
+<p><b>${h(x.actual)}</b></p><p class="muted">${x.searches} searches &nbsp; · &nbsp; ${x.model_calls} model call${x.model_calls===1?"":"s"} &nbsp; · &nbsp; ${x.elapsed_ms.toFixed(1)} ms</p>
+<p>${h(x.errors.join('. ') || 'All expected checks passed.')}</p>
+${x.review_checks?.length?`<details open><summary>Reviewed checks</summary>${x.review_checks.map(c=>`<div class="quote">${badge(c.passed)} &nbsp; ${h(c.criterion)}</div>`).join('')}</details>`:''}
+<details open><summary>Trace events (${x.timeline.length})</summary>
+<div class="trace"><table><tr><th>ID</th><th>Step</th><th>Action</th><th>Status</th></tr>
+${x.timeline.map(([id,kind,name,who,status])=>`<tr><td>${id}</td><td>${h(kind)}</td><td>${h(name)}<br><span class="muted">${h(who)}</span></td><td>${h(status)}</td></tr>`).join('')}</table></div></details>
+<details><summary>${revised?'Citation checks':'Matched quotations'} (${x.citations_correct}/${x.citations_total})</summary>
+${x.quotes.map(q=>`<div class="quote">${revised?badge(q.matched)+' ':''}<b>${h(q.company)}</b> &nbsp; ${h(q.claim)}<br><small>${h(q.url)} ${h(q.reason||'')}</small></div>`).join('')||'No product claims to check.'}</details>
+<p class="small">${h(x.reason)}</p><p><a href="traces/${h(x.trace.split('/').pop())}">Open full trace JSON ↗</a></p></div>`
+}
+function detail(id){
+current=id; page('detail'); const r=rows.find(x=>x.id===id);
+panel.innerHTML=`<div class="line"><div class="eyebrow">${h(r.id)} &nbsp; / &nbsp; ${names[r.scenario]}</div>
+<select id="choose" aria-label="Select a research case">${rows.map(x=>`<option value="${x.id}" ${x.id===id?'selected':''}>${x.id} · ${h(x.company)}</option>`).join('')}</select></div>
+<h2>${h(r.company)} &nbsp; / &nbsp; ${h(r.question)}</h2>
+<p class="note"><b>Expected behavior</b> &nbsp; ${h(r.expected)}</p>
+
+${!revised&&r.baseline.citations_total>r.improved.citations_total?'<p class="note"><b>Coverage fell.</b> The shortlist passed, but the improved version returned fewer product claims.</p>':''}
+<div class="pair">${column('baseline',r.baseline)}${column('improved',r.improved)}</div>
+<small>Synthetic or archived evidence &nbsp; · &nbsp; ${h(r.origin)}</small>`;
+$('choose').onchange=e=>detail(e.target.value)
+}
+function method(){page('method');
+if(revised){panel.innerHTML=`<div class="eyebrow">Dataset v1.1.0</div><h1>How to read the scores</h1>
+<div class="pair"><section class="card"><h2>Thirty reviewed references</h2><p>Four accepted references and 26 corrections cover 15 typical requests, nine edge cases, four known failures and two adversarial inputs. A correct partial result or stop can pass.</p><p>Each release receives identical archived or synthetic evidence. A case must pass all applicable requirements. The trace shows the underlying checks. Text rules may miss equivalent wording.</p></section>
+<section class="card"><h2>Evidence and escalation</h2><p>Citation support checks distinct factual claim and source pairs against the frozen passages. Uncited factual claims count as failures. Missing required information affects correctness.</p><p>Auto should delegate once for W4-23, W4-25 and W4-26 and avoid delegation for the other 27. A valid escalation can still produce an incorrect result.</p></section></div>
+<section class="card"><h2>Scope of the experiment</h2><p>Searches changed from ${a.searches} to ${b.searches} and scripted model calls from ${a.model_calls} to ${b.model_calls}. Replay timing is local. The 120-second p95 and $0.15 average cost targets require live measurements.</p><p><a href="README.md">Scoring decisions and limitations ↗</a></p></section>`;return}
+panel.innerHTML=`
+<div class="eyebrow">Interpretation and next steps</div><h1>What we still need to verify</h1>
+<div class="pair"><section class="card"><h2>Check the labels</h2><p>One curated archive and 29 synthetic or adapted cases reuse known development examples. The scenarios cover 15 typical requests, 9 edge cases, 4 known failures and 2 adversarial inputs.</p><p>Review the expected behavior against each evidence packet before signing off. Run a separate set of unfamiliar companies to check generalization.</p></section>
+<section class="card"><h2>Measure the real cost</h2><p>Simulated searches rose from ${a.searches} to ${b.searches}. Model calls rose from ${a.model_calls} to ${b.model_calls}. The 95th percentile replay time rose from ${a.p95_ms} to ${b.p95_ms} ms.</p><p>Live targets are 120 seconds at p95 and $0.15 per attempt on average. Both require a separately authorized live experiment.</p></section></div>
+<div class="card"><h2>Read the scores</h2><p>A case passes when the output, rivals, required evidence and routing match the reference within the search limit. A partial briefing or a refusal can be correct.</p>
+<p>The citation check compares extracted text with the cited saved passage. It cannot establish that every conclusion is true or that the source is current. Cases with no extracted claim add no citation credit.</p>
+<p><button class="link" data-case="W4-19">Inspect W4-19</button> &nbsp; Both versions identified AltaWorks. The later version dropped the only product claim. Track coverage separately from citation matching.</p></div>`}
+$('overview').onclick=overview;$('cases').onclick=()=>list(filter);$('detail').onclick=()=>detail(current);$('method').onclick=method;
+panel.onclick=e=>{const el=e.target.closest('button');if(el?.dataset.case)detail(el.dataset.case);else if(el?.dataset.filter)list(el.dataset.filter)};
+overview();
+</script>
+</html>

@@ -1,0 +1,1335 @@
+{
+  "schema": 1,
+  "run_id": "a0bfacdbf03e4f1ca0945baf97d9dc41",
+  "started_at": "2026-12-28T20:16:12.025364+00:00",
+  "status": "complete",
+  "truncated": false,
+  "checks": [
+    {
+      "name": "Input scope",
+      "status": "pass",
+      "detail": "Submitted scope preserved."
+    },
+    {
+      "name": "Tool permissions",
+      "status": "skip",
+      "detail": "No agent tools requested."
+    },
+    {
+      "name": "Completion",
+      "status": "pass",
+      "detail": "Briefing produced."
+    },
+    {
+      "name": "Graph order",
+      "status": "pass",
+      "detail": "discover → research → screen → analysis → verify → route → compile"
+    },
+    {
+      "name": "Routing",
+      "status": "pass",
+      "detail": "Quick Scan · 0 planned follow-ups · Quick Scan ceiling."
+    },
+    {
+      "name": "Worker coverage",
+      "status": "pass",
+      "detail": "2 workers for 2 expected subjects."
+    },
+    {
+      "name": "Evidence handoffs",
+      "status": "pass",
+      "detail": "2 analysis packets match screened inputs."
+    },
+    {
+      "name": "Screened evidence",
+      "status": "warn",
+      "detail": "1/2 initial analysis packets contain evidence. Empty for AltaWorks."
+    },
+    {
+      "name": "Citation ownership",
+      "status": "pass",
+      "detail": "0 product claims outside assigned evidence · 0 unresolved decision references."
+    },
+    {
+      "name": "Request limits",
+      "status": "pass",
+      "detail": "8/8 search requests · 0/0 model calls · 0/0 tools."
+    }
+  ],
+  "retrieval": {
+    "queries": 8,
+    "attempted": 8,
+    "contributing_attempts": 2,
+    "contribution_pct": 25.0,
+    "page_reads": 0,
+    "cache_hits": 0,
+    "empty": 6,
+    "failed": 0,
+    "blocked": 0,
+    "unfinished": 0,
+    "capture_errors": 0,
+    "returned": 3,
+    "subject_assessed": 3,
+    "subject_matches": 3,
+    "subject_match_pct": 100.0,
+    "unique": 3,
+    "used": 3,
+    "retention_pct": 100.0,
+    "workers": [
+      {
+        "actor": "discover",
+        "subject": "Windglass",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 5,
+        "attempted": 5,
+        "contributing_attempts": 2,
+        "contribution_pct": 40.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 3,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 3,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "research",
+        "subject": "AltaWorks",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "actor": "research",
+        "subject": "Windglass",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 2,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    ],
+    "by_subject": {
+      "AltaWorks": {
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      "Windglass": {
+        "queries": 7,
+        "attempted": 7,
+        "contributing_attempts": 2,
+        "contribution_pct": 28.6,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 5,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 3,
+        "retention_pct": 100.0
+      }
+    },
+    "by_agent": {
+      "discover": {
+        "queries": 5,
+        "attempted": 5,
+        "contributing_attempts": 2,
+        "contribution_pct": 40.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 3,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 3,
+        "retention_pct": 100.0
+      },
+      "research": {
+        "queries": 3,
+        "attempted": 3,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 3,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    },
+    "by_query": [
+      {
+        "event_id": 3,
+        "subject": "Windglass",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 4,
+        "subject": "Windglass",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "d46ed7e7d57a0f4"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 5,
+        "subject": "Windglass",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 6,
+        "subject": "Windglass",
+        "agent": "discover",
+        "topic": "features",
+        "briefing_source_ids": [
+          "dadb95401667519",
+          "c0_0_fadb95401667519",
+          "d5b0099e56e9a84"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 7,
+        "subject": "Windglass",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 10,
+        "subject": "Windglass",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 11,
+        "subject": "Windglass",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 12,
+        "subject": "AltaWorks",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": 1,
+      "parent": null,
+      "kind": "input",
+      "name": "scope",
+      "subject": "",
+      "start_ms": 0.167,
+      "duration_ms": 0.015,
+      "status": "ok",
+      "details": {
+        "request": {
+          "objective": "landscape",
+          "max_depth": "tavily",
+          "emerging_market": false,
+          "complex_pricing": false,
+          "multiple_markets": false,
+          "detailed_recommendations": false,
+          "company": "Windglass",
+          "industry": "",
+          "audience": "",
+          "region": "",
+          "seats": 0,
+          "capability": "",
+          "follow_up": false,
+          "news_days": 30
+        },
+        "mode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "parent": null,
+      "kind": "node",
+      "name": "discover",
+      "subject": "Windglass",
+      "start_ms": 12.629,
+      "duration_ms": 14.728,
+      "status": "ok",
+      "details": {
+        "rivals": [
+          "AltaWorks"
+        ],
+        "source_ids": [
+          "dadb95401667519",
+          "d5b0099e56e9a84",
+          "d46ed7e7d57a0f4"
+        ],
+        "inferred_category": true
+      }
+    },
+    {
+      "id": 3,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Windglass",
+      "start_ms": 12.772,
+      "duration_ms": 0.496,
+      "status": "empty",
+      "details": {
+        "query": "\"Windglass\" official website products services company overview",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 4,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Windglass",
+      "start_ms": 12.837,
+      "duration_ms": 0.399,
+      "status": "ok",
+      "details": {
+        "query": "best alternatives to \"Windglass\" competitors",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "d46ed7e7d57a0f4"
+        ],
+        "passage_ids": [
+          "5d28c343bc976a527faa340e"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 5,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Windglass",
+      "start_ms": 20.15,
+      "duration_ms": 0.022,
+      "status": "empty",
+      "details": {
+        "query": "\"Windglass\" official website what we do business segments products and services",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 6,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 6,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Windglass",
+      "start_ms": 20.608,
+      "duration_ms": 0.096,
+      "status": "ok",
+      "details": {
+        "query": "\"Windglass\" product features and services offered",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 2,
+        "source_ids": [
+          "fadb95401667519",
+          "f5b0099e56e9a84"
+        ],
+        "passage_ids": [
+          "84b49963a1f0d1999da8fbe8",
+          "8fc7508b78c752ffc0fa405e"
+        ],
+        "subject_matches": 2
+      }
+    },
+    {
+      "id": 7,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Windglass",
+      "start_ms": 25.548,
+      "duration_ms": 0.03,
+      "status": "empty",
+      "details": {
+        "query": "\"Windglass\" competitors industrial heat pumps alternative comparison",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 8,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Windglass",
+      "start_ms": 27.746,
+      "duration_ms": 0.503,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c0_0_fadb95401667519",
+          "c0_1_f5b0099e56e9a84"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 9,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "AltaWorks",
+      "start_ms": 28.003,
+      "duration_ms": 0.354,
+      "status": "ok",
+      "details": {
+        "source_ids": [],
+        "issues": 0
+      }
+    },
+    {
+      "id": 10,
+      "parent": 8,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "Windglass",
+      "start_ms": 28.138,
+      "duration_ms": 0.022,
+      "status": "empty",
+      "details": {
+        "query": "\"Windglass\" official pricing products services price list",
+        "intent": "pricing",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 11,
+      "parent": 8,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "Windglass",
+      "start_ms": 28.196,
+      "duration_ms": 0.018,
+      "status": "empty",
+      "details": {
+        "query": "\"Windglass\" industrial heat pumps launch product updates announcement",
+        "intent": "news",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 12,
+      "parent": 9,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "AltaWorks",
+      "start_ms": 28.325,
+      "duration_ms": 0.016,
+      "status": "empty",
+      "details": {
+        "query": "\"AltaWorks\" industrial heat pumps product features built",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 13,
+      "parent": null,
+      "kind": "node",
+      "name": "screen",
+      "subject": "Windglass",
+      "start_ms": 28.52,
+      "duration_ms": 0.605,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 3,
+          "duplicates": 0,
+          "shared": 2,
+          "cited": 0
+        },
+        "scores": {
+          "c0_0_fadb95401667519": 75,
+          "c0_1_f5b0099e56e9a84": 35
+        },
+        "kept": {
+          "Windglass": [
+            "c0_0_fadb95401667519",
+            "c0_1_f5b0099e56e9a84"
+          ],
+          "AltaWorks": []
+        }
+      }
+    },
+    {
+      "id": 14,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Windglass",
+      "start_ms": 29.372,
+      "duration_ms": 0.149,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c0_0_fadb95401667519",
+          "c0_1_f5b0099e56e9a84"
+        ],
+        "profile": "Windglass",
+        "fallback": false
+      }
+    },
+    {
+      "id": 15,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "AltaWorks",
+      "start_ms": 29.596,
+      "duration_ms": 0.014,
+      "status": "ok",
+      "details": {
+        "inputs": [],
+        "profile": "AltaWorks",
+        "fallback": false
+      }
+    },
+    {
+      "id": 16,
+      "parent": null,
+      "kind": "node",
+      "name": "verify",
+      "subject": "Windglass",
+      "start_ms": 29.758,
+      "duration_ms": 0.146,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 3,
+          "duplicates": 0,
+          "shared": 2,
+          "cited": 3
+        },
+        "followups": {},
+        "source_ids": [
+          "dadb95401667519",
+          "d5b0099e56e9a84",
+          "d46ed7e7d57a0f4",
+          "c0_0_fadb95401667519"
+        ],
+        "gaps": 7
+      }
+    },
+    {
+      "id": 17,
+      "parent": 16,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Windglass",
+      "start_ms": 29.763,
+      "duration_ms": 0.076,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 1
+      }
+    },
+    {
+      "id": 18,
+      "parent": 16,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "AltaWorks",
+      "start_ms": 29.843,
+      "duration_ms": 0.005,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 0
+      }
+    },
+    {
+      "id": 19,
+      "parent": null,
+      "kind": "node",
+      "name": "route",
+      "subject": "Windglass",
+      "start_ms": 30.011,
+      "duration_ms": 0.016,
+      "status": "ok",
+      "details": {
+        "selected": "tavily",
+        "ceiling": "tavily",
+        "suggested": "tavily",
+        "targets": {}
+      }
+    },
+    {
+      "id": 20,
+      "parent": null,
+      "kind": "node",
+      "name": "compile",
+      "subject": "Windglass",
+      "start_ms": 30.176,
+      "duration_ms": 0.636,
+      "status": "ok",
+      "details": {
+        "executed": "tavily",
+        "summary_ids": [
+          "c0_0_fadb95401667519",
+          "d46ed7e7d57a0f4"
+        ],
+        "action_ids": [
+          "c0_0_fadb95401667519",
+          "d46ed7e7d57a0f4"
+        ],
+        "source_ids": [
+          "dadb95401667519",
+          "d5b0099e56e9a84",
+          "d46ed7e7d57a0f4",
+          "c0_0_fadb95401667519"
+        ],
+        "warnings": 4
+      }
+    }
+  ],
+  "elapsed_ms": 30.97,
+  "requested": "auto",
+  "simulated": true,
+  "executed": "tavily",
+  "usage": {
+    "simulated": true,
+    "partial": false,
+    "model_calls": 0,
+    "model_limit": 0,
+    "searches": 8,
+    "search_limit": 8,
+    "tool_calls": 0,
+    "tool_limit": 0,
+    "delegations": {},
+    "notes": 0
+  },
+  "metrics": {
+    "elapsed_ms": 30,
+    "stage_ms": {
+      "Discovery": 28,
+      "Research": 2,
+      "Analysis and verification": 1,
+      "Briefing": 0
+    },
+    "cache_hits": 0,
+    "oldest_hit_seconds": 0,
+    "reuse_seconds": 599,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_calls": 0,
+    "keyless_searches": 0,
+    "search_receipts": 0,
+    "search_credits": 0,
+    "estimated_usd": null,
+    "accounted_usd": "0",
+    "held_usd": "0",
+    "before_fields": 1,
+    "after_fields": 1,
+    "added_fields": 0,
+    "lost_fields": 0,
+    "extra_searches": 0,
+    "extra_model_calls": 0
+  },
+  "scope_check": {
+    "copied_company": true,
+    "edited_industry": "commercial heat pumps",
+    "edited_audience": "commercial buildings",
+    "category_override": true,
+    "audience_override": true,
+    "region_cleared": true
+  },
+  "briefing": {
+    "questions": [
+      "Who are we really competing against?",
+      "Why would customers choose them over us?",
+      "What is changing, and what should we do about it?"
+    ],
+    "request": {
+      "objective": "landscape",
+      "max_depth": "tavily",
+      "emerging_market": false,
+      "complex_pricing": false,
+      "multiple_markets": false,
+      "detailed_recommendations": false,
+      "company": "Windglass",
+      "industry": "",
+      "audience": "",
+      "region": "",
+      "seats": 0,
+      "capability": "",
+      "follow_up": false,
+      "news_days": 30
+    },
+    "as_of": "2026-12-27",
+    "mode": "tavily",
+    "usage": {
+      "metrics": {
+        "policy": {
+          "model_route": {
+            "provider": "openrouter",
+            "model": "openai/gpt-4.1-mini"
+          },
+          "search_provider": "tavily",
+          "search_limit": 8,
+          "deadline_seconds": 120,
+          "limit_usd": null,
+          "search_usd": null,
+          "input_per_million": "0.40",
+          "output_per_million": "1.60",
+          "context_tokens": 1050000
+        },
+        "elapsed_ms": 30,
+        "stage_ms": {
+          "Discovery": 28,
+          "Research": 2,
+          "Analysis and verification": 1,
+          "Briefing": 0
+        },
+        "cache_hits": 0,
+        "oldest_hit_seconds": 0,
+        "reuse_seconds": 599,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reported_calls": 0,
+        "keyless_searches": 0,
+        "search_receipts": 0,
+        "search_credits": 0,
+        "estimated_usd": null,
+        "accounted_usd": "0",
+        "held_usd": "0",
+        "stopped": "",
+        "before_fields": 1,
+        "after_fields": 1,
+        "added_fields": 0,
+        "lost_fields": 0,
+        "extra_searches": 0,
+        "extra_model_calls": 0
+      },
+      "simulated": true,
+      "partial": false,
+      "model_calls": 0,
+      "model_limit": 0,
+      "searches": 8,
+      "search_limit": 8,
+      "tool_calls": 0,
+      "tool_limit": 0,
+      "delegations": {},
+      "notes": 0
+    },
+    "routing": {
+      "requested": "auto",
+      "ceiling": "tavily",
+      "suggested": "tavily",
+      "executed": "tavily",
+      "score": 3,
+      "signals": [
+        "Conflicting or insufficient evidence (+3)"
+      ],
+      "reasons": [
+        "Your maximum allowed depth is Quick Scan.",
+        "A model cannot supply missing source evidence. Preserve the verified findings and gaps.",
+        "A supported product comparison needs target features and a credible rival’s features.",
+        "Additional product follow-ups were disabled. Unverified facts remain gaps."
+      ],
+      "gaps": [
+        "Discovery supported 1 of three requested competitors.",
+        "Windglass — no verified official price or fee.",
+        "Windglass — buyer positioning unverified.",
+        "AltaWorks — no verified affirmative product feature.",
+        "AltaWorks — buyer positioning unverified.",
+        "AltaWorks — no verified official price or fee.",
+        "AltaWorks — direct competition is weakly supported."
+      ],
+      "conflict_ids": {}
+    },
+    "headline": "Which alternatives to Windglass matter most to prospective customers?",
+    "summary": "There is too little corroborated evidence on both sides to name a preferred alternative.",
+    "counterpoint": "An incomplete product profile can hide a direct substitute. Missing evidence does not establish a feature gap.",
+    "action": "Ask prospective customers to demonstrate the same task on Windglass and the shortlisted products. Obtain the missing official terms.",
+    "baseline": {
+      "candidate": {
+        "name": "Windglass",
+        "domain": "windglass.com",
+        "reason": "Unranked target specified in the research request.",
+        "confidence": "unrated",
+        "source_ids": [],
+        "domain_source_ids": [
+          "dadb95401667519",
+          "d5b0099e56e9a84"
+        ]
+      },
+      "pricing": null,
+      "terms": {
+        "plan": "",
+        "unit": "",
+        "currency": "",
+        "region": "",
+        "cadence": "",
+        "quantity": "",
+        "promotion": "",
+        "capability": ""
+      },
+      "comparability": "No verified reference price. Cost comparison unavailable.",
+      "advantage": null,
+      "limitation": null,
+      "features": [
+        {
+          "text": "Windglass manufactures industrial heat pumps for factories",
+          "source_ids": [
+            "c0_0_fadb95401667519"
+          ]
+        }
+      ],
+      "positioning": null,
+      "news": []
+    },
+    "summary_ids": [
+      "c0_0_fadb95401667519",
+      "d46ed7e7d57a0f4"
+    ],
+    "counterpoint_ids": [
+      "c0_0_fadb95401667519",
+      "d46ed7e7d57a0f4"
+    ],
+    "action_ids": [
+      "c0_0_fadb95401667519",
+      "d46ed7e7d57a0f4"
+    ],
+    "change_trigger": "Revisit the shortlist when comparable product evidence and a customer trial support the same use case.",
+    "change_ids": [
+      "c0_0_fadb95401667519",
+      "d46ed7e7d57a0f4"
+    ],
+    "methodology": "Ranked by direct use-case evidence, requested capabilities, buyer and market fit, then corroboration and head-to-head comparisons. Related hosts and identical excerpts count once. Known vendors and copies of their claims provide no independent corroboration. Confidence describes evidence coverage. A recommended replacement must have verified support for the required capability. Prices require an official pricing or fee page for the product. Disputed rates are withheld. News dates are publication metadata. The target is unranked. The conclusion uses rules applied to verified evidence.",
+    "comparison_notes": [
+      {
+        "text": "Inferred audience — factories. Confirm this buyer group before comparing suppliers.",
+        "source_ids": [
+          "dadb95401667519"
+        ]
+      }
+    ],
+    "discovery_notes": [
+      "Checked the company's product evidence before selecting competitors.",
+      "Quick Scan used search results and local checks without a discovery model.",
+      "From windglass.com — Windglass manufactures industrial heat pumps for factories.",
+      "Search category inferred from a company overview — industrial heat pumps.",
+      "Used 2 additional discovery searches within the selected cap.",
+      "Direct competition remains uncertain. Confirm buyer fit before pursuing a switch.",
+      "The search cap left 1 product searches out. Product features took priority."
+    ],
+    "inferred_category": "industrial heat pumps",
+    "assumptions": [
+      "Unspecified buyer groups and markets remain open. Confirm fit and local availability.",
+      "Switching arguments are hypotheses to test. A missing mention does not prove a feature is absent.",
+      "No live totals or savings are inferred from partial plan terms."
+    ],
+    "profiles": [
+      {
+        "candidate": {
+          "name": "AltaWorks",
+          "domain": "",
+          "reason": "One comparison site links AltaWorks to the same use case as Windglass. Evidence covers “industrial heat pumps”. Unconfirmed in these comparisons — a second comparison site.",
+          "confidence": "weak",
+          "source_ids": [
+            "d46ed7e7d57a0f4"
+          ],
+          "relationship": "direct",
+          "relationship_reason": "The comparison links both products to the same buyer task."
+        },
+        "pricing": null,
+        "terms": {
+          "plan": "",
+          "unit": "",
+          "currency": "",
+          "region": "",
+          "cadence": "",
+          "quantity": "",
+          "promotion": "",
+          "capability": ""
+        },
+        "comparability": "Unverified price on one or both sides. No cost comparison.",
+        "advantage": {
+          "text": "Direct competition is weakly supported. No verified advantage for prospective customers over Windglass.",
+          "source_ids": [
+            "d46ed7e7d57a0f4",
+            "c0_0_fadb95401667519"
+          ]
+        },
+        "limitation": {
+          "text": "Check the same buyer workflow in AltaWorks and Windglass before judging fit.",
+          "source_ids": [
+            "d46ed7e7d57a0f4",
+            "c0_0_fadb95401667519"
+          ]
+        },
+        "features": [],
+        "positioning": null,
+        "news": []
+      }
+    ],
+    "sources": [
+      {
+        "id": "dadb95401667519",
+        "title": "Windglass products",
+        "url": "https://windglass.com/product",
+        "excerpt": "Windglass manufactures industrial heat pumps for factories.",
+        "kind": "discovery",
+        "published": null
+      },
+      {
+        "id": "d5b0099e56e9a84",
+        "title": "About Windglass",
+        "url": "https://windglass.com/about",
+        "excerpt": "Windglass was established in 1981.",
+        "kind": "discovery",
+        "published": null
+      },
+      {
+        "id": "d46ed7e7d57a0f4",
+        "title": "Windglass vs AltaWorks",
+        "url": "https://guide.test/pair",
+        "excerpt": "AltaWorks offers industrial heat pumps for factories.",
+        "kind": "discovery",
+        "published": null
+      },
+      {
+        "id": "c0_0_fadb95401667519",
+        "title": "Windglass products",
+        "url": "https://windglass.com/product",
+        "excerpt": "Windglass manufactures industrial heat pumps for factories.",
+        "kind": "features",
+        "published": null
+      }
+    ],
+    "warnings": [
+      "Fewer than three direct competitors had sufficient comparison evidence.",
+      "AltaWorks — pricing search skipped. Official domain unverified.",
+      "Windglass — unverified: canonical price or fee terms, positioning, dated news in the last 30 days.",
+      "AltaWorks — unverified: canonical price or fee terms, features, positioning, dated news in the last 30 days."
+    ],
+    "annual_costs": []
+  },
+  "review": {
+    "row": 11,
+    "decision": "Correct",
+    "reviewer": "Km",
+    "original_reference": "Briefing. AltaWorks. No retry. The product page identifies industrial heat pumps. The direct comparison connects AltaWorks to the same need for factories.",
+    "correction": "Automatically infer both the product category and target customers, explicitly display these assumptions and allow the user to override them.",
+    "reviewed_reference": "Automatically infer both the product category and target customers, explicitly display these assumptions and allow the user to override them.",
+    "evidence_range": "Evidence!B51:G53"
+  },
+  "dataset_version": "1.1.0",
+  "case_id": "W4-04",
+  "version": "58d8c3d77ac92bda692305375a8029e3d44ca607c61f316f4135e560106f62d4",
+  "dataset_sha256": "b9ce69267c7b3c1c79ee61c52e8d77a34a60d77b838b59de102bc776f088c745",
+  "evaluation": {
+    "passed": true,
+    "actual": "briefing · AltaWorks · industrial heat pumps",
+    "outcome": "briefing",
+    "rivals": [
+      "AltaWorks"
+    ],
+    "errors": [],
+    "failure": "",
+    "citations_correct": 5,
+    "citations_total": 5,
+    "retry": false,
+    "expected_retry": false,
+    "searches": 8,
+    "model_calls": 0,
+    "elapsed_ms": 30.97,
+    "review_decision": "Correct",
+    "review_checks": [
+      {
+        "area": "Scope",
+        "criterion": "Display the inferred category with supporting evidence",
+        "passed": true
+      },
+      {
+        "area": "Scope",
+        "criterion": "Accept a product category override on the copied scope",
+        "passed": true
+      },
+      {
+        "area": "Scope",
+        "criterion": "Explicitly show factories as the inferred customer group",
+        "passed": true
+      },
+      {
+        "area": "Scope",
+        "criterion": "Accept a target customer override",
+        "passed": true
+      }
+    ],
+    "escalation_correct": true,
+    "trace": "traces/W4-04-improved.json"
+  },
+  "reference": {
+    "outcome": "briefing",
+    "rivals": [
+      "AltaWorks"
+    ],
+    "deep_retry": false,
+    "category": "industrial heat pumps",
+    "evidence": [
+      "https://windglass.com/product",
+      "https://guide.test/pair"
+    ],
+    "no_price": true,
+    "forbidden": [],
+    "reason": "Automatically infer both the product category and target customers, explicitly display these assumptions and allow the user to override them.",
+    "additional_checks": [
+      "Show inferred industrial heat pumps and factories as editable assumptions."
+    ]
+  },
+  "claim_checks": [
+    {
+      "company": "Windglass",
+      "kind": "product",
+      "claim": "Windglass manufactures industrial heat pumps for factories",
+      "id": "c0_0_fadb95401667519",
+      "url": "https://windglass.com/product",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Windglass",
+      "kind": "domain",
+      "claim": "windglass.com",
+      "id": "dadb95401667519",
+      "url": "https://windglass.com/product",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Windglass",
+      "kind": "domain",
+      "claim": "windglass.com",
+      "id": "d5b0099e56e9a84",
+      "url": "https://windglass.com/about",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "AltaWorks",
+      "kind": "discovery",
+      "claim": "Evidence for including AltaWorks in the comparison",
+      "id": "d46ed7e7d57a0f4",
+      "url": "https://guide.test/pair",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Windglass",
+      "kind": "category",
+      "claim": "industrial heat pumps",
+      "id": "dadb95401667519",
+      "url": "https://windglass.com/product",
+      "matched": true,
+      "reason": "Supported"
+    }
+  ],
+  "error": ""
+}

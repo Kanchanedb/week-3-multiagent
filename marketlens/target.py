@@ -19,7 +19,7 @@ from .identity import (
     possible_offering,
 )
 from .models import Candidate, ResearchRequest, Source
-from .peers import seller_task
+from .peers import seller_task, training_session_topic
 from .products import _LEGAL, brand_name, product_pattern
 from .search import (
     _VENDOR_SITES,
@@ -48,6 +48,10 @@ from .vocabulary import (
 
 class AmbiguousCompany(ValueError):
     """Several credible identities remain. Do not merge their offerings."""
+
+    def __init__(self, message: str, choices: tuple[tuple[str, str], ...] = ()):
+        super().__init__(message)
+        self.choices = choices
 
 
 @dataclass
@@ -267,6 +271,7 @@ def company_profile_offer(req: ResearchRequest, pages: list[Source]) -> tuple[So
     if not usable_topic(req.industry, allow_single=True) or len(slug) < 3:
         return None
     brand = product_pattern(name)
+    fallback = None
     for page in pages:
         # Only a dedicated organization page, not a post, search or lookalike.
         url = urlsplit(page.url)
@@ -286,15 +291,19 @@ def company_profile_offer(req: ResearchRequest, pages: list[Source]) -> tuple[So
             subject = brand.match(line)
             if not subject or _publisher_claim(line, subject) != line:
                 continue
-            if not seller_task(req.industry, line[subject.end() :].lstrip()):
+            predicate = line[subject.end() :].lstrip()
+            topics = _seller_topics(name, line, title=False)
+            exact = seller_task(req.industry, predicate)
+            scope = req.industry if exact else training_session_topic(req.industry, predicate)
+            if not scope or not any(_scoped_phrase(scope, t) for t in topics):
                 continue
-            if not any(_scoped_phrase(req.industry, t) for t in _seller_topics(name, line, title=False)):
-                continue
-            # Do not pass unrelated profile sections, contact details or offers to analysis.
-            return page, page.model_copy(
-                update={"kind": "features", "id": f"profile_{page.id}", "excerpt": line}
-            )
-    return None
+            # Only copy the verified sentence. Prefer the literal task across all pages.
+            quote = page.model_copy(update={"kind": "features", "id": f"profile_{page.id}", "excerpt": line})
+            if exact:
+                return page, quote
+            if fallback is None:
+                fallback = page, quote
+    return fallback
 
 
 def _outside_descriptions(
@@ -407,10 +416,29 @@ def resolve_target(
             "Several companies share this name. Add a product category that identifies the intended business."
         )
     if len(possibilities) > 1 and not req.industry:
-        raise AmbiguousCompany(
-            "Several companies share this name. Add a product category or a more specific market "
-            "in New research to distinguish them."
-        )
+        lines = [
+            "Several companies share this name. Select a company to continue with its product category, "
+            "or enter a more specific market in New research."
+        ]
+        selections = []
+        for identity in possibilities[:5]:
+            description = " ".join(identity.description.split())
+            if not possible_offering(description) or not re.fullmatch(
+                r"[\w .,‘’'&()™®–—-]{1,240}", description
+            ):
+                lines.append(identity.domain)
+                continue
+            lines.append(f"{identity.domain} — {description}")
+            # A choice supplies a public search term, never authority to trust a host.
+            products = _seller_topics(name, description, title=False)
+            if (
+                products
+                and len(products[0]) <= 120
+                and usable_topic(products[0], allow_single=True)
+                and sum(bool(task_phrase(products[0], c.description)) for c in possibilities) == 1
+            ):
+                selections.append((identity.domain, products[0]))
+        raise AmbiguousCompany("\n".join(lines), tuple(selections))
     # The adapter still has to verify the selected evidence. A model cannot
     # provide a domain or promote a single-page overview to an official site.
     proof = pages

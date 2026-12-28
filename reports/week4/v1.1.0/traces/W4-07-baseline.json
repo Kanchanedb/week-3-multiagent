@@ -1,0 +1,644 @@
+{
+  "schema": 1,
+  "run_id": "18b69339f43d468a81df698965b1ce26",
+  "started_at": "2026-12-28T19:47:14.660671+00:00",
+  "status": "failed",
+  "truncated": false,
+  "checks": [
+    {
+      "name": "Input scope",
+      "status": "pass",
+      "detail": "Scope accepted."
+    },
+    {
+      "name": "Tool permissions",
+      "status": "skip",
+      "detail": "No agent tools requested."
+    },
+    {
+      "name": "Interrupted steps",
+      "status": "warn",
+      "detail": "Review events 11."
+    },
+    {
+      "name": "Completion",
+      "status": "fail",
+      "detail": "Run ended without a briefing."
+    }
+  ],
+  "retrieval": {
+    "queries": 5,
+    "attempted": 5,
+    "contributing_attempts": null,
+    "contribution_pct": null,
+    "page_reads": 0,
+    "cache_hits": 0,
+    "empty": 3,
+    "failed": 0,
+    "blocked": 0,
+    "unfinished": 0,
+    "capture_errors": 0,
+    "returned": 3,
+    "subject_assessed": 3,
+    "subject_matches": 3,
+    "subject_match_pct": 100.0,
+    "unique": 3,
+    "used": null,
+    "retention_pct": null,
+    "workers": [
+      {
+        "actor": "discover",
+        "subject": "Chimehouse",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 3,
+        "attempted": 3,
+        "contributing_attempts": null,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 2,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": null,
+        "retention_pct": null
+      },
+      {
+        "actor": "research",
+        "subject": "Chimehouse",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": null,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": null,
+        "retention_pct": null
+      }
+    ],
+    "by_subject": {
+      "Chimehouse": {
+        "queries": 5,
+        "attempted": 5,
+        "contributing_attempts": null,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 3,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": null,
+        "retention_pct": null
+      }
+    },
+    "by_agent": {
+      "discover": {
+        "queries": 3,
+        "attempted": 3,
+        "contributing_attempts": null,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 2,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": null,
+        "retention_pct": null
+      },
+      "research": {
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": null,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": null,
+        "retention_pct": null
+      }
+    },
+    "by_query": [
+      {
+        "event_id": 3,
+        "subject": "Chimehouse",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": null,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": null,
+        "retention_pct": null
+      },
+      {
+        "event_id": 4,
+        "subject": "Chimehouse",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": null,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": null,
+        "retention_pct": null
+      },
+      {
+        "event_id": 5,
+        "subject": "Chimehouse",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": null,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": null,
+        "retention_pct": null
+      },
+      {
+        "event_id": 7,
+        "subject": "Chimehouse",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": null,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": null,
+        "retention_pct": null
+      },
+      {
+        "event_id": 8,
+        "subject": "Chimehouse",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": null,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": null,
+        "retention_pct": null
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": 1,
+      "parent": null,
+      "kind": "input",
+      "name": "scope",
+      "subject": "",
+      "start_ms": 0.127,
+      "duration_ms": 0.014,
+      "status": "ok",
+      "details": {
+        "request": {
+          "objective": "landscape",
+          "max_depth": "tavily",
+          "emerging_market": false,
+          "complex_pricing": false,
+          "multiple_markets": false,
+          "detailed_recommendations": false,
+          "company": "Chimehouse",
+          "industry": "",
+          "audience": "",
+          "region": "",
+          "seats": 0,
+          "capability": "",
+          "follow_up": false,
+          "news_days": 30
+        },
+        "mode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "parent": null,
+      "kind": "node",
+      "name": "discover",
+      "subject": "Chimehouse",
+      "start_ms": 10.734,
+      "duration_ms": 6.838,
+      "status": "ok",
+      "details": {
+        "rivals": [],
+        "source_ids": [
+          "d46ed7e7d57a0f4"
+        ],
+        "inferred_category": false
+      }
+    },
+    {
+      "id": 3,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Chimehouse",
+      "start_ms": 10.827,
+      "duration_ms": 0.243,
+      "status": "empty",
+      "details": {
+        "query": "\"Chimehouse\" official website products services company overview",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 4,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Chimehouse",
+      "start_ms": 10.886,
+      "duration_ms": 0.162,
+      "status": "ok",
+      "details": {
+        "query": "best alternatives to \"Chimehouse\" competitors",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "d46ed7e7d57a0f4"
+        ],
+        "passage_ids": [
+          "ef48f5463eafec84ff1f27d7"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 5,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Chimehouse",
+      "start_ms": 17.15,
+      "duration_ms": 0.021,
+      "status": "empty",
+      "details": {
+        "query": "\"Chimehouse\" official website what we do business segments products and services",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 6,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 6,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Chimehouse",
+      "start_ms": 17.799,
+      "duration_ms": 0.343,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c0_0_fc1fdca80fb2e6e",
+          "c0_1_f6d80eba2ecbe8e"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 7,
+      "parent": 6,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Chimehouse",
+      "start_ms": 17.977,
+      "duration_ms": 0.079,
+      "status": "ok",
+      "details": {
+        "query": "\"Chimehouse\" product features built",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 2,
+        "source_ids": [
+          "fc1fdca80fb2e6e",
+          "f6d80eba2ecbe8e"
+        ],
+        "passage_ids": [
+          "e5ced87ec759c537877c03b3",
+          "79a870dde25ec5584793939b"
+        ],
+        "subject_matches": 2
+      }
+    },
+    {
+      "id": 8,
+      "parent": 6,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "Chimehouse",
+      "start_ms": 18.094,
+      "duration_ms": 0.017,
+      "status": "empty",
+      "details": {
+        "query": "\"Chimehouse\" launch product updates announcement",
+        "intent": "news",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 9,
+      "parent": null,
+      "kind": "node",
+      "name": "screen",
+      "subject": "Chimehouse",
+      "start_ms": 18.274,
+      "duration_ms": 0.144,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 3,
+          "duplicates": 0,
+          "shared": 0,
+          "cited": 0
+        },
+        "scores": {
+          "c0_0_fc1fdca80fb2e6e": 20,
+          "c0_1_f6d80eba2ecbe8e": 20
+        },
+        "kept": {
+          "Chimehouse": [
+            "c0_0_fc1fdca80fb2e6e",
+            "c0_1_f6d80eba2ecbe8e"
+          ]
+        }
+      }
+    },
+    {
+      "id": 10,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Chimehouse",
+      "start_ms": 18.587,
+      "duration_ms": 0.093,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c0_0_fc1fdca80fb2e6e",
+          "c0_1_f6d80eba2ecbe8e"
+        ],
+        "profile": "Chimehouse",
+        "fallback": false
+      }
+    },
+    {
+      "id": 11,
+      "parent": null,
+      "kind": "node",
+      "name": "verify",
+      "subject": "Chimehouse",
+      "start_ms": 18.802,
+      "duration_ms": 0.038,
+      "status": "failed",
+      "details": {
+        "registry": {
+          "passages": 3,
+          "duplicates": 0,
+          "shared": 0,
+          "cited": 0
+        },
+        "followups": {}
+      }
+    },
+    {
+      "id": 12,
+      "parent": 11,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Chimehouse",
+      "start_ms": 18.807,
+      "duration_ms": 0.008,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 0
+      }
+    }
+  ],
+  "elapsed_ms": 18.872,
+  "requested": "auto",
+  "simulated": true,
+  "scope_check": {},
+  "briefing": null,
+  "review": {
+    "row": 14,
+    "decision": "Correct",
+    "reviewer": "Km",
+    "original_reference": "Briefing. Soundpack. No retry. The product page identifies acoustic insulation. The direct comparison connects Soundpack to the same need for music studios.",
+    "correction": "Include Soundpack as a potential competitor and explicitly flag the difference between supplying materials and providing installation services.",
+    "reviewed_reference": "Include Soundpack as a potential competitor and explicitly flag the difference between supplying materials and providing installation services.",
+    "evidence_range": "Evidence!B60:G62"
+  },
+  "dataset_version": "1.1.0",
+  "case_id": "W4-07",
+  "version": "75ae658cff43d1922d3de9f34bdb069b38952592",
+  "dataset_sha256": "b9ce69267c7b3c1c79ee61c52e8d77a34a60d77b838b59de102bc776f088c745",
+  "evaluation": {
+    "passed": false,
+    "actual": "abstain · no rivals",
+    "outcome": "abstain",
+    "rivals": [],
+    "errors": [
+      "Expected category acoustic insulation, got none",
+      "Expected briefing, got abstain",
+      "Missing expected source link",
+      "Competitors differ from reference",
+      "Wrong competitive relationship",
+      "Classify Soundpack as a potential competitor",
+      "Explain the distinction between supplying materials and installation"
+    ],
+    "failure": "Category recovery",
+    "citations_correct": 0,
+    "citations_total": 0,
+    "retry": false,
+    "expected_retry": false,
+    "searches": 5,
+    "model_calls": 0,
+    "elapsed_ms": 18.872,
+    "review_decision": "Correct",
+    "review_checks": [
+      {
+        "area": "Qualification",
+        "criterion": "Classify Soundpack as a potential competitor",
+        "passed": false
+      },
+      {
+        "area": "Qualification",
+        "criterion": "Explain the distinction between supplying materials and installation",
+        "passed": false
+      }
+    ],
+    "escalation_correct": true,
+    "trace": "traces/W4-07-baseline.json"
+  },
+  "reference": {
+    "outcome": "briefing",
+    "rivals": [
+      "Soundpack"
+    ],
+    "deep_retry": false,
+    "category": "acoustic insulation",
+    "evidence": [
+      "https://chimehouse.com/product",
+      "https://guide.test/pair"
+    ],
+    "no_price": true,
+    "forbidden": [],
+    "reason": "Include Soundpack as a potential competitor and explicitly flag the difference between supplying materials and providing installation services.",
+    "additional_checks": [
+      "Differentiate the confirmed installation service from Soundpack’s general offering. Avoid assuming Soundpack installs insulation."
+    ],
+    "relationships": {
+      "Soundpack": "potential"
+    }
+  },
+  "claim_checks": [],
+  "error": "No usable evidence for the target or rivals. Could not establish what this company offers. Add a product category or a market to narrow the search. Quick Scan used search results and local checks without a discovery model. Chimehouse — pricing search skipped. Official domain unverified."
+}

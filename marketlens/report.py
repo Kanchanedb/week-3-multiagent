@@ -421,6 +421,10 @@ def render_markdown(report: Briefing) -> str:
             f"| {rank} | {_text(c.name)} |{relationship} {c.confidence.title()} | "
             f"{cited_reason(c, req.company, cited)} |"
         )
+    if report.comparison_notes:
+        rows += ["", "### What the evidence supports", ""] + [
+            "- " + claim(note) for note in report.comparison_notes
+        ]
     if report.discovery_notes:
         rows += ["", "### Discovery notes", ""] + ["- " + _text(note) for note in report.discovery_notes]
         if report.category_refs:

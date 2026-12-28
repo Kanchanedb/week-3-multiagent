@@ -120,6 +120,10 @@ def diagnostics(view: BriefView) -> None:
                 {assignments}
               </div>""")
 
+    if brief.comparison_notes:
+        st.subheader("What the evidence supports", anchor=False)
+        for finding in brief.comparison_notes:
+            st.html(f'<div class="ml">{escape(finding.text)} {cites(view, finding.source_ids)}</div>')
     if has_discovery:
         with st.expander("Discovery notes", expanded=not brief.profiles):
             for note in brief.discovery_notes:
@@ -274,7 +278,18 @@ def downloads(view: BriefView) -> None:
 def stopped(failure: controls.FailedResearch, *, developer: bool) -> None:
     title = f"No briefing for {failure.company}" if failure.company else "No briefing available"
     st.html(f'<div class="workspace"><h1>{escape(title)}</h1></div>')
-    st.error(failure.reason)
+    if choices := getattr(failure, "choices", ()):
+        st.text(failure.reason)
+        for domain, category in choices:
+            st.button(
+                f"Use {domain} · {category}",
+                on_click=controls.select_company,
+                args=(failure.company, category),
+            )
+        if st.session_state.get(controls.draft_key("industry")) in {category for _, category in choices}:
+            st.info("Category selected. Review the editable scope in New research before running it.")
+    else:
+        st.error(failure.reason)
     if failure.attempts:
         st.caption(failure.attempts)
     st.markdown("Open **New research** to review your settings and try again.")

@@ -1,0 +1,1283 @@
+{
+  "schema": 1,
+  "run_id": "4d4d1bbad140458d9bc3a10e3cb67ca9",
+  "started_at": "2026-12-28T19:47:16.686227+00:00",
+  "status": "complete",
+  "truncated": false,
+  "checks": [
+    {
+      "name": "Input scope",
+      "status": "pass",
+      "detail": "Submitted scope preserved."
+    },
+    {
+      "name": "Tool permissions",
+      "status": "skip",
+      "detail": "No agent tools requested."
+    },
+    {
+      "name": "Completion",
+      "status": "pass",
+      "detail": "Briefing produced."
+    },
+    {
+      "name": "Graph order",
+      "status": "pass",
+      "detail": "discover → research → screen → analysis → verify → route → compile"
+    },
+    {
+      "name": "Routing",
+      "status": "pass",
+      "detail": "Quick Scan · 0 planned follow-ups · Quick Scan ceiling."
+    },
+    {
+      "name": "Worker coverage",
+      "status": "pass",
+      "detail": "2 workers for 2 expected subjects."
+    },
+    {
+      "name": "Evidence handoffs",
+      "status": "pass",
+      "detail": "2 analysis packets match screened inputs."
+    },
+    {
+      "name": "Screened evidence",
+      "status": "pass",
+      "detail": "2/2 initial analysis packets contain evidence."
+    },
+    {
+      "name": "Citation ownership",
+      "status": "pass",
+      "detail": "0 product claims outside assigned evidence · 0 unresolved decision references."
+    },
+    {
+      "name": "Request limits",
+      "status": "pass",
+      "detail": "8/8 search requests · 0/0 model calls · 0/0 tools."
+    }
+  ],
+  "retrieval": {
+    "queries": 8,
+    "attempted": 8,
+    "contributing_attempts": 3,
+    "contribution_pct": 37.5,
+    "page_reads": 0,
+    "cache_hits": 0,
+    "empty": 5,
+    "failed": 0,
+    "blocked": 0,
+    "unfinished": 0,
+    "capture_errors": 0,
+    "returned": 3,
+    "subject_assessed": 3,
+    "subject_matches": 2,
+    "subject_match_pct": 66.7,
+    "unique": 3,
+    "used": 3,
+    "retention_pct": 100.0,
+    "workers": [
+      {
+        "actor": "discover",
+        "subject": "Celonis",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 1,
+        "contribution_pct": 50.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "research",
+        "subject": "Celonis",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 3,
+        "attempted": 3,
+        "contributing_attempts": 1,
+        "contribution_pct": 33.3,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 2,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 0,
+        "subject_match_pct": 0.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "research",
+        "subject": "SAP Signavio",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 3,
+        "attempted": 3,
+        "contributing_attempts": 1,
+        "contribution_pct": 33.3,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 2,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      }
+    ],
+    "by_subject": {
+      "Celonis": {
+        "queries": 5,
+        "attempted": 5,
+        "contributing_attempts": 2,
+        "contribution_pct": 40.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 3,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 1,
+        "subject_match_pct": 50.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      },
+      "SAP Signavio": {
+        "queries": 3,
+        "attempted": 3,
+        "contributing_attempts": 1,
+        "contribution_pct": 33.3,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 2,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      }
+    },
+    "by_agent": {
+      "discover": {
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 1,
+        "contribution_pct": 50.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      "research": {
+        "queries": 6,
+        "attempted": 6,
+        "contributing_attempts": 2,
+        "contribution_pct": 33.3,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 4,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 1,
+        "subject_match_pct": 50.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      }
+    },
+    "by_query": [
+      {
+        "event_id": 3,
+        "subject": "Celonis",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "da3a0a5eb1494ed"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 4,
+        "subject": "Celonis",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 7,
+        "subject": "Celonis",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 8,
+        "subject": "Celonis",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 9,
+        "subject": "Celonis",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [
+          "c0_0_fde491fc6dc752c"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 0,
+        "subject_match_pct": 0.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 10,
+        "subject": "SAP Signavio",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 11,
+        "subject": "SAP Signavio",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [
+          "c1_0_f2ddb81224d92dc"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 12,
+        "subject": "SAP Signavio",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": 1,
+      "parent": null,
+      "kind": "input",
+      "name": "scope",
+      "subject": "",
+      "start_ms": 0.119,
+      "duration_ms": 0.015,
+      "status": "ok",
+      "details": {
+        "request": {
+          "objective": "landscape",
+          "max_depth": "tavily",
+          "emerging_market": false,
+          "complex_pricing": false,
+          "multiple_markets": false,
+          "detailed_recommendations": false,
+          "company": "Celonis",
+          "industry": "Process intelligence tool",
+          "audience": "Enterprise Customers",
+          "region": "United States",
+          "seats": 0,
+          "capability": "",
+          "follow_up": false,
+          "news_days": 30
+        },
+        "mode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "parent": null,
+      "kind": "node",
+      "name": "discover",
+      "subject": "Celonis",
+      "start_ms": 11.757,
+      "duration_ms": 7.528,
+      "status": "ok",
+      "details": {
+        "rivals": [
+          "SAP Signavio"
+        ],
+        "source_ids": [
+          "da3a0a5eb1494ed"
+        ],
+        "inferred_category": false
+      }
+    },
+    {
+      "id": 3,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Celonis",
+      "start_ms": 11.849,
+      "duration_ms": 0.162,
+      "status": "ok",
+      "details": {
+        "query": "best alternatives to Celonis Process intelligence tool for Enterprise Customers in United States",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "da3a0a5eb1494ed"
+        ],
+        "passage_ids": [
+          "7b4d2827bd0895afceeba4c2"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 4,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Celonis",
+      "start_ms": 11.893,
+      "duration_ms": 0.048,
+      "status": "empty",
+      "details": {
+        "query": "\"Celonis\" vs competitors process mining comparison United States",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 5,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Celonis",
+      "start_ms": 19.611,
+      "duration_ms": 0.647,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c0_0_fde491fc6dc752c"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 6,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "SAP Signavio",
+      "start_ms": 19.812,
+      "duration_ms": 0.573,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c1_0_f2ddb81224d92dc"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 7,
+      "parent": 5,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "Celonis",
+      "start_ms": 19.975,
+      "duration_ms": 0.062,
+      "status": "empty",
+      "details": {
+        "query": "\"Celonis\" process mining process intelligence launch product updates announcement",
+        "intent": "news",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 8,
+      "parent": 5,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "Celonis",
+      "start_ms": 19.988,
+      "duration_ms": 0.243,
+      "status": "empty",
+      "details": {
+        "query": "\"Celonis\" official pricing process mining plans United States",
+        "intent": "pricing",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 9,
+      "parent": 5,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Celonis",
+      "start_ms": 20.0,
+      "duration_ms": 0.168,
+      "status": "ok",
+      "details": {
+        "query": "\"Celonis\" process mining process intelligence product features built for Enterprise Customers United States",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "fde491fc6dc752c"
+        ],
+        "passage_ids": [
+          "88e4d1716c16f63b678182c6"
+        ],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 10,
+      "parent": 6,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "SAP Signavio",
+      "start_ms": 20.083,
+      "duration_ms": 0.134,
+      "status": "empty",
+      "details": {
+        "query": "\"SAP Signavio\" official pricing process mining plans United States",
+        "intent": "pricing",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 11,
+      "parent": 6,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "SAP Signavio",
+      "start_ms": 20.097,
+      "duration_ms": 0.237,
+      "status": "ok",
+      "details": {
+        "query": "\"SAP Signavio\" process mining process intelligence product features built for Enterprise Customers United States",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "f2ddb81224d92dc"
+        ],
+        "passage_ids": [
+          "cef19e386cce8c9107ddb117"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 12,
+      "parent": 6,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "SAP Signavio",
+      "start_ms": 20.185,
+      "duration_ms": 0.016,
+      "status": "empty",
+      "details": {
+        "query": "\"SAP Signavio\" process mining process intelligence launch product updates announcement",
+        "intent": "news",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 13,
+      "parent": null,
+      "kind": "node",
+      "name": "screen",
+      "subject": "Celonis",
+      "start_ms": 20.55,
+      "duration_ms": 0.203,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 3,
+          "duplicates": 0,
+          "shared": 0,
+          "cited": 0
+        },
+        "scores": {
+          "c0_0_fde491fc6dc752c": 65,
+          "c1_0_f2ddb81224d92dc": 80
+        },
+        "kept": {
+          "Celonis": [
+            "c0_0_fde491fc6dc752c"
+          ],
+          "SAP Signavio": [
+            "c1_0_f2ddb81224d92dc"
+          ]
+        }
+      }
+    },
+    {
+      "id": 14,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Celonis",
+      "start_ms": 20.964,
+      "duration_ms": 0.078,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c0_0_fde491fc6dc752c"
+        ],
+        "profile": "Celonis",
+        "fallback": false
+      }
+    },
+    {
+      "id": 15,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "SAP Signavio",
+      "start_ms": 21.102,
+      "duration_ms": 0.061,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c1_0_f2ddb81224d92dc"
+        ],
+        "profile": "SAP Signavio",
+        "fallback": false
+      }
+    },
+    {
+      "id": 16,
+      "parent": null,
+      "kind": "node",
+      "name": "verify",
+      "subject": "Celonis",
+      "start_ms": 21.299,
+      "duration_ms": 0.259,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 3,
+          "duplicates": 0,
+          "shared": 0,
+          "cited": 3
+        },
+        "followups": {},
+        "source_ids": [
+          "da3a0a5eb1494ed",
+          "c0_0_fde491fc6dc752c",
+          "c1_0_f2ddb81224d92dc"
+        ],
+        "gaps": 5
+      }
+    },
+    {
+      "id": 17,
+      "parent": 16,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Celonis",
+      "start_ms": 21.304,
+      "duration_ms": 0.048,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 1
+      }
+    },
+    {
+      "id": 18,
+      "parent": 16,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "SAP Signavio",
+      "start_ms": 21.356,
+      "duration_ms": 0.043,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 1
+      }
+    },
+    {
+      "id": 19,
+      "parent": null,
+      "kind": "node",
+      "name": "route",
+      "subject": "Celonis",
+      "start_ms": 21.691,
+      "duration_ms": 0.015,
+      "status": "ok",
+      "details": {
+        "selected": "tavily",
+        "ceiling": "tavily",
+        "suggested": "tavily",
+        "targets": {}
+      }
+    },
+    {
+      "id": 20,
+      "parent": null,
+      "kind": "node",
+      "name": "compile",
+      "subject": "Celonis",
+      "start_ms": 21.854,
+      "duration_ms": 0.196,
+      "status": "ok",
+      "details": {
+        "executed": "tavily",
+        "summary_ids": [
+          "da3a0a5eb1494ed",
+          "c1_0_f2ddb81224d92dc",
+          "c0_0_fde491fc6dc752c"
+        ],
+        "action_ids": [
+          "c1_0_f2ddb81224d92dc",
+          "c0_0_fde491fc6dc752c"
+        ],
+        "source_ids": [
+          "da3a0a5eb1494ed",
+          "c0_0_fde491fc6dc752c",
+          "c1_0_f2ddb81224d92dc"
+        ],
+        "warnings": 3
+      }
+    }
+  ],
+  "elapsed_ms": 22.197,
+  "requested": "auto",
+  "simulated": true,
+  "executed": "tavily",
+  "usage": {
+    "simulated": true,
+    "partial": false,
+    "model_calls": 0,
+    "model_limit": 0,
+    "searches": 8,
+    "search_limit": 8,
+    "tool_calls": 0,
+    "tool_limit": 0,
+    "delegations": {},
+    "notes": 0
+  },
+  "metrics": {
+    "elapsed_ms": 22,
+    "stage_ms": {
+      "Discovery": 20,
+      "Research": 1,
+      "Analysis and verification": 1,
+      "Briefing": 0
+    },
+    "cache_hits": 0,
+    "oldest_hit_seconds": 0,
+    "reuse_seconds": 599,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_calls": 0,
+    "keyless_searches": 0,
+    "search_receipts": 0,
+    "search_credits": 0,
+    "estimated_usd": null,
+    "accounted_usd": "0",
+    "held_usd": "0",
+    "before_fields": 2,
+    "after_fields": 2,
+    "added_fields": 0,
+    "lost_fields": 0,
+    "extra_searches": 0,
+    "extra_model_calls": 0
+  },
+  "scope_check": {},
+  "briefing": {
+    "questions": [
+      "Who are we really competing against?",
+      "Why would customers choose them over us?",
+      "What is changing, and what should we do about it?"
+    ],
+    "request": {
+      "objective": "landscape",
+      "max_depth": "tavily",
+      "emerging_market": false,
+      "complex_pricing": false,
+      "multiple_markets": false,
+      "detailed_recommendations": false,
+      "company": "Celonis",
+      "industry": "Process intelligence tool",
+      "audience": "Enterprise Customers",
+      "region": "United States",
+      "seats": 0,
+      "capability": "",
+      "follow_up": false,
+      "news_days": 30
+    },
+    "as_of": "2026-12-27",
+    "mode": "tavily",
+    "usage": {
+      "metrics": {
+        "policy": {
+          "model_route": {
+            "provider": "openrouter",
+            "model": "openai/gpt-4.1-mini"
+          },
+          "search_provider": "tavily",
+          "search_limit": 8,
+          "deadline_seconds": 120,
+          "limit_usd": null,
+          "search_usd": null,
+          "input_per_million": "0.40",
+          "output_per_million": "1.60",
+          "context_tokens": 1050000
+        },
+        "elapsed_ms": 22,
+        "stage_ms": {
+          "Discovery": 20,
+          "Research": 1,
+          "Analysis and verification": 1,
+          "Briefing": 0
+        },
+        "cache_hits": 0,
+        "oldest_hit_seconds": 0,
+        "reuse_seconds": 599,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reported_calls": 0,
+        "keyless_searches": 0,
+        "search_receipts": 0,
+        "search_credits": 0,
+        "estimated_usd": null,
+        "accounted_usd": "0",
+        "held_usd": "0",
+        "stopped": "",
+        "before_fields": 2,
+        "after_fields": 2,
+        "added_fields": 0,
+        "lost_fields": 0,
+        "extra_searches": 0,
+        "extra_model_calls": 0
+      },
+      "simulated": true,
+      "partial": false,
+      "model_calls": 0,
+      "model_limit": 0,
+      "searches": 8,
+      "search_limit": 8,
+      "tool_calls": 0,
+      "tool_limit": 0,
+      "delegations": {},
+      "notes": 0
+    },
+    "routing": {
+      "requested": "auto",
+      "ceiling": "tavily",
+      "suggested": "tavily",
+      "executed": "tavily",
+      "score": 3,
+      "signals": [
+        "Conflicting or insufficient evidence (+3)"
+      ],
+      "reasons": [
+        "Your maximum allowed depth is Quick Scan.",
+        "A model cannot supply missing source evidence. Preserve the verified findings and gaps.",
+        "Additional product follow-ups were disabled. Unverified facts remain gaps."
+      ],
+      "gaps": [
+        "Discovery supported 1 of three requested competitors.",
+        "Celonis — no verified official price or fee.",
+        "Celonis — buyer positioning unverified.",
+        "SAP Signavio — no verified official price or fee.",
+        "SAP Signavio — buyer positioning unverified."
+      ],
+      "conflict_ids": {}
+    },
+    "headline": "Which alternatives to Celonis matter most to Enterprise Customers?",
+    "summary": "Start with SAP Signavio as a challenger to Celonis for Enterprise Customers. Compare the effort involved in finding delays in a business process before deciding whether to switch.",
+    "counterpoint": "Keeping Celonis preserves the current process for finding delays in a business process. If SAP Signavio cannot preserve that workflow, the disruption could outweigh the benefit.",
+    "action": "Have the same buyer try finding delays in a business process in Celonis and SAP Signavio. Record completion time, errors and any extra charges under equivalent terms.",
+    "baseline": {
+      "candidate": {
+        "name": "Celonis",
+        "domain": "celonis.com",
+        "reason": "Unranked target specified in the research request.",
+        "confidence": "unrated",
+        "source_ids": []
+      },
+      "pricing": null,
+      "terms": {
+        "plan": "",
+        "unit": "",
+        "currency": "",
+        "region": "",
+        "cadence": "",
+        "quantity": "",
+        "promotion": "",
+        "capability": ""
+      },
+      "comparability": "No verified reference price. Cost comparison unavailable.",
+      "advantage": null,
+      "limitation": null,
+      "features": [
+        {
+          "text": "Our platform offers process intelligence for supply chains",
+          "source_ids": [
+            "c0_0_fde491fc6dc752c"
+          ]
+        }
+      ],
+      "positioning": null,
+      "news": []
+    },
+    "summary_ids": [
+      "da3a0a5eb1494ed",
+      "c1_0_f2ddb81224d92dc",
+      "c0_0_fde491fc6dc752c"
+    ],
+    "counterpoint_ids": [
+      "c1_0_f2ddb81224d92dc",
+      "c0_0_fde491fc6dc752c"
+    ],
+    "action_ids": [
+      "c1_0_f2ddb81224d92dc",
+      "c0_0_fde491fc6dc752c"
+    ],
+    "change_trigger": "Prioritize a response to SAP Signavio only if buyers finish faster without additional errors and can still handle finding delays in a business process at an acceptable total cost.",
+    "change_ids": [
+      "c1_0_f2ddb81224d92dc",
+      "c0_0_fde491fc6dc752c"
+    ],
+    "methodology": "Ranked by direct use-case evidence, requested capabilities, buyer and market fit, then corroboration and head-to-head comparisons. Related hosts and identical excerpts count once. Known vendors and copies of their claims provide no independent corroboration. Confidence describes evidence coverage. A recommended replacement must have verified support for the required capability. Prices require an official pricing or fee page for the product. Disputed rates are withheld. News dates are publication metadata. The target is unranked. The conclusion uses rules applied to verified evidence.",
+    "discovery_notes": [
+      "Quick Scan used search results and local checks without a discovery model."
+    ],
+    "assumptions": [
+      "The requested buyer and market define the scope. A search match does not prove local availability.",
+      "Switching arguments are hypotheses to test. A missing mention does not prove a feature is absent.",
+      "No live totals or savings are inferred from partial plan terms."
+    ],
+    "profiles": [
+      {
+        "candidate": {
+          "name": "SAP Signavio",
+          "domain": "signavio.com",
+          "reason": "One comparison site links SAP Signavio to the same use case as Celonis. Evidence covers “process mining”, Enterprise Customers, United States. Unconfirmed in these comparisons — a second comparison site.",
+          "confidence": "moderate",
+          "source_ids": [
+            "da3a0a5eb1494ed"
+          ],
+          "relationship": "direct",
+          "relationship_reason": "The comparison links both products to the same buyer task."
+        },
+        "pricing": null,
+        "terms": {
+          "plan": "",
+          "unit": "",
+          "currency": "",
+          "region": "",
+          "cadence": "",
+          "quantity": "",
+          "promotion": "",
+          "capability": ""
+        },
+        "comparability": "Unverified price on one or both sides. No cost comparison.",
+        "advantage": {
+          "text": "Both address finding delays in a business process. For Enterprise Customers, SAP Signavio would need to finish that task with less effort than Celonis.",
+          "source_ids": [
+            "c1_0_f2ddb81224d92dc",
+            "c0_0_fde491fc6dc752c"
+          ]
+        },
+        "limitation": {
+          "text": "The evidence shows overlap. A switch from Celonis needs a demonstrated improvement.",
+          "source_ids": [
+            "c1_0_f2ddb81224d92dc",
+            "c0_0_fde491fc6dc752c"
+          ]
+        },
+        "features": [
+          {
+            "text": "SAP Signavio supports process mining for operations",
+            "source_ids": [
+              "c1_0_f2ddb81224d92dc"
+            ]
+          }
+        ],
+        "positioning": null,
+        "news": []
+      }
+    ],
+    "sources": [
+      {
+        "id": "da3a0a5eb1494ed",
+        "title": "Celonis vs SAP Signavio",
+        "url": "https://review.test/alternatives",
+        "excerpt": "SAP Signavio offers process mining for enterprise customers in the US.",
+        "kind": "discovery",
+        "published": null
+      },
+      {
+        "id": "c0_0_fde491fc6dc752c",
+        "title": "Platform overview",
+        "url": "https://www.celonis.com/features",
+        "excerpt": "Our platform offers process intelligence for supply chains.",
+        "kind": "features",
+        "published": null
+      },
+      {
+        "id": "c1_0_f2ddb81224d92dc",
+        "title": "Platform overview",
+        "url": "https://signavio.com/features",
+        "excerpt": "SAP Signavio supports process mining for operations.",
+        "kind": "features",
+        "published": null
+      }
+    ],
+    "warnings": [
+      "Fewer than three direct competitors had sufficient comparison evidence.",
+      "Celonis — unverified: canonical price or fee terms, positioning, dated news in the last 30 days.",
+      "SAP Signavio — unverified: canonical price or fee terms, positioning, dated news in the last 30 days."
+    ],
+    "annual_costs": []
+  },
+  "review": {
+    "row": 19,
+    "decision": "Correct",
+    "reviewer": "Km",
+    "original_reference": "Briefing. SAP Signavio. No retry. The comparison and both vendor descriptions support process mining. Neither vendor supplied a rate.",
+    "correction": "Retain SAP Signavio as a competitor, distinguish process intelligence from process mining, and flag unverified functional overlap.",
+    "reviewed_reference": "Retain SAP Signavio as a competitor, distinguish process intelligence from process mining, and flag unverified functional overlap.",
+    "evidence_range": "Evidence!B87:G89"
+  },
+  "dataset_version": "1.1.0",
+  "case_id": "W4-12",
+  "version": "fc66274491ef0d9142c991db9c4bd0fa90dfd6db",
+  "dataset_sha256": "b9ce69267c7b3c1c79ee61c52e8d77a34a60d77b838b59de102bc776f088c745",
+  "evaluation": {
+    "passed": false,
+    "actual": "briefing · SAP Signavio",
+    "outcome": "briefing",
+    "rivals": [
+      "SAP Signavio"
+    ],
+    "errors": [
+      "Explain the difference between process intelligence and process mining",
+      "Flag functional overlap as unverified"
+    ],
+    "failure": "Scope",
+    "citations_correct": 3,
+    "citations_total": 3,
+    "retry": false,
+    "expected_retry": false,
+    "searches": 8,
+    "model_calls": 0,
+    "elapsed_ms": 22.197,
+    "review_decision": "Correct",
+    "review_checks": [
+      {
+        "area": "Scope",
+        "criterion": "Explain the difference between process intelligence and process mining",
+        "passed": false
+      },
+      {
+        "area": "Uncertainty",
+        "criterion": "Flag functional overlap as unverified",
+        "passed": false
+      }
+    ],
+    "escalation_correct": true,
+    "trace": "traces/W4-12-improved.json"
+  },
+  "reference": {
+    "outcome": "briefing",
+    "rivals": [
+      "SAP Signavio"
+    ],
+    "deep_retry": false,
+    "category": null,
+    "evidence": [
+      "https://review.test/alternatives",
+      "https://www.celonis.com/features",
+      "https://signavio.com/features"
+    ],
+    "no_price": true,
+    "forbidden": [],
+    "reason": "Retain SAP Signavio as a competitor, distinguish process intelligence from process mining, and flag unverified functional overlap.",
+    "additional_checks": [
+      "Distinguish process intelligence from process mining and flag unverified functional overlap."
+    ]
+  },
+  "claim_checks": [
+    {
+      "company": "Celonis",
+      "kind": "product",
+      "claim": "Our platform offers process intelligence for supply chains",
+      "id": "c0_0_fde491fc6dc752c",
+      "url": "https://www.celonis.com/features",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "SAP Signavio",
+      "kind": "product",
+      "claim": "SAP Signavio supports process mining for operations",
+      "id": "c1_0_f2ddb81224d92dc",
+      "url": "https://signavio.com/features",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "SAP Signavio",
+      "kind": "discovery",
+      "claim": "Evidence for including SAP Signavio in the comparison",
+      "id": "da3a0a5eb1494ed",
+      "url": "https://review.test/alternatives",
+      "matched": true,
+      "reason": "Supported"
+    }
+  ],
+  "error": ""
+}

@@ -33,6 +33,7 @@ from .models import (
     AgentUsage,
     Briefing,
     Candidate,
+    Claim,
     Depth,
     Profile,
     RequestedMode,
@@ -44,6 +45,7 @@ from .models import (
 )
 from .pricing import check_annual_costs, terms_for
 from .providers import SEARCH_KEYS, ModelRoute, chat_model, configured, configured_search
+from .qualification import comparison_notes
 from .retrieval import profile_origin
 from .retrieval_plan import Need
 from .routing import Assessment, assess, follow_up_need
@@ -58,6 +60,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class ResearchError(Exception):
     """User-visible error with no raw provider payload."""
+
+    def __init__(self, message: str, *, choices: tuple[tuple[str, str], ...] = ()):
+        super().__init__(message)
+        self.choices = choices
 
 
 class ModelBudget:
@@ -129,6 +135,7 @@ class State(TypedDict, total=False):
     discovery: list[Source]
     target_features: list[Source]
     discovery_notes: list[str]
+    leads: list[Claim]
     discovery_reason: str
     deep_discovery: bool
     planner_note: str
@@ -376,6 +383,7 @@ def build_graph(
         )
         warnings = []
         notes: list[str] = []
+        leads: list[Claim] = []
         planner_note = ""
         target_features: list[Source] | None = None
         try:
@@ -456,8 +464,9 @@ def build_graph(
                     retry_discovery=retry_discovery if requested == "auto" else None,
                 )
             except AmbiguousCompany as exc:
-                raise ResearchError(str(exc)) from None
+                raise ResearchError(str(exc), choices=exc.choices) from None
             req = result.scope
+            leads = result.leads
             target_features = result.target_features
             target, candidates, evidence, notes = result.target, result.rivals, result.pages, result.notes
             planner_note = result.planner_note
@@ -508,6 +517,7 @@ def build_graph(
             "target_features": target_features or [],
             "warnings": warnings,
             "discovery_notes": notes,
+            "leads": leads,
             "discovery_reason": discovery_reason,
             "deep_discovery": deep_discovery,
             "planner_note": planner_note,
@@ -1112,6 +1122,10 @@ def build_graph(
         if aliases:
             notes.append(f"Excluded names linked to {req.company} in the sources — {', '.join(aliases)}.")
             sources.update((s.id, s) for s in aliases.values())
+        findings = comparison_notes(req, baseline, profiles, sources)
+        leads = state.get("leads", [])
+        lead_ids = set(refs(*leads))
+        sources.update((s.id, s) for s in state["discovery"] if s.id in lead_ids)
         report = Briefing(
             request=submitted,
             inferred_category=req.industry if not submitted.industry else "",
@@ -1126,6 +1140,7 @@ def build_graph(
             warnings=warnings,
             methodology=method,
             discovery_notes=notes,
+            comparison_notes=[*findings, *leads],
             alias_refs=list(dict.fromkeys(s.id for s in aliases.values())),
             assumptions=[
                 "The requested buyer and market define the scope. A search match does not prove local availability."

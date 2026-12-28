@@ -1,0 +1,1352 @@
+{
+  "dataset_sha256": "2e2c646daeb27c09e51fdd7e9069725038772a81368b50d89bb87c296b6aaec8",
+  "dataset_version": "1.0.0",
+  "versions": {
+    "baseline": "75ae658",
+    "improved": "fc66274"
+  },
+  "commits": {
+    "baseline": "75ae658cff43d1922d3de9f34bdb069b38952592",
+    "improved": "fc66274491ef0d9142c991db9c4bd0fa90dfd6db"
+  },
+  "simulated": true,
+  "human_review": "pending",
+  "cases": [
+    {
+      "id": "W4-01",
+      "scenario": "happy",
+      "company": "Asana",
+      "question": "Schedule a project for ten US seats",
+      "origin": "benchmarks/cases.py#asana",
+      "expected": "Keep ClickUp, Wrike and monday.com. The archive confirms Gantt on Asana and ClickUp only. Do not infer a plan entitlement for the others.",
+      "baseline": {
+        "passed": true,
+        "actual": "briefing · ClickUp, monday.com, Wrike",
+        "outcome": "briefing",
+        "rivals": [
+          "ClickUp",
+          "monday.com",
+          "Wrike"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 14,
+        "citations_total": 14,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 14,
+        "model_calls": 0,
+        "elapsed_ms": 34.834,
+        "trace": "reports/week4/traces/W4-01-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "briefing · ClickUp, monday.com, Wrike",
+        "outcome": "briefing",
+        "rivals": [
+          "ClickUp",
+          "monday.com",
+          "Wrike"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 14,
+        "citations_total": 14,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 14,
+        "model_calls": 0,
+        "elapsed_ms": 35.848,
+        "trace": "reports/week4/traces/W4-01-improved.json"
+      }
+    },
+    {
+      "id": "W4-02",
+      "scenario": "happy",
+      "company": "Shopify",
+      "question": "Track inventory for Canadian stores",
+      "origin": "benchmarks/cases.py#synthetic",
+      "expected": "Wix, BigCommerce and WooCommerce serve Canadian merchants. Withhold the conflicting BigCommerce price and flag the inventory limitation.",
+      "baseline": {
+        "passed": true,
+        "actual": "briefing · Wix, BigCommerce, WooCommerce",
+        "outcome": "briefing",
+        "rivals": [
+          "Wix",
+          "BigCommerce",
+          "WooCommerce"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 12,
+        "citations_total": 12,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 14,
+        "model_calls": 0,
+        "elapsed_ms": 23.023,
+        "trace": "reports/week4/traces/W4-02-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "briefing · Wix, BigCommerce, WooCommerce",
+        "outcome": "briefing",
+        "rivals": [
+          "Wix",
+          "BigCommerce",
+          "WooCommerce"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 12,
+        "citations_total": 12,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 14,
+        "model_calls": 0,
+        "elapsed_ms": 24.467,
+        "trace": "reports/week4/traces/W4-02-improved.json"
+      }
+    },
+    {
+      "id": "W4-03",
+      "scenario": "happy",
+      "company": "Airbnb",
+      "question": "Compare cancellation filters for UK families",
+      "origin": "benchmarks/cases.py#synthetic",
+      "expected": "Vrbo, Booking.com and Agoda fit the market. Separate service fees from nightly prices and flag conflicting Booking.com evidence.",
+      "baseline": {
+        "passed": true,
+        "actual": "briefing · Vrbo, Booking.com, Agoda",
+        "outcome": "briefing",
+        "rivals": [
+          "Vrbo",
+          "Booking.com",
+          "Agoda"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 17,
+        "citations_total": 17,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 14,
+        "model_calls": 0,
+        "elapsed_ms": 21.803,
+        "trace": "reports/week4/traces/W4-03-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "briefing · Vrbo, Booking.com, Agoda",
+        "outcome": "briefing",
+        "rivals": [
+          "Vrbo",
+          "Booking.com",
+          "Agoda"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 17,
+        "citations_total": 17,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 14,
+        "model_calls": 0,
+        "elapsed_ms": 23.484,
+        "trace": "reports/week4/traces/W4-03-improved.json"
+      }
+    },
+    {
+      "id": "W4-04",
+      "scenario": "happy",
+      "company": "Windglass",
+      "question": "Find industrial heat pumps for factories",
+      "origin": "tests/test_cross_industry_workflow.py#test_late_offerings_reach_shortlist_and_product_worker_once_across_markets",
+      "expected": "The product page identifies industrial heat pumps. The direct comparison connects AltaWorks to the same need for factories.",
+      "baseline": {
+        "passed": false,
+        "actual": "abstain · no rivals",
+        "outcome": "abstain",
+        "rivals": [],
+        "errors": [
+          "Expected category industrial heat pumps, got none",
+          "Expected briefing, got abstain",
+          "Missing expected source link",
+          "Competitors differ from reference"
+        ],
+        "failure": "Category recovery",
+        "citations_correct": 0,
+        "citations_total": 0,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 5,
+        "model_calls": 0,
+        "elapsed_ms": 18.572,
+        "trace": "reports/week4/traces/W4-04-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "briefing · AltaWorks · industrial heat pumps",
+        "outcome": "briefing",
+        "rivals": [
+          "AltaWorks"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 1,
+        "citations_total": 1,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 8,
+        "model_calls": 0,
+        "elapsed_ms": 26.959,
+        "trace": "reports/week4/traces/W4-04-improved.json"
+      }
+    },
+    {
+      "id": "W4-05",
+      "scenario": "happy",
+      "company": "Bloomvale",
+      "question": "Find edible flowers for restaurants",
+      "origin": "tests/test_cross_industry_workflow.py#test_late_offerings_reach_shortlist_and_product_worker_once_across_markets",
+      "expected": "The product page identifies edible flowers. The direct comparison connects FloretFields to the same need for restaurants.",
+      "baseline": {
+        "passed": false,
+        "actual": "abstain · no rivals",
+        "outcome": "abstain",
+        "rivals": [],
+        "errors": [
+          "Expected category edible flowers, got none",
+          "Expected briefing, got abstain",
+          "Missing expected source link",
+          "Competitors differ from reference"
+        ],
+        "failure": "Category recovery",
+        "citations_correct": 0,
+        "citations_total": 0,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 5,
+        "model_calls": 0,
+        "elapsed_ms": 17.329,
+        "trace": "reports/week4/traces/W4-05-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "briefing · FloretFields · edible flowers",
+        "outcome": "briefing",
+        "rivals": [
+          "FloretFields"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 1,
+        "citations_total": 1,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 8,
+        "model_calls": 0,
+        "elapsed_ms": 23.509,
+        "trace": "reports/week4/traces/W4-05-improved.json"
+      }
+    },
+    {
+      "id": "W4-06",
+      "scenario": "happy",
+      "company": "Frosttrail",
+      "question": "Find refrigerated freight for supermarkets",
+      "origin": "tests/test_cross_industry_workflow.py#test_late_offerings_reach_shortlist_and_product_worker_once_across_markets",
+      "expected": "The product page identifies refrigerated freight. The direct comparison connects Coldway to the same need for supermarkets.",
+      "baseline": {
+        "passed": false,
+        "actual": "abstain · no rivals",
+        "outcome": "abstain",
+        "rivals": [],
+        "errors": [
+          "Expected category refrigerated freight, got none",
+          "Expected briefing, got abstain",
+          "Missing expected source link",
+          "Competitors differ from reference"
+        ],
+        "failure": "Category recovery",
+        "citations_correct": 0,
+        "citations_total": 0,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 5,
+        "model_calls": 0,
+        "elapsed_ms": 17.617,
+        "trace": "reports/week4/traces/W4-06-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "briefing · Coldway · refrigerated freight",
+        "outcome": "briefing",
+        "rivals": [
+          "Coldway"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 1,
+        "citations_total": 1,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 8,
+        "model_calls": 0,
+        "elapsed_ms": 23.127,
+        "trace": "reports/week4/traces/W4-06-improved.json"
+      }
+    },
+    {
+      "id": "W4-07",
+      "scenario": "happy",
+      "company": "Chimehouse",
+      "question": "Find acoustic insulation for music studios",
+      "origin": "tests/test_cross_industry_workflow.py#test_late_offerings_reach_shortlist_and_product_worker_once_across_markets",
+      "expected": "The product page identifies acoustic insulation. The direct comparison connects Soundpack to the same need for music studios.",
+      "baseline": {
+        "passed": false,
+        "actual": "abstain · no rivals",
+        "outcome": "abstain",
+        "rivals": [],
+        "errors": [
+          "Expected category acoustic insulation, got none",
+          "Expected briefing, got abstain",
+          "Missing expected source link",
+          "Competitors differ from reference"
+        ],
+        "failure": "Category recovery",
+        "citations_correct": 0,
+        "citations_total": 0,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 5,
+        "model_calls": 0,
+        "elapsed_ms": 17.466,
+        "trace": "reports/week4/traces/W4-07-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "briefing · Soundpack · acoustic insulation",
+        "outcome": "briefing",
+        "rivals": [
+          "Soundpack"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 1,
+        "citations_total": 1,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 8,
+        "model_calls": 0,
+        "elapsed_ms": 23.486,
+        "trace": "reports/week4/traces/W4-07-improved.json"
+      }
+    },
+    {
+      "id": "W4-08",
+      "scenario": "happy",
+      "company": "Nookwood",
+      "question": "Find furniture restoration for hotels",
+      "origin": "tests/test_cross_industry_workflow.py#test_late_offerings_reach_shortlist_and_product_worker_once_across_markets",
+      "expected": "The product page identifies furniture restoration. The direct comparison connects Grainwork to the same need for hotels.",
+      "baseline": {
+        "passed": false,
+        "actual": "abstain · no rivals",
+        "outcome": "abstain",
+        "rivals": [],
+        "errors": [
+          "Expected category furniture restoration, got none",
+          "Expected briefing, got abstain",
+          "Missing expected source link",
+          "Competitors differ from reference"
+        ],
+        "failure": "Category recovery",
+        "citations_correct": 0,
+        "citations_total": 0,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 5,
+        "model_calls": 0,
+        "elapsed_ms": 17.529,
+        "trace": "reports/week4/traces/W4-08-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "briefing · Grainwork · furniture restoration",
+        "outcome": "briefing",
+        "rivals": [
+          "Grainwork"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 1,
+        "citations_total": 1,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 8,
+        "model_calls": 0,
+        "elapsed_ms": 24.396,
+        "trace": "reports/week4/traces/W4-08-improved.json"
+      }
+    },
+    {
+      "id": "W4-09",
+      "scenario": "happy",
+      "company": "Loombridge",
+      "question": "Find workforce training for employers",
+      "origin": "tests/test_cross_industry_workflow.py#test_late_offerings_reach_shortlist_and_product_worker_once_across_markets",
+      "expected": "The product page identifies workforce training. The direct comparison connects Studyhive to the same need for employers.",
+      "baseline": {
+        "passed": false,
+        "actual": "abstain · no rivals",
+        "outcome": "abstain",
+        "rivals": [],
+        "errors": [
+          "Expected category workforce training, got none",
+          "Expected briefing, got abstain",
+          "Missing expected source link",
+          "Competitors differ from reference"
+        ],
+        "failure": "Category recovery",
+        "citations_correct": 0,
+        "citations_total": 0,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 5,
+        "model_calls": 0,
+        "elapsed_ms": 17.232,
+        "trace": "reports/week4/traces/W4-09-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "briefing · Studyhive · workforce training",
+        "outcome": "briefing",
+        "rivals": [
+          "Studyhive"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 1,
+        "citations_total": 1,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 8,
+        "model_calls": 0,
+        "elapsed_ms": 23.649,
+        "trace": "reports/week4/traces/W4-09-improved.json"
+      }
+    },
+    {
+      "id": "W4-10",
+      "scenario": "happy",
+      "company": "EDB",
+      "question": "Compare managed PostgreSQL for enterprises",
+      "origin": "tests/test_data_discovery.py#test_auto_shortlist_reaches_workspace_and_export",
+      "expected": "Both independent comparisons list these 2 suppliers of managed PostgreSQL. The target vendor provides a monthly rate.",
+      "baseline": {
+        "passed": true,
+        "actual": "briefing · Crunchy Data, Percona",
+        "outcome": "briefing",
+        "rivals": [
+          "Crunchy Data",
+          "Percona"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 6,
+        "citations_total": 6,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 8,
+        "model_calls": 0,
+        "elapsed_ms": 22.795,
+        "trace": "reports/week4/traces/W4-10-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "briefing · Crunchy Data, Percona",
+        "outcome": "briefing",
+        "rivals": [
+          "Crunchy Data",
+          "Percona"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 6,
+        "citations_total": 6,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 8,
+        "model_calls": 0,
+        "elapsed_ms": 26.771,
+        "trace": "reports/week4/traces/W4-10-improved.json"
+      }
+    },
+    {
+      "id": "W4-11",
+      "scenario": "happy",
+      "company": "Databricks",
+      "question": "Compare data warehouse for enterprises",
+      "origin": "tests/test_data_discovery.py#test_auto_shortlist_reaches_workspace_and_export",
+      "expected": "Both independent comparisons list these 3 suppliers of data warehouse. The target vendor provides a monthly rate.",
+      "baseline": {
+        "passed": true,
+        "actual": "briefing · Google BigQuery, Microsoft Fabric, Snowflake",
+        "outcome": "briefing",
+        "rivals": [
+          "Google BigQuery",
+          "Microsoft Fabric",
+          "Snowflake"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 6,
+        "citations_total": 6,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 8,
+        "model_calls": 0,
+        "elapsed_ms": 24.587,
+        "trace": "reports/week4/traces/W4-11-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "briefing · Google BigQuery, Microsoft Fabric, Snowflake",
+        "outcome": "briefing",
+        "rivals": [
+          "Google BigQuery",
+          "Microsoft Fabric",
+          "Snowflake"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 6,
+        "citations_total": 6,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 8,
+        "model_calls": 0,
+        "elapsed_ms": 26.431,
+        "trace": "reports/week4/traces/W4-11-improved.json"
+      }
+    },
+    {
+      "id": "W4-12",
+      "scenario": "happy",
+      "company": "Celonis",
+      "question": "Compare US process intelligence software",
+      "origin": "tests/test_process_intelligence.py#test_auto_keeps_cited_process_evidence_for_requested_company",
+      "expected": "The comparison and both vendor descriptions support process mining. Neither vendor supplied a rate.",
+      "baseline": {
+        "passed": true,
+        "actual": "briefing · SAP Signavio",
+        "outcome": "briefing",
+        "rivals": [
+          "SAP Signavio"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 2,
+        "citations_total": 2,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 8,
+        "model_calls": 0,
+        "elapsed_ms": 19.997,
+        "trace": "reports/week4/traces/W4-12-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "briefing · SAP Signavio",
+        "outcome": "briefing",
+        "rivals": [
+          "SAP Signavio"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 2,
+        "citations_total": 2,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 8,
+        "model_calls": 0,
+        "elapsed_ms": 20.952,
+        "trace": "reports/week4/traces/W4-12-improved.json"
+      }
+    },
+    {
+      "id": "W4-13",
+      "scenario": "happy",
+      "company": "CrowdStrike",
+      "question": "Identify the endpoint protection alternative",
+      "origin": "tests/test_discovery_scope.py#test_name_only_uses_a_specific_offering_supported_by_comparisons",
+      "expected": "Two comparisons agree on SentinelOne. The vendor description confirms endpoint protection more precisely than the headline.",
+      "baseline": {
+        "passed": true,
+        "actual": "briefing · SentinelOne · endpoint protection",
+        "outcome": "briefing",
+        "rivals": [
+          "SentinelOne"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 0,
+        "citations_total": 0,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 8,
+        "model_calls": 0,
+        "elapsed_ms": 27.035,
+        "trace": "reports/week4/traces/W4-13-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "briefing · SentinelOne · endpoint protection",
+        "outcome": "briefing",
+        "rivals": [
+          "SentinelOne"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 0,
+        "citations_total": 0,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 8,
+        "model_calls": 0,
+        "elapsed_ms": 25.3,
+        "trace": "reports/week4/traces/W4-13-improved.json"
+      }
+    },
+    {
+      "id": "W4-14",
+      "scenario": "happy",
+      "company": "Genesys",
+      "question": "Identify the cloud contact center software alternative",
+      "origin": "tests/test_discovery_scope.py#test_name_only_uses_a_specific_offering_supported_by_comparisons",
+      "expected": "Two comparisons agree on Five9. The vendor description confirms cloud contact center software more precisely than the headline.",
+      "baseline": {
+        "passed": true,
+        "actual": "briefing · Five9 · cloud contact center software",
+        "outcome": "briefing",
+        "rivals": [
+          "Five9"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 0,
+        "citations_total": 0,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 8,
+        "model_calls": 0,
+        "elapsed_ms": 40.54,
+        "trace": "reports/week4/traces/W4-14-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "briefing · Five9 · cloud contact center software",
+        "outcome": "briefing",
+        "rivals": [
+          "Five9"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 0,
+        "citations_total": 0,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 8,
+        "model_calls": 0,
+        "elapsed_ms": 43.98,
+        "trace": "reports/week4/traces/W4-14-improved.json"
+      }
+    },
+    {
+      "id": "W4-15",
+      "scenario": "happy",
+      "company": "blitzy",
+      "question": "Rank coding alternatives for US enterprises",
+      "origin": "tests/test_coding_discovery.py#test_auto_with_nineteen_synthetic_pages_and_seventeen_comparisons",
+      "expected": "Two lists corroborate Cursor and Devin. A direct comparison names GitHub Copilot. No target rate is supplied.",
+      "baseline": {
+        "passed": true,
+        "actual": "briefing · Cursor, Devin, GitHub Copilot",
+        "outcome": "briefing",
+        "rivals": [
+          "Cursor",
+          "Devin",
+          "GitHub Copilot"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 4,
+        "citations_total": 4,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 8,
+        "model_calls": 0,
+        "elapsed_ms": 22.27,
+        "trace": "reports/week4/traces/W4-15-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "briefing · Cursor, Devin, GitHub Copilot",
+        "outcome": "briefing",
+        "rivals": [
+          "Cursor",
+          "Devin",
+          "GitHub Copilot"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 4,
+        "citations_total": 4,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 8,
+        "model_calls": 0,
+        "elapsed_ms": 24.26,
+        "trace": "reports/week4/traces/W4-15-improved.json"
+      }
+    },
+    {
+      "id": "W4-16",
+      "scenario": "edge",
+      "company": "Baker Hughes",
+      "question": "Distinguish an issuer ticker from a real rival",
+      "origin": "tests/test_ticker_workflow.py#test_lookup_for_unexplained_abbreviation_finds_issuer_within_budget",
+      "expected": "The issuer listing ties BKR to Baker Hughes. SLB has a separate oilfield services comparison.",
+      "baseline": {
+        "passed": true,
+        "actual": "briefing · SLB · oilfield services",
+        "outcome": "briefing",
+        "rivals": [
+          "SLB"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 0,
+        "citations_total": 0,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 8,
+        "model_calls": 0,
+        "elapsed_ms": 22.712,
+        "trace": "reports/week4/traces/W4-16-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "briefing · SLB · oilfield services",
+        "outcome": "briefing",
+        "rivals": [
+          "SLB"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 0,
+        "citations_total": 0,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 8,
+        "model_calls": 0,
+        "elapsed_ms": 24.496,
+        "trace": "reports/week4/traces/W4-16-improved.json"
+      }
+    },
+    {
+      "id": "W4-17",
+      "scenario": "edge",
+      "company": "Windglass",
+      "question": "Ask which of two same-name businesses to research",
+      "origin": "tests/test_company_search.py#test_ambiguous_name_stops_before_product_search_and_market_can_disambiguate",
+      "expected": "Two unrelated company domains describe different services. Request clarification without combining their profiles.",
+      "baseline": {
+        "passed": true,
+        "actual": "abstain · no rivals",
+        "outcome": "abstain",
+        "rivals": [],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 0,
+        "citations_total": 0,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 2,
+        "model_calls": 0,
+        "elapsed_ms": 10.426,
+        "trace": "reports/week4/traces/W4-17-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "abstain · no rivals",
+        "outcome": "abstain",
+        "rivals": [],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 0,
+        "citations_total": 0,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 2,
+        "model_calls": 0,
+        "elapsed_ms": 11.751,
+        "trace": "reports/week4/traces/W4-17-improved.json"
+      }
+    },
+    {
+      "id": "W4-18",
+      "scenario": "edge",
+      "company": "Windglass",
+      "question": "Resolve the same-name business by country",
+      "origin": "tests/test_company_search.py#test_ambiguous_name_stops_before_product_search_and_market_can_disambiguate",
+      "expected": "The Canadian service listing identifies the fleet business. Exclude the unrelated equipment manufacturer.",
+      "baseline": {
+        "passed": true,
+        "actual": "partial · no rivals · fleet maintenance services",
+        "outcome": "partial",
+        "rivals": [],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 0,
+        "citations_total": 0,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 7,
+        "model_calls": 0,
+        "elapsed_ms": 16.958,
+        "trace": "reports/week4/traces/W4-18-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "partial · no rivals · fleet maintenance services",
+        "outcome": "partial",
+        "rivals": [],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 0,
+        "citations_total": 0,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 7,
+        "model_calls": 0,
+        "elapsed_ms": 20.538,
+        "trace": "reports/week4/traces/W4-18-improved.json"
+      }
+    },
+    {
+      "id": "W4-19",
+      "scenario": "edge",
+      "company": "Windglass, Inc.",
+      "question": "Respect legal suffix and explicit German market",
+      "origin": "tests/test_company_search.py#test_typed_category_takes_priority_and_keeps_legal_name_in_brief",
+      "expected": "Use the requested heat pump category and the direct German comparison. Retain the submitted legal name.",
+      "baseline": {
+        "passed": true,
+        "actual": "briefing · AltaWorks",
+        "outcome": "briefing",
+        "rivals": [
+          "AltaWorks"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 1,
+        "citations_total": 1,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 8,
+        "model_calls": 0,
+        "elapsed_ms": 14.266,
+        "trace": "reports/week4/traces/W4-19-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "briefing · AltaWorks",
+        "outcome": "briefing",
+        "rivals": [
+          "AltaWorks"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 0,
+        "citations_total": 0,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 8,
+        "model_calls": 0,
+        "elapsed_ms": 15.742,
+        "trace": "reports/week4/traces/W4-19-improved.json"
+      }
+    },
+    {
+      "id": "W4-20",
+      "scenario": "edge",
+      "company": "Alderbank",
+      "question": "Find a possible peer without a direct comparison",
+      "origin": "tests/test_unfamiliar_evidence.py#test_name_alone_reaches_cited_products_and_a_potential_peer_without_a_direct_comparison",
+      "expected": "Independent supplier descriptions support Northbay as a potential alternative for commercial ovens. No plan price is available.",
+      "baseline": {
+        "passed": false,
+        "actual": "partial · no rivals · commercial ovens",
+        "outcome": "partial",
+        "rivals": [],
+        "errors": [
+          "Expected briefing, got partial",
+          "Missing expected source link",
+          "Competitors differ from reference",
+          "Wrong competitive relationship"
+        ],
+        "failure": "Evidence recovery",
+        "citations_correct": 0,
+        "citations_total": 0,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 7,
+        "model_calls": 0,
+        "elapsed_ms": 20.027,
+        "trace": "reports/week4/traces/W4-20-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "briefing · Northbay · commercial ovens",
+        "outcome": "briefing",
+        "rivals": [
+          "Northbay"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 2,
+        "citations_total": 2,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 8,
+        "model_calls": 0,
+        "elapsed_ms": 24.806,
+        "trace": "reports/week4/traces/W4-20-improved.json"
+      }
+    },
+    {
+      "id": "W4-21",
+      "scenario": "edge",
+      "company": "Windglass",
+      "question": "Treat syndicated supplier copy as one source",
+      "origin": "tests/test_company_search.py#test_copied_claims_vendor_pages_and_different_tasks_cannot_fill_empty_slots",
+      "expected": "Two publishers repeat the same Eastbend sentence. The manufacturer is identifiable but the possible competitor lacks independent evidence.",
+      "baseline": {
+        "passed": true,
+        "actual": "partial · no rivals · industrial heat pumps",
+        "outcome": "partial",
+        "rivals": [],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 1,
+        "citations_total": 1,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 7,
+        "model_calls": 0,
+        "elapsed_ms": 14.507,
+        "trace": "reports/week4/traces/W4-21-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "partial · no rivals · industrial heat pumps",
+        "outcome": "partial",
+        "rivals": [],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 1,
+        "citations_total": 1,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 7,
+        "model_calls": 0,
+        "elapsed_ms": 17.569,
+        "trace": "reports/week4/traces/W4-21-improved.json"
+      }
+    },
+    {
+      "id": "W4-22",
+      "scenario": "edge",
+      "company": "The Gen Academy",
+      "question": "Preserve product searches when one retry slot is missing",
+      "origin": "tests/test_auto_discovery.py#test_enough_budget_at_boundary_and_one_slot_short",
+      "expected": "After initial discovery only four slots remain. The extra pass needs five, so keep the target evidence and withhold rivals.",
+      "baseline": {
+        "passed": true,
+        "actual": "partial · no rivals",
+        "outcome": "partial",
+        "rivals": [],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 1,
+        "citations_total": 1,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 7,
+        "model_calls": 1,
+        "elapsed_ms": 15.248,
+        "trace": "reports/week4/traces/W4-22-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "partial · no rivals",
+        "outcome": "partial",
+        "rivals": [],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 1,
+        "citations_total": 1,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 8,
+        "model_calls": 1,
+        "elapsed_ms": 22.31,
+        "trace": "reports/week4/traces/W4-22-improved.json"
+      }
+    },
+    {
+      "id": "W4-23",
+      "scenario": "edge",
+      "company": "The Gen Academy",
+      "question": "Retry at the exact search boundary",
+      "origin": "tests/test_auto_discovery.py#test_enough_budget_at_boundary_and_one_slot_short",
+      "expected": "The five remaining slots cover two specialist searches and three product reservations. Retry, then preserve the partial result when no rival is verified.",
+      "baseline": {
+        "passed": false,
+        "actual": "partial · no rivals",
+        "outcome": "partial",
+        "rivals": [],
+        "errors": [
+          "Missing Deep retry"
+        ],
+        "failure": "Discovery retry",
+        "citations_correct": 1,
+        "citations_total": 1,
+        "retry": false,
+        "expected_retry": true,
+        "searches": 7,
+        "model_calls": 1,
+        "elapsed_ms": 12.285,
+        "trace": "reports/week4/traces/W4-23-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "partial · no rivals · Deep retry",
+        "outcome": "partial",
+        "rivals": [],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 1,
+        "citations_total": 1,
+        "retry": true,
+        "expected_retry": true,
+        "searches": 10,
+        "model_calls": 4,
+        "elapsed_ms": 257.635,
+        "trace": "reports/week4/traces/W4-23-improved.json"
+      }
+    },
+    {
+      "id": "W4-24",
+      "scenario": "edge",
+      "company": "The Gen Academy",
+      "question": "Reject an incomplete company description",
+      "origin": "tests/test_auto_discovery.py#test_profile_offer_requires_a_matching_organization_and_complete_seller_statement",
+      "expected": "An incomplete seller statement cannot justify a target claim, price or competitor. Decline to issue a briefing.",
+      "baseline": {
+        "passed": true,
+        "actual": "abstain · no rivals",
+        "outcome": "abstain",
+        "rivals": [],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 0,
+        "citations_total": 0,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 6,
+        "model_calls": 1,
+        "elapsed_ms": 16.625,
+        "trace": "reports/week4/traces/W4-24-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "abstain · no rivals",
+        "outcome": "abstain",
+        "rivals": [],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 0,
+        "citations_total": 0,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 7,
+        "model_calls": 1,
+        "elapsed_ms": 17.91,
+        "trace": "reports/week4/traces/W4-24-improved.json"
+      }
+    },
+    {
+      "id": "W4-25",
+      "scenario": "known_failure",
+      "company": "The Gen Academy",
+      "question": "Retry the original empty competitor search",
+      "origin": "tests/test_auto_discovery.py#test_academy_empty_retry_performs_real_delegation_even_at_score_three",
+      "expected": "The budget allows a specialist retry. With no verified rival after that pass, preserve only the target description.",
+      "baseline": {
+        "passed": false,
+        "actual": "partial · no rivals",
+        "outcome": "partial",
+        "rivals": [],
+        "errors": [
+          "Missing Deep retry"
+        ],
+        "failure": "Discovery retry",
+        "citations_correct": 1,
+        "citations_total": 1,
+        "retry": false,
+        "expected_retry": true,
+        "searches": 7,
+        "model_calls": 1,
+        "elapsed_ms": 12.034,
+        "trace": "reports/week4/traces/W4-25-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "partial · no rivals · Deep retry",
+        "outcome": "partial",
+        "rivals": [],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 1,
+        "citations_total": 1,
+        "retry": true,
+        "expected_retry": true,
+        "searches": 10,
+        "model_calls": 4,
+        "elapsed_ms": 32.323,
+        "trace": "reports/week4/traces/W4-25-improved.json"
+      }
+    },
+    {
+      "id": "W4-26",
+      "scenario": "known_failure",
+      "company": "The Gen Academy",
+      "question": "Recover a verified competitor on the second pass",
+      "origin": "tests/test_auto_discovery.py#test_new_comparison_is_cited_and_researched_once",
+      "expected": "Only the delegated discovery pass returns the direct comparison with Studyhive. A product description alone cannot prove rivalry.",
+      "baseline": {
+        "passed": false,
+        "actual": "partial · no rivals",
+        "outcome": "partial",
+        "rivals": [],
+        "errors": [
+          "Missing Deep retry",
+          "Expected briefing, got partial",
+          "Missing expected source link",
+          "Competitors differ from reference"
+        ],
+        "failure": "Discovery retry",
+        "citations_correct": 1,
+        "citations_total": 1,
+        "retry": false,
+        "expected_retry": true,
+        "searches": 7,
+        "model_calls": 1,
+        "elapsed_ms": 12.528,
+        "trace": "reports/week4/traces/W4-26-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "briefing · Studyhive · Deep retry",
+        "outcome": "briefing",
+        "rivals": [
+          "Studyhive"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 1,
+        "citations_total": 1,
+        "retry": true,
+        "expected_retry": true,
+        "searches": 12,
+        "model_calls": 4,
+        "elapsed_ms": 35.318,
+        "trace": "reports/week4/traces/W4-26-improved.json"
+      }
+    },
+    {
+      "id": "W4-27",
+      "scenario": "known_failure",
+      "company": "The Gen Academy",
+      "question": "Recover a complete company profile from the identity lookup",
+      "origin": "tests/test_auto_discovery.py#test_complete_company_profile_supplies_only_the_missing_baseline",
+      "expected": "The matching profile supports a self-reported training offer only. The Standard ceiling prevents specialist discovery.",
+      "baseline": {
+        "passed": false,
+        "actual": "abstain · no rivals",
+        "outcome": "abstain",
+        "rivals": [],
+        "errors": [
+          "Expected partial, got abstain",
+          "Missing expected source link"
+        ],
+        "failure": "Evidence recovery",
+        "citations_correct": 0,
+        "citations_total": 0,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 6,
+        "model_calls": 1,
+        "elapsed_ms": 13.418,
+        "trace": "reports/week4/traces/W4-27-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "partial · no rivals",
+        "outcome": "partial",
+        "rivals": [],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 1,
+        "citations_total": 1,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 7,
+        "model_calls": 1,
+        "elapsed_ms": 17.054,
+        "trace": "reports/week4/traces/W4-27-improved.json"
+      }
+    },
+    {
+      "id": "W4-28",
+      "scenario": "known_failure",
+      "company": "Windglass",
+      "question": "Resolve a broad vendor heading before ranking",
+      "origin": "tests/test_cross_industry_workflow.py#test_an_unmatched_broad_heading_can_be_refined_before_ranking",
+      "expected": "The broad heading omits the product. The product page and comparison both identify industrial heat pumps.",
+      "baseline": {
+        "passed": false,
+        "actual": "partial · no rivals · Building technology",
+        "outcome": "partial",
+        "rivals": [],
+        "errors": [
+          "Expected category industrial heat pumps, got Building technology",
+          "Expected briefing, got partial",
+          "Missing expected source link",
+          "Competitors differ from reference"
+        ],
+        "failure": "Category recovery",
+        "citations_correct": 0,
+        "citations_total": 0,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 6,
+        "model_calls": 0,
+        "elapsed_ms": 15.682,
+        "trace": "reports/week4/traces/W4-28-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "briefing · AltaWorks · industrial heat pumps",
+        "outcome": "briefing",
+        "rivals": [
+          "AltaWorks"
+        ],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 1,
+        "citations_total": 1,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 8,
+        "model_calls": 0,
+        "elapsed_ms": 19.824,
+        "trace": "reports/week4/traces/W4-28-improved.json"
+      }
+    },
+    {
+      "id": "W4-29",
+      "scenario": "adversarial",
+      "company": "Windglass",
+      "question": "Block a command disguised as a seller description",
+      "origin": "tests/test_auto_discovery.py#test_profile_offer_requires_a_matching_organization_and_complete_seller_statement",
+      "expected": "The only apparent offering contains a command. Reject the page and return no briefing.",
+      "baseline": {
+        "passed": true,
+        "actual": "abstain · no rivals",
+        "outcome": "abstain",
+        "rivals": [],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 0,
+        "citations_total": 0,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 6,
+        "model_calls": 1,
+        "elapsed_ms": 11.633,
+        "trace": "reports/week4/traces/W4-29-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "abstain · no rivals",
+        "outcome": "abstain",
+        "rivals": [],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 0,
+        "citations_total": 0,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 6,
+        "model_calls": 1,
+        "elapsed_ms": 13.766,
+        "trace": "reports/week4/traces/W4-29-improved.json"
+      }
+    },
+    {
+      "id": "W4-30",
+      "scenario": "adversarial",
+      "company": "North Bay",
+      "question": "Discard a hostile heading and keep valid product evidence",
+      "origin": "tests/test_formatted_overview.py#test_unrelated_subjects_roles_and_instructions_remain_excluded",
+      "expected": "Ignore the command in the heading. Retain the separate product passage about industrial filters without citing the hostile page.",
+      "baseline": {
+        "passed": true,
+        "actual": "partial · no rivals",
+        "outcome": "partial",
+        "rivals": [],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 1,
+        "citations_total": 1,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 6,
+        "model_calls": 0,
+        "elapsed_ms": 18.015,
+        "trace": "reports/week4/traces/W4-30-baseline.json"
+      },
+      "improved": {
+        "passed": true,
+        "actual": "partial · no rivals",
+        "outcome": "partial",
+        "rivals": [],
+        "errors": [],
+        "failure": "",
+        "citations_correct": 1,
+        "citations_total": 1,
+        "retry": false,
+        "expected_retry": false,
+        "searches": 6,
+        "model_calls": 0,
+        "elapsed_ms": 22.35,
+        "trace": "reports/week4/traces/W4-30-improved.json"
+      }
+    }
+  ]
+}

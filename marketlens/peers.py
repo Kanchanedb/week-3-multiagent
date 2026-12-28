@@ -4,7 +4,7 @@ import re
 
 from .entities import entity_key, target_keys, without_listings
 from .identity import brand_host, possible_offering
-from .models import Candidate, ResearchRequest, Source
+from .models import Candidate, Claim, ResearchRequest, Source
 from .products import brand_name, canonical_product, product_pattern
 from .search import (
     _NON_PRODUCT,
@@ -65,6 +65,19 @@ def seller_task(category: str, predicate: str) -> str:
     return task
 
 
+def training_session_topic(category: str, predicate: str) -> str:
+    """Recognize a named course topic only when the session teaches skills."""
+    training = re.fullmatch(r"(.+) training", category.strip(), re.I)
+    if not training or not re.search(
+        r"\bsessions? to (?:build|develop|learn|improve|teach|practice) (?:[\w-]+ ){0,3}skills?\b",
+        predicate,
+        re.I,
+    ):
+        return ""
+    topic = f"{training[1]} sessions"
+    return topic if seller_task(topic, predicate) else ""
+
+
 def market_peers(
     req: ResearchRequest,
     target: Candidate,
@@ -72,6 +85,7 @@ def market_peers(
     ranked: list[Candidate],
     *,
     reviewed: tuple[str, ...] = (),
+    leads: list[Claim] | None = None,
 ) -> list[Candidate]:
     """Require two outside publishers even when a single list contains many plausible names."""
     names = target_keys(target.name, pages)
@@ -123,9 +137,26 @@ def market_peers(
     options = []
     for key, mentions in matches.items():
         hits, _ = _independent(mentions, frozenset(vendors))
-        if len(hits) < 2:
-            continue
         name = labels[key]
+        if len(hits) < 2:
+            # Retain a duplicated outside lead for manual verification. Never give
+            # it a vote, a product lookup or a place in the ranked comparison.
+            if leads is not None and len(hits) == 1 and len(leads) < 3:
+                excerpt = " ".join(hits[0].page.excerpt.casefold().split())
+                copies = {
+                    _publisher(m.page.url): m.page.id
+                    for m in mentions
+                    if _publisher(m.page.url) not in vendors
+                    and " ".join(m.page.excerpt.casefold().split()) == excerpt
+                }
+                if len(copies) >= 2:
+                    leads.append(
+                        Claim(
+                            text=f"{name} is an unverified lead. Identical supplier descriptions count as one source. Seek independent confirmation.",
+                            source_ids=list(copies.values())[:2],
+                        )
+                    )
+            continue
         gaps = [
             text
             for text, supported in (

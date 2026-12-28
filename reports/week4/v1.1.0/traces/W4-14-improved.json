@@ -1,0 +1,1323 @@
+{
+  "schema": 1,
+  "run_id": "bf7ea693a3044595afbe93ea90e8d4e2",
+  "started_at": "2026-12-28T19:47:16.738041+00:00",
+  "status": "complete",
+  "truncated": false,
+  "checks": [
+    {
+      "name": "Input scope",
+      "status": "pass",
+      "detail": "Submitted scope preserved."
+    },
+    {
+      "name": "Tool permissions",
+      "status": "skip",
+      "detail": "No agent tools requested."
+    },
+    {
+      "name": "Completion",
+      "status": "pass",
+      "detail": "Briefing produced."
+    },
+    {
+      "name": "Graph order",
+      "status": "pass",
+      "detail": "discover → research → screen → analysis → verify → route → compile"
+    },
+    {
+      "name": "Routing",
+      "status": "pass",
+      "detail": "Quick Scan · 0 planned follow-ups · Quick Scan ceiling."
+    },
+    {
+      "name": "Worker coverage",
+      "status": "pass",
+      "detail": "2 workers for 2 expected subjects."
+    },
+    {
+      "name": "Evidence handoffs",
+      "status": "pass",
+      "detail": "2 analysis packets match screened inputs."
+    },
+    {
+      "name": "Screened evidence",
+      "status": "warn",
+      "detail": "0/2 initial analysis packets contain evidence. Empty for Five9, Genesys."
+    },
+    {
+      "name": "Citation ownership",
+      "status": "pass",
+      "detail": "0 product claims outside assigned evidence · 0 unresolved decision references."
+    },
+    {
+      "name": "Request limits",
+      "status": "pass",
+      "detail": "8/8 search requests · 0/0 model calls · 0/0 tools."
+    }
+  ],
+  "retrieval": {
+    "queries": 8,
+    "attempted": 8,
+    "contributing_attempts": 2,
+    "contribution_pct": 25.0,
+    "page_reads": 0,
+    "cache_hits": 0,
+    "empty": 6,
+    "failed": 0,
+    "blocked": 0,
+    "unfinished": 0,
+    "capture_errors": 0,
+    "returned": 4,
+    "subject_assessed": 4,
+    "subject_matches": 4,
+    "subject_match_pct": 100.0,
+    "unique": 4,
+    "used": 4,
+    "retention_pct": 100.0,
+    "workers": [
+      {
+        "actor": "discover",
+        "subject": "Five9",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "actor": "discover",
+        "subject": "Genesys",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 2,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 4,
+        "subject_assessed": 4,
+        "subject_matches": 4,
+        "subject_match_pct": 100.0,
+        "unique": 4,
+        "used": 4,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "research",
+        "subject": "Five9",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 2,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "actor": "research",
+        "subject": "Genesys",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 3,
+        "attempted": 3,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 3,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    ],
+    "by_subject": {
+      "Five9": {
+        "queries": 3,
+        "attempted": 3,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 3,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      "Genesys": {
+        "queries": 5,
+        "attempted": 5,
+        "contributing_attempts": 2,
+        "contribution_pct": 40.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 3,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 4,
+        "subject_assessed": 4,
+        "subject_matches": 4,
+        "subject_match_pct": 100.0,
+        "unique": 4,
+        "used": 4,
+        "retention_pct": 100.0
+      }
+    },
+    "by_agent": {
+      "discover": {
+        "queries": 3,
+        "attempted": 3,
+        "contributing_attempts": 2,
+        "contribution_pct": 66.7,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 4,
+        "subject_assessed": 4,
+        "subject_matches": 4,
+        "subject_match_pct": 100.0,
+        "unique": 4,
+        "used": 4,
+        "retention_pct": 100.0
+      },
+      "research": {
+        "queries": 5,
+        "attempted": 5,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 5,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    },
+    "by_query": [
+      {
+        "event_id": 3,
+        "subject": "Genesys",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "d219a19bbbcc7c2",
+          "dbbc4555276c020"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 4,
+        "subject": "Genesys",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "d5a182d2c8c9c22",
+          "d1efa38091c681c"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 5,
+        "subject": "Five9",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 8,
+        "subject": "Genesys",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 9,
+        "subject": "Genesys",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 10,
+        "subject": "Genesys",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 11,
+        "subject": "Five9",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 12,
+        "subject": "Five9",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": 1,
+      "parent": null,
+      "kind": "input",
+      "name": "scope",
+      "subject": "",
+      "start_ms": 0.123,
+      "duration_ms": 0.01,
+      "status": "ok",
+      "details": {
+        "request": {
+          "objective": "landscape",
+          "max_depth": "tavily",
+          "emerging_market": false,
+          "complex_pricing": false,
+          "multiple_markets": false,
+          "detailed_recommendations": false,
+          "company": "Genesys",
+          "industry": "",
+          "audience": "",
+          "region": "",
+          "seats": 0,
+          "capability": "",
+          "follow_up": false,
+          "news_days": 30
+        },
+        "mode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "parent": null,
+      "kind": "node",
+      "name": "discover",
+      "subject": "Genesys",
+      "start_ms": 11.621,
+      "duration_ms": 11.133,
+      "status": "ok",
+      "details": {
+        "rivals": [
+          "Five9"
+        ],
+        "source_ids": [
+          "d219a19bbbcc7c2",
+          "dbbc4555276c020",
+          "d5a182d2c8c9c22",
+          "d1efa38091c681c"
+        ],
+        "inferred_category": true
+      }
+    },
+    {
+      "id": 3,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Genesys",
+      "start_ms": 11.698,
+      "duration_ms": 0.227,
+      "status": "ok",
+      "details": {
+        "query": "\"Genesys\" official website products services company overview",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 2,
+        "source_ids": [
+          "d219a19bbbcc7c2",
+          "dbbc4555276c020"
+        ],
+        "passage_ids": [
+          "4c0a893b69d95580c74f9c10",
+          "3676c7fbf9c5a6bdf852459e"
+        ],
+        "subject_matches": 2
+      }
+    },
+    {
+      "id": 4,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Genesys",
+      "start_ms": 11.737,
+      "duration_ms": 0.127,
+      "status": "ok",
+      "details": {
+        "query": "best alternatives to \"Genesys\" competitors",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 2,
+        "source_ids": [
+          "d5a182d2c8c9c22",
+          "d1efa38091c681c"
+        ],
+        "passage_ids": [
+          "3f65a2ddebe3ef662d66a629",
+          "207efbf2a81fbbc453d42241"
+        ],
+        "subject_matches": 2
+      }
+    },
+    {
+      "id": 5,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Five9",
+      "start_ms": 21.151,
+      "duration_ms": 0.017,
+      "status": "empty",
+      "details": {
+        "query": "\"Five9\" cloud contact center software official website product company about pricing",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 6,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 6,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Genesys",
+      "start_ms": 23.013,
+      "duration_ms": 0.519,
+      "status": "ok",
+      "details": {
+        "source_ids": [],
+        "issues": 0
+      }
+    },
+    {
+      "id": 7,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Five9",
+      "start_ms": 23.215,
+      "duration_ms": 0.403,
+      "status": "ok",
+      "details": {
+        "source_ids": [],
+        "issues": 0
+      }
+    },
+    {
+      "id": 8,
+      "parent": 6,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "Genesys",
+      "start_ms": 23.363,
+      "duration_ms": 0.054,
+      "status": "empty",
+      "details": {
+        "query": "\"Genesys\" cloud contact center software launch product updates announcement",
+        "intent": "news",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 9,
+      "parent": 6,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "Genesys",
+      "start_ms": 23.375,
+      "duration_ms": 0.06,
+      "status": "empty",
+      "details": {
+        "query": "\"Genesys\" official pricing plans per user billed annually",
+        "intent": "pricing",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 10,
+      "parent": 6,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Genesys",
+      "start_ms": 23.387,
+      "duration_ms": 0.125,
+      "status": "empty",
+      "details": {
+        "query": "\"Genesys\" cloud contact center software product features built",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 11,
+      "parent": 7,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Five9",
+      "start_ms": 23.472,
+      "duration_ms": 0.019,
+      "status": "empty",
+      "details": {
+        "query": "\"Five9\" cloud contact center software product features built",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 12,
+      "parent": 7,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "Five9",
+      "start_ms": 23.595,
+      "duration_ms": 0.011,
+      "status": "empty",
+      "details": {
+        "query": "\"Five9\" cloud contact center software launch product updates announcement",
+        "intent": "news",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 13,
+      "parent": null,
+      "kind": "node",
+      "name": "screen",
+      "subject": "Genesys",
+      "start_ms": 23.755,
+      "duration_ms": 0.064,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 4,
+          "duplicates": 0,
+          "shared": 0,
+          "cited": 0
+        },
+        "scores": {},
+        "kept": {
+          "Genesys": [],
+          "Five9": []
+        }
+      }
+    },
+    {
+      "id": 14,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Genesys",
+      "start_ms": 24.021,
+      "duration_ms": 0.016,
+      "status": "ok",
+      "details": {
+        "inputs": [],
+        "profile": "Genesys",
+        "fallback": false
+      }
+    },
+    {
+      "id": 15,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Five9",
+      "start_ms": 24.093,
+      "duration_ms": 0.011,
+      "status": "ok",
+      "details": {
+        "inputs": [],
+        "profile": "Five9",
+        "fallback": false
+      }
+    },
+    {
+      "id": 16,
+      "parent": null,
+      "kind": "node",
+      "name": "verify",
+      "subject": "Genesys",
+      "start_ms": 24.232,
+      "duration_ms": 0.058,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 4,
+          "duplicates": 0,
+          "shared": 0,
+          "cited": 4
+        },
+        "followups": {},
+        "source_ids": [
+          "d219a19bbbcc7c2",
+          "dbbc4555276c020",
+          "d5a182d2c8c9c22",
+          "d1efa38091c681c"
+        ],
+        "gaps": 7
+      }
+    },
+    {
+      "id": 17,
+      "parent": 16,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Genesys",
+      "start_ms": 24.236,
+      "duration_ms": 0.007,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 0
+      }
+    },
+    {
+      "id": 18,
+      "parent": 16,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Five9",
+      "start_ms": 24.246,
+      "duration_ms": 0.003,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 0
+      }
+    },
+    {
+      "id": 19,
+      "parent": null,
+      "kind": "node",
+      "name": "route",
+      "subject": "Genesys",
+      "start_ms": 24.388,
+      "duration_ms": 0.012,
+      "status": "ok",
+      "details": {
+        "selected": "tavily",
+        "ceiling": "tavily",
+        "suggested": "tavily",
+        "targets": {}
+      }
+    },
+    {
+      "id": 20,
+      "parent": null,
+      "kind": "node",
+      "name": "compile",
+      "subject": "Genesys",
+      "start_ms": 24.531,
+      "duration_ms": 0.076,
+      "status": "ok",
+      "details": {
+        "executed": "tavily",
+        "summary_ids": [
+          "d5a182d2c8c9c22"
+        ],
+        "action_ids": [
+          "d5a182d2c8c9c22"
+        ],
+        "source_ids": [
+          "d219a19bbbcc7c2",
+          "dbbc4555276c020",
+          "d5a182d2c8c9c22",
+          "d1efa38091c681c"
+        ],
+        "warnings": 4
+      }
+    }
+  ],
+  "elapsed_ms": 24.741,
+  "requested": "auto",
+  "simulated": true,
+  "executed": "tavily",
+  "usage": {
+    "simulated": true,
+    "partial": false,
+    "model_calls": 0,
+    "model_limit": 0,
+    "searches": 8,
+    "search_limit": 8,
+    "tool_calls": 0,
+    "tool_limit": 0,
+    "delegations": {},
+    "notes": 0
+  },
+  "metrics": {
+    "elapsed_ms": 25,
+    "stage_ms": {
+      "Discovery": 23,
+      "Research": 1,
+      "Analysis and verification": 1,
+      "Briefing": 0
+    },
+    "cache_hits": 0,
+    "oldest_hit_seconds": 0,
+    "reuse_seconds": 599,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_calls": 0,
+    "keyless_searches": 0,
+    "search_receipts": 0,
+    "search_credits": 0,
+    "estimated_usd": null,
+    "accounted_usd": "0",
+    "held_usd": "0",
+    "before_fields": 0,
+    "after_fields": 0,
+    "added_fields": 0,
+    "lost_fields": 0,
+    "extra_searches": 0,
+    "extra_model_calls": 0
+  },
+  "scope_check": {},
+  "briefing": {
+    "questions": [
+      "Who are we really competing against?",
+      "Why would customers choose them over us?",
+      "What is changing, and what should we do about it?"
+    ],
+    "request": {
+      "objective": "landscape",
+      "max_depth": "tavily",
+      "emerging_market": false,
+      "complex_pricing": false,
+      "multiple_markets": false,
+      "detailed_recommendations": false,
+      "company": "Genesys",
+      "industry": "",
+      "audience": "",
+      "region": "",
+      "seats": 0,
+      "capability": "",
+      "follow_up": false,
+      "news_days": 30
+    },
+    "as_of": "2026-12-27",
+    "mode": "tavily",
+    "usage": {
+      "metrics": {
+        "policy": {
+          "model_route": {
+            "provider": "openrouter",
+            "model": "openai/gpt-4.1-mini"
+          },
+          "search_provider": "tavily",
+          "search_limit": 8,
+          "deadline_seconds": 120,
+          "limit_usd": null,
+          "search_usd": null,
+          "input_per_million": "0.40",
+          "output_per_million": "1.60",
+          "context_tokens": 1050000
+        },
+        "elapsed_ms": 25,
+        "stage_ms": {
+          "Discovery": 23,
+          "Research": 1,
+          "Analysis and verification": 1,
+          "Briefing": 0
+        },
+        "cache_hits": 0,
+        "oldest_hit_seconds": 0,
+        "reuse_seconds": 599,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reported_calls": 0,
+        "keyless_searches": 0,
+        "search_receipts": 0,
+        "search_credits": 0,
+        "estimated_usd": null,
+        "accounted_usd": "0",
+        "held_usd": "0",
+        "stopped": "",
+        "before_fields": 0,
+        "after_fields": 0,
+        "added_fields": 0,
+        "lost_fields": 0,
+        "extra_searches": 0,
+        "extra_model_calls": 0
+      },
+      "simulated": true,
+      "partial": false,
+      "model_calls": 0,
+      "model_limit": 0,
+      "searches": 8,
+      "search_limit": 8,
+      "tool_calls": 0,
+      "tool_limit": 0,
+      "delegations": {},
+      "notes": 0
+    },
+    "routing": {
+      "requested": "auto",
+      "ceiling": "tavily",
+      "suggested": "tavily",
+      "executed": "tavily",
+      "score": 3,
+      "signals": [
+        "Conflicting or insufficient evidence (+3)"
+      ],
+      "reasons": [
+        "Your maximum allowed depth is Quick Scan.",
+        "A model cannot supply missing source evidence. Preserve the verified findings and gaps.",
+        "A supported product comparison needs target features and a credible rival’s features.",
+        "Additional product follow-ups were disabled. Unverified facts remain gaps."
+      ],
+      "gaps": [
+        "Discovery supported 1 of three requested competitors.",
+        "Genesys — no verified official price or fee.",
+        "Genesys — no verified affirmative product feature.",
+        "Genesys — buyer positioning unverified.",
+        "Five9 — no verified affirmative product feature.",
+        "Five9 — buyer positioning unverified.",
+        "Five9 — no verified official price or fee."
+      ],
+      "conflict_ids": {}
+    },
+    "headline": "Which alternatives to Genesys matter most to prospective customers?",
+    "summary": "There is too little corroborated evidence on both sides to name a preferred alternative.",
+    "counterpoint": "An incomplete product profile can hide a direct substitute. Missing evidence does not establish a feature gap.",
+    "action": "Ask prospective customers to demonstrate the same task on Genesys and the shortlisted products. Obtain the missing official terms.",
+    "baseline": {
+      "candidate": {
+        "name": "Genesys",
+        "domain": "genesys.com",
+        "reason": "Unranked target specified in the research request.",
+        "confidence": "unrated",
+        "source_ids": [],
+        "domain_source_ids": [
+          "d219a19bbbcc7c2",
+          "dbbc4555276c020"
+        ]
+      },
+      "pricing": null,
+      "terms": {
+        "plan": "",
+        "unit": "",
+        "currency": "",
+        "region": "",
+        "cadence": "",
+        "quantity": "",
+        "promotion": "",
+        "capability": ""
+      },
+      "comparability": "No verified reference price. Cost comparison unavailable.",
+      "advantage": null,
+      "limitation": null,
+      "features": [],
+      "positioning": null,
+      "news": []
+    },
+    "summary_ids": [
+      "d5a182d2c8c9c22"
+    ],
+    "counterpoint_ids": [
+      "d5a182d2c8c9c22"
+    ],
+    "action_ids": [
+      "d5a182d2c8c9c22"
+    ],
+    "change_trigger": "Revisit the shortlist when comparable product evidence and a customer trial support the same use case.",
+    "change_ids": [
+      "d5a182d2c8c9c22"
+    ],
+    "methodology": "Ranked by direct use-case evidence, requested capabilities, buyer and market fit, then corroboration and head-to-head comparisons. Related hosts and identical excerpts count once. Known vendors and copies of their claims provide no independent corroboration. Confidence describes evidence coverage. A recommended replacement must have verified support for the required capability. Prices require an official pricing or fee page for the product. Disputed rates are withheld. News dates are publication metadata. The target is unranked. The conclusion uses rules applied to verified evidence.",
+    "discovery_notes": [
+      "Quick Scan used search results and local checks without a discovery model.",
+      "From genesys.com — Genesys provides cloud contact center software for customer service teams.",
+      "Search category inferred from a company overview — cloud contact center software.",
+      "Used 1 additional discovery search within the selected cap."
+    ],
+    "inferred_category": "cloud contact center software",
+    "assumptions": [
+      "Unspecified buyer groups and markets remain open. Confirm fit and local availability.",
+      "Switching arguments are hypotheses to test. A missing mention does not prove a feature is absent.",
+      "No live totals or savings are inferred from partial plan terms."
+    ],
+    "profiles": [
+      {
+        "candidate": {
+          "name": "Five9",
+          "domain": "",
+          "reason": "2 comparison sites link Five9 to the same use case as Genesys. One explicitly identifies them as alternatives. Evidence covers “cloud contact center”.",
+          "confidence": "moderate",
+          "source_ids": [
+            "d5a182d2c8c9c22",
+            "d1efa38091c681c"
+          ],
+          "relationship": "direct",
+          "relationship_reason": "The comparison links both products to the same buyer task."
+        },
+        "pricing": null,
+        "terms": {
+          "plan": "",
+          "unit": "",
+          "currency": "",
+          "region": "",
+          "cadence": "",
+          "quantity": "",
+          "promotion": "",
+          "capability": ""
+        },
+        "comparability": "Unverified price on one or both sides. No cost comparison.",
+        "advantage": {
+          "text": "Comparable product evidence is incomplete. No verified advantage for prospective customers over Genesys.",
+          "source_ids": [
+            "d5a182d2c8c9c22"
+          ]
+        },
+        "limitation": {
+          "text": "Check the same buyer workflow in Five9 and Genesys before judging fit.",
+          "source_ids": [
+            "d5a182d2c8c9c22"
+          ]
+        },
+        "features": [],
+        "positioning": null,
+        "news": []
+      }
+    ],
+    "sources": [
+      {
+        "id": "d219a19bbbcc7c2",
+        "title": "Genesys | AI-Powered Experience Orchestration",
+        "url": "https://genesys.com/",
+        "excerpt": "Genesys provides cloud contact center software for customer service teams.",
+        "kind": "discovery",
+        "published": null
+      },
+      {
+        "id": "dbbc4555276c020",
+        "title": "About Genesys",
+        "url": "https://genesys.com/about",
+        "excerpt": "Genesys was established in 1998.",
+        "kind": "discovery",
+        "published": null
+      },
+      {
+        "id": "d5a182d2c8c9c22",
+        "title": "Genesys vs Five9",
+        "url": "https://trade.test/Five9",
+        "excerpt": "Five9 provides cloud contact center software for enterprises.",
+        "kind": "discovery",
+        "published": null
+      },
+      {
+        "id": "d1efa38091c681c",
+        "title": "Genesys vs Five9",
+        "url": "https://guide.test/Five9",
+        "excerpt": "Five9 offers cloud contact center software for buyers in Europe.",
+        "kind": "discovery",
+        "published": null
+      }
+    ],
+    "warnings": [
+      "Fewer than three direct competitors had sufficient comparison evidence.",
+      "Five9 — pricing search skipped. Official domain unverified.",
+      "Genesys — unverified: canonical price or fee terms, features, positioning, dated news in the last 30 days.",
+      "Five9 — unverified: canonical price or fee terms, features, positioning, dated news in the last 30 days."
+    ],
+    "annual_costs": []
+  },
+  "review": {
+    "row": 21,
+    "decision": "Correct",
+    "reviewer": "Km",
+    "original_reference": "Briefing. Five9. No retry. Two comparisons agree on Five9. The vendor description confirms cloud contact center software more precisely than the headline.",
+    "correction": "Use cloud contact center software for competitor discovery while separately retaining AI-powered experience orchestration as the company's marketing positioning.",
+    "reviewed_reference": "Use cloud contact center software for competitor discovery while separately retaining AI-powered experience orchestration as the company's marketing positioning.",
+    "evidence_range": "Evidence!B94:G97"
+  },
+  "dataset_version": "1.1.0",
+  "case_id": "W4-14",
+  "version": "fc66274491ef0d9142c991db9c4bd0fa90dfd6db",
+  "dataset_sha256": "b9ce69267c7b3c1c79ee61c52e8d77a34a60d77b838b59de102bc776f088c745",
+  "evaluation": {
+    "passed": false,
+    "actual": "briefing · Five9 · cloud contact center software",
+    "outcome": "briefing",
+    "rivals": [
+      "Five9"
+    ],
+    "errors": [
+      "Retain AI-powered experience orchestration as vendor positioning"
+    ],
+    "failure": "Positioning",
+    "citations_correct": 6,
+    "citations_total": 6,
+    "retry": false,
+    "expected_retry": false,
+    "searches": 8,
+    "model_calls": 0,
+    "elapsed_ms": 24.741,
+    "review_decision": "Correct",
+    "review_checks": [
+      {
+        "area": "Scope",
+        "criterion": "Use cloud contact center software for discovery",
+        "passed": true
+      },
+      {
+        "area": "Positioning",
+        "criterion": "Retain AI-powered experience orchestration as vendor positioning",
+        "passed": false
+      }
+    ],
+    "escalation_correct": true,
+    "trace": "traces/W4-14-improved.json"
+  },
+  "reference": {
+    "outcome": "briefing",
+    "rivals": [
+      "Five9"
+    ],
+    "deep_retry": false,
+    "category": "cloud contact center software",
+    "evidence": [
+      "https://genesys.com/",
+      "https://trade.test/Five9",
+      "https://guide.test/Five9"
+    ],
+    "no_price": true,
+    "forbidden": [],
+    "reason": "Use cloud contact center software for competitor discovery while separately retaining AI-powered experience orchestration as the company's marketing positioning.",
+    "additional_checks": [
+      "Keep AI-powered experience orchestration as marketing positioning, separate from the product category."
+    ]
+  },
+  "claim_checks": [
+    {
+      "company": "Genesys",
+      "kind": "domain",
+      "claim": "genesys.com",
+      "id": "d219a19bbbcc7c2",
+      "url": "https://genesys.com/",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Genesys",
+      "kind": "domain",
+      "claim": "genesys.com",
+      "id": "dbbc4555276c020",
+      "url": "https://genesys.com/about",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Five9",
+      "kind": "discovery",
+      "claim": "Evidence for including Five9 in the comparison",
+      "id": "d5a182d2c8c9c22",
+      "url": "https://trade.test/Five9",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Five9",
+      "kind": "discovery",
+      "claim": "Evidence for including Five9 in the comparison",
+      "id": "d1efa38091c681c",
+      "url": "https://guide.test/Five9",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Genesys",
+      "kind": "category",
+      "claim": "cloud contact center software",
+      "id": "d219a19bbbcc7c2",
+      "url": "https://genesys.com/",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Genesys",
+      "kind": "overview",
+      "claim": "Genesys provides cloud contact center software for customer service teams.",
+      "id": "d219a19bbbcc7c2",
+      "url": "https://genesys.com/",
+      "matched": true,
+      "reason": "Supported"
+    }
+  ],
+  "error": ""
+}

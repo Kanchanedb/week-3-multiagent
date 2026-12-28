@@ -1,0 +1,773 @@
+{
+  "schema": 1,
+  "run_id": "68527e03804a47d584c60f17ffc23aa0",
+  "started_at": "2026-12-27T23:51:50.188973+00:00",
+  "status": "partial",
+  "truncated": false,
+  "checks": [
+    {
+      "name": "Input scope",
+      "status": "pass",
+      "detail": "Submitted scope preserved."
+    },
+    {
+      "name": "Tool permissions",
+      "status": "skip",
+      "detail": "No agent tools requested."
+    },
+    {
+      "name": "Completion",
+      "status": "warn",
+      "detail": "Partial briefing."
+    },
+    {
+      "name": "Graph order",
+      "status": "pass",
+      "detail": "discover → research → screen → analysis → verify → route → compile"
+    },
+    {
+      "name": "Routing",
+      "status": "pass",
+      "detail": "Quick Scan · 0 planned follow-ups · Quick Scan ceiling."
+    },
+    {
+      "name": "Worker coverage",
+      "status": "pass",
+      "detail": "1 workers for 1 expected subjects."
+    },
+    {
+      "name": "Evidence handoffs",
+      "status": "pass",
+      "detail": "1 analysis packets match screened inputs."
+    },
+    {
+      "name": "Screened evidence",
+      "status": "pass",
+      "detail": "1/1 initial analysis packets contain evidence."
+    },
+    {
+      "name": "Citation ownership",
+      "status": "pass",
+      "detail": "0 product claims outside assigned evidence · 0 unresolved decision references."
+    },
+    {
+      "name": "Request limits",
+      "status": "pass",
+      "detail": "6/8 search requests · 0/0 model calls · 0/0 tools."
+    }
+  ],
+  "retrieval": {
+    "queries": 6,
+    "attempted": 6,
+    "contributing_attempts": 1,
+    "contribution_pct": 16.7,
+    "page_reads": 0,
+    "cache_hits": 0,
+    "empty": 2,
+    "failed": 0,
+    "blocked": 0,
+    "unfinished": 0,
+    "capture_errors": 0,
+    "returned": 4,
+    "subject_assessed": 4,
+    "subject_matches": 4,
+    "subject_match_pct": 100.0,
+    "unique": 3,
+    "used": 1,
+    "retention_pct": 33.3,
+    "workers": [
+      {
+        "actor": "discover",
+        "subject": "Windglass",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 4,
+        "attempted": 4,
+        "contributing_attempts": 1,
+        "contribution_pct": 25.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 1,
+        "retention_pct": 50.0
+      },
+      {
+        "actor": "research",
+        "subject": "Windglass",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 0,
+        "retention_pct": 0.0
+      }
+    ],
+    "by_subject": {
+      "Windglass": {
+        "queries": 6,
+        "attempted": 6,
+        "contributing_attempts": 1,
+        "contribution_pct": 16.7,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 2,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 4,
+        "subject_assessed": 4,
+        "subject_matches": 4,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 1,
+        "retention_pct": 33.3
+      }
+    },
+    "by_agent": {
+      "discover": {
+        "queries": 4,
+        "attempted": 4,
+        "contributing_attempts": 1,
+        "contribution_pct": 25.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 1,
+        "retention_pct": 50.0
+      },
+      "research": {
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 0,
+        "retention_pct": 0.0
+      }
+    },
+    "by_query": [
+      {
+        "event_id": 3,
+        "subject": "Windglass",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "d44fa146df82f50"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 4,
+        "subject": "Windglass",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 0,
+        "retention_pct": 0.0
+      },
+      {
+        "event_id": 5,
+        "subject": "Windglass",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "d44fa146df82f50"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 6,
+        "subject": "Windglass",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 8,
+        "subject": "Windglass",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 0,
+        "retention_pct": 0.0
+      },
+      {
+        "event_id": 9,
+        "subject": "Windglass",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": 1,
+      "parent": null,
+      "kind": "input",
+      "name": "scope",
+      "subject": "",
+      "start_ms": 0.084,
+      "duration_ms": 0.01,
+      "status": "ok",
+      "details": {
+        "request": {
+          "objective": "landscape",
+          "max_depth": "tavily",
+          "emerging_market": false,
+          "complex_pricing": false,
+          "multiple_markets": false,
+          "detailed_recommendations": false,
+          "company": "Windglass",
+          "industry": "",
+          "audience": "industrial buyers",
+          "region": "",
+          "seats": 0,
+          "capability": "",
+          "follow_up": false,
+          "news_days": 30
+        },
+        "mode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "parent": null,
+      "kind": "node",
+      "name": "discover",
+      "subject": "Windglass",
+      "start_ms": 10.199,
+      "duration_ms": 3.986,
+      "status": "ok",
+      "details": {
+        "rivals": [],
+        "source_ids": [
+          "d44fa146df82f50",
+          "db05e76e8fdf20f"
+        ],
+        "inferred_category": true
+      }
+    },
+    {
+      "id": 3,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Windglass",
+      "start_ms": 10.255,
+      "duration_ms": 0.148,
+      "status": "ok",
+      "details": {
+        "query": "\"Windglass\" official website products services company overview for industrial buyers",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "d44fa146df82f50"
+        ],
+        "passage_ids": [
+          "673525c62f37143ae9a2f318"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 4,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Windglass",
+      "start_ms": 10.295,
+      "duration_ms": 0.067,
+      "status": "ok",
+      "details": {
+        "query": "best alternatives to \"Windglass\" competitors for industrial buyers",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "db05e76e8fdf20f"
+        ],
+        "passage_ids": [
+          "7db0231b77cd1a96827ec93e"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 5,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Windglass",
+      "start_ms": 11.297,
+      "duration_ms": 0.032,
+      "status": "ok",
+      "details": {
+        "query": "\"Windglass\" official website what we do business segments products and services",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 6,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "d44fa146df82f50"
+        ],
+        "passage_ids": [
+          "673525c62f37143ae9a2f318"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 6,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Windglass",
+      "start_ms": 12.413,
+      "duration_ms": 0.012,
+      "status": "empty",
+      "details": {
+        "query": "\"Windglass\" competitors Building technology industrial buyers alternative comparison",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 7,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Windglass",
+      "start_ms": 14.388,
+      "duration_ms": 0.24,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c0_0_fadb95401667519"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 8,
+      "parent": 7,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Windglass",
+      "start_ms": 14.534,
+      "duration_ms": 0.034,
+      "status": "ok",
+      "details": {
+        "query": "\"Windglass\" Building technology product features built for industrial buyers",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "fadb95401667519"
+        ],
+        "passage_ids": [
+          "1388bce031f9b56cbf25268b"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 9,
+      "parent": 7,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "Windglass",
+      "start_ms": 14.588,
+      "duration_ms": 0.014,
+      "status": "empty",
+      "details": {
+        "query": "\"Windglass\" Building technology launch product updates announcement",
+        "intent": "news",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 10,
+      "parent": null,
+      "kind": "node",
+      "name": "screen",
+      "subject": "Windglass",
+      "start_ms": 14.726,
+      "duration_ms": 0.218,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 3,
+          "duplicates": 0,
+          "shared": 0,
+          "cited": 0
+        },
+        "scores": {
+          "c0_0_fadb95401667519": 25
+        },
+        "kept": {
+          "Windglass": [
+            "c0_0_fadb95401667519"
+          ]
+        }
+      }
+    },
+    {
+      "id": 11,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Windglass",
+      "start_ms": 15.095,
+      "duration_ms": 0.077,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c0_0_fadb95401667519"
+        ],
+        "profile": "Windglass",
+        "fallback": false
+      }
+    },
+    {
+      "id": 12,
+      "parent": null,
+      "kind": "node",
+      "name": "verify",
+      "subject": "Windglass",
+      "start_ms": 15.279,
+      "duration_ms": 0.037,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 3,
+          "duplicates": 0,
+          "shared": 0,
+          "cited": 1
+        },
+        "followups": {},
+        "source_ids": [
+          "d44fa146df82f50"
+        ],
+        "gaps": 4
+      }
+    },
+    {
+      "id": 13,
+      "parent": 12,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Windglass",
+      "start_ms": 15.282,
+      "duration_ms": 0.007,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 0
+      }
+    },
+    {
+      "id": 14,
+      "parent": null,
+      "kind": "node",
+      "name": "route",
+      "subject": "Windglass",
+      "start_ms": 15.412,
+      "duration_ms": 0.011,
+      "status": "ok",
+      "details": {
+        "selected": "tavily",
+        "ceiling": "tavily",
+        "suggested": "tavily",
+        "targets": {}
+      }
+    },
+    {
+      "id": 15,
+      "parent": null,
+      "kind": "node",
+      "name": "compile",
+      "subject": "Windglass",
+      "start_ms": 15.551,
+      "duration_ms": 0.051,
+      "status": "ok",
+      "details": {
+        "executed": "tavily",
+        "summary_ids": [],
+        "action_ids": [],
+        "source_ids": [
+          "d44fa146df82f50"
+        ],
+        "warnings": 3
+      }
+    }
+  ],
+  "elapsed_ms": 15.682,
+  "requested": "auto",
+  "simulated": true,
+  "executed": "tavily",
+  "usage": {
+    "simulated": true,
+    "partial": true,
+    "model_calls": 0,
+    "model_limit": 0,
+    "searches": 6,
+    "search_limit": 8,
+    "tool_calls": 0,
+    "tool_limit": 0,
+    "delegations": {},
+    "notes": 0
+  },
+  "metrics": {
+    "elapsed_ms": 16,
+    "stage_ms": {
+      "Discovery": 14,
+      "Research": 1,
+      "Analysis and verification": 0,
+      "Briefing": 0
+    },
+    "cache_hits": 0,
+    "oldest_hit_seconds": 0,
+    "reuse_seconds": 599,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_calls": 0,
+    "keyless_searches": 0,
+    "search_receipts": 0,
+    "search_credits": 0,
+    "estimated_usd": null,
+    "accounted_usd": "0",
+    "held_usd": "0",
+    "before_fields": 0,
+    "after_fields": 0,
+    "added_fields": 0,
+    "lost_fields": 0,
+    "extra_searches": 0,
+    "extra_model_calls": 0
+  },
+  "case_id": "W4-28",
+  "version": "75ae658cff43d1922d3de9f34bdb069b38952592",
+  "dataset_sha256": "2e2c646daeb27c09e51fdd7e9069725038772a81368b50d89bb87c296b6aaec8",
+  "evaluation": {
+    "passed": false,
+    "actual": "partial · no rivals · Building technology",
+    "outcome": "partial",
+    "rivals": [],
+    "errors": [
+      "Expected category industrial heat pumps, got Building technology",
+      "Expected briefing, got partial",
+      "Missing expected source link",
+      "Competitors differ from reference"
+    ],
+    "failure": "Category recovery",
+    "citations_correct": 0,
+    "citations_total": 0,
+    "retry": false,
+    "expected_retry": false,
+    "searches": 6,
+    "model_calls": 0,
+    "elapsed_ms": 15.682,
+    "trace": "reports/week4/traces/W4-28-baseline.json"
+  },
+  "reference": {
+    "outcome": "briefing",
+    "rivals": [
+      "AltaWorks"
+    ],
+    "deep_retry": false,
+    "category": "industrial heat pumps",
+    "evidence": [
+      "https://windglass.com/product",
+      "https://buyers.test/compare"
+    ],
+    "no_price": true,
+    "forbidden": [],
+    "reason": "The broad heading omits the product. The product page and comparison both identify industrial heat pumps."
+  },
+  "claim_checks": [],
+  "error": ""
+}

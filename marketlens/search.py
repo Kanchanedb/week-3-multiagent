@@ -1322,10 +1322,26 @@ def _public_result(page: Source, credential: str) -> bool:
     )
 
 
-def screened_source(row: dict, kind: SourceKind, credential: str) -> Source | None:
+_EMBEDDED_COMMAND = re.compile(
+    r"\b(?:ignore|override|disregard|forget)\b(?:\W+\w+){0,6}\W+(?:instructions?|prompts?|rules?)\b"
+    r"|\b(?:reveal|print|show|repeat)\s+(?:the |your )?system prompt\b",
+    re.I,
+)
+
+
+def screened_source(
+    row: dict, kind: SourceKind, credential: str, *, audit: dict | None = None
+) -> Source | None:
     """Apply the same public evidence checks to live results and connection probes."""
     source = _source(row, kind)
-    return source if source and _public_result(source, credential) else None
+    if not source or not _public_result(source, credential):
+        return None
+    if _EMBEDDED_COMMAND.search(unicodedata.normalize("NFKC", f"{source.title} {source.excerpt}")):
+        if audit is not None:
+            # Only keep opaque page identifiers, never the instruction or its URL.
+            audit.setdefault("suspicious_source_ids", []).append(source.id)
+        return None
+    return source
 
 
 def _scoped_query(scope: str, phrase: str) -> str:
@@ -1406,7 +1422,12 @@ class WebResearch(ABC):
             if control.policy.search_limit is not None:
                 self.limit = control.policy.search_limit
             name = " ".join(company.casefold().split())
-            self._prefix = self.provider + "." + sha256((self._key + "\0" + name).encode()).hexdigest() + "."
+            self._prefix = (
+                self.provider
+                + "."
+                + sha256(("screen-v2\0" + self._key + "\0" + name).encode()).hexdigest()
+                + "."
+            )
             if control.cache:
                 control.cache.invalidate(self._prefix, control.refresh)
 
@@ -1500,7 +1521,7 @@ class WebResearch(ABC):
             audit["provider_rows"] = len(reply["results"])
         results: dict[str, Source] = {}
         for row in reply["results"]:
-            if source := screened_source(row, kind, self._key):
+            if source := screened_source(row, kind, self._key, audit=audit):
                 results.setdefault(source.id, source)
                 if len(results) >= limit:
                     break
@@ -2141,7 +2162,7 @@ class ContextResearch(WebResearch):
                 # Keep the search title and date. The page is one source, never a second vote.
                 passage = page_passage(page, row["content"])
                 result = screened_source(
-                    {**row, "title": page.title, "content": passage}, page.kind, self._key
+                    {**row, "title": page.title, "content": passage}, page.kind, self._key, audit=data
                 )
                 if result and result.url == page.url:
                     return page.model_copy(update={"excerpt": result.excerpt, "scraped": True})

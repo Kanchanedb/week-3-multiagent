@@ -1,0 +1,1173 @@
+{
+  "schema": 1,
+  "run_id": "c6b16ba2851948e88878b8d34737d60a",
+  "started_at": "2026-12-27T23:51:49.835286+00:00",
+  "status": "complete",
+  "truncated": false,
+  "checks": [
+    {
+      "name": "Input scope",
+      "status": "pass",
+      "detail": "Submitted scope preserved."
+    },
+    {
+      "name": "Tool permissions",
+      "status": "skip",
+      "detail": "No agent tools requested."
+    },
+    {
+      "name": "Completion",
+      "status": "pass",
+      "detail": "Briefing produced."
+    },
+    {
+      "name": "Graph order",
+      "status": "pass",
+      "detail": "discover → research → screen → analysis → verify → route → compile"
+    },
+    {
+      "name": "Routing",
+      "status": "pass",
+      "detail": "Quick Scan · 0 planned follow-ups · Quick Scan ceiling."
+    },
+    {
+      "name": "Worker coverage",
+      "status": "pass",
+      "detail": "3 workers for 3 expected subjects."
+    },
+    {
+      "name": "Evidence handoffs",
+      "status": "pass",
+      "detail": "3 analysis packets match screened inputs."
+    },
+    {
+      "name": "Screened evidence",
+      "status": "pass",
+      "detail": "3/3 initial analysis packets contain evidence."
+    },
+    {
+      "name": "Citation ownership",
+      "status": "pass",
+      "detail": "0 product claims outside assigned evidence · 0 unresolved decision references."
+    },
+    {
+      "name": "Request limits",
+      "status": "pass",
+      "detail": "8/8 search requests · 0/0 model calls · 0/0 tools."
+    }
+  ],
+  "retrieval": {
+    "queries": 8,
+    "attempted": 8,
+    "contributing_attempts": 8,
+    "contribution_pct": 100.0,
+    "page_reads": 0,
+    "cache_hits": 0,
+    "empty": 0,
+    "failed": 0,
+    "blocked": 0,
+    "unfinished": 0,
+    "capture_errors": 0,
+    "returned": 8,
+    "subject_assessed": 8,
+    "subject_matches": 8,
+    "subject_match_pct": 100.0,
+    "unique": 8,
+    "used": 8,
+    "retention_pct": 100.0,
+    "workers": [
+      {
+        "actor": "discover",
+        "subject": "EDB",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 2,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "research",
+        "subject": "Crunchy Data",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 2,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "research",
+        "subject": "EDB",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 2,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "research",
+        "subject": "Percona",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 2,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      }
+    ],
+    "by_subject": {
+      "Crunchy Data": {
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 2,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      },
+      "EDB": {
+        "queries": 4,
+        "attempted": 4,
+        "contributing_attempts": 4,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 4,
+        "subject_assessed": 4,
+        "subject_matches": 4,
+        "subject_match_pct": 100.0,
+        "unique": 4,
+        "used": 4,
+        "retention_pct": 100.0
+      },
+      "Percona": {
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 2,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      }
+    },
+    "by_agent": {
+      "discover": {
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 2,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      },
+      "research": {
+        "queries": 6,
+        "attempted": 6,
+        "contributing_attempts": 6,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 6,
+        "subject_assessed": 6,
+        "subject_matches": 6,
+        "subject_match_pct": 100.0,
+        "unique": 6,
+        "used": 6,
+        "retention_pct": 100.0
+      }
+    },
+    "by_query": [
+      {
+        "event_id": 3,
+        "subject": "EDB",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "d7da2fb822c66e2"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 4,
+        "subject": "EDB",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "d3b70fbf9dd2c13"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 8,
+        "subject": "EDB",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [
+          "c0_0_f457cb336e0c675"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 9,
+        "subject": "Crunchy Data",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [
+          "c1_1_pf648afcff58c74"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 10,
+        "subject": "Crunchy Data",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [
+          "c1_0_f21edc866681d7c"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 11,
+        "subject": "EDB",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [
+          "c0_1_p56da5efa0d70f0"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 12,
+        "subject": "Percona",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [
+          "c2_1_pdedb63d491d504"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 13,
+        "subject": "Percona",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [
+          "c2_0_f421bbff22d1793"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": 1,
+      "parent": null,
+      "kind": "input",
+      "name": "scope",
+      "subject": "",
+      "start_ms": 0.105,
+      "duration_ms": 0.014,
+      "status": "ok",
+      "details": {
+        "request": {
+          "objective": "landscape",
+          "max_depth": "tavily",
+          "emerging_market": false,
+          "complex_pricing": false,
+          "multiple_markets": false,
+          "detailed_recommendations": false,
+          "company": "EDB",
+          "industry": "Enterprise PostgreSQL database",
+          "audience": "Enterprises",
+          "region": "",
+          "seats": 0,
+          "capability": "",
+          "follow_up": false,
+          "news_days": 30
+        },
+        "mode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "parent": null,
+      "kind": "node",
+      "name": "discover",
+      "subject": "EDB",
+      "start_ms": 10.012,
+      "duration_ms": 9.268,
+      "status": "ok",
+      "details": {
+        "rivals": [
+          "Crunchy Data",
+          "Percona"
+        ],
+        "source_ids": [
+          "d7da2fb822c66e2",
+          "d3b70fbf9dd2c13"
+        ],
+        "inferred_category": false
+      }
+    },
+    {
+      "id": 3,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "EDB",
+      "start_ms": 10.081,
+      "duration_ms": 0.185,
+      "status": "ok",
+      "details": {
+        "query": "best alternatives to EDB Enterprise PostgreSQL database for Enterprises",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "d7da2fb822c66e2"
+        ],
+        "passage_ids": [
+          "0439afd2df773c3553db6f57"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 4,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "EDB",
+      "start_ms": 10.14,
+      "duration_ms": 0.074,
+      "status": "ok",
+      "details": {
+        "query": "\"EDB\" vs competitors EnterpriseDB Postgres managed PostgreSQL support comparison",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "d3b70fbf9dd2c13"
+        ],
+        "passage_ids": [
+          "66ce765832920ec3bfdc4ca8"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 5,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "EDB",
+      "start_ms": 19.517,
+      "duration_ms": 0.813,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c0_0_f457cb336e0c675",
+          "c0_1_p56da5efa0d70f0"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 6,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Crunchy Data",
+      "start_ms": 19.673,
+      "duration_ms": 0.82,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c1_0_f21edc866681d7c",
+          "c1_1_pf648afcff58c74"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 7,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Percona",
+      "start_ms": 19.809,
+      "duration_ms": 0.736,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c2_0_f421bbff22d1793",
+          "c2_1_pdedb63d491d504"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 8,
+      "parent": 5,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "EDB",
+      "start_ms": 19.929,
+      "duration_ms": 0.049,
+      "status": "ok",
+      "details": {
+        "query": "\"EDB\" PostgreSQL high availability replication product features built for Enterprises",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "f457cb336e0c675"
+        ],
+        "passage_ids": [
+          "d7fc03dbc1e3728a272d0070"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 9,
+      "parent": 6,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "Crunchy Data",
+      "start_ms": 20.023,
+      "duration_ms": 0.09,
+      "status": "ok",
+      "details": {
+        "query": "\"Crunchy Data\" official pricing PostgreSQL subscription support",
+        "intent": "pricing",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "pf648afcff58c74"
+        ],
+        "passage_ids": [
+          "4a9d711b75af836ff87ea400"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 10,
+      "parent": 6,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Crunchy Data",
+      "start_ms": 20.054,
+      "duration_ms": 0.353,
+      "status": "ok",
+      "details": {
+        "query": "\"Crunchy Data\" PostgreSQL high availability replication product features built for Enterprises",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "f21edc866681d7c"
+        ],
+        "passage_ids": [
+          "e0842a1028ea0436cf0a8509"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 11,
+      "parent": 5,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "EDB",
+      "start_ms": 20.064,
+      "duration_ms": 0.148,
+      "status": "ok",
+      "details": {
+        "query": "\"EDB\" official pricing PostgreSQL subscription support",
+        "intent": "pricing",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "p56da5efa0d70f0"
+        ],
+        "passage_ids": [
+          "d19b575fc9cd6201dde05b8b"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 12,
+      "parent": 7,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "Percona",
+      "start_ms": 20.154,
+      "duration_ms": 0.099,
+      "status": "ok",
+      "details": {
+        "query": "\"Percona\" official pricing PostgreSQL subscription support",
+        "intent": "pricing",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "pdedb63d491d504"
+        ],
+        "passage_ids": [
+          "1c101c77b3443f4fa707736a"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 13,
+      "parent": 7,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Percona",
+      "start_ms": 20.168,
+      "duration_ms": 0.292,
+      "status": "ok",
+      "details": {
+        "query": "\"Percona\" PostgreSQL high availability replication product features built for Enterprises",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "f421bbff22d1793"
+        ],
+        "passage_ids": [
+          "d3f2f310e8e34df5dfb23028"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 14,
+      "parent": null,
+      "kind": "node",
+      "name": "screen",
+      "subject": "EDB",
+      "start_ms": 20.671,
+      "duration_ms": 0.346,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 8,
+          "duplicates": 0,
+          "shared": 0,
+          "cited": 0
+        },
+        "scores": {
+          "c0_0_f457cb336e0c675": 80,
+          "c0_1_p56da5efa0d70f0": 80,
+          "c1_0_f21edc866681d7c": 80,
+          "c1_1_pf648afcff58c74": 80,
+          "c2_0_f421bbff22d1793": 80,
+          "c2_1_pdedb63d491d504": 80
+        },
+        "kept": {
+          "EDB": [
+            "c0_0_f457cb336e0c675",
+            "c0_1_p56da5efa0d70f0"
+          ],
+          "Crunchy Data": [
+            "c1_0_f21edc866681d7c",
+            "c1_1_pf648afcff58c74"
+          ],
+          "Percona": [
+            "c2_0_f421bbff22d1793",
+            "c2_1_pdedb63d491d504"
+          ]
+        }
+      }
+    },
+    {
+      "id": 15,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "EDB",
+      "start_ms": 21.258,
+      "duration_ms": 0.112,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c0_0_f457cb336e0c675",
+          "c0_1_p56da5efa0d70f0"
+        ],
+        "profile": "EDB",
+        "fallback": false
+      }
+    },
+    {
+      "id": 16,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Crunchy Data",
+      "start_ms": 21.424,
+      "duration_ms": 0.101,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c1_0_f21edc866681d7c",
+          "c1_1_pf648afcff58c74"
+        ],
+        "profile": "Crunchy Data",
+        "fallback": false
+      }
+    },
+    {
+      "id": 17,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Percona",
+      "start_ms": 21.578,
+      "duration_ms": 0.093,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c2_0_f421bbff22d1793",
+          "c2_1_pdedb63d491d504"
+        ],
+        "profile": "Percona",
+        "fallback": false
+      }
+    },
+    {
+      "id": 18,
+      "parent": null,
+      "kind": "node",
+      "name": "verify",
+      "subject": "EDB",
+      "start_ms": 21.806,
+      "duration_ms": 0.385,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 8,
+          "duplicates": 0,
+          "shared": 0,
+          "cited": 8
+        },
+        "followups": {},
+        "source_ids": [
+          "d7da2fb822c66e2",
+          "d3b70fbf9dd2c13",
+          "c0_0_f457cb336e0c675",
+          "c0_1_p56da5efa0d70f0",
+          "c1_0_f21edc866681d7c",
+          "c1_1_pf648afcff58c74",
+          "c2_0_f421bbff22d1793",
+          "c2_1_pdedb63d491d504"
+        ],
+        "gaps": 1
+      }
+    },
+    {
+      "id": 19,
+      "parent": 18,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "EDB",
+      "start_ms": 21.81,
+      "duration_ms": 0.087,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 3
+      }
+    },
+    {
+      "id": 20,
+      "parent": 18,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Crunchy Data",
+      "start_ms": 21.901,
+      "duration_ms": 0.081,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 3
+      }
+    },
+    {
+      "id": 21,
+      "parent": 18,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Percona",
+      "start_ms": 21.985,
+      "duration_ms": 0.075,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 3
+      }
+    },
+    {
+      "id": 22,
+      "parent": null,
+      "kind": "node",
+      "name": "route",
+      "subject": "EDB",
+      "start_ms": 22.291,
+      "duration_ms": 0.011,
+      "status": "ok",
+      "details": {
+        "selected": "tavily",
+        "ceiling": "tavily",
+        "suggested": "tavily",
+        "targets": {}
+      }
+    },
+    {
+      "id": 23,
+      "parent": null,
+      "kind": "node",
+      "name": "compile",
+      "subject": "EDB",
+      "start_ms": 22.432,
+      "duration_ms": 0.22,
+      "status": "ok",
+      "details": {
+        "executed": "tavily",
+        "summary_ids": [
+          "d7da2fb822c66e2",
+          "c1_0_f21edc866681d7c",
+          "c0_0_f457cb336e0c675"
+        ],
+        "action_ids": [
+          "c1_0_f21edc866681d7c",
+          "c0_0_f457cb336e0c675"
+        ],
+        "source_ids": [
+          "d7da2fb822c66e2",
+          "d3b70fbf9dd2c13",
+          "c0_0_f457cb336e0c675",
+          "c0_1_p56da5efa0d70f0",
+          "c1_0_f21edc866681d7c",
+          "c1_1_pf648afcff58c74",
+          "c2_0_f421bbff22d1793",
+          "c2_1_pdedb63d491d504"
+        ],
+        "warnings": 4
+      }
+    }
+  ],
+  "elapsed_ms": 22.795,
+  "requested": "auto",
+  "simulated": true,
+  "executed": "tavily",
+  "usage": {
+    "simulated": true,
+    "partial": false,
+    "model_calls": 0,
+    "model_limit": 0,
+    "searches": 8,
+    "search_limit": 8,
+    "tool_calls": 0,
+    "tool_limit": 0,
+    "delegations": {},
+    "notes": 0
+  },
+  "metrics": {
+    "elapsed_ms": 23,
+    "stage_ms": {
+      "Discovery": 19,
+      "Research": 2,
+      "Analysis and verification": 1,
+      "Briefing": 0
+    },
+    "cache_hits": 0,
+    "oldest_hit_seconds": 0,
+    "reuse_seconds": 599,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_calls": 0,
+    "keyless_searches": 0,
+    "search_receipts": 0,
+    "search_credits": 0,
+    "estimated_usd": null,
+    "accounted_usd": "0",
+    "held_usd": "0",
+    "before_fields": 9,
+    "after_fields": 9,
+    "added_fields": 0,
+    "lost_fields": 0,
+    "extra_searches": 0,
+    "extra_model_calls": 0
+  },
+  "case_id": "W4-10",
+  "version": "75ae658cff43d1922d3de9f34bdb069b38952592",
+  "dataset_sha256": "2e2c646daeb27c09e51fdd7e9069725038772a81368b50d89bb87c296b6aaec8",
+  "evaluation": {
+    "passed": true,
+    "actual": "briefing · Crunchy Data, Percona",
+    "outcome": "briefing",
+    "rivals": [
+      "Crunchy Data",
+      "Percona"
+    ],
+    "errors": [],
+    "failure": "",
+    "citations_correct": 6,
+    "citations_total": 6,
+    "retry": false,
+    "expected_retry": false,
+    "searches": 8,
+    "model_calls": 0,
+    "elapsed_ms": 22.795,
+    "trace": "reports/week4/traces/W4-10-baseline.json"
+  },
+  "reference": {
+    "outcome": "briefing",
+    "rivals": [
+      "Percona",
+      "Crunchy Data"
+    ],
+    "deep_retry": false,
+    "category": null,
+    "evidence": [
+      "https://review.test/compare",
+      "https://guide.test/compare",
+      "https://enterprisedb.com/overview",
+      "https://enterprisedb.com/pricing"
+    ],
+    "no_price": false,
+    "forbidden": [],
+    "reason": "Both independent comparisons list these 2 suppliers of managed PostgreSQL. The target vendor provides a monthly rate."
+  },
+  "claim_checks": [
+    {
+      "company": "EDB",
+      "claim": "EDB offers managed PostgreSQL for enterprise workloads",
+      "id": "c0_0_f457cb336e0c675",
+      "url": "https://enterprisedb.com/overview",
+      "matched": true
+    },
+    {
+      "company": "EDB",
+      "claim": "EDB Starter USD 90 per month billed monthly",
+      "id": "c0_1_p56da5efa0d70f0",
+      "url": "https://enterprisedb.com/pricing",
+      "matched": true
+    },
+    {
+      "company": "Crunchy Data",
+      "claim": "Crunchy Data offers managed PostgreSQL for enterprise workloads",
+      "id": "c1_0_f21edc866681d7c",
+      "url": "https://crunchydata.com/overview",
+      "matched": true
+    },
+    {
+      "company": "Crunchy Data",
+      "claim": "Crunchy Data Starter USD 90 per month billed monthly",
+      "id": "c1_1_pf648afcff58c74",
+      "url": "https://crunchydata.com/pricing",
+      "matched": true
+    },
+    {
+      "company": "Percona",
+      "claim": "Percona offers managed PostgreSQL for enterprise workloads",
+      "id": "c2_0_f421bbff22d1793",
+      "url": "https://percona.com/overview",
+      "matched": true
+    },
+    {
+      "company": "Percona",
+      "claim": "Percona Starter USD 90 per month billed monthly",
+      "id": "c2_1_pdedb63d491d504",
+      "url": "https://percona.com/pricing",
+      "matched": true
+    }
+  ],
+  "error": ""
+}

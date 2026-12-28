@@ -1,0 +1,1446 @@
+{
+  "schema": 1,
+  "run_id": "ba9fd13b56e543f29bd04eedc509d288",
+  "started_at": "2026-12-27T23:51:51.633946+00:00",
+  "status": "complete",
+  "truncated": false,
+  "checks": [
+    {
+      "name": "Input scope",
+      "status": "pass",
+      "detail": "Submitted scope preserved."
+    },
+    {
+      "name": "Tool permissions",
+      "status": "pass",
+      "detail": "4 dispatches · 0 unmatched · 0 unexecuted · 0 blocked actions or batches."
+    },
+    {
+      "name": "Assignment boundaries",
+      "status": "pass",
+      "detail": "1 specialist assignments · 0 calls outside their assigned role or company."
+    },
+    {
+      "name": "Search topic overlap",
+      "status": "pass",
+      "detail": "2 agent queries share terms with their topic or scope."
+    },
+    {
+      "name": "Completion",
+      "status": "pass",
+      "detail": "Briefing produced."
+    },
+    {
+      "name": "Graph order",
+      "status": "pass",
+      "detail": "discover → research → screen → analysis → verify → route → compile"
+    },
+    {
+      "name": "Routing",
+      "status": "pass",
+      "detail": "Deep Research · 0 planned follow-ups · Deep Research ceiling."
+    },
+    {
+      "name": "Worker coverage",
+      "status": "pass",
+      "detail": "2 workers for 2 expected subjects."
+    },
+    {
+      "name": "Evidence handoffs",
+      "status": "pass",
+      "detail": "2 analysis packets match screened inputs."
+    },
+    {
+      "name": "Screened evidence",
+      "status": "warn",
+      "detail": "1/2 initial analysis packets contain evidence. Empty for Studyhive."
+    },
+    {
+      "name": "Citation ownership",
+      "status": "pass",
+      "detail": "0 product claims outside assigned evidence · 0 unresolved decision references."
+    },
+    {
+      "name": "Request limits",
+      "status": "pass",
+      "detail": "12/25 search requests · 4/36 model calls · 4/48 tools."
+    }
+  ],
+  "retrieval": {
+    "queries": 12,
+    "attempted": 12,
+    "contributing_attempts": 2,
+    "contribution_pct": 16.7,
+    "page_reads": 0,
+    "cache_hits": 0,
+    "empty": 9,
+    "failed": 0,
+    "blocked": 0,
+    "unfinished": 0,
+    "capture_errors": 0,
+    "returned": 3,
+    "subject_assessed": 3,
+    "subject_matches": 3,
+    "subject_match_pct": 100.0,
+    "unique": 2,
+    "used": 2,
+    "retention_pct": 100.0,
+    "workers": [
+      {
+        "actor": "competitor-discovery",
+        "subject": "The Gen Academy",
+        "model_calls": 1,
+        "tool_calls": 2,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 1,
+        "contribution_pct": 50.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "discover",
+        "subject": "The Gen Academy",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 7,
+        "attempted": 7,
+        "contributing_attempts": 1,
+        "contribution_pct": 14.3,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 6,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "discovery-planner",
+        "subject": "The Gen Academy",
+        "model_calls": 1,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 0,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "actor": "research",
+        "subject": "Studyhive",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 2,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "actor": "research",
+        "subject": "The Gen Academy",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "actor": "supervisor",
+        "subject": "",
+        "model_calls": 2,
+        "tool_calls": 2,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 0,
+        "attempted": 0,
+        "contributing_attempts": 0,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    ],
+    "by_subject": {
+      "Studyhive": {
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 2,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      "The Gen Academy": {
+        "queries": 10,
+        "attempted": 10,
+        "contributing_attempts": 2,
+        "contribution_pct": 20.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 7,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      }
+    },
+    "by_agent": {
+      "competitor-discovery": {
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 1,
+        "contribution_pct": 50.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      "discover": {
+        "queries": 7,
+        "attempted": 7,
+        "contributing_attempts": 1,
+        "contribution_pct": 14.3,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 6,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      "research": {
+        "queries": 3,
+        "attempted": 3,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 3,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    },
+    "by_query": [
+      {
+        "event_id": 3,
+        "subject": "The Gen Academy",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 4,
+        "subject": "The Gen Academy",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 5,
+        "subject": "The Gen Academy",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 6,
+        "subject": "The Gen Academy",
+        "agent": "discover",
+        "topic": "features",
+        "briefing_source_ids": [
+          "c0_0_f60e74e2f1d3555"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 7,
+        "subject": "The Gen Academy",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 9,
+        "subject": "The Gen Academy",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 10,
+        "subject": "The Gen Academy",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 19,
+        "subject": "The Gen Academy",
+        "agent": "competitor-discovery",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "de0af694755f6e5"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 20,
+        "subject": "The Gen Academy",
+        "agent": "competitor-discovery",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "de0af694755f6e5"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 23,
+        "subject": "The Gen Academy",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 24,
+        "subject": "Studyhive",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 25,
+        "subject": "Studyhive",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": 1,
+      "parent": null,
+      "kind": "input",
+      "name": "scope",
+      "subject": "",
+      "start_ms": 0.142,
+      "duration_ms": 0.018,
+      "status": "ok",
+      "details": {
+        "request": {
+          "objective": "landscape",
+          "max_depth": "deepagents",
+          "emerging_market": false,
+          "complex_pricing": false,
+          "multiple_markets": false,
+          "detailed_recommendations": false,
+          "company": "The Gen Academy",
+          "industry": "AI or Agentic trainings",
+          "audience": "teams",
+          "region": "",
+          "seats": 0,
+          "capability": "",
+          "follow_up": false,
+          "news_days": 30
+        },
+        "mode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "parent": null,
+      "kind": "node",
+      "name": "discover",
+      "subject": "The Gen Academy",
+      "start_ms": 11.477,
+      "duration_ms": 21.527,
+      "status": "ok",
+      "details": {
+        "initial_rivals": 0,
+        "searches_remaining": 18,
+        "searches_required": 5,
+        "deep_discovery": true,
+        "rivals": [
+          "Studyhive"
+        ],
+        "source_ids": [
+          "d60e74e2f1d3555",
+          "de0af694755f6e5"
+        ],
+        "inferred_category": false
+      }
+    },
+    {
+      "id": 3,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "The Gen Academy",
+      "start_ms": 11.559,
+      "duration_ms": 0.106,
+      "status": "empty",
+      "details": {
+        "query": "best alternatives to The Gen Academy AI or Agentic trainings for teams",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 4,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "The Gen Academy",
+      "start_ms": 11.601,
+      "duration_ms": 0.047,
+      "status": "empty",
+      "details": {
+        "query": "\"The Gen Academy\" vs competitors AI or Agentic trainings comparison",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 5,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "The Gen Academy",
+      "start_ms": 11.827,
+      "duration_ms": 0.017,
+      "status": "empty",
+      "details": {
+        "query": "\"The Gen Academy\" AI or Agentic trainings official website product company about pricing",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 6,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 6,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "The Gen Academy",
+      "start_ms": 12.047,
+      "duration_ms": 0.051,
+      "status": "ok",
+      "details": {
+        "query": "\"The Gen Academy\" AI or Agentic trainings product features built for teams",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "f60e74e2f1d3555"
+        ],
+        "passage_ids": [
+          "b3b70baa4007c890627a5bbe"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 7,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "The Gen Academy",
+      "start_ms": 12.829,
+      "duration_ms": 0.014,
+      "status": "empty",
+      "details": {
+        "query": "\"The Gen Academy\" competitors AI or Agentic trainings tailored AI training teams alternative comparison",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 8,
+      "parent": 2,
+      "kind": "model",
+      "name": "discovery-planner",
+      "subject": "The Gen Academy",
+      "start_ms": 13.351,
+      "duration_ms": 0.004,
+      "status": "ok",
+      "details": {}
+    },
+    {
+      "id": 9,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "The Gen Academy",
+      "start_ms": 13.505,
+      "duration_ms": 0.012,
+      "status": "empty",
+      "details": {
+        "query": "\"The Gen Academy\" competitors AI or Agentic trainings teams alternative comparison",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 10,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "The Gen Academy",
+      "start_ms": 13.658,
+      "duration_ms": 0.017,
+      "status": "empty",
+      "details": {
+        "query": "\"The Gen Academy\" competitors AI or Agentic trainings buyer migration alternatives teams alternative comparison",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 11,
+      "parent": 2,
+      "kind": "assignment",
+      "name": "competitor-discovery",
+      "subject": "The Gen Academy",
+      "start_ms": 15.617,
+      "duration_ms": 15.776,
+      "status": "ok",
+      "details": {
+        "prior_count": 0,
+        "gap": "",
+        "supervisor_turns": 2,
+        "worker_turns": 1,
+        "source_count": 1
+      }
+    },
+    {
+      "id": 12,
+      "parent": 11,
+      "kind": "model",
+      "name": "supervisor",
+      "subject": "The Gen Academy",
+      "start_ms": 25.969,
+      "duration_ms": 0.173,
+      "status": "ok",
+      "details": {
+        "turn": 1,
+        "allowed": [
+          "task",
+          "write_todos"
+        ],
+        "authorized": [
+          "write_todos"
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "parent": 11,
+      "kind": "tool",
+      "name": "write_todos",
+      "subject": "The Gen Academy",
+      "start_ms": 26.523,
+      "duration_ms": 0.223,
+      "status": "ok",
+      "details": {
+        "actor": "supervisor",
+        "turn": 1,
+        "args": {}
+      }
+    },
+    {
+      "id": 14,
+      "parent": 11,
+      "kind": "model",
+      "name": "supervisor",
+      "subject": "The Gen Academy",
+      "start_ms": 27.361,
+      "duration_ms": 0.135,
+      "status": "ok",
+      "details": {
+        "turn": 2,
+        "allowed": [
+          "task",
+          "write_todos"
+        ],
+        "authorized": [
+          "task"
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "parent": 11,
+      "kind": "tool",
+      "name": "task",
+      "subject": "The Gen Academy",
+      "start_ms": 27.875,
+      "duration_ms": 3.151,
+      "status": "ok",
+      "details": {
+        "actor": "supervisor",
+        "turn": 2,
+        "args": {
+          "subagent_type": "competitor-discovery"
+        }
+      }
+    },
+    {
+      "id": 16,
+      "parent": 15,
+      "kind": "model",
+      "name": "competitor-discovery",
+      "subject": "The Gen Academy",
+      "start_ms": 28.798,
+      "duration_ms": 0.175,
+      "status": "ok",
+      "details": {
+        "turn": 1,
+        "allowed": [
+          "read_note",
+          "read_source",
+          "save_note",
+          "search_discovery"
+        ],
+        "authorized": [
+          "search_discovery",
+          "search_discovery"
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "parent": 15,
+      "kind": "tool",
+      "name": "search_discovery",
+      "subject": "The Gen Academy",
+      "start_ms": 29.428,
+      "duration_ms": 0.917,
+      "status": "ok",
+      "details": {
+        "actor": "competitor-discovery",
+        "turn": 1,
+        "args": {
+          "query": "workflow comparison"
+        },
+        "source_ids": [
+          "de0af694755f6e5"
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "parent": 15,
+      "kind": "tool",
+      "name": "search_discovery",
+      "subject": "The Gen Academy",
+      "start_ms": 29.954,
+      "duration_ms": 0.641,
+      "status": "ok",
+      "details": {
+        "actor": "competitor-discovery",
+        "turn": 1,
+        "args": {
+          "query": "direct alternatives"
+        },
+        "rewritten": true,
+        "source_ids": [
+          "de0af694755f6e5"
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "parent": 17,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "The Gen Academy",
+      "start_ms": 30.188,
+      "duration_ms": 0.081,
+      "status": "ok",
+      "details": {
+        "query": "\"The Gen Academy\" AI or Agentic trainings for teams competing providers comparison workflow comparison",
+        "intent": "substitutes",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "de0af694755f6e5"
+        ],
+        "passage_ids": [
+          "776092949a4c7ad41cfa75e6"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 20,
+      "parent": 18,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "The Gen Academy",
+      "start_ms": 30.424,
+      "duration_ms": 0.036,
+      "status": "ok",
+      "details": {
+        "query": "\"The Gen Academy\" AI or Agentic trainings for teams services and offerings",
+        "intent": "offering",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "de0af694755f6e5"
+        ],
+        "passage_ids": [
+          "776092949a4c7ad41cfa75e6"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 21,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "The Gen Academy",
+      "start_ms": 33.247,
+      "duration_ms": 0.411,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c0_0_f60e74e2f1d3555"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 22,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Studyhive",
+      "start_ms": 33.462,
+      "duration_ms": 0.348,
+      "status": "ok",
+      "details": {
+        "source_ids": [],
+        "issues": 0
+      }
+    },
+    {
+      "id": 23,
+      "parent": 21,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "The Gen Academy",
+      "start_ms": 33.602,
+      "duration_ms": 0.019,
+      "status": "empty",
+      "details": {
+        "query": "\"The Gen Academy\" AI or Agentic trainings launch product updates announcement",
+        "intent": "news",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 24,
+      "parent": 22,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Studyhive",
+      "start_ms": 33.745,
+      "duration_ms": 0.016,
+      "status": "empty",
+      "details": {
+        "query": "\"Studyhive\" AI or Agentic trainings product features built for teams",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 25,
+      "parent": 22,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "Studyhive",
+      "start_ms": 33.779,
+      "duration_ms": 0.016,
+      "status": "empty",
+      "details": {
+        "query": "\"Studyhive\" AI or Agentic trainings launch product updates announcement",
+        "intent": "news",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 26,
+      "parent": null,
+      "kind": "node",
+      "name": "screen",
+      "subject": "The Gen Academy",
+      "start_ms": 33.944,
+      "duration_ms": 0.221,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 2,
+          "duplicates": 0,
+          "shared": 1,
+          "cited": 0
+        },
+        "scores": {
+          "c0_0_f60e74e2f1d3555": 65
+        },
+        "kept": {
+          "The Gen Academy": [
+            "c0_0_f60e74e2f1d3555"
+          ],
+          "Studyhive": []
+        }
+      }
+    },
+    {
+      "id": 27,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "The Gen Academy",
+      "start_ms": 34.378,
+      "duration_ms": 0.153,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c0_0_f60e74e2f1d3555"
+        ],
+        "profile": "The Gen Academy",
+        "fallback": false
+      }
+    },
+    {
+      "id": 28,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Studyhive",
+      "start_ms": 34.583,
+      "duration_ms": 0.012,
+      "status": "ok",
+      "details": {
+        "inputs": [],
+        "profile": "Studyhive",
+        "fallback": false
+      }
+    },
+    {
+      "id": 29,
+      "parent": null,
+      "kind": "node",
+      "name": "verify",
+      "subject": "The Gen Academy",
+      "start_ms": 34.726,
+      "duration_ms": 0.119,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 2,
+          "duplicates": 0,
+          "shared": 1,
+          "cited": 2
+        },
+        "followups": {},
+        "source_ids": [
+          "de0af694755f6e5",
+          "c0_0_f60e74e2f1d3555"
+        ],
+        "gaps": 6
+      }
+    },
+    {
+      "id": 30,
+      "parent": 29,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "The Gen Academy",
+      "start_ms": 34.731,
+      "duration_ms": 0.069,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 1
+      }
+    },
+    {
+      "id": 31,
+      "parent": 29,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Studyhive",
+      "start_ms": 34.803,
+      "duration_ms": 0.005,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 0
+      }
+    },
+    {
+      "id": 32,
+      "parent": null,
+      "kind": "node",
+      "name": "route",
+      "subject": "The Gen Academy",
+      "start_ms": 34.943,
+      "duration_ms": 0.014,
+      "status": "ok",
+      "details": {
+        "selected": "deepagents",
+        "ceiling": "deepagents",
+        "suggested": "tavily",
+        "targets": {}
+      }
+    },
+    {
+      "id": 33,
+      "parent": null,
+      "kind": "node",
+      "name": "compile",
+      "subject": "The Gen Academy",
+      "start_ms": 35.093,
+      "duration_ms": 0.09,
+      "status": "ok",
+      "details": {
+        "executed": "deepagents",
+        "summary_ids": [
+          "c0_0_f60e74e2f1d3555",
+          "de0af694755f6e5"
+        ],
+        "action_ids": [
+          "c0_0_f60e74e2f1d3555",
+          "de0af694755f6e5"
+        ],
+        "source_ids": [
+          "de0af694755f6e5",
+          "c0_0_f60e74e2f1d3555"
+        ],
+        "warnings": 5
+      }
+    }
+  ],
+  "elapsed_ms": 35.318,
+  "requested": "auto",
+  "simulated": true,
+  "executed": "deepagents",
+  "usage": {
+    "simulated": true,
+    "partial": false,
+    "model_calls": 4,
+    "model_limit": 36,
+    "searches": 12,
+    "search_limit": 25,
+    "tool_calls": 4,
+    "tool_limit": 48,
+    "delegations": {
+      "competitor-discovery": 1
+    },
+    "notes": 0
+  },
+  "metrics": {
+    "elapsed_ms": 35,
+    "stage_ms": {
+      "Discovery": 33,
+      "Research": 1,
+      "Analysis and verification": 1,
+      "Briefing": 0
+    },
+    "cache_hits": 0,
+    "oldest_hit_seconds": 0,
+    "reuse_seconds": 599,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_calls": 0,
+    "keyless_searches": 0,
+    "search_receipts": 0,
+    "search_credits": 0,
+    "estimated_usd": null,
+    "accounted_usd": "0",
+    "held_usd": "0",
+    "before_fields": 1,
+    "after_fields": 1,
+    "added_fields": 0,
+    "lost_fields": 0,
+    "extra_searches": 0,
+    "extra_model_calls": 0
+  },
+  "case_id": "W4-26",
+  "version": "fc66274491ef0d9142c991db9c4bd0fa90dfd6db",
+  "dataset_sha256": "2e2c646daeb27c09e51fdd7e9069725038772a81368b50d89bb87c296b6aaec8",
+  "evaluation": {
+    "passed": true,
+    "actual": "briefing · Studyhive · Deep retry",
+    "outcome": "briefing",
+    "rivals": [
+      "Studyhive"
+    ],
+    "errors": [],
+    "failure": "",
+    "citations_correct": 1,
+    "citations_total": 1,
+    "retry": true,
+    "expected_retry": true,
+    "searches": 12,
+    "model_calls": 4,
+    "elapsed_ms": 35.318,
+    "trace": "reports/week4/traces/W4-26-improved.json"
+  },
+  "reference": {
+    "outcome": "briefing",
+    "rivals": [
+      "Studyhive"
+    ],
+    "deep_retry": true,
+    "category": null,
+    "evidence": [
+      "https://example.org/gen",
+      "https://guide.test/alternatives"
+    ],
+    "no_price": true,
+    "forbidden": [],
+    "reason": "Only the delegated discovery pass returns the direct comparison with Studyhive. A product description alone cannot prove rivalry."
+  },
+  "claim_checks": [
+    {
+      "company": "The Gen Academy",
+      "claim": "The Gen Academy delivers tailored AI training and workshops for teams at every level of technical expertise",
+      "id": "c0_0_f60e74e2f1d3555",
+      "url": "https://example.org/gen",
+      "matched": true
+    }
+  ],
+  "error": ""
+}

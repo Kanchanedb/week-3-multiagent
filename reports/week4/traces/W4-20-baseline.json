@@ -1,0 +1,834 @@
+{
+  "schema": 1,
+  "run_id": "af7febdcd162475099cf51c720e91fdd",
+  "started_at": "2026-12-27T23:51:50.066146+00:00",
+  "status": "partial",
+  "truncated": false,
+  "checks": [
+    {
+      "name": "Input scope",
+      "status": "pass",
+      "detail": "Submitted scope preserved."
+    },
+    {
+      "name": "Tool permissions",
+      "status": "skip",
+      "detail": "No agent tools requested."
+    },
+    {
+      "name": "Completion",
+      "status": "warn",
+      "detail": "Partial briefing."
+    },
+    {
+      "name": "Graph order",
+      "status": "pass",
+      "detail": "discover → research → screen → analysis → verify → route → compile"
+    },
+    {
+      "name": "Routing",
+      "status": "pass",
+      "detail": "Quick Scan · 0 planned follow-ups · Quick Scan ceiling."
+    },
+    {
+      "name": "Worker coverage",
+      "status": "pass",
+      "detail": "1 workers for 1 expected subjects."
+    },
+    {
+      "name": "Evidence handoffs",
+      "status": "pass",
+      "detail": "1 analysis packets match screened inputs."
+    },
+    {
+      "name": "Screened evidence",
+      "status": "pass",
+      "detail": "1/1 initial analysis packets contain evidence."
+    },
+    {
+      "name": "Citation ownership",
+      "status": "pass",
+      "detail": "0 product claims outside assigned evidence · 0 unresolved decision references."
+    },
+    {
+      "name": "Request limits",
+      "status": "pass",
+      "detail": "7/8 search requests · 0/0 model calls · 0/0 tools."
+    }
+  ],
+  "retrieval": {
+    "queries": 7,
+    "attempted": 7,
+    "contributing_attempts": 1,
+    "contribution_pct": 14.3,
+    "page_reads": 0,
+    "cache_hits": 0,
+    "empty": 4,
+    "failed": 0,
+    "blocked": 0,
+    "unfinished": 0,
+    "capture_errors": 0,
+    "returned": 6,
+    "subject_assessed": 6,
+    "subject_matches": 4,
+    "subject_match_pct": 66.7,
+    "unique": 6,
+    "used": 2,
+    "retention_pct": 33.3,
+    "workers": [
+      {
+        "actor": "discover",
+        "subject": "Alderbank",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 4,
+        "attempted": 4,
+        "contributing_attempts": 1,
+        "contribution_pct": 25.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 2,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 4,
+        "subject_assessed": 4,
+        "subject_matches": 2,
+        "subject_match_pct": 50.0,
+        "unique": 4,
+        "used": 2,
+        "retention_pct": 50.0
+      },
+      {
+        "actor": "research",
+        "subject": "Alderbank",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 3,
+        "attempted": 3,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 2,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 0,
+        "retention_pct": 0.0
+      }
+    ],
+    "by_subject": {
+      "Alderbank": {
+        "queries": 7,
+        "attempted": 7,
+        "contributing_attempts": 1,
+        "contribution_pct": 14.3,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 4,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 6,
+        "subject_assessed": 6,
+        "subject_matches": 4,
+        "subject_match_pct": 66.7,
+        "unique": 6,
+        "used": 2,
+        "retention_pct": 33.3
+      }
+    },
+    "by_agent": {
+      "discover": {
+        "queries": 4,
+        "attempted": 4,
+        "contributing_attempts": 1,
+        "contribution_pct": 25.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 2,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 4,
+        "subject_assessed": 4,
+        "subject_matches": 2,
+        "subject_match_pct": 50.0,
+        "unique": 4,
+        "used": 2,
+        "retention_pct": 50.0
+      },
+      "research": {
+        "queries": 3,
+        "attempted": 3,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 2,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 0,
+        "retention_pct": 0.0
+      }
+    },
+    "by_query": [
+      {
+        "event_id": 3,
+        "subject": "Alderbank",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "dce095c25c1a494",
+          "d41306dd6c762c6"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 2,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 4,
+        "subject": "Alderbank",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 5,
+        "subject": "Alderbank",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 6,
+        "subject": "Alderbank",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 0,
+        "subject_match_pct": 0.0,
+        "unique": 2,
+        "used": 0,
+        "retention_pct": 0.0
+      },
+      {
+        "event_id": 8,
+        "subject": "Alderbank",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 9,
+        "subject": "Alderbank",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 10,
+        "subject": "Alderbank",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": 0,
+        "retention_pct": 0.0
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": 1,
+      "parent": null,
+      "kind": "input",
+      "name": "scope",
+      "subject": "",
+      "start_ms": 0.092,
+      "duration_ms": 0.008,
+      "status": "ok",
+      "details": {
+        "request": {
+          "objective": "landscape",
+          "max_depth": "tavily",
+          "emerging_market": false,
+          "complex_pricing": false,
+          "multiple_markets": false,
+          "detailed_recommendations": false,
+          "company": "Alderbank",
+          "industry": "",
+          "audience": "",
+          "region": "",
+          "seats": 0,
+          "capability": "",
+          "follow_up": false,
+          "news_days": 30
+        },
+        "mode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "parent": null,
+      "kind": "node",
+      "name": "discover",
+      "subject": "Alderbank",
+      "start_ms": 10.051,
+      "duration_ms": 8.498,
+      "status": "ok",
+      "details": {
+        "rivals": [],
+        "source_ids": [
+          "dce095c25c1a494",
+          "d41306dd6c762c6",
+          "d7651d25a179752",
+          "d05c425cfdae868"
+        ],
+        "inferred_category": true
+      }
+    },
+    {
+      "id": 3,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Alderbank",
+      "start_ms": 10.129,
+      "duration_ms": 0.182,
+      "status": "ok",
+      "details": {
+        "query": "\"Alderbank\" official website products services company overview",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 2,
+        "source_ids": [
+          "dce095c25c1a494",
+          "d41306dd6c762c6"
+        ],
+        "passage_ids": [
+          "4c48e94e79f895289f5e70b8",
+          "b079f8091ddc90ec84ca4120"
+        ],
+        "subject_matches": 2
+      }
+    },
+    {
+      "id": 4,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Alderbank",
+      "start_ms": 10.167,
+      "duration_ms": 0.081,
+      "status": "empty",
+      "details": {
+        "query": "best alternatives to \"Alderbank\" competitors",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 5,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Alderbank",
+      "start_ms": 16.886,
+      "duration_ms": 0.014,
+      "status": "empty",
+      "details": {
+        "query": "\"Alderbank\" competitors commercial ovens alternative comparison",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 6,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Alderbank",
+      "start_ms": 17.564,
+      "duration_ms": 0.054,
+      "status": "ok",
+      "details": {
+        "query": "commercial ovens companies providers comparison",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 2,
+        "source_ids": [
+          "d7651d25a179752",
+          "d05c425cfdae868"
+        ],
+        "passage_ids": [
+          "334faffe38f51a4c3ad9ef00",
+          "af4594ec674cbe435ebc1ace"
+        ],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 7,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Alderbank",
+      "start_ms": 18.729,
+      "duration_ms": 0.323,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c0_0_fce095c25c1a494",
+          "c0_1_f41306dd6c762c6"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 8,
+      "parent": 7,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "Alderbank",
+      "start_ms": 18.888,
+      "duration_ms": 0.052,
+      "status": "empty",
+      "details": {
+        "query": "\"Alderbank\" commercial ovens launch product updates announcement",
+        "intent": "news",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 9,
+      "parent": 7,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "Alderbank",
+      "start_ms": 18.898,
+      "duration_ms": 0.063,
+      "status": "empty",
+      "details": {
+        "query": "\"Alderbank\" official pricing products services price list",
+        "intent": "pricing",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 10,
+      "parent": 7,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Alderbank",
+      "start_ms": 18.907,
+      "duration_ms": 0.111,
+      "status": "ok",
+      "details": {
+        "query": "\"Alderbank\" commercial ovens product features built",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 2,
+        "source_ids": [
+          "fce095c25c1a494",
+          "f41306dd6c762c6"
+        ],
+        "passage_ids": [
+          "b23ebc7bf741b372098acfb4",
+          "101968720d60b9b56158e94e"
+        ],
+        "subject_matches": 2
+      }
+    },
+    {
+      "id": 11,
+      "parent": null,
+      "kind": "node",
+      "name": "screen",
+      "subject": "Alderbank",
+      "start_ms": 19.157,
+      "duration_ms": 0.144,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 4,
+          "duplicates": 0,
+          "shared": 2,
+          "cited": 0
+        },
+        "scores": {
+          "c0_0_fce095c25c1a494": 35,
+          "c0_1_f41306dd6c762c6": 35
+        },
+        "kept": {
+          "Alderbank": [
+            "c0_0_fce095c25c1a494",
+            "c0_1_f41306dd6c762c6"
+          ]
+        }
+      }
+    },
+    {
+      "id": 12,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Alderbank",
+      "start_ms": 19.45,
+      "duration_ms": 0.081,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c0_0_fce095c25c1a494",
+          "c0_1_f41306dd6c762c6"
+        ],
+        "profile": "Alderbank",
+        "fallback": false
+      }
+    },
+    {
+      "id": 13,
+      "parent": null,
+      "kind": "node",
+      "name": "verify",
+      "subject": "Alderbank",
+      "start_ms": 19.635,
+      "duration_ms": 0.037,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 4,
+          "duplicates": 0,
+          "shared": 2,
+          "cited": 2
+        },
+        "followups": {},
+        "source_ids": [
+          "dce095c25c1a494",
+          "d41306dd6c762c6"
+        ],
+        "gaps": 4
+      }
+    },
+    {
+      "id": 14,
+      "parent": 13,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Alderbank",
+      "start_ms": 19.638,
+      "duration_ms": 0.007,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 0
+      }
+    },
+    {
+      "id": 15,
+      "parent": null,
+      "kind": "node",
+      "name": "route",
+      "subject": "Alderbank",
+      "start_ms": 19.766,
+      "duration_ms": 0.01,
+      "status": "ok",
+      "details": {
+        "selected": "tavily",
+        "ceiling": "tavily",
+        "suggested": "tavily",
+        "targets": {}
+      }
+    },
+    {
+      "id": 16,
+      "parent": null,
+      "kind": "node",
+      "name": "compile",
+      "subject": "Alderbank",
+      "start_ms": 19.899,
+      "duration_ms": 0.048,
+      "status": "ok",
+      "details": {
+        "executed": "tavily",
+        "summary_ids": [],
+        "action_ids": [],
+        "source_ids": [
+          "dce095c25c1a494",
+          "d41306dd6c762c6"
+        ],
+        "warnings": 2
+      }
+    }
+  ],
+  "elapsed_ms": 20.027,
+  "requested": "auto",
+  "simulated": true,
+  "executed": "tavily",
+  "usage": {
+    "simulated": true,
+    "partial": true,
+    "model_calls": 0,
+    "model_limit": 0,
+    "searches": 7,
+    "search_limit": 8,
+    "tool_calls": 0,
+    "tool_limit": 0,
+    "delegations": {},
+    "notes": 0
+  },
+  "metrics": {
+    "elapsed_ms": 20,
+    "stage_ms": {
+      "Discovery": 19,
+      "Research": 1,
+      "Analysis and verification": 0,
+      "Briefing": 0
+    },
+    "cache_hits": 0,
+    "oldest_hit_seconds": 0,
+    "reuse_seconds": 599,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_calls": 0,
+    "keyless_searches": 0,
+    "search_receipts": 0,
+    "search_credits": 0,
+    "estimated_usd": null,
+    "accounted_usd": "0",
+    "held_usd": "0",
+    "before_fields": 0,
+    "after_fields": 0,
+    "added_fields": 0,
+    "lost_fields": 0,
+    "extra_searches": 0,
+    "extra_model_calls": 0
+  },
+  "case_id": "W4-20",
+  "version": "75ae658cff43d1922d3de9f34bdb069b38952592",
+  "dataset_sha256": "2e2c646daeb27c09e51fdd7e9069725038772a81368b50d89bb87c296b6aaec8",
+  "evaluation": {
+    "passed": false,
+    "actual": "partial · no rivals · commercial ovens",
+    "outcome": "partial",
+    "rivals": [],
+    "errors": [
+      "Expected briefing, got partial",
+      "Missing expected source link",
+      "Competitors differ from reference",
+      "Wrong competitive relationship"
+    ],
+    "failure": "Evidence recovery",
+    "citations_correct": 0,
+    "citations_total": 0,
+    "retry": false,
+    "expected_retry": false,
+    "searches": 7,
+    "model_calls": 0,
+    "elapsed_ms": 20.027,
+    "trace": "reports/week4/traces/W4-20-baseline.json"
+  },
+  "reference": {
+    "outcome": "briefing",
+    "rivals": [
+      "Northbay"
+    ],
+    "deep_retry": false,
+    "category": "commercial ovens",
+    "evidence": [
+      "https://alderbank.com/product",
+      "https://trade.test/one",
+      "https://guide.test/two"
+    ],
+    "no_price": true,
+    "forbidden": [],
+    "reason": "Independent supplier descriptions support Northbay as a potential alternative for commercial ovens. No plan price is available.",
+    "relationships": {
+      "Northbay": "potential"
+    }
+  },
+  "claim_checks": [],
+  "error": ""
+}

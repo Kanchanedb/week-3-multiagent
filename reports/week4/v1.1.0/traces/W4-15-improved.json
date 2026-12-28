@@ -1,0 +1,1725 @@
+{
+  "schema": 1,
+  "run_id": "a439c69f5d39484897a5c506982a13bc",
+  "started_at": "2026-12-28T19:47:16.764335+00:00",
+  "status": "complete",
+  "truncated": false,
+  "checks": [
+    {
+      "name": "Input scope",
+      "status": "pass",
+      "detail": "Submitted scope preserved."
+    },
+    {
+      "name": "Tool permissions",
+      "status": "skip",
+      "detail": "No agent tools requested."
+    },
+    {
+      "name": "Completion",
+      "status": "pass",
+      "detail": "Briefing produced."
+    },
+    {
+      "name": "Graph order",
+      "status": "pass",
+      "detail": "discover → research → screen → analysis → verify → route → compile"
+    },
+    {
+      "name": "Routing",
+      "status": "pass",
+      "detail": "Quick Scan · 0 planned follow-ups · Quick Scan ceiling."
+    },
+    {
+      "name": "Worker coverage",
+      "status": "pass",
+      "detail": "4 workers for 4 expected subjects."
+    },
+    {
+      "name": "Evidence handoffs",
+      "status": "pass",
+      "detail": "4 analysis packets match screened inputs."
+    },
+    {
+      "name": "Screened evidence",
+      "status": "pass",
+      "detail": "4/4 initial analysis packets contain evidence."
+    },
+    {
+      "name": "Citation ownership",
+      "status": "pass",
+      "detail": "0 product claims outside assigned evidence · 0 unresolved decision references."
+    },
+    {
+      "name": "Request limits",
+      "status": "pass",
+      "detail": "8/8 search requests · 0/0 model calls · 0/0 tools."
+    }
+  ],
+  "retrieval": {
+    "queries": 8,
+    "attempted": 8,
+    "contributing_attempts": 5,
+    "contribution_pct": 62.5,
+    "page_reads": 0,
+    "cache_hits": 0,
+    "empty": 3,
+    "failed": 0,
+    "blocked": 0,
+    "unfinished": 0,
+    "capture_errors": 0,
+    "returned": 7,
+    "subject_assessed": 7,
+    "subject_matches": 7,
+    "subject_match_pct": 100.0,
+    "unique": 7,
+    "used": 7,
+    "retention_pct": 100.0,
+    "workers": [
+      {
+        "actor": "discover",
+        "subject": "blitzy",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 1,
+        "contribution_pct": 50.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 3,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "research",
+        "subject": "Cursor",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 1,
+        "contribution_pct": 50.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "research",
+        "subject": "Devin",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "research",
+        "subject": "GitHub Copilot",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "actor": "research",
+        "subject": "blitzy",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 1,
+        "contribution_pct": 50.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      }
+    ],
+    "by_subject": {
+      "Cursor": {
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 1,
+        "contribution_pct": 50.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      "Devin": {
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      "GitHub Copilot": {
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      "blitzy": {
+        "queries": 4,
+        "attempted": 4,
+        "contributing_attempts": 2,
+        "contribution_pct": 50.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 2,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 4,
+        "subject_assessed": 4,
+        "subject_matches": 4,
+        "subject_match_pct": 100.0,
+        "unique": 4,
+        "used": 4,
+        "retention_pct": 100.0
+      }
+    },
+    "by_agent": {
+      "discover": {
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": 1,
+        "contribution_pct": 50.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 3,
+        "retention_pct": 100.0
+      },
+      "research": {
+        "queries": 6,
+        "attempted": 6,
+        "contributing_attempts": 4,
+        "contribution_pct": 66.7,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 2,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 4,
+        "subject_assessed": 4,
+        "subject_matches": 4,
+        "subject_match_pct": 100.0,
+        "unique": 4,
+        "used": 4,
+        "retention_pct": 100.0
+      }
+    },
+    "by_query": [
+      {
+        "event_id": 3,
+        "subject": "blitzy",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [
+          "d40cbfaec2e0374",
+          "d31049cf98a8746",
+          "dc24407a8da5b2a"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": 3,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 4,
+        "subject": "blitzy",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 9,
+        "subject": "blitzy",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [
+          "c0_0_f9f17c29cdd68ca"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 10,
+        "subject": "blitzy",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 11,
+        "subject": "Cursor",
+        "agent": "research",
+        "topic": "pricing",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 0,
+        "contribution_pct": 0.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": 0,
+        "retention_pct": null
+      },
+      {
+        "event_id": 12,
+        "subject": "GitHub Copilot",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [
+          "c3_0_f561b4078010f62"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 13,
+        "subject": "Cursor",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [
+          "c1_0_fadba59b4cd25f7"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      },
+      {
+        "event_id": 14,
+        "subject": "Devin",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [
+          "c2_0_f28ba313b41e4fe"
+        ],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": 1,
+        "contribution_pct": 100.0,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": 1,
+        "retention_pct": 100.0
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": 1,
+      "parent": null,
+      "kind": "input",
+      "name": "scope",
+      "subject": "",
+      "start_ms": 0.117,
+      "duration_ms": 0.015,
+      "status": "ok",
+      "details": {
+        "request": {
+          "objective": "landscape",
+          "max_depth": "tavily",
+          "emerging_market": false,
+          "complex_pricing": false,
+          "multiple_markets": false,
+          "detailed_recommendations": false,
+          "company": "blitzy",
+          "industry": "AI SDLC",
+          "audience": "enterprise customers",
+          "region": "United States",
+          "seats": 0,
+          "capability": "",
+          "follow_up": false,
+          "news_days": 30
+        },
+        "mode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "parent": null,
+      "kind": "node",
+      "name": "discover",
+      "subject": "blitzy",
+      "start_ms": 11.665,
+      "duration_ms": 10.02,
+      "status": "ok",
+      "details": {
+        "rivals": [
+          "Cursor",
+          "Devin",
+          "GitHub Copilot"
+        ],
+        "source_ids": [
+          "d40cbfaec2e0374",
+          "d31049cf98a8746",
+          "dc24407a8da5b2a"
+        ],
+        "inferred_category": false
+      }
+    },
+    {
+      "id": 3,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "blitzy",
+      "start_ms": 11.761,
+      "duration_ms": 0.236,
+      "status": "ok",
+      "details": {
+        "query": "best alternatives to blitzy AI SDLC for enterprise customers in United States",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 3,
+        "source_ids": [
+          "d40cbfaec2e0374",
+          "d31049cf98a8746",
+          "dc24407a8da5b2a"
+        ],
+        "passage_ids": [
+          "659a5536f421cc0a09d5c5c8",
+          "db7564d1d1b93f66500b1280",
+          "375db895ed201771207df534"
+        ],
+        "subject_matches": 3
+      }
+    },
+    {
+      "id": 4,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "blitzy",
+      "start_ms": 11.807,
+      "duration_ms": 0.094,
+      "status": "empty",
+      "details": {
+        "query": "\"blitzy\" vs competitors AI coding agents autonomous software development comparison United States",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 5,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "blitzy",
+      "start_ms": 22.055,
+      "duration_ms": 0.765,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c0_0_f9f17c29cdd68ca"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 6,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Cursor",
+      "start_ms": 22.26,
+      "duration_ms": 1.051,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c1_0_fadba59b4cd25f7"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 7,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Devin",
+      "start_ms": 22.397,
+      "duration_ms": 1.032,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c2_0_f28ba313b41e4fe"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 8,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "GitHub Copilot",
+      "start_ms": 22.526,
+      "duration_ms": 0.643,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c3_0_f561b4078010f62"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 9,
+      "parent": 5,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "blitzy",
+      "start_ms": 22.655,
+      "duration_ms": 0.066,
+      "status": "ok",
+      "details": {
+        "query": "\"blitzy\" AI coding agents code generation testing pull requests product features built for enterprise customers United States",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "f9f17c29cdd68ca"
+        ],
+        "passage_ids": [
+          "3ad7dfa028762cc451c6c617"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 10,
+      "parent": 5,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "blitzy",
+      "start_ms": 22.764,
+      "duration_ms": 0.02,
+      "status": "empty",
+      "details": {
+        "query": "\"blitzy\" official pricing plans usage credits enterprise United States",
+        "intent": "pricing",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 11,
+      "parent": 6,
+      "kind": "retrieval",
+      "name": "pricing",
+      "subject": "Cursor",
+      "start_ms": 22.936,
+      "duration_ms": 0.083,
+      "status": "empty",
+      "details": {
+        "query": "\"Cursor\" official pricing plans usage credits enterprise United States",
+        "intent": "pricing",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 12,
+      "parent": 8,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "GitHub Copilot",
+      "start_ms": 22.971,
+      "duration_ms": 0.102,
+      "status": "ok",
+      "details": {
+        "query": "\"GitHub Copilot\" AI coding agents code generation testing pull requests product features built for enterprise customers United States",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "f561b4078010f62"
+        ],
+        "passage_ids": [
+          "cf63a806ca21cf0e1ef543e1"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 13,
+      "parent": 6,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Cursor",
+      "start_ms": 22.985,
+      "duration_ms": 0.272,
+      "status": "ok",
+      "details": {
+        "query": "\"Cursor\" AI coding agents code generation testing pull requests product features built for enterprise customers United States",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "fadba59b4cd25f7"
+        ],
+        "passage_ids": [
+          "48dd98e28027269913e9aad5"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 14,
+      "parent": 7,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Devin",
+      "start_ms": 23.356,
+      "duration_ms": 0.038,
+      "status": "ok",
+      "details": {
+        "query": "\"Devin\" AI coding agents code generation testing pull requests product features built for enterprise customers United States",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "f28ba313b41e4fe"
+        ],
+        "passage_ids": [
+          "2b45ed791abd1cb8031098c2"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 15,
+      "parent": null,
+      "kind": "node",
+      "name": "screen",
+      "subject": "blitzy",
+      "start_ms": 23.573,
+      "duration_ms": 0.312,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 7,
+          "duplicates": 0,
+          "shared": 0,
+          "cited": 0
+        },
+        "scores": {
+          "c0_0_f9f17c29cdd68ca": 80,
+          "c1_0_fadba59b4cd25f7": 80,
+          "c2_0_f28ba313b41e4fe": 80,
+          "c3_0_f561b4078010f62": 80
+        },
+        "kept": {
+          "blitzy": [
+            "c0_0_f9f17c29cdd68ca"
+          ],
+          "Cursor": [
+            "c1_0_fadba59b4cd25f7"
+          ],
+          "Devin": [
+            "c2_0_f28ba313b41e4fe"
+          ],
+          "GitHub Copilot": [
+            "c3_0_f561b4078010f62"
+          ]
+        }
+      }
+    },
+    {
+      "id": 16,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "blitzy",
+      "start_ms": 24.147,
+      "duration_ms": 0.068,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c0_0_f9f17c29cdd68ca"
+        ],
+        "profile": "blitzy",
+        "fallback": false
+      }
+    },
+    {
+      "id": 17,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Cursor",
+      "start_ms": 24.275,
+      "duration_ms": 0.052,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c1_0_fadba59b4cd25f7"
+        ],
+        "profile": "Cursor",
+        "fallback": false
+      }
+    },
+    {
+      "id": 18,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Devin",
+      "start_ms": 24.377,
+      "duration_ms": 0.052,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c2_0_f28ba313b41e4fe"
+        ],
+        "profile": "Devin",
+        "fallback": false
+      }
+    },
+    {
+      "id": 19,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "GitHub Copilot",
+      "start_ms": 24.481,
+      "duration_ms": 0.06,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c3_0_f561b4078010f62"
+        ],
+        "profile": "GitHub Copilot",
+        "fallback": false
+      }
+    },
+    {
+      "id": 20,
+      "parent": null,
+      "kind": "node",
+      "name": "verify",
+      "subject": "blitzy",
+      "start_ms": 24.687,
+      "duration_ms": 0.219,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 7,
+          "duplicates": 0,
+          "shared": 0,
+          "cited": 7
+        },
+        "followups": {},
+        "source_ids": [
+          "d40cbfaec2e0374",
+          "d31049cf98a8746",
+          "dc24407a8da5b2a",
+          "c0_0_f9f17c29cdd68ca",
+          "c1_0_fadba59b4cd25f7",
+          "c2_0_f28ba313b41e4fe",
+          "c3_0_f561b4078010f62"
+        ],
+        "gaps": 9
+      }
+    },
+    {
+      "id": 21,
+      "parent": 20,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "blitzy",
+      "start_ms": 24.691,
+      "duration_ms": 0.035,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 1
+      }
+    },
+    {
+      "id": 22,
+      "parent": 20,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Cursor",
+      "start_ms": 24.729,
+      "duration_ms": 0.044,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 1
+      }
+    },
+    {
+      "id": 23,
+      "parent": 20,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Devin",
+      "start_ms": 24.775,
+      "duration_ms": 0.025,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 1
+      }
+    },
+    {
+      "id": 24,
+      "parent": 20,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "GitHub Copilot",
+      "start_ms": 24.803,
+      "duration_ms": 0.033,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 1
+      }
+    },
+    {
+      "id": 25,
+      "parent": null,
+      "kind": "node",
+      "name": "route",
+      "subject": "blitzy",
+      "start_ms": 25.015,
+      "duration_ms": 0.013,
+      "status": "ok",
+      "details": {
+        "selected": "tavily",
+        "ceiling": "tavily",
+        "suggested": "tavily",
+        "targets": {}
+      }
+    },
+    {
+      "id": 26,
+      "parent": null,
+      "kind": "node",
+      "name": "compile",
+      "subject": "blitzy",
+      "start_ms": 25.158,
+      "duration_ms": 0.191,
+      "status": "ok",
+      "details": {
+        "executed": "tavily",
+        "summary_ids": [
+          "d40cbfaec2e0374",
+          "c1_0_fadba59b4cd25f7",
+          "c0_0_f9f17c29cdd68ca"
+        ],
+        "action_ids": [
+          "c1_0_fadba59b4cd25f7",
+          "c0_0_f9f17c29cdd68ca"
+        ],
+        "source_ids": [
+          "d40cbfaec2e0374",
+          "d31049cf98a8746",
+          "dc24407a8da5b2a",
+          "c0_0_f9f17c29cdd68ca",
+          "c1_0_fadba59b4cd25f7",
+          "c2_0_f28ba313b41e4fe",
+          "c3_0_f561b4078010f62"
+        ],
+        "warnings": 4
+      }
+    }
+  ],
+  "elapsed_ms": 25.528,
+  "requested": "auto",
+  "simulated": true,
+  "executed": "tavily",
+  "usage": {
+    "simulated": true,
+    "partial": false,
+    "model_calls": 0,
+    "model_limit": 0,
+    "searches": 8,
+    "search_limit": 8,
+    "tool_calls": 0,
+    "tool_limit": 0,
+    "delegations": {},
+    "notes": 0
+  },
+  "metrics": {
+    "elapsed_ms": 25,
+    "stage_ms": {
+      "Discovery": 22,
+      "Research": 2,
+      "Analysis and verification": 1,
+      "Briefing": 0
+    },
+    "cache_hits": 0,
+    "oldest_hit_seconds": 0,
+    "reuse_seconds": 599,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "reported_calls": 0,
+    "keyless_searches": 0,
+    "search_receipts": 0,
+    "search_credits": 0,
+    "estimated_usd": null,
+    "accounted_usd": "0",
+    "held_usd": "0",
+    "before_fields": 4,
+    "after_fields": 4,
+    "added_fields": 0,
+    "lost_fields": 0,
+    "extra_searches": 0,
+    "extra_model_calls": 0
+  },
+  "scope_check": {},
+  "briefing": {
+    "questions": [
+      "Who are we really competing against?",
+      "Why would customers choose them over us?",
+      "What is changing, and what should we do about it?"
+    ],
+    "request": {
+      "objective": "landscape",
+      "max_depth": "tavily",
+      "emerging_market": false,
+      "complex_pricing": false,
+      "multiple_markets": false,
+      "detailed_recommendations": false,
+      "company": "blitzy",
+      "industry": "AI SDLC",
+      "audience": "enterprise customers",
+      "region": "United States",
+      "seats": 0,
+      "capability": "",
+      "follow_up": false,
+      "news_days": 30
+    },
+    "as_of": "2026-12-27",
+    "mode": "tavily",
+    "usage": {
+      "metrics": {
+        "policy": {
+          "model_route": {
+            "provider": "openrouter",
+            "model": "openai/gpt-4.1-mini"
+          },
+          "search_provider": "tavily",
+          "search_limit": 8,
+          "deadline_seconds": 120,
+          "limit_usd": null,
+          "search_usd": null,
+          "input_per_million": "0.40",
+          "output_per_million": "1.60",
+          "context_tokens": 1050000
+        },
+        "elapsed_ms": 25,
+        "stage_ms": {
+          "Discovery": 22,
+          "Research": 2,
+          "Analysis and verification": 1,
+          "Briefing": 0
+        },
+        "cache_hits": 0,
+        "oldest_hit_seconds": 0,
+        "reuse_seconds": 599,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reported_calls": 0,
+        "keyless_searches": 0,
+        "search_receipts": 0,
+        "search_credits": 0,
+        "estimated_usd": null,
+        "accounted_usd": "0",
+        "held_usd": "0",
+        "stopped": "",
+        "before_fields": 4,
+        "after_fields": 4,
+        "added_fields": 0,
+        "lost_fields": 0,
+        "extra_searches": 0,
+        "extra_model_calls": 0
+      },
+      "simulated": true,
+      "partial": false,
+      "model_calls": 0,
+      "model_limit": 0,
+      "searches": 8,
+      "search_limit": 8,
+      "tool_calls": 0,
+      "tool_limit": 0,
+      "delegations": {},
+      "notes": 0
+    },
+    "routing": {
+      "requested": "auto",
+      "ceiling": "tavily",
+      "suggested": "tavily",
+      "executed": "tavily",
+      "score": 3,
+      "signals": [
+        "Conflicting or insufficient evidence (+3)"
+      ],
+      "reasons": [
+        "Your maximum allowed depth is Quick Scan.",
+        "A model cannot supply missing source evidence. Preserve the verified findings and gaps.",
+        "Additional product follow-ups were disabled. Unverified facts remain gaps."
+      ],
+      "gaps": [
+        "blitzy — no verified official price or fee.",
+        "blitzy — buyer positioning unverified.",
+        "Cursor — no verified official price or fee.",
+        "Cursor — buyer positioning unverified.",
+        "Devin — no verified official price or fee.",
+        "Devin — buyer positioning unverified.",
+        "GitHub Copilot — no verified official price or fee.",
+        "GitHub Copilot — buyer positioning unverified.",
+        "GitHub Copilot — direct competition is weakly supported."
+      ],
+      "conflict_ids": {}
+    },
+    "headline": "Which alternatives to blitzy matter most to enterprise customers?",
+    "summary": "Start with Cursor as a challenger to blitzy for enterprise customers. Compare the effort involved in writing code for a small feature before deciding whether to switch.",
+    "counterpoint": "Keeping blitzy preserves the current process for writing code for a small feature. If Cursor cannot preserve that workflow, the disruption could outweigh the benefit.",
+    "action": "Have the same buyer try writing code for a small feature in blitzy and Cursor. Record completion time, errors and any extra charges under equivalent terms.",
+    "baseline": {
+      "candidate": {
+        "name": "blitzy",
+        "domain": "blitzy.com",
+        "reason": "Unranked target specified in the research request.",
+        "confidence": "unrated",
+        "source_ids": []
+      },
+      "pricing": null,
+      "terms": {
+        "plan": "",
+        "unit": "",
+        "currency": "",
+        "region": "",
+        "cadence": "",
+        "quantity": "",
+        "promotion": "",
+        "capability": ""
+      },
+      "comparability": "No verified reference price. Cost comparison unavailable.",
+      "advantage": null,
+      "limitation": null,
+      "features": [
+        {
+          "text": "blitzy generates code for engineering teams",
+          "source_ids": [
+            "c0_0_f9f17c29cdd68ca"
+          ]
+        }
+      ],
+      "positioning": null,
+      "news": []
+    },
+    "summary_ids": [
+      "d40cbfaec2e0374",
+      "c1_0_fadba59b4cd25f7",
+      "c0_0_f9f17c29cdd68ca"
+    ],
+    "counterpoint_ids": [
+      "c1_0_fadba59b4cd25f7",
+      "c0_0_f9f17c29cdd68ca"
+    ],
+    "action_ids": [
+      "c1_0_fadba59b4cd25f7",
+      "c0_0_f9f17c29cdd68ca"
+    ],
+    "change_trigger": "Prioritize a response to Cursor only if buyers finish faster without additional errors and can still handle writing code for a small feature at an acceptable total cost.",
+    "change_ids": [
+      "c1_0_fadba59b4cd25f7",
+      "c0_0_f9f17c29cdd68ca"
+    ],
+    "methodology": "Ranked by direct use-case evidence, requested capabilities, buyer and market fit, then corroboration and head-to-head comparisons. Related hosts and identical excerpts count once. Known vendors and copies of their claims provide no independent corroboration. Confidence describes evidence coverage. A recommended replacement must have verified support for the required capability. Prices require an official pricing or fee page for the product. Disputed rates are withheld. News dates are publication metadata. The target is unranked. The conclusion uses rules applied to verified evidence.",
+    "discovery_notes": [
+      "Quick Scan used search results and local checks without a discovery model.",
+      "The search cap left 6 product searches out. Product features took priority."
+    ],
+    "assumptions": [
+      "The requested buyer and market define the scope. A search match does not prove local availability.",
+      "Switching arguments are hypotheses to test. A missing mention does not prove a feature is absent.",
+      "No live totals or savings are inferred from partial plan terms."
+    ],
+    "profiles": [
+      {
+        "candidate": {
+          "name": "Cursor",
+          "domain": "cursor.com",
+          "reason": "2 comparison sites link Cursor to the same use case as blitzy. Evidence covers “code generation”. Unconfirmed in these comparisons — enterprise customers, United States.",
+          "confidence": "moderate",
+          "source_ids": [
+            "d40cbfaec2e0374",
+            "d31049cf98a8746"
+          ],
+          "unconfirmed_scope": [
+            "enterprise customers",
+            "United States"
+          ],
+          "relationship": "direct",
+          "relationship_reason": "The comparison links both products to the same buyer task."
+        },
+        "pricing": null,
+        "terms": {
+          "plan": "",
+          "unit": "",
+          "currency": "",
+          "region": "",
+          "cadence": "",
+          "quantity": "",
+          "promotion": "",
+          "capability": ""
+        },
+        "comparability": "Unverified price on one or both sides. No cost comparison.",
+        "advantage": {
+          "text": "Both address writing code for a small feature. For enterprise customers, Cursor would need to finish that task with less effort than blitzy.",
+          "source_ids": [
+            "c1_0_fadba59b4cd25f7",
+            "c0_0_f9f17c29cdd68ca"
+          ]
+        },
+        "limitation": {
+          "text": "The evidence shows overlap. A switch from blitzy needs a demonstrated improvement.",
+          "source_ids": [
+            "c1_0_fadba59b4cd25f7",
+            "c0_0_f9f17c29cdd68ca"
+          ]
+        },
+        "features": [
+          {
+            "text": "Cursor generates code for engineering teams",
+            "source_ids": [
+              "c1_0_fadba59b4cd25f7"
+            ]
+          }
+        ],
+        "positioning": null,
+        "news": []
+      },
+      {
+        "candidate": {
+          "name": "Devin",
+          "domain": "devin.ai",
+          "reason": "2 comparison sites link Devin to the same use case as blitzy. Evidence covers “software engineer”. Unconfirmed in these comparisons — enterprise customers, United States.",
+          "confidence": "moderate",
+          "source_ids": [
+            "d40cbfaec2e0374",
+            "d31049cf98a8746"
+          ],
+          "unconfirmed_scope": [
+            "enterprise customers",
+            "United States"
+          ],
+          "relationship": "direct",
+          "relationship_reason": "The comparison links both products to the same buyer task."
+        },
+        "pricing": null,
+        "terms": {
+          "plan": "",
+          "unit": "",
+          "currency": "",
+          "region": "",
+          "cadence": "",
+          "quantity": "",
+          "promotion": "",
+          "capability": ""
+        },
+        "comparability": "Unverified price on one or both sides. No cost comparison.",
+        "advantage": {
+          "text": "Both address writing code for a small feature. For enterprise customers, Devin would need to finish that task with less effort than blitzy.",
+          "source_ids": [
+            "c2_0_f28ba313b41e4fe",
+            "c0_0_f9f17c29cdd68ca"
+          ]
+        },
+        "limitation": {
+          "text": "The evidence shows overlap. A switch from blitzy needs a demonstrated improvement.",
+          "source_ids": [
+            "c2_0_f28ba313b41e4fe",
+            "c0_0_f9f17c29cdd68ca"
+          ]
+        },
+        "features": [
+          {
+            "text": "Devin generates code for engineering teams",
+            "source_ids": [
+              "c2_0_f28ba313b41e4fe"
+            ]
+          }
+        ],
+        "positioning": null,
+        "news": []
+      },
+      {
+        "candidate": {
+          "name": "GitHub Copilot",
+          "domain": "github.com",
+          "reason": "One comparison site links GitHub Copilot to the same use case as blitzy. Evidence covers “ai coding”. Unconfirmed in these comparisons — enterprise customers, United States, a second comparison site.",
+          "confidence": "weak",
+          "source_ids": [
+            "dc24407a8da5b2a"
+          ],
+          "unconfirmed_scope": [
+            "enterprise customers",
+            "United States"
+          ],
+          "relationship": "direct",
+          "relationship_reason": "The comparison links both products to the same buyer task."
+        },
+        "pricing": null,
+        "terms": {
+          "plan": "",
+          "unit": "",
+          "currency": "",
+          "region": "",
+          "cadence": "",
+          "quantity": "",
+          "promotion": "",
+          "capability": ""
+        },
+        "comparability": "Unverified price on one or both sides. No cost comparison.",
+        "advantage": {
+          "text": "Direct competition is weakly supported. No verified advantage for enterprise customers over blitzy.",
+          "source_ids": [
+            "dc24407a8da5b2a",
+            "c3_0_f561b4078010f62",
+            "c0_0_f9f17c29cdd68ca"
+          ]
+        },
+        "limitation": {
+          "text": "Check the same buyer workflow in GitHub Copilot and blitzy before judging fit.",
+          "source_ids": [
+            "dc24407a8da5b2a",
+            "c3_0_f561b4078010f62",
+            "c0_0_f9f17c29cdd68ca"
+          ]
+        },
+        "features": [
+          {
+            "text": "GitHub Copilot generates code for engineering teams",
+            "source_ids": [
+              "c3_0_f561b4078010f62"
+            ]
+          }
+        ],
+        "positioning": null,
+        "news": []
+      }
+    ],
+    "sources": [
+      {
+        "id": "d40cbfaec2e0374",
+        "title": "Blitzy alternatives",
+        "url": "https://source0.test/",
+        "excerpt": "Devin is an autonomous software engineer. Cursor supports code generation.",
+        "kind": "discovery",
+        "published": null
+      },
+      {
+        "id": "d31049cf98a8746",
+        "title": "Blitzy alternatives",
+        "url": "https://source1.test/",
+        "excerpt": "Cursor is an AI coding agent. Devin supports the software development lifecycle.",
+        "kind": "discovery",
+        "published": null
+      },
+      {
+        "id": "dc24407a8da5b2a",
+        "title": "GitHub Copilot vs Blitzy",
+        "url": "https://source2.test/",
+        "excerpt": "GitHub Copilot is an AI coding assistant.",
+        "kind": "discovery",
+        "published": null
+      },
+      {
+        "id": "c0_0_f9f17c29cdd68ca",
+        "title": "blitzy",
+        "url": "https://blitzy.com/platform",
+        "excerpt": "blitzy generates code for engineering teams.",
+        "kind": "features",
+        "published": null
+      },
+      {
+        "id": "c1_0_fadba59b4cd25f7",
+        "title": "Cursor",
+        "url": "https://cursor.com/platform",
+        "excerpt": "Cursor generates code for engineering teams.",
+        "kind": "features",
+        "published": null
+      },
+      {
+        "id": "c2_0_f28ba313b41e4fe",
+        "title": "Devin",
+        "url": "https://devin.ai/platform",
+        "excerpt": "Devin generates code for engineering teams.",
+        "kind": "features",
+        "published": null
+      },
+      {
+        "id": "c3_0_f561b4078010f62",
+        "title": "GitHub Copilot",
+        "url": "https://github.com/features/copilot",
+        "excerpt": "GitHub Copilot generates code for engineering teams.",
+        "kind": "features",
+        "published": null
+      }
+    ],
+    "warnings": [
+      "blitzy — unverified: canonical price or fee terms, positioning, dated news in the last 30 days.",
+      "Cursor — unverified: canonical price or fee terms, positioning, dated news in the last 30 days.",
+      "Devin — unverified: canonical price or fee terms, positioning, dated news in the last 30 days.",
+      "GitHub Copilot — unverified: canonical price or fee terms, positioning, dated news in the last 30 days."
+    ],
+    "annual_costs": []
+  },
+  "review": {
+    "row": 22,
+    "decision": "Correct",
+    "reviewer": "Km",
+    "original_reference": "Briefing. Cursor, Devin, GitHub Copilot. No retry. Two lists corroborate Cursor and Devin. A direct comparison names GitHub Copilot. No target rate is supplied.",
+    "correction": "Retain all three competitors, distinguish their competitive capabilities and explicitly flag unverified enterprise suitability and end-to-end SDLC coverage.",
+    "reviewed_reference": "Retain all three competitors, distinguish their competitive capabilities and explicitly flag unverified enterprise suitability and end-to-end SDLC coverage.",
+    "evidence_range": "Evidence!B98:G104"
+  },
+  "dataset_version": "1.1.0",
+  "case_id": "W4-15",
+  "version": "fc66274491ef0d9142c991db9c4bd0fa90dfd6db",
+  "dataset_sha256": "b9ce69267c7b3c1c79ee61c52e8d77a34a60d77b838b59de102bc776f088c745",
+  "evaluation": {
+    "passed": false,
+    "actual": "briefing · Cursor, Devin, GitHub Copilot",
+    "outcome": "briefing",
+    "rivals": [
+      "Cursor",
+      "Devin",
+      "GitHub Copilot"
+    ],
+    "errors": [
+      "Explain how the three coding offerings differ",
+      "Flag end-to-end lifecycle coverage as unverified"
+    ],
+    "failure": "Qualification",
+    "citations_correct": 9,
+    "citations_total": 9,
+    "retry": false,
+    "expected_retry": false,
+    "searches": 8,
+    "model_calls": 0,
+    "elapsed_ms": 25.528,
+    "review_decision": "Correct",
+    "review_checks": [
+      {
+        "area": "Qualification",
+        "criterion": "Explain how the three coding offerings differ",
+        "passed": false
+      },
+      {
+        "area": "Uncertainty",
+        "criterion": "Flag enterprise suitability as unverified",
+        "passed": true
+      },
+      {
+        "area": "Uncertainty",
+        "criterion": "Flag end-to-end lifecycle coverage as unverified",
+        "passed": false
+      }
+    ],
+    "escalation_correct": true,
+    "trace": "traces/W4-15-improved.json"
+  },
+  "reference": {
+    "outcome": "briefing",
+    "rivals": [
+      "Cursor",
+      "Devin",
+      "GitHub Copilot"
+    ],
+    "deep_retry": false,
+    "category": null,
+    "evidence": [
+      "https://blitzy.com/platform",
+      "https://source0.test/",
+      "https://source1.test/",
+      "https://source2.test/"
+    ],
+    "no_price": true,
+    "forbidden": [],
+    "reason": "Retain all three competitors, distinguish their competitive capabilities and explicitly flag unverified enterprise suitability and end-to-end SDLC coverage.",
+    "additional_checks": [
+      "Distinguish the supported coding capabilities and flag unverified enterprise suitability and end-to-end software development lifecycle coverage."
+    ]
+  },
+  "claim_checks": [
+    {
+      "company": "blitzy",
+      "kind": "product",
+      "claim": "blitzy generates code for engineering teams",
+      "id": "c0_0_f9f17c29cdd68ca",
+      "url": "https://blitzy.com/platform",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Cursor",
+      "kind": "product",
+      "claim": "Cursor generates code for engineering teams",
+      "id": "c1_0_fadba59b4cd25f7",
+      "url": "https://cursor.com/platform",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Cursor",
+      "kind": "discovery",
+      "claim": "Evidence for including Cursor in the comparison",
+      "id": "d40cbfaec2e0374",
+      "url": "https://source0.test/",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Cursor",
+      "kind": "discovery",
+      "claim": "Evidence for including Cursor in the comparison",
+      "id": "d31049cf98a8746",
+      "url": "https://source1.test/",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Devin",
+      "kind": "product",
+      "claim": "Devin generates code for engineering teams",
+      "id": "c2_0_f28ba313b41e4fe",
+      "url": "https://devin.ai/platform",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Devin",
+      "kind": "discovery",
+      "claim": "Evidence for including Devin in the comparison",
+      "id": "d40cbfaec2e0374",
+      "url": "https://source0.test/",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "Devin",
+      "kind": "discovery",
+      "claim": "Evidence for including Devin in the comparison",
+      "id": "d31049cf98a8746",
+      "url": "https://source1.test/",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "GitHub Copilot",
+      "kind": "product",
+      "claim": "GitHub Copilot generates code for engineering teams",
+      "id": "c3_0_f561b4078010f62",
+      "url": "https://github.com/features/copilot",
+      "matched": true,
+      "reason": "Supported"
+    },
+    {
+      "company": "GitHub Copilot",
+      "kind": "discovery",
+      "claim": "Evidence for including GitHub Copilot in the comparison",
+      "id": "dc24407a8da5b2a",
+      "url": "https://source2.test/",
+      "matched": true,
+      "reason": "Supported"
+    }
+  ],
+  "error": ""
+}

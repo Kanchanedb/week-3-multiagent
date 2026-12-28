@@ -8,6 +8,22 @@ MarketLens compares one target with up to three competitors. The Competitive Wor
 2. **Why would customers choose them over us?** Compare the target and rivals on product capabilities, pricing terms and positioning. Each competitor has a potential advantage and a limitation to test.
 3. **What is changing, and what should we do about it?** Read dated developments, a counterargument, a specific action and the evidence that would change that decision.
 
+## Week 4 evaluation
+
+[Local build compared with v1.16.0](reports/week4/working-tree/README.md) · [Paired results and traces](reports/week4/working-tree/results.json)
+
+The unreleased build passed 29 of 30 reviewed cases, up from 8. The same offline inputs and scoring criteria produced 21 improvements and no regressions. All three required Deep Research retries succeeded. W4-03 still expects an extra search when the saved request disables follow-ups. A [separate permission test](tests/test_qualification.py) verifies that the last available search goes to the conflicting cancellation filter when enabled.
+
+Run `python -m benchmarks.week4.working_tree` to compare local changes with v1.16.0 in `dist/week4-working-tree/`. The comparison preserves the historical reports and leaves live cost and latency unmeasured.
+
+[Reviewed comparison](reports/week4/v1.1.0/index.html) · [Case failures and methods](reports/week4/v1.1.0/README.md) · [Golden dataset v1.1.0](benchmarks/week4/cases-v1.1.0.json)
+
+The reviewer accepted four reference answers and corrected 26. On the same 30 offline requests, MarketLens v1.13.1 met 4 reviewed expectations and v1.16.0 met 8. The newer release made all 30 escalation decisions correctly. W4-19 lost the cited Windglass product claim. Live latency and cost remain unmeasured.
+
+Run `python -m benchmarks.week4 --reviewed` with project dependencies and the full Git history to write a fresh comparison to `dist/week4-v1.1.0/`. Network access is blocked during scoring. Both releases run against saved or synthetic sources.
+
+The [original study](reports/week4/README.md), [dashboard](reports/week4/index.html), [review workbook](reports/week4/MarketLens-Week-4.xlsx), [notebook](notebooks/week4.ipynb) and [video](reports/week4/MarketLens-Week-4.mp4) use v1.0.0 references. Run `python -m benchmarks.week4` to reproduce those historical results.
+
 ## Try the offline walkthrough
 
 **Should Asana match ClickUp’s price?** The [executed notebook](notebooks/marketlens.ipynb) compares the offer with the regular rate for ten seats, then shows what to test before recommending a discount. You can read the saved outputs on GitHub or run the cells from a local checkout.

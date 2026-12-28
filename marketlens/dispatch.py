@@ -32,7 +32,7 @@ def plan(
             elif blocked or remaining <= 0:
                 reasons.append("Search access or budget was exhausted. Further searches were skipped.")
             else:
-                # Subject order is always target first, then discovery rank.
+                # Assessment prioritizes capability conflicts, preserving subject order within each tier.
                 targets = dict(list(assessment.targets.items())[:remaining])
                 if len(targets) < len(assessment.targets):
                     reasons.append("The remaining search allowance covers only part of the follow-up list.")

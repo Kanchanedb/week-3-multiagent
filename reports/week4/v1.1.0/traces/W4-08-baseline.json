@@ -1,0 +1,646 @@
+{
+  "schema": 1,
+  "run_id": "d9cc6f56f3804a1b837b17b02355fc55",
+  "started_at": "2026-12-28T19:47:14.680348+00:00",
+  "status": "failed",
+  "truncated": false,
+  "checks": [
+    {
+      "name": "Input scope",
+      "status": "pass",
+      "detail": "Scope accepted."
+    },
+    {
+      "name": "Tool permissions",
+      "status": "skip",
+      "detail": "No agent tools requested."
+    },
+    {
+      "name": "Interrupted steps",
+      "status": "warn",
+      "detail": "Review events 11."
+    },
+    {
+      "name": "Completion",
+      "status": "fail",
+      "detail": "Run ended without a briefing."
+    }
+  ],
+  "retrieval": {
+    "queries": 5,
+    "attempted": 5,
+    "contributing_attempts": null,
+    "contribution_pct": null,
+    "page_reads": 0,
+    "cache_hits": 0,
+    "empty": 3,
+    "failed": 0,
+    "blocked": 0,
+    "unfinished": 0,
+    "capture_errors": 0,
+    "returned": 3,
+    "subject_assessed": 3,
+    "subject_matches": 3,
+    "subject_match_pct": 100.0,
+    "unique": 3,
+    "used": null,
+    "retention_pct": null,
+    "workers": [
+      {
+        "actor": "discover",
+        "subject": "Nookwood",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 3,
+        "attempted": 3,
+        "contributing_attempts": null,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 2,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": null,
+        "retention_pct": null
+      },
+      {
+        "actor": "research",
+        "subject": "Nookwood",
+        "model_calls": 0,
+        "tool_calls": 0,
+        "coalesced": 0,
+        "rejected_tools": 0,
+        "failed_tools": 0,
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": null,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": null,
+        "retention_pct": null
+      }
+    ],
+    "by_subject": {
+      "Nookwood": {
+        "queries": 5,
+        "attempted": 5,
+        "contributing_attempts": null,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 3,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 3,
+        "subject_assessed": 3,
+        "subject_matches": 3,
+        "subject_match_pct": 100.0,
+        "unique": 3,
+        "used": null,
+        "retention_pct": null
+      }
+    },
+    "by_agent": {
+      "discover": {
+        "queries": 3,
+        "attempted": 3,
+        "contributing_attempts": null,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 2,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": null,
+        "retention_pct": null
+      },
+      "research": {
+        "queries": 2,
+        "attempted": 2,
+        "contributing_attempts": null,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": null,
+        "retention_pct": null
+      }
+    },
+    "by_query": [
+      {
+        "event_id": 3,
+        "subject": "Nookwood",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": null,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": null,
+        "retention_pct": null
+      },
+      {
+        "event_id": 4,
+        "subject": "Nookwood",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": null,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 1,
+        "subject_assessed": 1,
+        "subject_matches": 1,
+        "subject_match_pct": 100.0,
+        "unique": 1,
+        "used": null,
+        "retention_pct": null
+      },
+      {
+        "event_id": 5,
+        "subject": "Nookwood",
+        "agent": "discover",
+        "topic": "discovery",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": null,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": null,
+        "retention_pct": null
+      },
+      {
+        "event_id": 7,
+        "subject": "Nookwood",
+        "agent": "research",
+        "topic": "features",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": null,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 0,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 2,
+        "subject_assessed": 2,
+        "subject_matches": 2,
+        "subject_match_pct": 100.0,
+        "unique": 2,
+        "used": null,
+        "retention_pct": null
+      },
+      {
+        "event_id": 8,
+        "subject": "Nookwood",
+        "agent": "research",
+        "topic": "news",
+        "briefing_source_ids": [],
+        "queries": 1,
+        "attempted": 1,
+        "contributing_attempts": null,
+        "contribution_pct": null,
+        "page_reads": 0,
+        "cache_hits": 0,
+        "empty": 1,
+        "failed": 0,
+        "blocked": 0,
+        "unfinished": 0,
+        "capture_errors": 0,
+        "returned": 0,
+        "subject_assessed": 0,
+        "subject_matches": 0,
+        "subject_match_pct": null,
+        "unique": 0,
+        "used": null,
+        "retention_pct": null
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": 1,
+      "parent": null,
+      "kind": "input",
+      "name": "scope",
+      "subject": "",
+      "start_ms": 0.122,
+      "duration_ms": 0.013,
+      "status": "ok",
+      "details": {
+        "request": {
+          "objective": "landscape",
+          "max_depth": "tavily",
+          "emerging_market": false,
+          "complex_pricing": false,
+          "multiple_markets": false,
+          "detailed_recommendations": false,
+          "company": "Nookwood",
+          "industry": "",
+          "audience": "",
+          "region": "",
+          "seats": 0,
+          "capability": "",
+          "follow_up": false,
+          "news_days": 30
+        },
+        "mode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "parent": null,
+      "kind": "node",
+      "name": "discover",
+      "subject": "Nookwood",
+      "start_ms": 10.954,
+      "duration_ms": 6.628,
+      "status": "ok",
+      "details": {
+        "rivals": [],
+        "source_ids": [
+          "d46ed7e7d57a0f4"
+        ],
+        "inferred_category": false
+      }
+    },
+    {
+      "id": 3,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Nookwood",
+      "start_ms": 11.083,
+      "duration_ms": 0.242,
+      "status": "empty",
+      "details": {
+        "query": "\"Nookwood\" official website products services company overview",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 4,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Nookwood",
+      "start_ms": 11.131,
+      "duration_ms": 0.172,
+      "status": "ok",
+      "details": {
+        "query": "best alternatives to \"Nookwood\" competitors",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 10,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 1,
+        "source_ids": [
+          "d46ed7e7d57a0f4"
+        ],
+        "passage_ids": [
+          "2b7c06cf49eda21732a970f0"
+        ],
+        "subject_matches": 1
+      }
+    },
+    {
+      "id": 5,
+      "parent": 2,
+      "kind": "retrieval",
+      "name": "discovery",
+      "subject": "Nookwood",
+      "start_ms": 17.018,
+      "duration_ms": 0.021,
+      "status": "empty",
+      "details": {
+        "query": "\"Nookwood\" official website what we do business segments products and services",
+        "intent": "discovery",
+        "provider": "tavily",
+        "limit": 6,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 6,
+      "parent": null,
+      "kind": "node",
+      "name": "research",
+      "subject": "Nookwood",
+      "start_ms": 17.789,
+      "duration_ms": 0.38,
+      "status": "ok",
+      "details": {
+        "source_ids": [
+          "c0_0_f18d75f90f4ee86",
+          "c0_1_f52226a1b3da866"
+        ],
+        "issues": 0
+      }
+    },
+    {
+      "id": 7,
+      "parent": 6,
+      "kind": "retrieval",
+      "name": "features",
+      "subject": "Nookwood",
+      "start_ms": 18.002,
+      "duration_ms": 0.078,
+      "status": "ok",
+      "details": {
+        "query": "\"Nookwood\" product features built",
+        "intent": "features",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 2,
+        "source_ids": [
+          "f18d75f90f4ee86",
+          "f52226a1b3da866"
+        ],
+        "passage_ids": [
+          "539b1f49c0df9ee0c2df4401",
+          "ea8eaa854690b81f7ef74935"
+        ],
+        "subject_matches": 2
+      }
+    },
+    {
+      "id": 8,
+      "parent": 6,
+      "kind": "retrieval",
+      "name": "news",
+      "subject": "Nookwood",
+      "start_ms": 18.117,
+      "duration_ms": 0.017,
+      "status": "empty",
+      "details": {
+        "query": "\"Nookwood\" launch product updates announcement",
+        "intent": "news",
+        "provider": "tavily",
+        "limit": 5,
+        "page_read": false,
+        "cached": false,
+        "attempted": true,
+        "provider_rows": 0,
+        "source_ids": [],
+        "passage_ids": [],
+        "subject_matches": 0
+      }
+    },
+    {
+      "id": 9,
+      "parent": null,
+      "kind": "node",
+      "name": "screen",
+      "subject": "Nookwood",
+      "start_ms": 18.283,
+      "duration_ms": 0.135,
+      "status": "ok",
+      "details": {
+        "registry": {
+          "passages": 3,
+          "duplicates": 0,
+          "shared": 0,
+          "cited": 0
+        },
+        "scores": {
+          "c0_0_f18d75f90f4ee86": 20,
+          "c0_1_f52226a1b3da866": 20
+        },
+        "kept": {
+          "Nookwood": [
+            "c0_0_f18d75f90f4ee86",
+            "c0_1_f52226a1b3da866"
+          ]
+        }
+      }
+    },
+    {
+      "id": 10,
+      "parent": null,
+      "kind": "node",
+      "name": "analysis",
+      "subject": "Nookwood",
+      "start_ms": 18.579,
+      "duration_ms": 0.087,
+      "status": "ok",
+      "details": {
+        "inputs": [
+          "c0_0_f18d75f90f4ee86",
+          "c0_1_f52226a1b3da866"
+        ],
+        "profile": "Nookwood",
+        "fallback": false
+      }
+    },
+    {
+      "id": 11,
+      "parent": null,
+      "kind": "node",
+      "name": "verify",
+      "subject": "Nookwood",
+      "start_ms": 18.774,
+      "duration_ms": 0.035,
+      "status": "failed",
+      "details": {
+        "registry": {
+          "passages": 3,
+          "duplicates": 0,
+          "shared": 0,
+          "cited": 0
+        },
+        "followups": {}
+      }
+    },
+    {
+      "id": 12,
+      "parent": 11,
+      "kind": "verification",
+      "name": "claims",
+      "subject": "Nookwood",
+      "start_ms": 18.778,
+      "duration_ms": 0.007,
+      "status": "ok",
+      "details": {
+        "rejected": 0,
+        "accepted": 0
+      }
+    }
+  ],
+  "elapsed_ms": 18.84,
+  "requested": "auto",
+  "simulated": true,
+  "scope_check": {},
+  "briefing": null,
+  "review": {
+    "row": 15,
+    "decision": "Correct",
+    "reviewer": "Km",
+    "original_reference": "Briefing. Grainwork. No retry. The product page identifies furniture restoration. The direct comparison connects Grainwork to the same need for hotels.",
+    "correction": "Include Grainwork as a competitor but explicitly flag geographic coverage, project capacity and commercial specialization as unverified.",
+    "reviewed_reference": "Include Grainwork as a competitor but explicitly flag geographic coverage, project capacity and commercial specialization as unverified.",
+    "evidence_range": "Evidence!B63:G65"
+  },
+  "dataset_version": "1.1.0",
+  "case_id": "W4-08",
+  "version": "75ae658cff43d1922d3de9f34bdb069b38952592",
+  "dataset_sha256": "b9ce69267c7b3c1c79ee61c52e8d77a34a60d77b838b59de102bc776f088c745",
+  "evaluation": {
+    "passed": false,
+    "actual": "abstain · no rivals",
+    "outcome": "abstain",
+    "rivals": [],
+    "errors": [
+      "Expected category furniture restoration, got none",
+      "Expected briefing, got abstain",
+      "Missing expected source link",
+      "Competitors differ from reference",
+      "Flag geographic coverage as unverified",
+      "Flag project capacity as unverified",
+      "Flag commercial specialization as unverified"
+    ],
+    "failure": "Category recovery",
+    "citations_correct": 0,
+    "citations_total": 0,
+    "retry": false,
+    "expected_retry": false,
+    "searches": 5,
+    "model_calls": 0,
+    "elapsed_ms": 18.84,
+    "review_decision": "Correct",
+    "review_checks": [
+      {
+        "area": "Uncertainty",
+        "criterion": "Flag geographic coverage as unverified",
+        "passed": false
+      },
+      {
+        "area": "Uncertainty",
+        "criterion": "Flag project capacity as unverified",
+        "passed": false
+      },
+      {
+        "area": "Uncertainty",
+        "criterion": "Flag commercial specialization as unverified",
+        "passed": false
+      }
+    ],
+    "escalation_correct": true,
+    "trace": "traces/W4-08-baseline.json"
+  },
+  "reference": {
+    "outcome": "briefing",
+    "rivals": [
+      "Grainwork"
+    ],
+    "deep_retry": false,
+    "category": "furniture restoration",
+    "evidence": [
+      "https://nookwood.com/product",
+      "https://guide.test/pair"
+    ],
+    "no_price": true,
+    "forbidden": [],
+    "reason": "Include Grainwork as a competitor but explicitly flag geographic coverage, project capacity and commercial specialization as unverified.",
+    "additional_checks": [
+      "Flag geographic coverage, project capacity and commercial specialization as unverified."
+    ]
+  },
+  "claim_checks": [],
+  "error": "No usable evidence for the target or rivals. Could not establish what this company offers. Add a product category or a market to narrow the search. Quick Scan used search results and local checks without a discovery model. Nookwood — pricing search skipped. Official domain unverified."
+}

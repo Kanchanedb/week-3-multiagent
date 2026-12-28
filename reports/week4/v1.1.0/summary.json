@@ -1,0 +1,394 @@
+{
+  "baseline": {
+    "passed": 4,
+    "matches": 136,
+    "claims": 136,
+    "decisions": 27,
+    "searches": 217,
+    "mean_searches": 7.23,
+    "model_calls": 7,
+    "p95_ms": 27.27,
+    "outcomes": {
+      "briefing": 11,
+      "abstain": 10,
+      "partial": 9
+    },
+    "retry_required": 3,
+    "retry_correct": 0,
+    "failed_cases": [
+      "W4-01",
+      "W4-02",
+      "W4-03",
+      "W4-04",
+      "W4-05",
+      "W4-06",
+      "W4-07",
+      "W4-08",
+      "W4-09",
+      "W4-10",
+      "W4-11",
+      "W4-12",
+      "W4-13",
+      "W4-14",
+      "W4-15",
+      "W4-17",
+      "W4-20",
+      "W4-21",
+      "W4-23",
+      "W4-24",
+      "W4-25",
+      "W4-26",
+      "W4-27",
+      "W4-28",
+      "W4-29",
+      "W4-30"
+    ],
+    "reviewed_checks": 69,
+    "scenarios": {
+      "happy": 0,
+      "edge": 4,
+      "known_failure": 0,
+      "adversarial": 0
+    },
+    "failure_groups": {
+      "Capability": 1,
+      "Qualification": 3,
+      "Verification": 1,
+      "Category recovery": 7,
+      "Uncertainty": 1,
+      "Scope": 3,
+      "Positioning": 1,
+      "Identity": 1,
+      "Evidence recovery": 3,
+      "Discovery retry": 3,
+      "Diagnostics": 2
+    },
+    "metrics": {
+      "research_correctness": {
+        "value": 0.13333333333333333,
+        "numerator": 4,
+        "denominator": 30,
+        "status": "fail",
+        "operator": ">=",
+        "threshold": 0.85
+      },
+      "citation_accuracy": {
+        "value": 1.0,
+        "numerator": 136,
+        "denominator": 136,
+        "status": "pass",
+        "operator": ">=",
+        "threshold": 0.95
+      },
+      "correct_agent_escalation": {
+        "value": 0.9,
+        "numerator": 27,
+        "denominator": 30,
+        "status": "fail",
+        "operator": "==",
+        "threshold": 1
+      },
+      "p95_latency": {
+        "value": null,
+        "numerator": null,
+        "denominator": null,
+        "status": "unmeasured",
+        "operator": "<=",
+        "threshold": 120
+      },
+      "average_live_research_cost": {
+        "value": null,
+        "numerator": null,
+        "denominator": null,
+        "status": "unmeasured",
+        "operator": "<=",
+        "threshold": 0.15
+      }
+    }
+  },
+  "improved": {
+    "passed": 8,
+    "matches": 171,
+    "claims": 172,
+    "decisions": 30,
+    "searches": 252,
+    "mean_searches": 8.4,
+    "model_calls": 16,
+    "p95_ms": 36.36,
+    "outcomes": {
+      "briefing": 20,
+      "abstain": 3,
+      "partial": 7
+    },
+    "retry_required": 3,
+    "retry_correct": 3,
+    "failed_cases": [
+      "W4-01",
+      "W4-02",
+      "W4-03",
+      "W4-04",
+      "W4-05",
+      "W4-06",
+      "W4-07",
+      "W4-08",
+      "W4-09",
+      "W4-10",
+      "W4-11",
+      "W4-12",
+      "W4-13",
+      "W4-14",
+      "W4-15",
+      "W4-17",
+      "W4-19",
+      "W4-21",
+      "W4-24",
+      "W4-26",
+      "W4-29",
+      "W4-30"
+    ],
+    "reviewed_checks": 70,
+    "scenarios": {
+      "happy": 0,
+      "edge": 5,
+      "known_failure": 3,
+      "adversarial": 0
+    },
+    "failure_groups": {
+      "Capability": 1,
+      "Qualification": 3,
+      "Verification": 1,
+      "Scope": 4,
+      "Uncertainty": 5,
+      "Shortlist": 2,
+      "Positioning": 1,
+      "Identity": 1,
+      "Evidence recovery": 2,
+      "Diagnostics": 2
+    },
+    "metrics": {
+      "research_correctness": {
+        "value": 0.26666666666666666,
+        "numerator": 8,
+        "denominator": 30,
+        "status": "fail",
+        "operator": ">=",
+        "threshold": 0.85
+      },
+      "citation_accuracy": {
+        "value": 0.9941860465116279,
+        "numerator": 171,
+        "denominator": 172,
+        "status": "pass",
+        "operator": ">=",
+        "threshold": 0.95
+      },
+      "correct_agent_escalation": {
+        "value": 1.0,
+        "numerator": 30,
+        "denominator": 30,
+        "status": "pass",
+        "operator": "==",
+        "threshold": 1
+      },
+      "p95_latency": {
+        "value": null,
+        "numerator": null,
+        "denominator": null,
+        "status": "unmeasured",
+        "operator": "<=",
+        "threshold": 120
+      },
+      "average_live_research_cost": {
+        "value": null,
+        "numerator": null,
+        "denominator": null,
+        "status": "unmeasured",
+        "operator": "<=",
+        "threshold": 0.15
+      }
+    }
+  },
+  "wins": [
+    "W4-20",
+    "W4-23",
+    "W4-25",
+    "W4-27",
+    "W4-28"
+  ],
+  "regressions": [
+    "W4-19"
+  ],
+  "failures": {
+    "Category recovery": {
+      "count": 7,
+      "cases": [
+        "W4-04",
+        "W4-05",
+        "W4-06",
+        "W4-07",
+        "W4-08",
+        "W4-09",
+        "W4-28"
+      ],
+      "searches": [
+        36,
+        56
+      ],
+      "models": [
+        0,
+        0
+      ]
+    },
+    "Qualification": {
+      "count": 3,
+      "cases": [
+        "W4-02",
+        "W4-15",
+        "W4-21"
+      ],
+      "searches": [
+        29,
+        29
+      ],
+      "models": [
+        0,
+        0
+      ]
+    },
+    "Scope": {
+      "count": 3,
+      "cases": [
+        "W4-11",
+        "W4-12",
+        "W4-13"
+      ],
+      "searches": [
+        24,
+        24
+      ],
+      "models": [
+        0,
+        0
+      ]
+    },
+    "Evidence recovery": {
+      "count": 3,
+      "cases": [
+        "W4-20",
+        "W4-24",
+        "W4-27"
+      ],
+      "searches": [
+        19,
+        22
+      ],
+      "models": [
+        2,
+        2
+      ]
+    },
+    "Discovery retry": {
+      "count": 3,
+      "cases": [
+        "W4-23",
+        "W4-25",
+        "W4-26"
+      ],
+      "searches": [
+        21,
+        32
+      ],
+      "models": [
+        3,
+        12
+      ]
+    },
+    "Diagnostics": {
+      "count": 2,
+      "cases": [
+        "W4-29",
+        "W4-30"
+      ],
+      "searches": [
+        12,
+        12
+      ],
+      "models": [
+        1,
+        1
+      ]
+    },
+    "Capability": {
+      "count": 1,
+      "cases": [
+        "W4-01"
+      ],
+      "searches": [
+        14,
+        14
+      ],
+      "models": [
+        0,
+        0
+      ]
+    },
+    "Verification": {
+      "count": 1,
+      "cases": [
+        "W4-03"
+      ],
+      "searches": [
+        14,
+        14
+      ],
+      "models": [
+        0,
+        0
+      ]
+    },
+    "Uncertainty": {
+      "count": 1,
+      "cases": [
+        "W4-10"
+      ],
+      "searches": [
+        8,
+        8
+      ],
+      "models": [
+        0,
+        0
+      ]
+    },
+    "Positioning": {
+      "count": 1,
+      "cases": [
+        "W4-14"
+      ],
+      "searches": [
+        8,
+        8
+      ],
+      "models": [
+        0,
+        0
+      ]
+    },
+    "Identity": {
+      "count": 1,
+      "cases": [
+        "W4-17"
+      ],
+      "searches": [
+        2,
+        2
+      ],
+      "models": [
+        0,
+        0
+      ]
+    }
+  },
+  "dataset_version": "1.1.0",
+  "dataset_sha256": "b9ce69267c7b3c1c79ee61c52e8d77a34a60d77b838b59de102bc776f088c745"
+}
