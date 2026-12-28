@@ -55,6 +55,58 @@ class CompanyDiscoveryTests(TestCase):
             self.assertFalse(valid_rival_name(name, "Windglass"))
         self.assertTrue(valid_rival_name("Northline Company", "Windglass"))
 
+    def test_reported_categories_and_feature_labels_are_not_rivals(self):
+        req = ResearchRequest(
+            company="Asana", industry="project management software", capability="Gantt charts"
+        )
+        for label in ("Project Management", "Gantt Chart", "Gantt Charts", "Task Management"):
+            with self.subTest(label=label):
+                p = page("chart", f"Asana vs {label}", f"{label} includes project management features.")
+                self.assertFalse(_rank(req, [p]))
+        for label in ("Team Scheduling", "Shift Swap", "Shift Swaps"):
+            other = ResearchRequest(
+                company="Willow", industry="team scheduling platform", capability="Shift swaps"
+            )
+            self.assertFalse(valid_rival_name(label, other.company, scope=other))
+        for name in ("GanttProject", "GanttPRO", "Core Systems", "Northline Project Management"):
+            self.assertTrue(valid_rival_name(name, req.company, scope=req))
+
+    def test_feature_matrix_is_not_a_directory_even_with_a_planner_proposal(self):
+        req = ResearchRequest(company="EDB", industry="Enterprise PostgreSQL database")
+        pages = [
+            page(
+                key,
+                "EDB alternatives",
+                f"| {header} | EnterpriseDB | Another vendor |\n"
+                "|---|---|---|\n| Core | PostgreSQL | Postgres extensions |\n"
+                f"| Rollout Window | PostgreSQL support for {key} | PostgreSQL migrations |\n"
+                "\n| Vendor | Service |\n|---|---|\n"
+                f"| Core Systems | Managed PostgreSQL for {key} |",
+            )
+            for key, header in [("guide", "Parameters"), ("catalog", "")]
+        ]
+        names = _names(req.company, pages)
+        self.assertNotIn("Rollout Window", names)
+        self.assertNotIn("Core", names)
+        self.assertIn("Core Systems", names)
+        plan = DiscoveryPlan(
+            topics=[],
+            proposals=[
+                Proposal(
+                    name=label,
+                    source_ids=["guide", "catalog"],
+                    task_terms=["PostgreSQL"],
+                    relationship="direct",
+                )
+                for label in ["Core", "Rollout Window"]
+            ],
+        )
+        self.assertEqual([c.name for c in _rank(req, pages, plan)], ["Core Systems"])
+
+    def test_numbered_headings_identify_the_brand_and_preserve_digits_in_real_names(self):
+        p = page("list", "Windglass alternatives", "### 1. Northline\n### 2.2 Redstone\n### 1Password")
+        self.assertCountEqual(_names("Windglass", [p]), ["Northline", "Redstone", "1Password"])
+
     def test_ordinary_descriptions_cannot_corroborate_a_heading_or_model_guess(self):
         pages = [
             page(k, "Windglass competitors", f"{vendor} is an energy technology company near the coast.")

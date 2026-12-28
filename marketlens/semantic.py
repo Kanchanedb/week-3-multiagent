@@ -323,7 +323,7 @@ def prepare_review(
     for proposal in plan.proposals:
         name = canonical_product(proposal.name)
         if (
-            not valid_rival_name(name, scope.company)
+            not valid_rival_name(name, scope.company, scope=scope)
             or entity_key(name) in excluded
             or any(_same_listing(name, r.name) for r in rivals)
             or (domain_for(name) and domain_for(name) in sites)

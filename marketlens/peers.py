@@ -112,7 +112,7 @@ def market_peers(
             if (
                 key in names
                 or len(key) < 2
-                or not valid_rival_name(name, target.name)
+                or not valid_rival_name(name, target.name, scope=req)
                 or _STOP.search(name)
                 or _NON_PRODUCT.fullmatch(name)
                 or not any(c.isupper() or c.isdigit() for c in name)

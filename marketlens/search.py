@@ -163,11 +163,16 @@ _NON_PRODUCT = re.compile(
     r"Postgres(?:QL)?|SQL|Fabric|RDS|Aurora|Analytics|Data (?:Platform|Warehouse|Lakehouse)|"
     r"Database|Performance|Platform|Products?|Name|Overview|Security|Support|Use Cases?|Learn More|"
     r"Key Differences|Summary|Verdict|Benefits|Limitations|.* (?:Providers|Vendors|Platforms)|"
+    r"Core|Costs?|Price|Licensing|Maintenance|Integrations?|Freemium|Conclusion|Compare|"
+    r"(?:Project|Task|Resource) Management|Gantt Charts?|Time Tracking|Workflow Automation|"
     r"AWS|Azure|Google Cloud|AI|Code (?:Generation|Review|Completion)|Coding Agents?|"
     r"Key Takeaways|More|Execution Model|Pricing Details|Services?|(?:Customer|Professional|Managed) Services|[A-Z ]* (?:Tools?|Platforms?|Agents?|Assistants?))",
     re.I,
 )
-_TABLE_HEADER = re.compile(r"(?m)^[ \t]*\|[^\n]+\|[ \t]*\n(?=[ \t]*\|[ \t]*:?-{3,}:?[ \t]*\|)")
+_TABLE_RULE = re.compile(r"^\s*\|\s*:?-{3,}:?\s*\|")
+_ATTRIBUTE_HEADER = re.compile(
+    r"features?|parameters?|criteria|attributes?|capabilities|dimensions?|metrics?|aspects?", re.I
+)
 
 
 def _mentions(name: str, text: str) -> bool:
@@ -189,7 +194,17 @@ def domain_for(name: str) -> str:
     return _DOMAINS.get(_KNOWN_NAMES.get(key, ""), "")
 
 
-def valid_rival_name(name: str, target: str = "") -> bool:
+def _scope_label(name: str, scope: ResearchRequest) -> bool:
+    """Reject a category or requested feature masquerading as a product name."""
+
+    def key(text: str) -> str:
+        text = re.sub(r"\s+(?:software|platforms?|tools?|solutions?)$", "", text, flags=re.I)
+        return _product_key(text).removesuffix("s")
+
+    return key(name) in {key(term) for term in (scope.industry, scope.capability) if term}
+
+
+def valid_rival_name(name: str, target: str = "", *, scope: ResearchRequest | None = None) -> bool:
     """Reject headings, the target's aliases and its own branded extensions."""
     name = canonical_product(name)
     if not company_label(name):
@@ -203,7 +218,40 @@ def valid_rival_name(name: str, target: str = "") -> bool:
         brand = brand_name(target)
         if product_pattern(brand).match(name) or product_pattern(name).match(brand):
             return False
-    return known or not (_NON_PRODUCT.fullmatch(name) or _STOP.search(name.removesuffix(" AI")))
+    return known or not (
+        _NON_PRODUCT.fullmatch(name)
+        or _STOP.search(name.removesuffix(" AI"))
+        or (scope is not None and _scope_label(name, scope))
+    )
+
+
+def _candidate_excerpt(target: str, excerpt: str) -> str:
+    """A feature matrix lists attributes down the left and rival names across the top."""
+    if "|" not in excerpt:
+        return excerpt
+    lines = excerpt.splitlines()
+    matrix = False
+    for index, line in enumerate(lines):
+        row = line.strip()
+        if not row.startswith("|"):
+            matrix = False
+            continue
+        if index + 1 < len(lines) and _TABLE_RULE.match(lines[index + 1]):
+            first, _, rest = row[1:].partition("|")
+            field = first.strip(" *")
+            matrix = bool(
+                _ATTRIBUTE_HEADER.fullmatch(field)
+                or (
+                    not re.fullmatch(r"product|company|vendor|supplier|competitor|name", field, re.I)
+                    and product_pattern(target).search(rest)
+                )
+            )
+            lines[index] = ""
+        elif matrix:
+            # Keep the other cells for known product mentions, but never
+            # promote a feature or a value cell to a supplier row.
+            lines[index] = "| | " + row[1:].partition("|")[2]
+    return "\n".join(lines)
 
 
 def _names(target: str, pages: list[Source]) -> list[str]:
@@ -219,7 +267,7 @@ def _names(target: str, pages: list[Source]) -> list[str]:
 
     # The directory can normalize a mention but never introduce an unseen name.
     # Table headers describe the columns. Only the rows can introduce suppliers.
-    texts = [without_listings(p.title + "\n" + _TABLE_HEADER.sub("", p.excerpt)) for p in pages]
+    texts = [without_listings(p.title + "\n" + _candidate_excerpt(target, p.excerpt)) for p in pages]
     text = "\n".join(texts)
     names = {
         key: name
@@ -259,7 +307,7 @@ def _names(target: str, pages: list[Source]) -> list[str]:
                 start, end = match.span(1)
                 if any(left < end and start < right for left, right in aliases):
                     continue
-                name = match[1].strip(".- ")
+                name = re.sub(r"^\d+(?:[.)-]|\.\d+)? +", "", match[1].strip(".- "))
                 core = name.removesuffix(" AI")
                 if (
                     2 <= len(name) <= 40
@@ -544,7 +592,10 @@ def _match(
     alternate_task: str = "",
 ) -> _Match | None:
     # Evaluate the candidate's own clauses, not every word on a multi-product page.
-    title, body = without_listings(page.title), without_listings(page.excerpt)
+    title = without_listings(page.title)
+    # A planner may suggest an attribute even if local extraction skipped it.
+    # Only compare text that can describe products, including actual supplier rows.
+    body = without_listings(_candidate_excerpt(req.company, page.excerpt))
     # Some publishers shorten monday.com to Monday in head-to-head titles only.
     named = product_pattern(name).search(title) is not None or (
         name == "monday.com" and _mentions("Monday", title)
@@ -1021,7 +1072,7 @@ def _rank(
         if (
             entity_key(name) in excluded
             or name.upper() in short_forms
-            or not valid_rival_name(name, req.company)
+            or not valid_rival_name(name, req.company, scope=req)
         ):
             reject(
                 name,
@@ -1223,7 +1274,7 @@ def comparison_lead(req: ResearchRequest, pages: list[Source]) -> tuple[str, lis
     best_score = (0, 0)
     for label in list(dict.fromkeys(headers + _names(brand, items)))[:48]:
         if (
-            not valid_rival_name(label, brand)
+            not valid_rival_name(label, brand, scope=req)
             or entity_key(label) in aliases
             or not re.fullmatch(r"[^\W\d_][\w&.'’-]*(?: [\w&.'’-]+){0,2}", label)
             or _OPERATOR.search(label)

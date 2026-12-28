@@ -129,6 +129,41 @@ class LiveCaseTests(TestCase):
         self.assertEqual(symbol["decision"], "Rejected")
         self.assertIn("issuer alias", symbol["reason"])
 
+    def competing_lines(self):
+        self.profiles[1]["content"] = (
+            "Northgate provides security solutions, including endpoint security, cloud security, and identity management."
+        )
+        self.lists[0]["content"] += "\nMarket focus includes cloud security."
+        self.lists[1]["content"] += "\nMarket focus includes endpoint security."
+        self.lists.append(
+            row("guide", "Northgate competitors", "Aster and other firms. A guide to endpoint security.")
+        )
+
+    def test_stronger_topic_can_guide_one_query_without_changing_budget(self):
+        self.competing_lines()
+        result = self.run_case()
+        self.assertEqual(result["candidates"], ["Aster"], result)
+        self.assertLessEqual(result["searches"], 8)
+        self.assertEqual(result["model_calls"], 0)
+        details = next(e["details"] for e in self.read("trace.json")["events"] if e["name"] == "discover")
+        self.assertEqual(details["comparison_topic_counts"], {"Endpoint Security": 2, "Cloud Security": 1})
+        self.assertEqual(details["pair_check"]["topic"], "Endpoint Security")
+        self.assertEqual(sum(' vs "Aster"' in c.kwargs["query"] for c in self.search.call_args_list), 1)
+
+    def test_more_mentions_without_comparison_evidence_cannot_qualify_a_rival(self):
+        self.competing_lines()
+        self.pair.clear()
+        result = self.run_case()
+        self.assertTrue(any(' vs "Aster"' in c.kwargs["query"] for c in self.search.call_args_list))
+        self.assertFalse(result["candidates"] or result["category"])
+
+    def test_syndication_cannot_break_a_category_tie(self):
+        self.competing_lines()
+        self.lists[2]["content"] = self.lists[1]["content"]
+        result = self.run_case()
+        self.assertFalse(result["candidates"] or result["category"])
+        self.assertFalse(any(' vs "Aster"' in c.kwargs["query"] for c in self.search.call_args_list))
+
     def test_unrelated_tied_categories_still_require_evidence(self):
         self.profiles[1]["content"] = (
             "Northgate provides security solutions, including endpoint security, cloud security, and identity management."

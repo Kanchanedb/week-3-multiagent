@@ -66,6 +66,19 @@ def _needs_help(rivals: list[Candidate]) -> bool:
     return not matches or (len(matches) == 1 and bool(matches[0].unconfirmed_scope))
 
 
+def _comparison_hint(offers: tuple[str, ...], independent: list[Source], *, tied: bool) -> str:
+    """Use publisher coverage only to choose a query. Ranking still requires new evidence."""
+    counts = {
+        topic: sum(bool(literal_topic(topic, page.excerpt)) for page in independent) for topic in offers
+    }
+    if tied:
+        active_details()["comparison_topic_counts"] = counts
+    ranked = sorted((topic for topic in counts if counts[topic]), key=counts.__getitem__, reverse=True)
+    if not ranked or (tied and len(ranked) > 1 and counts[ranked[0]] == counts[ranked[1]]):
+        return ""
+    return " ".join(ranked[0].replace("&", " and ").split())
+
+
 def improve_discovery(
     provider: WebResearch,
     req: ResearchRequest,
@@ -241,17 +254,10 @@ def improve_discovery(
         tied = profile.unresolved_offerings
         if not req.industry:
             offers = tied or tuple(topic for p in pages.values() for topic in profile_topics(req.company, p))
-            # A term shared with one of the peer pages can guide the search.
-            # With competing business lines, abstain unless that hint is unique.
-            overlaps = {
-                topic.casefold(): topic
-                for topic in offers
-                if any(literal_topic(topic, pages[i].excerpt) for i in links)
-            }
             if tied:
                 active_details()["competing_categories"] = list(tied)
-            if len(overlaps) == 1 or not tied:
-                hint = next(iter(overlaps.values()), "")
+            # comparison_lead already grouped copied pages and related publishers.
+            hint = _comparison_hint(offers, [pages[i] for i in links], tied=bool(tied))
         if hint or not tied:
             active_details()["pair_check"] = {
                 "name": peer,
