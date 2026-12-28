@@ -6,6 +6,7 @@ from hashlib import sha256
 
 from .models import Briefing, Source
 from .products import product_pattern
+from .trajectory import active_trace
 
 
 def _passage(page: Source) -> str:
@@ -22,6 +23,8 @@ def capture(data: dict, subject: str, pages: list[Source]) -> None:
     try:
         data["source_ids"] = [p.id for p in pages]
         data["passage_ids"] = [_passage(p) for p in pages]
+        if trace := active_trace():
+            trace.remember_evidence(data["passage_ids"], pages)
         if subject:
             pattern = product_pattern(subject)
             data["subject_matches"] = sum(bool(pattern.search(f"{p.title} {p.excerpt}")) for p in pages)

@@ -11,9 +11,19 @@ from .models import Candidate, Claim, Depth, ResearchRequest, Source
 from .peers import market_peers
 from .products import brand_name, product_pattern
 from .qualification import qualify_relationships
-from .search import ContextResearch, WebResearch, _comparisons, _rank, _sector, discovery_view, keep_discovery
+from .search import (
+    ContextResearch,
+    WebResearch,
+    _comparisons,
+    _rank,
+    _sector,
+    comparison_lead,
+    discovery_view,
+    keep_discovery,
+)
 from .semantic import ReviewRequest, ReviewScreen, SemanticReview, accepted_matches, prepare_review
-from .target import offering_hint, resolve_target
+from .target import offering_hint, profile_topics, resolve_target
+from .trajectory import active_details
 from .vocabulary import literal_topic, task_phrase, usable_topic
 
 Planner = Callable[[ResearchRequest, list[Source]], DiscoveryPlan | None]
@@ -216,6 +226,46 @@ def improve_discovery(
             )
         return len(target.source_ids) >= 2 and req.industry == profile.category
 
+    # In name-only Quick Scans a broad list often mentions the same peer
+    # without explaining the shared task. Use an existing discovery slot to
+    # look up the pair. Never rank from frequency or a search hint alone.
+    if (
+        ceiling == "tavily"
+        and available()
+        and not submitted.industry
+        and not rivals
+        and (lead := comparison_lead(req, list(pages.values())))
+    ):
+        peer, links = lead
+        hint = ""
+        tied = profile.unresolved_offerings
+        if not req.industry:
+            offers = tied or tuple(topic for p in pages.values() for topic in profile_topics(req.company, p))
+            # A term shared with one of the peer pages can guide the search.
+            # With competing business lines, abstain unless that hint is unique.
+            overlaps = {
+                topic.casefold(): topic
+                for topic in offers
+                if any(literal_topic(topic, pages[i].excerpt) for i in links)
+            }
+            if tied:
+                active_details()["competing_categories"] = list(tied)
+            if len(overlaps) == 1 or not tied:
+                hint = next(iter(overlaps.values()), "")
+        if hint or not tied:
+            active_details()["pair_check"] = {
+                "name": peer,
+                "source_ids": links,
+                "topic": req.industry or hint,
+            }
+            collect(partial(provider.corroborate, req, hint, peer))
+            profile = resolve()
+            target = profile.company
+            req = scoped(profile.category)
+            rivals = _rank(
+                req, list(pages.values()), vendor_domains=(target.domain,) if target.domain else ()
+            )
+
     # Give the planner a chance to read comparisons for a newly established
     # offering, even when the original name search returned none.
     early_comparison = False
@@ -405,7 +455,14 @@ def improve_discovery(
         proposed = rank() if shortlist is None else shortlist
         looked_up = [provider.confirm_company(c, final) for c in proposed]
         domains = tuple(c.domain for c in [target, *looked_up] if c.domain)
-        return final, domains, _rank(req, final, plan, domains)
+        rejected: list[dict] = []
+        result = _rank(req, final, plan, domains, decisions=rejected)
+        active_details().update(
+            category=req.industry,
+            category_source_ids=target.source_ids or target.domain_source_ids,
+            comparison_rejections=rejected,
+        )
+        return final, domains, result
 
     final_pages, sites, rivals = finalize_ranking(rivals)
     reviewed: tuple[str, ...] = ()
@@ -459,7 +516,15 @@ def improve_discovery(
         leads.clear()
         # Try existing evidence before authorizing another paid discovery search.
         if (explored_market or not rivals) and len(rivals) < 3 and can_search_market():
-            options = market_peers(req, target, final_pages, rivals, reviewed=reviewed, leads=leads)
+            options = market_peers(
+                req,
+                target,
+                final_pages,
+                rivals,
+                reviewed=reviewed,
+                leads=leads,
+                rejections=active_details().get("comparison_rejections"),
+            )
             if options:
                 rivals.extend(options)
                 notes.append(

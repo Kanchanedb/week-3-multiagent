@@ -12,7 +12,7 @@ from time import perf_counter_ns
 from typing import Any, Self
 from uuid import uuid4
 
-from .models import DEPTHS, Briefing, ResearchRequest
+from .models import DEPTHS, Briefing, ResearchRequest, Source
 
 _active: ContextVar["Trajectory | None"] = ContextVar("marketlens_run", default=None)
 _parent: ContextVar[dict | None] = ContextVar("marketlens_parent", default=None)
@@ -49,8 +49,11 @@ def active_trace() -> "Trajectory | None":
 class Trajectory:
     """One request, including parallel children. The UI can poll while the graph is running."""
 
-    def __init__(self) -> None:
+    def __init__(self, *, retain_evidence: bool = False) -> None:
         self._lock = Lock()
+        # Raw screened passages are private to an opted-in local benchmark.
+        # Never put these in _meta, UI snapshots, or exported traces.
+        self._evidence: dict[str, dict] | None = {} if retain_evidence else None
         self._events: list[dict] = []
         self._closed = False
         self._token: Token | None = None
@@ -112,6 +115,18 @@ class Trajectory:
                     duration_ms=round(self._now() - event["start_ms"], 3),
                     status=event["details"].pop("status", status),
                 )
+
+    def remember_evidence(self, ids: list[str], pages: list[Source]) -> None:
+        if self._evidence is None:
+            return
+        with self._lock:
+            if not self._closed:
+                for key, page in zip(ids, pages, strict=True):
+                    self._evidence.setdefault(key, page.model_dump(mode="json"))
+
+    def evidence_snapshot(self) -> dict[str, dict]:
+        with self._lock:
+            return deepcopy(self._evidence or {})
 
     def snapshot(self) -> dict[str, Any]:
         with self._lock:

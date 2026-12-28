@@ -86,6 +86,7 @@ def market_peers(
     *,
     reviewed: tuple[str, ...] = (),
     leads: list[Claim] | None = None,
+    rejections: list[dict] | None = None,
 ) -> list[Candidate]:
     """Require two outside publishers even when a single list contains many plausible names."""
     names = target_keys(target.name, pages)
@@ -139,6 +140,14 @@ def market_peers(
         hits, _ = _independent(mentions, frozenset(vendors))
         name = labels[key]
         if len(hits) < 2:
+            if rejections is not None and len(rejections) < 40:
+                rejections.append(
+                    {
+                        "name": name,
+                        "reason": "Fewer than two independent supplier descriptions",
+                        "source_ids": [m.page.id for m in mentions[:10]],
+                    }
+                )
             # Retain a duplicated outside lead for manual verification. Never give
             # it a vote, a product lookup or a place in the ranked comparison.
             if leads is not None and len(hits) == 1 and len(leads) < 3:

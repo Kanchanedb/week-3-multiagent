@@ -21,7 +21,7 @@ from .comparison import all_claims, comparisons, eligible_rival, product_claims,
 from .context_pages import enrich_product
 from .discovery import DiscoveryPlan, plan_discovery
 from .dispatch import plan
-from .entities import entity_key, issuer_aliases, target_keys
+from .entities import entity_key, issuer_aliases
 from .evidence import EvidenceIndex
 from .evidence import identity as passage_identity
 from .intelligence import improve_discovery
@@ -482,19 +482,54 @@ def build_graph(
             )
             active_details().update(deep_discovery=deep_discovery)
         ids = {s.id for s in evidence}
-        seen = target_keys(req.company, evidence)
+        aliases = issuer_aliases(req.company, evidence)
+        seen = {entity_key(req.company), *(entity_key(alias) for alias in aliases)}
         domains, ranked = {target.domain}, []
         for candidate in candidates:
             name = entity_key(candidate.name)
             domain = candidate.domain.casefold().removeprefix("www.")
             links = [ref for ref in candidate.source_ids if ref in ids]
             if not links or name in seen or (domain and domain in domains):
+                active_details().setdefault("comparison_rejections", []).append(
+                    {
+                        "name": candidate.name,
+                        "reason": "Duplicate name or domain" if links else "Missing discovery citations",
+                        "source_ids": links,
+                    }
+                )
                 continue
             seen.add(name)
             domains.add(domain)
             ranked.append(candidate.model_copy(update={"source_ids": links}))
             if len(ranked) == 3:
                 break
+        details = active_details()
+        selected = {c.name for c in ranked}
+        decisions = [
+            {
+                "name": c.name,
+                "decision": "Selected",
+                "reason": f"{c.relationship}, {c.confidence} confidence",
+                "source_ids": c.source_ids,
+            }
+            for c in ranked
+        ]
+        for alias, ref in aliases.items():
+            decisions.append(
+                {
+                    "name": alias,
+                    "decision": "Rejected",
+                    "reason": f"Ticker or issuer alias for {req.company}",
+                    "source_ids": [ref],
+                }
+            )
+        recorded = {entity_key(name) for name in selected.union(aliases)}
+        for item in details.pop("comparison_rejections", []):
+            key = entity_key(item["name"])
+            if key not in recorded:
+                decisions.append({**item, "decision": "Rejected"})
+                recorded.add(key)
+        details["candidate_decisions"] = decisions
         if not req.industry and not ranked:
             warnings.append(
                 "Could not establish what this company offers. Add a product category or a market to narrow the search."

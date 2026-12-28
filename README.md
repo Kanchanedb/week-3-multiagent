@@ -16,6 +16,10 @@ The unreleased build passed 29 of 30 reviewed cases, up from 8. The same offline
 
 Run `python -m benchmarks.week4.working_tree` to compare local changes with v1.16.0 in `dist/week4-working-tree/`. The comparison preserves the historical reports and leaves live cost and latency unmeasured.
 
+For a fresh, billable run of specific reviewed cases, use `python -m benchmarks.week4.live --live W4-13 W4-16`. Each case uses its saved scope, provider, depth ceiling and search cap, with Auto, a cold cache and a 120-second deadline. The runner measures elapsed time through the final response, including partial and failed attempts. A live briefing count measures delivery. The offline pass count evaluates the reviewed expectations against fixed evidence.
+
+The command prints a private folder under `.marketlens/evaluations/`. Each case has a summary, a trace with queries and discovery decisions, screened excerpts in `evidence.json`, and a briefing when available. Match a retrieval event’s `passage_ids` to evidence keys and candidate source IDs to the corresponding pages. The local evidence includes URLs and source text. Keep it out of shared reports and delete the run folder when no longer needed. Ordinary traces omit the evidence file.
+
 [Reviewed comparison](reports/week4/v1.1.0/index.html) · [Case failures and methods](reports/week4/v1.1.0/README.md) · [Golden dataset v1.1.0](benchmarks/week4/cases-v1.1.0.json)
 
 The reviewer accepted four reference answers and corrected 26. On the same 30 offline requests, MarketLens v1.13.1 met 4 reviewed expectations and v1.16.0 met 8. The newer release made all 30 escalation decisions correctly. W4-19 lost the cited Windglass product claim. Live latency and cost remain unmeasured.

@@ -9,6 +9,7 @@ from .models import Candidate, Claim, Profile, ResearchRequest, Source
 from .peers import seller_task
 from .pricing import official
 from .products import brand_name, product_pattern
+from .target import profile_topics
 from .vocabulary import offering_options, usable_topic
 
 
@@ -113,6 +114,29 @@ def _scope(req: ResearchRequest, base: Profile, sources: dict[str, Source]) -> l
                 )
             if notes:
                 return notes
+    # A named profile may list several distinct lines. Flag related areas for
+    # further work without using them as evidence for the selected rivals.
+    for ref in target.source_ids:
+        topics = profile_topics(target.name, sources[ref])
+        task = req.industry.casefold()
+        if not task or task not in {topic.casefold() for topic in topics}:
+            continue
+        related = next(
+            (
+                topic
+                for topic in topics
+                if topic.casefold() != task and topic.casefold().split()[-1] == task.split()[-1]
+            ),
+            "",
+        )
+        if related:
+            notes.append(
+                Claim(
+                    text=f"Discovery focused on {req.industry}. The profile also lists {related}. Research it separately.",
+                    source_ids=[ref],
+                )
+            )
+            break
     return notes
 
 

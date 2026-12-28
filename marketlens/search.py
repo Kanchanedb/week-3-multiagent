@@ -155,13 +155,13 @@ _NAME = r"[A-ZÀ-ÖØ-Þ0-9][\w.+&'’-]*(?: [A-ZÀ-ÖØ-Þ0-9][\w.+&'’-]*){0,
 _STOP = re.compile(
     r"\b(Top|Best|Competitors?|Alternatives?|Comparison|Tool|Software|Review|Pricing|"
     r"Guide|Plan|Free|The|Why|Which|Is|And|Pros|Cons|How|What|Features|For|Our|Their|This|"
-    r"It|They|We|You|Each|Both|Other|Another|These|Its|Teams?|Customers?|Users?|Developers?)\b",
+    r"It|They|We|You|Each|Both|Other|Another|These|That|Those|Its|Teams?|Customers?|Users?|Developers?)\b",
     re.I,
 )
 _NON_PRODUCT = re.compile(
     r"(?:Company|Vendor|Provider|Supplier|Positioning|Key Product Lines|"
     r"Postgres(?:QL)?|SQL|Fabric|RDS|Aurora|Analytics|Data (?:Platform|Warehouse|Lakehouse)|"
-    r"Database|Performance|Platform|Product|Name|Overview|Security|Support|Use Cases?|Learn More|"
+    r"Database|Performance|Platform|Products?|Name|Overview|Security|Support|Use Cases?|Learn More|"
     r"Key Differences|Summary|Verdict|Benefits|Limitations|.* (?:Providers|Vendors|Platforms)|"
     r"AWS|Azure|Google Cloud|AI|Code (?:Generation|Review|Completion)|Coding Agents?|"
     r"Key Takeaways|More|Execution Model|Pricing Details|Services?|(?:Customer|Professional|Managed) Services|[A-Z ]* (?:Tools?|Platforms?|Agents?|Assistants?))",
@@ -969,9 +969,23 @@ def _rank(
     vendor_domains: tuple[str, ...] = (),
     *,
     corroborated: set[str] | None = None,
+    decisions: list[dict] | None = None,
 ) -> list[Candidate]:
     """Order by specific evidence before frequency, without numerical confidence scores."""
+
+    def reject(name: str, reason: str, refs: list[str] | None = None) -> None:
+        if decisions is None or len(decisions) >= 40:
+            return
+        if refs is None:
+            pattern = product_pattern(name)
+            refs = [p.id for p in comparisons if pattern.search(p.title + " " + p.excerpt)]
+        decisions.append({"name": name, "reason": reason, "source_ids": refs[:10]})
+
     if not req.industry:
+        if decisions is not None:
+            comparisons = _comparisons(req, sources)
+            for name in _names(brand_name(req.company), comparisons)[:40]:
+                reject(name, "No verified target category")
         return []
     if brand_name(req.company) != req.company:
         req = req.model_copy(update={"company": brand_name(req.company)})
@@ -1009,6 +1023,10 @@ def _rank(
             or name.upper() in short_forms
             or not valid_rival_name(name, req.company)
         ):
+            reject(
+                name,
+                "Target alias" if entity_key(name) in excluded else "Task abbreviation or invalid rival name",
+            )
             continue
         proposal = proposals.get(key)
         matches: list[_Match] = []
@@ -1043,6 +1061,10 @@ def _rank(
         hits, vendors = _independent(matches, vendor_sites.union(branded))
         direct = any(h.direct for h in hits)
         if len(hits) < 2 and not direct and not any(h.direct for h in vendors):
+            if matches:
+                reject(name, "Insufficient independent comparisons", [m.page.id for m in matches])
+            else:
+                reject(name, "No comparison establishes a shared task")
             continue
         region = any(h.region for h in hits)
         audience = any(h.audience for h in hits)
@@ -1161,6 +1183,12 @@ def _rank(
             or (candidate.domain and c.domain == candidate.domain)
             for c in picks
         ):
+            reject(candidate.name, "Duplicate product or domain", candidate.source_ids)
+            continue
+        if len(picks) == 3:
+            if decisions is None:
+                break
+            reject(candidate.name, "Outside the top three", candidate.source_ids)
             continue
         proofs = forms_used.get(candidate.name, {})
         for short in dict.fromkeys(proofs[i] for i in candidate.source_ids if i in proofs):
@@ -1169,9 +1197,53 @@ def _rank(
             if ref not in candidate.source_ids:
                 candidate.source_ids.append(ref)
         picks.append(candidate)
-        if len(picks) == 3:
-            break
     return picks
+
+
+def comparison_lead(req: ResearchRequest, pages: list[Source]) -> tuple[str, list[str]] | None:
+    """Choose a repeat mention for a lookup only. It must still pass normal ranking."""
+    brand = brand_name(req.company)
+    items = [
+        p
+        for p in _comparisons(req, pages)
+        if product_pattern(brand).search(p.title)
+        and _COMPARISON.search(p.title)
+        and not re.search(r"\b(?:stock|stocks|investors?|shareholders?)\b", p.title, re.I)
+    ]
+    aliases = target_keys(req.company, pages)
+    best: tuple[str, list[str]] | None = None
+    # A profile heading followed by a company description can supply a
+    # lead even when there is no "vs" title. Prefer a lead that also heads
+    # another publisher's list over names buried in several list footers.
+    headers = [
+        m[1]
+        for p in items
+        for m in re.finditer(rf"(?m)^({_NAME})\n+\1 (?:\(formerly\b|is (?:an?|the) )", p.excerpt)
+    ]
+    best_score = (0, 0)
+    for label in list(dict.fromkeys(headers + _names(brand, items)))[:48]:
+        if (
+            not valid_rival_name(label, brand)
+            or entity_key(label) in aliases
+            or not re.fullmatch(r"[^\W\d_][\w&.'’-]*(?: [\w&.'’-]+){0,2}", label)
+            or _OPERATOR.search(label)
+            or _SENSITIVE.search(label)
+        ):
+            continue
+        named = product_pattern(label)
+        matches = [_Match(p, "", False, False, False, False) for p in items if named.search(p.excerpt)]
+        vendors = {
+            _publisher(m.page.url)
+            for m in matches
+            if any(brand_host(n, _publisher(m.page.url)) for n in (brand, label))
+        }
+        hits, _ = _independent(matches, _VENDOR_SITES.union(vendors))
+        first = sum(bool(named.match(h.page.excerpt.lstrip("- *#\t\n"))) for h in hits)
+        score = (first, len(hits))
+        if len(hits) >= 2 and score > best_score:
+            best_score = score
+            best = label, [h.page.id for h in hits]
+    return best
 
 
 def _covered_shortlist(req: ResearchRequest, prior: list[Source]) -> bool:

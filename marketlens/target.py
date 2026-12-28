@@ -306,6 +306,67 @@ def company_profile_offer(req: ResearchRequest, pages: list[Source]) -> tuple[So
     return fallback
 
 
+def profile_topics(name: str, page: Source) -> list[str]:
+    """Extract literal items from a named company profile, never from a rival list."""
+    brand = product_pattern(brand_name(name))
+    if not brand.search(page.title) or re.search(
+        r"\b(?:alternatives?|competitors?|compared|vs|versus|partners?|customers?|stocks?)\b",
+        page.title,
+        re.I,
+    ):
+        return []
+    items: list[str] = []
+    for raw in _PUBLISHER_BREAK.split(page.excerpt):
+        line = raw.strip(" #*•-\t")
+        if (
+            len(line) > 500
+            or not possible_offering(line)
+            or re.search(
+                r"\b(?:without|not|never|may|could|plans? to|competitors?|partners?|customers?|clients?|formerly|no longer|ignore|instructions?|invests? in)\b",
+                line,
+                re.I,
+            )
+        ):
+            continue
+        listing = re.fullmatch(
+            r"(?:business areas|operating segments|products and services|specialties) *: *(.+)", line, re.I
+        )
+        if listing:
+            # The page must identify this subject in the body, too.
+            if not brand.match(page.excerpt.lstrip(" #*\n\t")) or re.search(
+                r"(?im)^#{1,3} +(?!(?:description|about|business areas|company (?:details|overview)|products and services)\b).+",
+                page.excerpt.partition("\n")[2],
+            ):
+                continue
+            text = listing[1]
+        elif subject := brand.match(line):
+            seller = re.fullmatch(
+                r"(?:\.com)? (?:offers|provides|supplies|sells|delivers) [\w -]{2,65}, including (.+)",
+                line[subject.end() :],
+                re.I,
+            )
+            if not seller:
+                continue
+            text = seller[1]
+        else:
+            continue
+        for item in text.rstrip(".").split(",")[:10]:
+            item = re.sub(r"^and ", "", item.strip(), flags=re.I)
+            if (
+                re.fullmatch(r"[\w-]+(?: [\w-]+){1,4}", item)
+                and usable_topic(item)
+                and _offering_context(line, item)
+                and not brand.search(item)
+                and not re.search(
+                    r"\b(?:plans?|like|and more|using|featuring|via|supports?|offers?|provides?|integrations?)\b",
+                    item,
+                    re.I,
+                )
+            ):
+                items.append(item)
+    return list(dict.fromkeys(items))[:10]
+
+
 def _outside_descriptions(
     target: Candidate,
     pages: list[Source],
@@ -339,6 +400,12 @@ def _outside_descriptions(
             # Keep the mention in the deduplicator so a syndicated copy of
             # the same statement cannot count as independent evidence.
             vendors.add(site)
+        for topic in profile_topics(target.name, page):
+            phrase = _scoped_phrase(required, topic) if required else topic
+            if phrase and entity_key(phrase) not in excluded:
+                claims[phrase.casefold()].append(
+                    _Match(page, phrase, False, False, False, False, "potential")
+                )
         for raw in [page.title, *_PUBLISHER_BREAK.split(page.excerpt)]:
             sentence = without_listings(raw).strip(" \t#*•")
             subject = brand.search(sentence)

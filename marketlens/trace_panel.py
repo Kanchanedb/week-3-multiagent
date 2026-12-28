@@ -117,6 +117,14 @@ def _timeline(snapshot: dict) -> None:
     inspected = labels[pick]
     if inspected["id"] in index:
         inspected = {**inspected, "quality": index[inspected["id"]]}
+    if decisions := inspected["details"].get("candidate_decisions"):
+        _table(
+            ["Candidate", "Decision", "Reason", "Source IDs"],
+            [
+                [row["name"], row["decision"], row["reason"], ", ".join(row["source_ids"])]
+                for row in decisions
+            ],
+        )
     st.json(inspected, expanded=2)
     rows = []
     for event in selected:
