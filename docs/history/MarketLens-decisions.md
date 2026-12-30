@@ -1,6 +1,6 @@
 # MarketLens decision history
 
-**27 December 2026 · Foundation through V1.16.0**
+**28 December 2026 · Foundation through V1.16.0**
 
 MarketLens started with a request to find three competitors. The harder question was whether a buyer had a good reason to switch. We used concrete failures to guide each change, then replayed the same cases to see what improved.
 
@@ -40,8 +40,14 @@ MarketLens started with a request to find three competitors. The harder question
 | [V1.15.1](#release-1151) | Open Developer workspace beside New research. | The owner can inspect the current run and return to the same briefing in one tab. |
 | [V1.15.2](#release-1152) | Group Agent evals and LLM as judge above the run details. | Developers can see which checks cover the research process and which review covers the finished briefing. |
 | [V1.16.0](#release-1160) | Start with the buyer’s question and keep run limits visible. | Readers can see the scope and spending decision together. Provider rates stay in the developer workspace. |
+| [Week 4 evaluation](#why-did-the-same-build-score-3030-and-830) | Keep the references, scorer and product revision visible. | A reviewer changed 26 expected answers. The revised checks exposed failures the original study missed. |
+| [Week 4 discovery](#when-does-a-repeated-name-warrant-a-search) | Check the shared task before ranking a lead. | A buyer can inspect why the workflow checked a name, qualified a rival or stopped. |
 
 ### Where we stand
+
+**Week 4 recovered 21 of 22 failing cases.** The [published comparison](../../reports/week4/working-tree/README.md) rose from 8/30 to 29/30 on the same reviewed requests. A separate [offline replay](../../benchmarks/week4/working_tree.py) of `8428b6a` matched those verdicts. The remaining case expects a search the request disables. The three experiments used archived and synthetic evidence. The [original notebook](../../notebooks/week4.ipynb) covers the first study. The expanded local notebook compares all three.
+
+**Readers can check uncertain comparisons.** [Cited qualifications](../../marketlens/qualification.py) explain missing proof and separate leads from ranked rivals. The [event timeline](../../marketlens/trace_panel.py) shows the reasons behind recorded discovery decisions.
 
 **Saved briefings open in one click.** Under [Developer workspace](../../README.md#developer-workspace) → Offline runs · Asana, both View buttons open the selected report in the same tab. Replays keep their steps visible for inspection.
 
@@ -103,7 +109,7 @@ MarketLens started with a request to find three competitors. The harder question
 
 **Public web scans are complete.** The [second pass](../../reports/public-web.md) filled seven of nine rival slots across three markets. The separately funded Asana pilot remains on hold. Its proposed $0.42 cap is an estimate only.
 
-> **How to use this record.** Each decision has an ID from D01 to D71. The two architecture records, dated 24 December 2026, describe the original plans. Where the shipped behavior differs, this history follows the implementation. Test counts come from separate reviews.
+> **How to use this record.** Each decision has an ID from D01 to D75. The two architecture records, dated 24 December 2026, describe the original plans. Where the shipped behavior differs, this history follows the implementation. Test counts come from separate reviews.
 
 **Evidence** · [Project overview](../../README.md) · [Architecture decisions](../ADR-001-deep-agents-and-langgraph.md) · [Quality review](../review.md) · [Offline results](../../reports/evaluation.md)
 
@@ -780,3 +786,43 @@ The expanded walkthrough ran all 37 code cells in Jupyter. The archived Deep rep
 **Still open.** The browser check covered desktop Chrome. Verify that both actions remain easy to find on narrow screens if the offline controls change.
 
 **Evidence** · [Offline buttons](../../marketlens/controls.py) · [Reader and diagnostics](../../app.py) · [Archived Tavily briefing](../../samples/asana-tavily.md) · [Reader tests](../../tests/test_app.py) · [Draft and navigation tests](../../tests/test_controls.py) · [Feedback tests](../../tests/test_eval_panel.py)
+
+### Why did the same build score 30/30 and 8/30?
+
+**D72. Keep changes to the reference answers separate from changes to the product.** The original checks could pass a briefing even when a requested finding disappeared. A reviewer kept four answers and corrected 26. Preserve both datasets and run both builds against the same requests, fixtures and limits. Use the reviewed criteria for the product comparison and identify the code by revision because several builds share version 1.16.0.
+
+**Verified.** On 28 December 2026 three offline replays reproduced the saved verdicts. For `75ae658` and `fc66274`, the original criteria gave 18 and 30 passes. The reviewed criteria gave four and eight. The published product comparison from `fc66274` to `fe89af9` recovered 21 cases with no regressions. A separate replay of `8428b6a` matched the 29/30 result, 173/173 scored citation pairs and 30/30 escalation decisions, including three required retries. Each side used 252 simulated searches and 16 scripted model calls. The later product fingerprint differs from the published one.
+
+**Still open.** These are 30 development cases. Human review covered reference answers. The scorer checks outputs programmatically and cannot establish the meaning of every sentence. Independent assessment on unseen requests, live cost and live latency require separate evidence.
+
+**Evidence** · [Original study](../../reports/week4/README.md) · [Reviewed baseline](../../reports/week4/v1.1.0/README.md) · [Published product comparison](../../reports/week4/working-tree/README.md) · [Reviewed checks](../../benchmarks/week4/review_checks.py) · [Dataset checks](../../tests/test_week4_reviewed.py) · [Reproduction steps](../../reports/week4/working-tree/README.md#reproduction) · [Local replay method](../../benchmarks/week4/working_tree.py)
+
+### What can the buyer conclude from incomplete evidence?
+
+**D73. Show the limits of a comparison and respect the search permission.** Extend D51 and D70. Cite the difference between general Gantt support and proof that the requested plan includes Gantt charts. Distinguish a supplier from an installer. Keep unverified leads out of the ranking and switching recommendation. When the buyer permits product follow-ups, give conflicts over a required capability priority over routine gaps.
+
+**Verified.** On 28 December 2026 the archived Asana case W4-01 preserved the qualification about Gantt charts. Synthetic W4-03 still failed. Booking.com had conflicting cancellation-filter evidence and the request disabled follow-ups, so the run used 14 of 15 searches. A separate test enabled the option and assigned the last search to that conflict. The original scored request stayed unchanged.
+
+**Still open.** Revisit W4-03 when the reviewer clarifies whether the reference should require a documented conflict or a request that permits another search. An extra lookup can still leave a claim unresolved.
+
+**Evidence** · [Qualification rules](../../marketlens/qualification.py) · [Gap priorities](../../marketlens/routing.py) · [Qualification and permission tests](../../tests/test_qualification.py) · [W4-01](../../reports/week4/working-tree/traces/W4-01-improved.json) · [W4-03](../../reports/week4/working-tree/traces/W4-03-improved.json) · [Briefing template](../briefing-template.md)
+
+### When does a repeated name warrant a search?
+
+**D74. Use independent mentions to choose a comparison query.** Extend D59, D60 and D63. When a company name matches several businesses, offer a category the buyer can edit before submitting again. When one company has several offerings, a Quick Scan with a blank category and an empty shortlist can spend one available search on a promising pair. Count independent comparisons once and require a clear lead when topics compete. Recheck the returned evidence for a shared task. Exclude the target’s own ticker and comparison attributes from the ranking.
+
+**Verified.** On 28 December 2026 a synthetic Northgate replay gave endpoint security two independent mentions and cloud security one. The comparison qualified Aster within eight searches and zero model calls. With the pair evidence removed, the search still ran and no rival qualified. A syndicated copy left a tie and prevented that search. In a separate synthetic feature matrix, Core Systems survived while Core and Rollout Window did not qualify as vendors.
+
+**Still open.** Sparse evidence can leave a category or company unresolved. Check the recorded decisions on additional business lines before relaxing the independence or attribution rules.
+
+**Evidence** · [Identity and market](../../marketlens/intelligence.py) · [Ranking](../../marketlens/search.py) · [Company choices](../../tests/test_company_search.py) · [Comparison headings](../../tests/test_company_discovery_regressions.py) · [Synthetic pair checks](../../tests/test_week4_live.py) · [Main walkthrough](../../notebooks/marketlens.ipynb)
+
+### How can someone audit a rejected candidate?
+
+**D75. Record discovery decisions and keep source excerpts private.** Extend D54 and D67. Record selected and rejected names, reasons and source IDs when available. Flag pages blocked for embedded instructions with opaque identifiers. Ordinary traces omit raw passages. The separate live evaluation command requires explicit case IDs and live authorization. It stores screened passages in a private file so a reviewer can follow retrieval IDs to the supporting text, including when a run yields no briefing.
+
+**Verified.** On 28 December 2026 all 774 offline tests passed. Tests with simulated providers covered failed attempts, ordinary trace exclusions and explicit case selection. The expanded local notebooks ran all 60 code cells in Jupyter. The local Week 4 notebook checked 180 saved traces across three comparisons. At `8428b6a`, the published notebooks contained 45 code cells in total. The main walkthrough exercised the graph with archived or synthetic inputs. These checks made no live research or judge requests.
+
+**Still open.** Traces can include a buyer’s inputs and queries. Private evidence also contains URLs and excerpts. Review retention and access before sharing any material from a live evaluation. A delivered briefing alone gives no verdict on accuracy.
+
+**Evidence** · [Trace collection](../../marketlens/trajectory.py) · [Event timeline](../../marketlens/trace_panel.py) · [Live evaluator](../../benchmarks/week4/live.py) · [Offline runner tests](../../tests/test_week4_live.py) · [Storage guidance](../../README.md#week-4-evaluation) · [Week 4 notebook](../../notebooks/week4.ipynb)
